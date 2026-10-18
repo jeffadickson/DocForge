@@ -11,6 +11,9 @@ public sealed class PreviewWatch : IDisposable
   foreach (var watcher in watchers) watcher.Dispose(); watchers.Clear();
   Add(build.SourceRoot, "*", true); Add(Path.GetDirectoryName(build.Document.FilePath)!, Path.GetFileName(build.Document.FilePath), false);
   if (build.Config.Theme is { } theme) Add(Path.GetFullPath(theme.Path, build.Directory), "*", true);
+  foreach(string root in build.Config.IncludeRoots.Concat(build.Config.Components.Select(c=>c.Root)))Add(Path.GetFullPath(root,build.Directory),"*",true);
+  var files=build.Config.Inventories.Select(i=>i.Path).Concat(build.Config.Api?.Sources??[]).Concat(build.Config.Api?.References??[]).Concat(build.Config.Plugins.SelectMany(p=>p.Inputs.Prepend(p.Assembly)));
+  foreach(string file in files.Select(p=>Path.GetFullPath(p,build.Directory)).Distinct(StringComparer.Ordinal))Add(Path.GetDirectoryName(file)!,Path.GetFileName(file),false);
   watched = build;
  }
  private void Add(string path, string filter, bool recursive)
@@ -33,7 +36,7 @@ public sealed class PreviewWatch : IDisposable
     if (original.StrictOverride) options["strict"] = "true";
     var current = ResolvedBuild.Load(original.Directory, new("build", options));
     if (current.OutputRoot != original.OutputRoot || current.Config.BasePath != original.Config.BasePath) throw new DocForgeException("DOC_PREVIEW_RESTART", "Restart preview after changing output or basePath.");
-    if (current.SourceRoot != watched.SourceRoot || current.Config.Theme != watched.Config.Theme) Configure(current);
+    if (current.Document.ContentHash != watched.Document.ContentHash) Configure(current);
     var result = await new BuildEngine().BuildAsync(current, token);
     update(result); callbacks.Build(result, ++generation);
    }
