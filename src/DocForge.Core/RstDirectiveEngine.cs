@@ -2,15 +2,21 @@ using System.Text.RegularExpressions;
 namespace DocForge;
 public sealed record RstDirective(string Name, string Argument, MappedLine Header, IReadOnlyDictionary<string,string> Options, IReadOnlyList<MappedLine> Body, int Next);
 public sealed record RstRendered(SourceText Source, int Next);
-public sealed class RstState(BuildConfig config, int depth)
+public sealed class RstDocumentContext
+{
+ public Dictionary<string,string> Modules { get; } = new(StringComparer.Ordinal);
+ public int FigureNumber { get; set; }
+}
+public sealed class RstState(BuildConfig config, int depth, RstDocumentContext? document = null)
 {
  public BuildConfig Config { get; } = config;
  public int Depth { get; } = depth;
  public List<LocalSymbolDefinition> Symbols { get; } = [];
  public List<NavigationEntry> Navigation { get; } = [];
  public int NavigationDepth { get; set; } = 1;
- public Dictionary<string,string> Modules { get; } = new(StringComparer.Ordinal);
- public int FigureNumber { get; set; }
+ public RstDocumentContext Document { get; } = document ?? new();
+ public Dictionary<string,string> Modules => Document.Modules;
+ public int FigureNumber { get => Document.FigureNumber; set => Document.FigureNumber=value; }
 }
 public static class RstDirectiveEngine
 {
@@ -41,7 +47,7 @@ public static class RstDirectiveEngine
    CheckOptions(d,[]);
    if(d.Name=="tab-item" && string.IsNullOrWhiteSpace(d.Argument))throw new DocForgeException("DOC_TAB_TITLE","tab-item requires a visible title.",new(d.Header.Path,d.Header.Line,1));
    Emit(d.Name=="tab-set"?"<section class=\"tab-set\" aria-label=\"Alternative content\">":"<details class=\"tab-item\" open><summary>"+HtmlRenderer.Escape(d.Argument)+"</summary>"); Emit("");
-   var converted=ReStructuredTextFrontend.Convert(source with {Lines=d.Body},diagnostics,state.Config,state.Depth+1);
+   var converted=ReStructuredTextFrontend.Convert(source with {Lines=d.Body},diagnostics,state.Config,state.Depth+1,state.Document);
    lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit(d.Name=="tab-set"?"</section>":"</details>"); Emit("");
   }
   else if (Admonitions.Contains(d.Name))
@@ -50,7 +56,7 @@ public static class RstDirectiveEngine
    string title = d.Name == "admonition" ? d.Argument : char.ToUpperInvariant(d.Name[0]) + d.Name[1..];
    Emit("<aside class=\"admonition " + d.Name + "\" role=\"note\"><p class=\"admonition-title\">" + HtmlRenderer.Escape(title) + "</p>"); Emit("");
    var body = d.Body.ToList(); if (d.Name != "admonition" && d.Argument.Length > 0) body.Insert(0, d.Header with { Text = d.Argument });
-   var converted = ReStructuredTextFrontend.Convert(source with { Lines = body }, diagnostics, state.Config, state.Depth + 1);
+   var converted = ReStructuredTextFrontend.Convert(source with { Lines = body }, diagnostics, state.Config, state.Depth + 1, state.Document);
    lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</aside>"); Emit("");
   }
   else if(d.Name=="code-annotations")
@@ -77,7 +83,7 @@ public static class RstDirectiveEngine
   else if (d.Name == "only")
   {
    CheckOptions(d, []);
-   if (TagExpression.Evaluate(d.Argument, state.Config.Tags)) { var converted = ReStructuredTextFrontend.Convert(source with { Lines = d.Body }, diagnostics, state.Config, state.Depth + 1); lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); state.Navigation.AddRange(converted.Navigation); }
+   if (TagExpression.Evaluate(d.Argument, state.Config.Tags)) { var converted = ReStructuredTextFrontend.Convert(source with { Lines = d.Body }, diagnostics, state.Config, state.Depth + 1, state.Document); lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); state.Navigation.AddRange(converted.Navigation); }
   }
   else if (d.Name == "glossary")
   {
@@ -93,7 +99,7 @@ public static class RstDirectiveEngine
     Emit("<dt id=\"" + HtmlRenderer.Escape(id) + "\">" + HtmlRenderer.Escape(name) + "</dt><dd>"); Emit("");
     int indent = term.Definition.Where(l => l.Text.Trim().Length > 0).Select(l => l.Text.Length - l.Text.TrimStart().Length).DefaultIfEmpty(0).Min();
     var body = term.Definition.Select(l => l with { Text = l.Text.Length >= indent ? l.Text[indent..] : "", ColumnOffset = l.ColumnOffset + indent }).ToArray();
-    var converted = ReStructuredTextFrontend.Convert(source with { Lines = body }, diagnostics, state.Config, state.Depth + 1); lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</dd>");
+    var converted = ReStructuredTextFrontend.Convert(source with { Lines = body }, diagnostics, state.Config, state.Depth + 1, state.Document); lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</dd>");
    }
    Emit("</dl>"); Emit("");
   }
@@ -133,7 +139,7 @@ public static class RstDirectiveEngine
    Emit("<figure id=\"" + HtmlRenderer.Escape(id) + "\">"); Emit("");
    Emit("![" + Label(d.Options.GetValueOrDefault("alt") ?? "") + "](" + d.Argument.Replace(" ", "%20") + ")"); Emit("");
    Emit("<figcaption>Figure " + number + "</figcaption>"); Emit("");
-   var converted = ReStructuredTextFrontend.Convert(source with { Lines = d.Body }, diagnostics, state.Config, state.Depth + 1); lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</figure>"); Emit("");
+   var converted = ReStructuredTextFrontend.Convert(source with { Lines = d.Body }, diagnostics, state.Config, state.Depth + 1, state.Document); lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</figure>"); Emit("");
    state.Symbols.Add(new("std", "figure", id, id, "Figure " + number, new(d.Header.Path, d.Header.Line, 1)));
    state.Symbols.Add(new("std", "label", id, id, "Figure " + number, new(d.Header.Path, d.Header.Line, 1)));
   }

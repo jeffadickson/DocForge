@@ -9,11 +9,11 @@ public static class ReStructuredTextFrontend
   page.LocalSymbols.AddRange(converted.Symbols);
   page.SuggestedNavigation.AddRange(converted.Navigation); page.SuggestedNavigationDepth = converted.NavigationDepth; return page;
  }
- public static SourceText Convert(SourceText source, DiagnosticBag diagnostics, BuildConfig? config = null, int depth = 0)
+ public static SourceText Convert(SourceText source, DiagnosticBag diagnostics, BuildConfig? config = null, int depth = 0, RstDocumentContext? document = null)
  {
   if (depth > 32) throw new DocForgeException("DOC_RST_DEPTH", "Directive nesting exceeds 32 levels.");
   source = RstPreparation.Prepare(source, diagnostics);
-  var state = new RstState(config ?? new(), depth);
+  var state = new RstState(config ?? new(), depth, document);
   var output = new List<MappedLine>(); var levels = new Dictionary<char,int>();
   string? pendingLabel = null;
   int fenceLength = 0;

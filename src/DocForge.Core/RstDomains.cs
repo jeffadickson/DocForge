@@ -22,7 +22,7 @@ public static class RstDomains
   state.Symbols.Add(new(parts[0], parts[1], canonical, id, signature, position));
   if (canonical != bare) state.Symbols.Add(new(parts[0], parts[1], bare, id, signature, position, true));
   var lines = new List<MappedLine> { d.Header with { Text = "### " + new string((char)96, 1) + signature + new string((char)96, 1) + " {#" + id + "}" }, d.Header with { Text = "" } };
-  var converted = ReStructuredTextFrontend.Convert(source with { Lines = d.Body }, diagnostics, state.Config, state.Depth + 1); lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols);
+  var converted = ReStructuredTextFrontend.Convert(source with { Lines = d.Body }, diagnostics, state.Config, state.Depth + 1, state.Document); lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols);
   result = source with { Lines = lines }; return true;
  }
 }
