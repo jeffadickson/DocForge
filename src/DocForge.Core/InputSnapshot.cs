@@ -24,6 +24,14 @@ public sealed class InputSnapshot
    if (PathRules.Contains(root, build.OutputRoot) || PathRules.Contains(build.OutputRoot, root) || PathRules.Contains(root, build.CacheRoot) || PathRules.Contains(build.CacheRoot, root)) throw new DocForgeException("DOC_INCLUDE_OVERLAP", "Include roots must not overlap output or cache.");
    foreach (string file in PathRules.SourceFiles(root)) files[file] = File.ReadAllBytes(file);
   }
+  foreach (var inventory in build.Config.Inventories) {
+   string path = PathRules.Canonical(Path.GetFullPath(inventory.Path,build.Directory));
+   if (PathRules.Contains(build.OutputRoot,path) || PathRules.Contains(build.CacheRoot,path)) throw new DocForgeException("DOC_INVENTORY_OVERLAP","Inventory inputs cannot be in output or cache.");
+   if (!File.Exists(path)) throw new DocForgeException("DOC_INPUT_MISSING",$"Missing pinned inventory: {inventory.Name}");
+   byte[] bytes = File.ReadAllBytes(path);
+   if (!RenderCache.Hash(bytes).Equals(inventory.Sha256,StringComparison.OrdinalIgnoreCase)) throw new DocForgeException("DOC_INPUT_HASH",$"Inventory hash mismatch: {inventory.Name}");
+   files[path] = bytes;
+  }
   files[build.Document.FilePath] = File.ReadAllBytes(build.Document.FilePath);
   var snapshot = new InputSnapshot(files, build.Directory);
   if (build.Document.ContentHash.Length > 0 && RenderCache.HashText(snapshot.ReadText(build.Document.FilePath)) != build.Document.ContentHash) throw new DocForgeException("DOC_INPUT_CHANGED", "Configuration changed during the build. Retry with stable inputs.");
