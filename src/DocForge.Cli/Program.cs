@@ -25,6 +25,12 @@ public static class App
     if (command.Get("output") is { } target) File.WriteAllText(target, System.Text.Json.JsonSerializer.Serialize(assessment, ConfigurationJson.Options));
     return Finish("success", ExitCodes.Success, message: $"Inspected {assessment.InspectedFiles.Count} files; static findings do not guarantee a build.", details: assessment);
    }
+   if (command.Command == "refresh-input") {
+    if (!Uri.TryCreate(command.Get("url"),UriKind.Absolute,out var url) || command.Get("output") is not { } output) throw new DocForgeException("DOC_REFRESH_ARGUMENT","refresh-input requires --url and --output.");
+    if (!int.TryParse(command.Get("timeout") ?? "30",out int timeout) || !int.TryParse(command.Get("max-bytes") ?? "16777216",out int limit)) throw new DocForgeException("DOC_REFRESH_ARGUMENT","Refresh limits must be integers.");
+    var receipt = InputRefresh.RefreshAsync(url,output,timeout,limit,cancellation.Token).GetAwaiter().GetResult();
+    return Finish("success",ExitCodes.Success,message:"External input refreshed. Review and copy the receipt hash into configuration.",details:receipt);
+   }
    var build = ResolvedBuild.Load(Environment.CurrentDirectory, command);
    if (command.Command == "lock-python") {
     PathRules.ValidateRoots(build);
