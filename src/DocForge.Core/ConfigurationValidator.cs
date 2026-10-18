@@ -5,6 +5,7 @@ public static class ConfigurationValidator
  {
   var c = document.Config;
   if (c.IncludeRoots is null || c.Tags is null || c.Exclude is null || c.IncludeRoots.Any(string.IsNullOrWhiteSpace) || c.Tags.Any(string.IsNullOrWhiteSpace) || c.Exclude.Any(string.IsNullOrWhiteSpace)) throw new DocForgeException("DOC_CONFIG_COLLECTION", "Include roots, tags, and exclude patterns must be nonnull arrays of nonempty strings.");
+  if(c.Book is { } book && (string.IsNullOrWhiteSpace(book.Title) || book.Chapters is null || book.Chapters.Count==0 || book.Chapters.Any(string.IsNullOrWhiteSpace) || book.Chapters.Distinct(StringComparer.Ordinal).Count()!=book.Chapters.Count || (!book.PrintHtml && !book.Epub)))throw new DocForgeException("DOC_BOOK_CONFIG","Book requires title, unique ordered chapters and at least one output.");
   if(c.Publishing is { } publishing) {
    if(!Uri.TryCreate(publishing.SiteUrl,UriKind.Absolute,out var site) || site.Scheme is not ("http" or "https") || !string.IsNullOrEmpty(site.UserInfo) || site.Query.Length>0 || site.Fragment.Length>0 || !publishing.SiteUrl.EndsWith('/'))throw new DocForgeException("DOC_PUBLISHING_URL","siteUrl requires an absolute HTTP(S) directory URL without credentials, query or fragment.");
    if(publishing.Variants is null || publishing.Variants.Any(v=>v is null || new[]{v.Version,v.Locale,v.Title,v.Url}.Any(string.IsNullOrWhiteSpace) || !Uri.TryCreate(v.Url,UriKind.Absolute,out var u) || u.Scheme is not ("http" or "https") || !string.IsNullOrEmpty(u.UserInfo)))throw new DocForgeException("DOC_PUBLISHING_VARIANTS","Publication variants require explicit version, locale, title and HTTP(S) URL.");
@@ -27,7 +28,7 @@ public static class ConfigurationValidator
   else
   {
    if (!c.Python.Enabled || string.IsNullOrWhiteSpace(c.Python.Executable) || string.IsNullOrWhiteSpace(c.Python.EnvironmentLock) || c.Python.TimeoutSeconds <= 0) throw new DocForgeException("DOC_CONFIG_BRIDGE", "Sphinx mode requires enabled Python, executable, environmentLock and a positive timeoutSeconds.");
-   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "includeRoots", "inventories", "api", "plugins", "publishing"];
+   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "includeRoots", "inventories", "api", "plugins", "publishing", "book"];
    string? supplied = native.FirstOrDefault(document.DeclaredKeys.Contains);
    if (supplied is not null) throw new DocForgeException("DOC_CONFIG_APPLICABILITY", $"{supplied} is owned by Sphinx configuration in bridge mode.");
   }
