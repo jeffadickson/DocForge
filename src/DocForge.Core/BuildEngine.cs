@@ -15,11 +15,11 @@ public sealed class BuildEngine
   var snapshot = InputSnapshot.Capture(build);
   var theme = ThemePackage.Load(build, snapshot);
   var pages = new List<DocPage>();
-  foreach (string file in snapshot.Files.Keys.Where(f => PathRules.Contains(build.SourceRoot, f) && f.EndsWith(".md", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.Ordinal))
+  foreach (string file in snapshot.Files.Keys.Where(f => PathRules.Contains(build.SourceRoot, f) && (f.EndsWith(".md", StringComparison.OrdinalIgnoreCase) || f.EndsWith(".rst", StringComparison.OrdinalIgnoreCase))).Order(StringComparer.Ordinal))
   {
    token.ThrowIfCancellationRequested();
    string text = snapshot.ReadText(file);
-   var page = MarkdownFrontend.Parse(Path.GetRelativePath(build.SourceRoot, file), file, text, diagnostics);
+   var page = file.EndsWith(".rst", StringComparison.OrdinalIgnoreCase) ? ReStructuredTextFrontend.Parse(Path.GetRelativePath(build.SourceRoot, file), file, text, diagnostics) : MarkdownFrontend.Parse(Path.GetRelativePath(build.SourceRoot, file), file, text, diagnostics);
    page.Route = UrlPaths.RouteFor(page.RelativePath); pages.Add(page);
   }
   foreach (var page in pages) extensions.Apply(page, build.Config);

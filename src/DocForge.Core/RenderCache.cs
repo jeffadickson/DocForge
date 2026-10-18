@@ -13,7 +13,7 @@ public sealed class RenderCache
  private RenderCache(ResolvedBuild build, CacheManifest previous)
  {
   this.build = build; this.previous = previous;
-  context = JsonSerializer.Serialize(build.Config, ConfigurationJson.Options) + EngineVersion.Value + typeof(Markdig.Markdown).Assembly.GetName().Version;
+  context = typeof(BuildEngine).Module.ModuleVersionId.ToString() + JsonSerializer.Serialize(build.Config, ConfigurationJson.Options) + EngineVersion.Value + typeof(Markdig.Markdown).Assembly.GetName().Version;
  }
  public static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
  public static string HashText(string text) => Hash(Encoding.UTF8.GetBytes(text));
