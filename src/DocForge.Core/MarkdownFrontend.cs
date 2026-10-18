@@ -29,7 +29,7 @@ public static class MarkdownFrontend
    var source = Position(heading.Line, heading.Column);
    if (!anchors.Add(id)) diagnostics.Add(new(explicitId ? "DOC_LABEL_DUPLICATE" : "DOC_ANCHOR_DUPLICATE", $"Duplicate anchor: {id}", Source: source));
    attributes.Id = id;
-   page.Headings.Add(new(id, headingTitle, explicitId, source));
+   page.Headings.Add(new(id, headingTitle, explicitId, source, heading.Level));
   }
   foreach (var leaf in Blocks(ast).OfType<LeafBlock>())
    foreach (var link in Inlines(leaf.Inline).OfType<LinkInline>())

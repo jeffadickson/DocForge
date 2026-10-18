@@ -25,7 +25,7 @@ public static class NavigationBuilder
  {
   if (context is null) return "";
   string Link(NavigationItem item) => "<a href=\"" + UrlPaths.Site(build.Config.BasePath, item.Page.Route) + "\"" + (item.Page == page ? " aria-current=\"page\"" : "") + ">" + HtmlRenderer.Escape(item.Title) + "</a>";
-  return "<nav aria-label=\"Documentation\"><ul>" + string.Concat(context.Items.Select(i => "<li>" + Link(i) + "</li>")) + "</ul></nav>";
+  return "<nav aria-label=\"Documentation\"><ul>" + string.Concat(context.Items.Select(i => "<li>" + Link(i) + (build.Config.NavigationDepth > 1 ? "<ul>" + string.Concat(i.Page.Headings.Skip(1).Where(h => h.Level <= build.Config.NavigationDepth).Select(h => "<li><a href=\\"" + UrlPaths.Site(build.Config.BasePath, i.Page.Route, h.Id) + "\\">" + HtmlRenderer.Escape(h.Title) + "</a></li>")) + "</ul>" : "") + "</li>")) + "</ul></nav>";
  }
  public static string ReadingOrder(ResolvedBuild build, NavigationContext? context)
  {

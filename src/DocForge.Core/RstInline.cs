@@ -9,6 +9,7 @@ public static class RstInline
    string role = m.Groups[1].Value, target = m.Groups[2].Value, title = target;
    var explicitTitle = Regex.Match(target, @"^(.*?)\s*<([^<>]+)>$"); if (explicitTitle.Success) { title = explicitTitle.Groups[1].Value.Trim(); target = explicitTitle.Groups[2].Value; }
    string? kind = role switch { "ref" => "label", "doc" => "doc", "term" => "term", _ => null };
+   if (role == "doc" && !explicitTitle.Success) kind = "doc-title";
    if (kind is null) { diagnostics.Add(new("DOC_RST_ROLE_UNSUPPORTED", $"Unsupported role: {role}", Source: source)); return m.Value; }
    return "[" + title.Replace("[", "\\[").Replace("]", "\\]") + "](xref:std:" + kind + ":" + Uri.EscapeDataString(target) + ")";
   });

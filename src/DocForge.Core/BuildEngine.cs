@@ -35,6 +35,9 @@ public sealed class BuildEngine
    ContentLinks.Resolve(page, targets, build, assets, diagnostics);
   }
   foreach (var asset in assets.Values) routes.Add(asset.Route, asset.FullPath);
+  if (!build.Document.DeclaredKeys.Contains("navigation") && targets.Find(build.Config.Entry) is { SuggestedNavigation.Count: > 0 } entry) {
+   build = build with { Document = build.Document with { Config = build.Config with { Navigation = new[] { new NavigationEntry(build.Config.Entry) }.Concat(entry.SuggestedNavigation).DistinctBy(n => n.Page, StringComparer.Ordinal).ToArray(), NavigationDepth = entry.SuggestedNavigationDepth } } };
+  }
   var navigation = NavigationBuilder.Create(build, targets, diagnostics);
   var cache = RenderCache.Open(build); int cacheHits = 0;
   if (diagnostics.Failed(build.Config.Strict)) return new(false, diagnostics.Items, pages.Count);

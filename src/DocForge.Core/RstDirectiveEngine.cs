@@ -6,6 +6,8 @@ public sealed class RstState(BuildConfig config, int depth)
 {
  public BuildConfig Config { get; } = config;
  public int Depth { get; } = depth;
+ public List<NavigationEntry> Navigation { get; } = [];
+ public int NavigationDepth { get; set; } = 1;
 }
 public static class RstDirectiveEngine
 {
@@ -39,6 +41,26 @@ public static class RstDirectiveEngine
    var body = d.Body.ToList(); if (d.Name != "admonition" && d.Argument.Length > 0) body.Insert(0, d.Header with { Text = d.Argument });
    var converted = ReStructuredTextFrontend.Convert(source with { Lines = body }, diagnostics, state.Config, state.Depth + 1);
    lines.AddRange(converted.Lines); Emit(""); Emit("</aside>"); Emit("");
+  }
+  else if (d.Name == "toctree")
+  {
+   CheckOptions(d, ["maxdepth", "caption", "hidden", "titlesonly"]);
+   if (d.Options.TryGetValue("maxdepth", out var value)) { if (!int.TryParse(value, out int limit) || limit is 0 or > 6 or < -1) throw new DocForgeException("DOC_NAV_DEPTH", "Native toctree maxdepth supports 1..6 or -1."); state.NavigationDepth = limit == -1 ? 6 : limit; }
+   if (d.Options.ContainsKey("titlesonly")) state.NavigationDepth = 1;
+   bool hidden = d.Options.ContainsKey("hidden");
+   if (!hidden && d.Options.TryGetValue("caption", out var caption)) { Emit("**" + caption.Replace("*", "\\*") + "**"); Emit(""); }
+   foreach (var entry in d.Body.Where(l => l.Text.Trim().Length > 0))
+   {
+    string name = entry.Text.Trim(), title = name; var named = Regex.Match(name, @"^(.*?)\s*<([^<>]+)>$"); bool explicitTitle = named.Success;
+    if (explicitTitle) { title = named.Groups[1].Value.Trim(); name = named.Groups[2].Value; }
+    if (Uri.TryCreate(name, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https") { if (!hidden) Emit("- [" + Label(title) + "](" + name + ")"); continue; }
+    string relative = name.StartsWith('/') ? name.TrimStart('/') : PathRules.Portable(Path.Combine(Path.GetDirectoryName(source.RelativePath) ?? "", name));
+    var parts = new List<string>(); foreach (string part in relative.Split('/')) { if (part == ".") continue; if (part == "..") { if (parts.Count == 0) throw new DocForgeException("DOC_TOCTREE_PATH", "Toctree target leaves the docset."); parts.RemoveAt(parts.Count - 1); } else parts.Add(part); }
+    relative = string.Join("/", parts); if (Path.GetExtension(relative).Length == 0) relative += ".rst";
+    state.Navigation.Add(new(relative, explicitTitle ? title : null));
+    if (!hidden) Emit("- [" + Label(title) + "](xref:std:" + (explicitTitle ? "doc" : "doc-title") + ":" + Uri.EscapeDataString(relative) + ")");
+   }
+   Emit("");
   }
   else if (d.Name == "image")
   {

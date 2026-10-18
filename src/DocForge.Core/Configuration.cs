@@ -23,6 +23,7 @@ public sealed record BuildConfig
  public string Project { get; init; } = "local";
  public string Version { get; init; } = "current";
  public string Locale { get; init; } = "en";
+ public int NavigationDepth { get; init; } = 1;
  public IReadOnlyList<NavigationEntry>? Navigation { get; init; }
  public PythonOptions Python { get; init; } = new();
  public ThemeOptions? Theme { get; init; }
