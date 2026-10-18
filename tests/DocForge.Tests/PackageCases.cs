@@ -17,6 +17,10 @@ public static class PackageCases
    var version = await ProcessRunner.Run(shim, directory, ["--version"]); Expect.Equal(0, version.ExitCode); Expect.Equal(EngineVersion.Value, version.Output.Trim());
    var init = await ProcessRunner.Run(shim, directory, ["init"]); Expect.Equal(0, init.ExitCode);
    var build = await ProcessRunner.Run(shim, directory, ["build", "--strict", "--diagnostics", "json"]); Expect.True(build.ExitCode == 0, build.Output + build.Error); Expect.True(File.Exists(Path.Combine(directory, "_site/index.html")));
+   string authored=File.ReadAllText(Path.Combine(directory,"docs/index.md"));
+   var remove=await ProcessRunner.Dotnet(directory,"tool","uninstall","--tool-path",tools,"DocForge.Cli");Expect.Equal(0,remove.ExitCode);
+   var restore=await ProcessRunner.Dotnet(directory,"tool","install","--tool-path",tools,"--configfile",Path.Combine(Suite.Root,"tools/development/local-nuget.config"),"--add-source",packages,"DocForge.Cli","--version",EngineVersion.Value);Expect.True(restore.ExitCode==0,restore.Output+restore.Error);
+   Expect.Equal(authored,File.ReadAllText(Path.Combine(directory,"docs/index.md")));var rebuilt=await ProcessRunner.Run(shim,directory,["build","--strict"]);Expect.Equal(0,rebuilt.ExitCode);
   });
  }
 }
