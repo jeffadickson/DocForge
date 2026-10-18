@@ -1,0 +1,30 @@
+using Markdig.Syntax;
+using Markdig.Syntax.Inlines;
+using System.Text;
+namespace DocForge;
+public sealed record SymbolKey(string Project, string Version, string Locale, string Domain, string Kind, string Name);
+public sealed record HeadingInfo(string Id, string Title, bool Explicit, SourcePosition Source);
+public sealed record LinkInfo(LinkInline Node, string OriginalUrl, SourcePosition Source);
+public sealed class DocPage
+{
+ public required string RelativePath { get; init; }
+ public required string FullPath { get; init; }
+ public required string Text { get; init; }
+ public required MarkdownDocument Ast { get; init; }
+ public required string Title { get; init; }
+ public string Route { get; set; } = "";
+ public List<HeadingInfo> Headings { get; } = [];
+ public List<LinkInfo> Links { get; } = [];
+ public HashSet<string> Dependencies { get; } = new(PathRules.Comparison == StringComparison.OrdinalIgnoreCase ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
+}
+public static class SourceCoordinates
+{
+ public static SourcePosition At(string path, string text, int line, int utf16Column)
+ {
+  string[] lines = text.Replace("\r\n", "\n").Split('\n');
+  int safeLine = Math.Clamp(line, 0, Math.Max(0, lines.Length - 1));
+  string value = lines[safeLine];
+  int column = value[..Math.Clamp(utf16Column, 0, value.Length)].EnumerateRunes().Count() + 1;
+  return new(PathRules.Portable(path), safeLine + 1, column);
+ }
+}
