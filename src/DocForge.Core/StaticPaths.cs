@@ -9,8 +9,10 @@ public static class StaticPaths
  public static string ContentType(string path) => Types.GetValueOrDefault(Path.GetExtension(path)) ?? "application/octet-stream";
  public static string? RequestFile(string rawPath, string basePath)
  {
+  if(rawPath.Length>8192 || rawPath.Any(c=>c<32 || c==127) || System.Text.RegularExpressions.Regex.IsMatch(rawPath,@"%(?![0-9a-fA-F]{2})"))return null;
   if (!rawPath.StartsWith(basePath, StringComparison.Ordinal)) return null;
   string path = Uri.UnescapeDataString(rawPath[basePath.Length..]);
+  if(path.Any(c=>c<32 || c==127) || path.Split('/').Any(p=>p.StartsWith('.')))return null;
   if (path.Contains('\\') || path.Split('/').Any(p => p is "." or "..")) return null;
   return path.Length == 0 || path.EndsWith('/') ? path + "index.html" : path;
  }
