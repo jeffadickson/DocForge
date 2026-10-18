@@ -17,9 +17,16 @@ public static class ApiDocumentation
    return result.ToString();
   } catch(XmlException e) { diagnostics.Add(new("DOC_API_XML",e.Message,Source:member.Source)); return ""; }
  }
+ public static IReadOnlyList<string> References(string xml)
+ {
+  if(string.IsNullOrWhiteSpace(xml))return [];
+  try { using var reader=XmlReader.Create(new StringReader(xml),new XmlReaderSettings {DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=1024*1024});
+   return XElement.Load(reader).Descendants("see").Select(e=>(string?)e.Attribute("cref")).Where(v=>!string.IsNullOrWhiteSpace(v)).Cast<string>().Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
+  } catch(XmlException) { return []; }
+ }
  private static string Inline(XContainer element) => string.Concat(element.Nodes().Select(n=>n switch {
   XText text=>HtmlRenderer.Escape(text.Value),
-  XElement e when e.Name.LocalName=="see" && e.Attribute("cref") is { } cref => "<a href=\"xref:dotnet:member:"+HtmlRenderer.Escape(Uri.EscapeDataString(cref.Value))+"\">"+HtmlRenderer.Escape(e.Value.Length>0?e.Value:cref.Value)+"</a>",
+  XElement e when e.Name.LocalName=="see" && e.Attribute("cref") is { } cref => "<code>"+HtmlRenderer.Escape(e.Value.Length>0?e.Value:cref.Value)+"</code>",
   XElement e when e.Name.LocalName is "c" or "code" => "<code>"+HtmlRenderer.Escape(e.Value)+"</code>",
   XElement e=>Inline(e), _=>""
  }));

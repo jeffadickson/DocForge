@@ -11,6 +11,7 @@ public static class ApiPages
   foreach(var m in members) {
    string anchor="api-"+RenderCache.HashText(m.Id)[..24];
    text.AppendLine("## "+Escape(m.Name)+" {#"+anchor+"}").AppendLine().AppendLine("~~~csharp").AppendLine(m.Signature).AppendLine("~~~").AppendLine().AppendLine(ApiDocumentation.Render(m,diagnostics)).AppendLine();
+   foreach(string reference in ApiDocumentation.References(m.Xml))text.AppendLine("[Related symbol](xref:dotnet:member:"+Uri.EscapeDataString(reference)+")").AppendLine();
   }
   var page=MarkdownFrontend.Parse(relative,Path.Combine(build.SourceRoot,relative),text.ToString(),diagnostics); page.Route=UrlPaths.RouteFor(relative); page.Dependencies.Clear();
   foreach(string input in options.Sources.Concat(options.References)) page.Dependencies.Add(PathRules.Canonical(Path.GetFullPath(input,build.Directory)));
