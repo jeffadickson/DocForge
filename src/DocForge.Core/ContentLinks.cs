@@ -16,14 +16,16 @@ public static class ContentLinks
    if (path.Length == 0) { PageTargets.FragmentExists(page, fragment, link.Source, diagnostics); continue; }
    try
    {
-    string full = path.StartsWith('/') ? PathRules.Confined(build.SourceRoot, path.TrimStart('/')) : PathRules.Confined(build.SourceRoot, Path.GetRelativePath(build.SourceRoot, Path.GetFullPath(path, Path.GetDirectoryName(link.OriginFullPath ?? page.FullPath)!)));
-    string relative = PathRules.Portable(Path.GetRelativePath(build.SourceRoot, full));
+    string root = page.Scope?.Root ?? build.SourceRoot;
+    string full = path.StartsWith('/') ? PathRules.Confined(root, path.TrimStart('/')) : PathRules.Confined(root, Path.GetRelativePath(root, Path.GetFullPath(path, Path.GetDirectoryName(link.OriginFullPath ?? page.FullPath)!)));
+    string relative = PathRules.Portable(Path.GetRelativePath(root, full));
+    relative = page.Scope is { } scope ? scope.Prefix + "/" + relative : relative;
     var target = targets.Find(relative);
     if (target is not null)
     {
      if (!PageTargets.FragmentExists(target, fragment, link.Source, diagnostics)) continue;
      link.Node.Url = UrlPaths.Site(build.Config.BasePath, target.Route) + suffix + (fragment.Length > 0 ? "#" + Uri.EscapeDataString(fragment) : "");
-     page.Dependencies.Add(target.FullPath);
+     page.Dependencies.UnionWith(target.Dependencies);
     }
     else if (File.Exists(full))
     {
