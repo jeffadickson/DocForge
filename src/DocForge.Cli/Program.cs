@@ -14,7 +14,7 @@ public static class App
   {
    var command = CommandLine.Parse(args);
    if (command.Get("version") is not null) return Finish("success", ExitCodes.Success, message: EngineVersion.Value);
-   if (command.Command == "help" || command.Get("help") is not null) return Finish("success", ExitCodes.Success, message: "DocForge: init | build | serve | assess | capabilities\nOptions: --config FILE --strict --diagnostics json --host ADDRESS --port NUMBER");
+   if (command.Command == "help" || command.Get("help") is not null) return Finish("success", ExitCodes.Success, message: CliHelp.Text);
    if (command.Command == "init") { ProjectInitializer.Create(Environment.CurrentDirectory); return Finish("success", ExitCodes.Success, message: "Created docforge.json and two source pages."); }
    if (command.Command == "capabilities") {
     if (command.Get("output") is { } path) File.WriteAllText(path, Capabilities.Markdown());

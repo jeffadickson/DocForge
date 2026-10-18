@@ -142,3 +142,4 @@
 {"pass": 142, "requirements": ["DOC-109", "DOC-026"], "summary": "Generate package hash dependency and environment release receipts", "files": ["tools/development/release_receipt.py"], "verification": "pending scheduled checkpoint"}
 {"pass": 143, "requirements": ["DOC-008", "DOC-109"], "summary": "Generate requirement associated checkpoint evidence without promoting acceptance status", "files": ["tools/development/evidence.py"], "verification": "pending scheduled checkpoint"}
 {"pass": 144, "requirements": ["DOC-029", "DOC-109"], "summary": "Audit iteration sequence requirement pairs and checkpoint ancestry", "files": ["tools/development/audit.py"], "verification": "pending scheduled checkpoint"}
+{"pass": 145, "requirements": ["DOC-037", "DOC-067"], "summary": "Document every executable CLI interface in built in help", "files": ["src/DocForge.Cli/Program.cs", "src/DocForge.Core/CliHelp.cs"], "verification": "pending scheduled checkpoint"}
