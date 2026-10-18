@@ -1,0 +1,54 @@
+using Markdig;
+using Markdig.Renderers.Html;
+using Markdig.Syntax;
+using Markdig.Syntax.Inlines;
+using System.Text;
+using System.Text.RegularExpressions;
+namespace DocForge;
+public static class MarkdownFrontend
+{
+ public static MarkdownPipeline Pipeline { get; } = new MarkdownPipelineBuilder().UsePipeTables().UseGenericAttributes().Build();
+ public static DocPage Parse(string relativePath, string fullPath, string text, DiagnosticBag diagnostics)
+ {
+  var ast = Markdown.Parse(text, Pipeline);
+  var headings = Blocks(ast).OfType<HeadingBlock>().ToArray();
+  string title = headings.Length > 0 ? Plain(headings[0].Inline) : Path.GetFileNameWithoutExtension(relativePath);
+  var page = new DocPage { RelativePath = PathRules.Portable(relativePath), FullPath = fullPath, Text = text, Ast = ast, Title = title };
+  var anchors = new HashSet<string>(StringComparer.Ordinal);
+  foreach (var heading in headings)
+  {
+   string headingTitle = Plain(heading.Inline);
+   var attributes = heading.GetAttributes();
+   bool explicitId = !string.IsNullOrWhiteSpace(attributes.Id);
+   string id = (explicitId ? attributes.Id! : Slug(headingTitle)).Normalize(NormalizationForm.FormC);
+   var source = SourceCoordinates.At(relativePath, text, heading.Line, heading.Column);
+   if (!anchors.Add(id)) diagnostics.Add(new(explicitId ? "DOC_LABEL_DUPLICATE" : "DOC_ANCHOR_DUPLICATE", $"Duplicate anchor: {id}", Source: source));
+   attributes.Id = id;
+   page.Headings.Add(new(id, headingTitle, explicitId, source));
+  }
+  foreach (var leaf in Blocks(ast).OfType<LeafBlock>())
+   foreach (var link in Inlines(leaf.Inline).OfType<LinkInline>())
+    page.Links.Add(new(link, link.Url ?? "", SourceCoordinates.At(relativePath, text, link.Line < 0 ? leaf.Line : link.Line, Math.Max(0, link.Column))));
+  page.Dependencies.Add(fullPath);
+  return page;
+ }
+ public static IEnumerable<Block> Blocks(ContainerBlock parent)
+ {
+  foreach (var block in parent) { yield return block; if (block is ContainerBlock container) foreach (var child in Blocks(container)) yield return child; }
+ }
+ public static IEnumerable<Inline> Inlines(ContainerInline? parent)
+ {
+  if (parent is null) yield break;
+  for (var child = parent.FirstChild; child is not null; child = child.NextSibling) {
+   yield return child;
+   if (child is ContainerInline container) foreach (var nested in Inlines(container)) yield return nested;
+  }
+ }
+ public static string Plain(ContainerInline? inline) => string.Concat(Inlines(inline).Select(i => i switch { LiteralInline literal => literal.Content.ToString(), CodeInline code => code.Content, LineBreakInline => " ", _ => "" }));
+ public static string Slug(string text)
+ {
+  string slug = Regex.Replace(text.Normalize(NormalizationForm.FormC).ToLowerInvariant(), @"[^\p{L}\p{Nd}_\-\s]", "");
+  slug = Regex.Replace(slug.Trim(), @"\s+", "-"); return slug.Length == 0 ? "section" : slug;
+ }
+ public static string Render(DocPage page) => Markdown.ToHtml(page.Ast, Pipeline);
+}
