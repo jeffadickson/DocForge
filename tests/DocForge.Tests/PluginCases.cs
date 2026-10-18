@@ -14,7 +14,7 @@ public static class PluginCases
  public static void Register()
  {
   Suite.AddAsync("managed plugin symbols participate in resolution and disable cache",["DOC-103","DOC-104"],async()=>{
-   var p=new TestProject(); p.Write("docs/index.md","# Home\n\n[home](xref:sample:page:home)"); File.Delete(Path.Combine(p.Root,"docs/guide.md"));
+   var p=new TestProject(); p.Write("docs/index.md","# Home {#home}\n\n[home](xref:sample:page:home)"); File.Delete(Path.Combine(p.Root,"docs/guide.md")); p.Configure(c=>c.Remove("navigation"));
    p.Configure(c=>c["plugins"]=System.Text.Json.Nodes.JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(new[]{new PluginOptions(typeof(SamplePlugin).Assembly.Location,typeof(SamplePlugin).FullName!,[])},ConfigurationJson.Options)));
    Expect.True((await p.Build()).Success); Expect.Equal(0,(await p.Build()).CacheHits);
   });
