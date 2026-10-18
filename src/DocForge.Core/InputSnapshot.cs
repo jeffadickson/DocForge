@@ -28,6 +28,7 @@ public sealed class InputSnapshot
   if (build.Document.ContentHash.Length > 0 && RenderCache.HashText(snapshot.ReadText(build.Document.FilePath)) != build.Document.ContentHash) throw new DocForgeException("DOC_INPUT_CHANGED", "Configuration changed during the build. Retry with stable inputs.");
   return snapshot;
  }
+ public string Digest() => RenderCache.HashText(string.Join("\n", files.OrderBy(f=>f.Key,StringComparer.Ordinal).Select(f=>Path.GetFileName(f.Key)+":"+RenderCache.Hash(f.Value))));
  public void Verify(ResolvedBuild build)
  {
   var current = Capture(build);

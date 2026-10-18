@@ -61,6 +61,7 @@ public sealed class BuildEngine
   if (theme is not null) await theme.WriteAsync(destination, token);
   await NativeInventory.WriteAsync(symbols, build, destination, token);
   await GeneralIndex.WriteAsync(pages, build, destination, token);
+  await BuildSemantics.WriteAsync(destination, pages, assets, navigation, diagnostics.Items, snapshot, token);
   await ArtifactManifest.WriteAsync(destination, token);
   await cache.SaveAsync(token);
   snapshot.Verify(build);

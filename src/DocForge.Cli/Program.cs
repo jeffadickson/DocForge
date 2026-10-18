@@ -26,6 +26,11 @@ public static class App
     return Finish("success", ExitCodes.Success, message: $"Inspected {assessment.InspectedFiles.Count} files; static findings do not guarantee a build.", details: assessment);
    }
    var build = ResolvedBuild.Load(Environment.CurrentDirectory, command);
+   if (command.Command == "verify-manual") {
+    string manifest = command.Get("manifest") ?? throw new DocForgeException("DOC_CLI_MANIFEST", "verify-manual requires --manifest.");
+    var comparison = BuildSemantics.BuildAndCompareAsync(build, Path.GetFullPath(manifest), cancellation.Token).GetAwaiter().GetResult();
+    return Finish(comparison.Passed ? "success" : "content-failure", comparison.Passed ? ExitCodes.Success : ExitCodes.Content, message: comparison.Passed ? "Expected manual manifest matched." : string.Join("\n", comparison.Differences), details: comparison);
+   }
    if (command.Command == "serve") {
     var events = new PreviewEvents(json, Console.Out, Console.Error);
     var callbacks = new PreviewCallbacks(events.Ready, events.Build, Console.Error.WriteLine);
