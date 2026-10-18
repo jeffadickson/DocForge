@@ -123,7 +123,7 @@ def generated_views(root, records, manual):
     register = ["# DocForge requirements register", "",
                 "Generated from [docforge.sdoc](docforge.sdoc). Edit the StrictDoc source, then run tools/requirements.py generate.",
                 "", f"{len(records)} proposed requirements: {counts['Baseline']} preserved capability parents and {counts['Refinement']} manual-derived refinements.",
-                "All requirements remain Proposed with no implementation acceptance evidence. Metadata checks and StrictDoc export do not verify product behavior.",
+                "Requirements remain Proposed pending their full acceptance gates. Scoped implementation/checkpoint associations are linked through EVIDENCE; these do not establish blanket verification. Metadata checks and StrictDoc export do not verify product behavior.",
                 "", "| UID | Parent | Milestone | Requirement | Verification |",
                 "| --- | --- | --- | --- | --- |"]
     for r in records:

@@ -3,7 +3,7 @@
 Generated from [docforge.sdoc](docforge.sdoc). Edit the StrictDoc source, then run tools/requirements.py generate.
 
 125 proposed requirements: 30 preserved capability parents and 95 manual-derived refinements.
-All requirements remain Proposed with no implementation acceptance evidence. Metadata checks and StrictDoc export do not verify product behavior.
+Requirements remain Proposed pending their full acceptance gates. Scoped implementation/checkpoint associations are linked through EVIDENCE; these do not establish blanket verification. Metadata checks and StrictDoc export do not verify product behavior.
 
 | UID | Parent | Milestone | Requirement | Verification |
 | --- | --- | --- | --- | --- |

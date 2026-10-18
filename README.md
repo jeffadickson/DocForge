@@ -1,6 +1,6 @@
 # DocForge
 
-DocForge is a native C# documentation engine with an optional whole-build Python/Sphinx bridge under development.
+DocForge is a native C# documentation engine with an optional, explicitly locked whole-build Python/Sphinx bridge.
 
 - [Build and package the native CLI](docs/building.md)
 - [Canonical StrictDoc requirements](requirements/docforge.sdoc)
@@ -14,4 +14,4 @@ DocForge is a native C# documentation engine with an optional whole-build Python
 
 The tracker contains 125 requirements: 30 capability parents and 95 manual-derived refinements. UIDs remain stable. Requirement assignments in the development journal do not by themselves establish acceptance.
 
-The active implementation run targets 150 local passes, two requirements per pass, with tests only at passes 50, 100 and 150. The final push follows the last checkpoint. See iterations/progress.json and iterations/journal.jsonl for durable progress.
+The implementation run completed 150 passes with two requirement assignments per pass and tests at checkpoints 50, 100 and 150. See [implementation scope and remaining gates](docs/implementation-status.md), [checkpoint evidence](iterations/checkpoints/150.json), and [the iteration journal](iterations/journal.jsonl). Fixture evidence does not imply full Sphinx compatibility or verification of every requirement.

@@ -49,7 +49,7 @@ TITLE: Supply a native .NET CLI on Windows and Linux
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-001
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-001 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall supply a native .NET CLI on Windows and Linux.
 <<<
@@ -65,7 +65,7 @@ TITLE: Parse CommonMark Markdown with selected extensions
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-002
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-002 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall parse CommonMark Markdown with selected extensions.
 <<<
@@ -81,7 +81,7 @@ TITLE: Use one semantic document model for all frontends and builders
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-003
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-003 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall use one semantic document model for all frontends and builders.
 <<<
@@ -97,7 +97,7 @@ TITLE: Resolve page, anchor, and symbol references
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-004
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-004 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall resolve page, anchor, and symbol references.
 <<<
@@ -113,7 +113,7 @@ TITLE: Generate static HTML with navigation and local search
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-005
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-005 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall generate static HTML with navigation and local search.
 <<<
@@ -129,7 +129,7 @@ TITLE: Supply local preview with rebuild on changes
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-006
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-006 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall supply local preview with rebuild on changes.
 <<<
@@ -145,7 +145,7 @@ TITLE: Track dependency changes for incremental builds
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-007
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-007 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall track dependency changes for incremental builds.
 <<<
@@ -161,7 +161,7 @@ TITLE: Provide strict diagnostics and machine readable output
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-008
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-008 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall provide strict diagnostics and machine readable output.
 <<<
@@ -177,7 +177,7 @@ TITLE: Support theme customization
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-009
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-009 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall support theme customization.
 <<<
@@ -193,7 +193,7 @@ TITLE: Produce deterministic output
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-010
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-010 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall produce deterministic output.
 <<<
@@ -209,7 +209,7 @@ TITLE: Publish explicit Sphinx compatibility coverage
 MILESTONE: M2
 SOURCE: requirements/archive/baseline-r5.json DOC-011
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-011 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall publish explicit Sphinx compatibility coverage.
 <<<
@@ -225,7 +225,7 @@ TITLE: Parse reStructuredText for the migration fixture
 MILESTONE: M2
 SOURCE: requirements/archive/baseline-r5.json DOC-012
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-012 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall parse reStructuredText for the migration fixture.
 <<<
@@ -241,7 +241,7 @@ TITLE: Implement common Sphinx authoring constructs
 MILESTONE: M2
 SOURCE: requirements/archive/baseline-r5.json DOC-013
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-013 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall implement common Sphinx authoring constructs.
 <<<
@@ -257,7 +257,7 @@ TITLE: Exchange Intersphinx symbol inventories
 MILESTONE: M2
 SOURCE: requirements/archive/baseline-r5.json DOC-014
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-014 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall exchange Intersphinx symbol inventories.
 <<<
@@ -273,7 +273,7 @@ TITLE: Offer an optional Python bridge for migration
 MILESTONE: M2
 SOURCE: requirements/archive/baseline-r5.json DOC-015
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-015 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall offer an optional Python bridge for migration.
 <<<
@@ -289,7 +289,7 @@ TITLE: Make bridge execution explicit and diagnosable
 MILESTONE: M2
 SOURCE: requirements/archive/baseline-r5.json DOC-016
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-016 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall make bridge execution explicit and diagnosable.
 <<<
@@ -305,7 +305,7 @@ TITLE: Assess migration before enabling execution
 MILESTONE: M2
 SOURCE: requirements/archive/baseline-r5.json DOC-017
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-017 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall assess migration before enabling execution.
 <<<
@@ -321,7 +321,7 @@ TITLE: Gate migration on a real Sphinx manual
 MILESTONE: M2
 SOURCE: requirements/archive/baseline-r5.json DOC-018
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-018 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall gate migration on a real Sphinx manual.
 <<<
@@ -337,7 +337,7 @@ TITLE: Extract .NET API documentation
 MILESTONE: M3
 SOURCE: requirements/archive/baseline-r5.json DOC-019
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-019 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall extract .NET API documentation.
 <<<
@@ -353,7 +353,7 @@ TITLE: Provide an extensible domain and plugin API
 MILESTONE: M3
 SOURCE: requirements/archive/baseline-r5.json DOC-020
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-020 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall provide an extensible domain and plugin API.
 <<<
@@ -369,7 +369,7 @@ TITLE: Support documentation versions and locales
 MILESTONE: M4
 SOURCE: requirements/archive/baseline-r5.json DOC-021
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-021 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall support documentation versions and locales.
 <<<
@@ -385,7 +385,7 @@ TITLE: Assemble independently versioned repositories
 MILESTONE: M4
 SOURCE: requirements/archive/baseline-r5.json DOC-022
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-022 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall assemble independently versioned repositories.
 <<<
@@ -401,7 +401,7 @@ TITLE: Supply print/PDF and EPUB output adapters
 MILESTONE: M4
 SOURCE: requirements/archive/baseline-r5.json DOC-023
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-023 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall supply print/PDF and EPUB output adapters.
 <<<
@@ -417,7 +417,7 @@ TITLE: Support rich content and optional execution
 MILESTONE: M4
 SOURCE: requirements/archive/baseline-r5.json DOC-024
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-024 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall support rich content and optional execution.
 <<<
@@ -433,7 +433,7 @@ TITLE: Preserve accessibility and portable static hosting
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-025
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-025 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall preserve accessibility and portable static hosting.
 <<<
@@ -449,7 +449,7 @@ TITLE: Verify packaging and dependency obligations
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-026
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-026 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall verify packaging and dependency obligations.
 <<<
@@ -465,7 +465,7 @@ TITLE: Publish outputs transactionally
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-027
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-027 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall publish outputs transactionally.
 <<<
@@ -481,7 +481,7 @@ TITLE: Define stable symbol and route identity
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-028
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-028 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall define stable symbol and route identity.
 <<<
@@ -497,7 +497,7 @@ TITLE: Serialize build writers and prevent mixed inputs
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-029
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-029 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall serialize build writers and prevent mixed inputs.
 <<<
@@ -513,7 +513,7 @@ TITLE: Enforce canonical filesystem boundaries
 MILESTONE: M1
 SOURCE: requirements/archive/baseline-r5.json DOC-030
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-030 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall enforce canonical filesystem boundaries.
 <<<
@@ -534,7 +534,7 @@ TITLE: Configuration discovery
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-031 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall load --config when supplied and otherwise only ./docforge.json, without searching ancestor directories.
 <<<
@@ -553,7 +553,7 @@ TITLE: Configuration path resolution
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-032 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall resolve --config relative to the working directory and configured paths relative to the selected configuration file.
 <<<
@@ -572,7 +572,7 @@ TITLE: Configuration version validation
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-033 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall require schemaVersion 1 and reject unknown configuration keys.
 <<<
@@ -591,7 +591,7 @@ TITLE: Configuration precedence
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-034 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall apply CLI settings over explicit configuration over defaults, without environment-variable configuration overrides.
 <<<
@@ -610,7 +610,7 @@ TITLE: Native configuration defaults
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-035 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall apply the documented source, output, cache, basePath, entry, strict, mode, Python-enable and navigation defaults in native mode.
 <<<
@@ -629,7 +629,7 @@ TITLE: Nonoverwriting initialization
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-036 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall refuse to overwrite existing files during init.
 <<<
@@ -648,7 +648,7 @@ TITLE: CLI help
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-037 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall provide help for the proposed init, build and serve command interfaces.
 <<<
@@ -667,7 +667,7 @@ TITLE: Native identity defaults
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-038 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall use local/current/en as default project/version/locale identity namespaces before versioned publishing is enabled.
 <<<
@@ -686,7 +686,7 @@ TITLE: Two-page manual example
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-039 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall build the manual's two-file example with its semantic links and declared output paths.
 <<<
@@ -705,7 +705,7 @@ TITLE: Native output prefix
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-040 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall serve the example output directory under the configured /manual/ prefix.
 <<<
@@ -724,7 +724,7 @@ TITLE: Validation before execution
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-041 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall validate configuration before starting parsing or executable integrations.
 <<<
@@ -762,7 +762,7 @@ TITLE: Explicit Markdown heading labels
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-043 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall recognize the proposed {#label} heading extension separately from CommonMark syntax.
 <<<
@@ -781,7 +781,7 @@ TITLE: Semantic link grammar
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-044 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall parse xref destinations as domain:kind:canonical-name by splitting only the first two colons after xref:.
 <<<
@@ -800,7 +800,7 @@ TITLE: Source-relative content paths
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-045 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall resolve relative page and image paths against the containing source file.
 <<<
@@ -819,7 +819,7 @@ TITLE: Docset-root content paths
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-046 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall resolve leading-slash authored page/image paths against the docset source root and render them under basePath.
 <<<
@@ -838,7 +838,7 @@ TITLE: Escaping and URL encoding
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-047 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall apply Markdown escaping and a single URL-encoding normalization to link destinations.
 <<<
@@ -857,7 +857,7 @@ TITLE: Build pipeline order
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#build-model
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-048 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall register discovered symbols before reference resolution and render only resolved document nodes.
 <<<
@@ -876,7 +876,7 @@ TITLE: Semantic node provenance
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#build-model
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-049 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall retain node kind, attributes, children and source location in the common document model.
 <<<
@@ -895,7 +895,7 @@ TITLE: Frontend model equivalence
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#build-model
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-050 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall represent equivalent Markdown and supported reST constructs in the same semantic model.
 <<<
@@ -914,7 +914,7 @@ TITLE: Reference namespace boundaries
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-051 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall resolve a reference within its project/version/locale/domain without silently selecting a different namespace.
 <<<
@@ -933,7 +933,7 @@ TITLE: Ambiguous reference diagnostics
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-052 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall require qualification for ambiguous references instead of choosing a target by traversal order.
 <<<
@@ -971,7 +971,7 @@ TITLE: Navigation ordering
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-054 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall use configured navigation order for both the sidebar and previous/next links.
 <<<
@@ -1009,7 +1009,7 @@ TITLE: Unlisted page behavior
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-056 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall build and index unlisted pages while excluding them from previous/next navigation.
 <<<
@@ -1047,7 +1047,7 @@ TITLE: Loopback preview default
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-058 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall bind the preview server to loopback by default and report its actual URL.
 <<<
@@ -1066,7 +1066,7 @@ TITLE: Preview port conflict
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-059 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall report a busy requested port as an operational failure.
 <<<
@@ -1085,7 +1085,7 @@ TITLE: Preview failure recovery
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-060 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall expose rebuild failure while serving the last successful site and update the site after correction.
 <<<
@@ -1104,7 +1104,7 @@ TITLE: Build manifest fingerprints
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#incremental-builds
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-061 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall record source, include, configuration, parser/plugin, renderer and symbol dependencies as the corresponding features become available.
 <<<
@@ -1123,7 +1123,7 @@ TITLE: Reference consumer invalidation
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#incremental-builds
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-062 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall invalidate consumers when a referenced symbol target changes.
 <<<
@@ -1161,7 +1161,7 @@ TITLE: Incremental equivalence
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#incremental-builds
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-064 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall produce the same published artifacts from incremental and clean builds with identical inputs.
 <<<
@@ -1180,7 +1180,7 @@ TITLE: CLI exit mapping
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#output-and-diagnostics
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-065 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall return 0 for success, 1 for content/configuration failure, 2 for operational failure and 130 for cancellation.
 <<<
@@ -1218,7 +1218,7 @@ TITLE: Finite JSON result stream
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#output-and-diagnostics
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-067 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall emit exactly one schemaVersion=1 result envelope on stdout for a finite JSON-mode command and send logs to stderr.
 <<<
@@ -1237,7 +1237,7 @@ TITLE: Deterministic diagnostic ordering
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#output-and-diagnostics
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-068 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall sort diagnostics by normalized relative path, line, column, code and message.
 <<<
@@ -1256,7 +1256,7 @@ TITLE: Source coordinate convention
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#output-and-diagnostics
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-069 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall report one-based Unicode-scalar line/column coordinates with slash-normalized source paths and omit unavailable positions.
 <<<
@@ -1275,7 +1275,7 @@ TITLE: Strict warning policy
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#output-and-diagnostics
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-070 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall make errors fail every build and promote warnings to failure in strict mode.
 <<<
@@ -1294,7 +1294,7 @@ TITLE: Preview JSON events
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#output-and-diagnostics
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-071 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall emit sequenced schemaVersion=1 NDJSON ready, rebuild-complete, rebuild-failed and shutdown events for JSON-mode serve.
 <<<
@@ -1313,7 +1313,7 @@ TITLE: Graceful cancellation reporting
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#output-and-diagnostics
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-072 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall emit a cancelled result or shutdown event when graceful cancellation is possible and exit 130.
 <<<
@@ -1332,7 +1332,7 @@ TITLE: External input provenance
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-073 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall record pinned identity, provenance and content hashes for external inputs.
 <<<
@@ -1351,7 +1351,7 @@ TITLE: Explicit input refresh
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-074 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall change the external input lock only through an explicit refresh action.
 <<<
@@ -1370,7 +1370,7 @@ TITLE: Offline input behavior
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-075 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall verify cached inputs and support warm offline builds while reporting missing input identities in cold offline builds.
 <<<
@@ -1389,7 +1389,7 @@ TITLE: Bounded external fetches
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-076 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall enforce configured time and size limits on external input downloads.
 <<<
@@ -1408,7 +1408,7 @@ TITLE: Compatibility dimensions
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#sphinx-migration
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-077 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall publish separate coverage for source constructs, Python extensions and themes against exact reference versions.
 <<<
@@ -1446,7 +1446,7 @@ TITLE: Include source provenance
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-079 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall retain the original included file and line through nested includes.
 <<<
@@ -1465,7 +1465,7 @@ TITLE: Include cycle detection
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-080 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall reject cyclic includes with the dependency chain.
 <<<
@@ -1484,7 +1484,7 @@ TITLE: Conditional target visibility
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#build-model
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-081 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall evaluate conditional content before reference resolution.
 <<<
@@ -1503,7 +1503,7 @@ TITLE: Whole-build bridge boundary
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#optional-python-bridge
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-082 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall invoke a pinned Sphinx whole build in a subprocess rather than running Python extensions inside the native model.
 <<<
@@ -1522,7 +1522,7 @@ TITLE: Bridge environment verification
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#optional-python-bridge
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-083 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall verify interpreter and installed Sphinx/Docutils/theme/extension versions against the environment lock before executing project configuration.
 <<<
@@ -1541,7 +1541,7 @@ TITLE: No implicit Python installation
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#optional-python-bridge
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-084 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall invoke a supplied environment directly without shell activation or implicit dependency installation.
 <<<
@@ -1579,7 +1579,7 @@ TITLE: Bridge mode consistency
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#configuration-applicability
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-086 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall require mode=native with Python disabled or mode=sphinx with Python enabled and complete bridge settings, after CLI overrides.
 <<<
@@ -1598,7 +1598,7 @@ TITLE: Bridge-only setting validation
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#configuration-applicability
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-087 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall require executable, environmentLock and positive timeoutSeconds for bridge mode and reject explicitly supplied bridge-only fields in native mode.
 <<<
@@ -1655,7 +1655,7 @@ TITLE: Bridge strict outcome translation
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#optional-python-bridge
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-090 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall apply the pinned Sphinx warning/reference strictness options and preserve raw exit status separately from the engine outcome.
 <<<
@@ -1674,7 +1674,7 @@ TITLE: Bridge process-tree termination
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#optional-python-bridge
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-091 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall terminate bridge descendants on timeout/cancellation and drain stdout/stderr without deadlock.
 <<<
@@ -1693,7 +1693,7 @@ TITLE: Bridge argument passing
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#optional-python-bridge
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-092 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall pass the interpreter command as an argument list without shell interpolation.
 <<<
@@ -1712,7 +1712,7 @@ TITLE: Unstructured bridge logs
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#optional-python-bridge
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-093 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall retain arbitrary Sphinx/extension log text without fabricating source positions or mixing logs into structured stdout.
 <<<
@@ -1731,7 +1731,7 @@ TITLE: Nonexecuting assessment
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#sphinx-migration
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-094 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall inspect a project without importing conf.py, project modules or configured extensions.
 <<<
@@ -1750,7 +1750,7 @@ TITLE: Assessment unknowns and coverage
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#sphinx-migration
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-095 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall classify supported/unsupported/unknown findings with inspected-file coverage and leave dynamic/generated/extension-dependent content unknown.
 <<<
@@ -1769,7 +1769,7 @@ TITLE: Representative migration corpus
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#sphinx-migration
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-096 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall pin a legally reusable real manual with executable config, an extension, and included/generated content.
 <<<
@@ -1788,7 +1788,7 @@ TITLE: Migration expected manifest
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#sphinx-migration
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-097 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall compare native and bridge outputs separately against versioned expected pages, targets, references, navigation, assets and diagnostics.
 <<<
@@ -1807,7 +1807,7 @@ TITLE: Roslyn API metadata
 MILESTONE: M3
 SOURCE: docs/developer-manual.md#plugins-and-api-documentation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-098 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall extract .NET source/API metadata with Roslyn and XML documentation into the shared symbol model.
 <<<
@@ -1826,7 +1826,7 @@ TITLE: Canonical .NET member IDs
 MILESTONE: M3
 SOURCE: docs/developer-manual.md#plugins-and-api-documentation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-099 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall use XML documentation member IDs to distinguish method overloads and generic arity.
 <<<
@@ -1845,7 +1845,7 @@ TITLE: Overload group ambiguity
 MILESTONE: M3
 SOURCE: docs/developer-manual.md#plugins-and-api-documentation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-100 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall reject bare overload-group references unless a specific member is qualified.
 <<<
@@ -1864,7 +1864,7 @@ TITLE: Missing API comments
 MILESTONE: M3
 SOURCE: docs/developer-manual.md#plugins-and-api-documentation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-101 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall emit DOC_API_COMMENT_MISSING and a signature-only entry for a member without XML comments.
 <<<
@@ -1883,7 +1883,7 @@ TITLE: Internal extension seam
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#plugins-and-api-documentation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-102 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall provide deterministic internal registration/lifecycle ordering before public plugin API stabilization.
 <<<
@@ -1902,7 +1902,7 @@ TITLE: Public plugin compatibility
 MILESTONE: M3
 SOURCE: docs/developer-manual.md#plugins-and-api-documentation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-103 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall reject incompatible public plugin versions through a versioned lifecycle contract.
 <<<
@@ -1921,7 +1921,7 @@ TITLE: Plugin cache fallback
 MILESTONE: M3
 SOURCE: docs/developer-manual.md#plugins-and-api-documentation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-104 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall conservatively rebuild when a plugin cannot declare all its input dependencies.
 <<<
@@ -1940,7 +1940,7 @@ TITLE: Interactive output fallbacks
 MILESTONE: M4
 SOURCE: docs/developer-manual.md#output-and-diagnostics
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-105 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall define print/EPUB fallbacks for interactive author content.
 <<<
@@ -1959,7 +1959,7 @@ TITLE: Release platform matrix
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-106 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall declare supported operating-system/runtime/architecture combinations for each released package.
 <<<
@@ -1978,7 +1978,7 @@ TITLE: Installed package acceptance
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-107 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall test the actual released artifact outside the checkout on clean supported targets without Python or Node for native mode.
 <<<
@@ -1997,7 +1997,7 @@ TITLE: Upgrade and rollback
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-108 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall document and verify installation upgrade and rollback using released artifacts.
 <<<
@@ -2016,7 +2016,7 @@ TITLE: Release evidence
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-109 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall publish package hashes, dependency/license notices, environment details and acceptance CI results.
 <<<
@@ -2035,7 +2035,7 @@ TITLE: Bridge staging isolation
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#optional-python-bridge
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-110 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall separate bridge doctree/cache data from native caches and publish bridge output only after the requested policy passes.
 <<<
@@ -2054,7 +2054,7 @@ TITLE: Transactional native publication
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#incremental-builds
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-111 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall retain the previous complete native site after parse/render failure or cancellation.
 <<<
@@ -2073,7 +2073,7 @@ TITLE: Clean recovery generation
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#incremental-builds
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-112 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall publish corrected output without stale artifacts after failure recovery or source deletion.
 <<<
@@ -2092,7 +2092,7 @@ TITLE: Full symbol identity
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#build-model
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-113 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall key each symbol by project, version, locale, domain, kind and canonical name.
 <<<
@@ -2111,7 +2111,7 @@ TITLE: Portable route collisions
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#build-model
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-114 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall reject normalized output routes and routes differing only by case that would collide on supported hosts.
 <<<
@@ -2187,7 +2187,7 @@ TITLE: Writer serialization
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-118 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall serialize writers by canonical output/cache locations and report lock contention.
 <<<
@@ -2225,7 +2225,7 @@ TITLE: Build generation stability
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-120 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall verify input fingerprints before publication and reject a generation whose inputs changed.
 <<<
@@ -2244,7 +2244,7 @@ TITLE: Preview event coalescing
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-121 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall coalesce watch events and schedule a fresh generation when pending work is superseded.
 <<<
@@ -2263,7 +2263,7 @@ TITLE: Canonical root separation
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-122 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall resolve symlinks/junctions before rejecting overlapping source/output/cache roots.
 <<<
@@ -2301,7 +2301,7 @@ TITLE: Managed output confinement
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-124 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall confine generated routes and cleanup to the managed output boundary using portable path names.
 <<<
@@ -2320,7 +2320,7 @@ TITLE: Engine-owned staging paths
 MILESTONE: M2
 SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: iterations/evidence.json#/requirements/DOC-125 (scoped assignments and checkpoint associations; full verification pending)
 STATEMENT: >>>
 DocForge shall use an engine-owned staging sibling on the output filesystem rather than arbitrary user deletion targets.
 <<<

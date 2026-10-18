@@ -1,0 +1,3400 @@
+{
+  "schemaVersion": 1,
+  "scope": "Implementation assignments and fixture associations only. Proposed status is retained; full requirement verification needs its stated acceptance gate.",
+  "requirements": {
+    "DOC-001": {
+      "status": "Proposed",
+      "passes": [
+        1,
+        3,
+        8,
+        42,
+        47
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "initialization never overwrites existing content",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "CLI emits a single finite result and native build needs no Python PATH",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "initialization never overwrites existing content",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "CLI emits a single finite result and native build needs no Python PATH",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "initialization never overwrites existing content",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "CLI emits a single finite result and native build needs no Python PATH",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-002": {
+      "status": "Proposed",
+      "passes": [
+        10,
+        60
+      ],
+      "checkpointCases": []
+    },
+    "DOC-003": {
+      "status": "Proposed",
+      "passes": [
+        9,
+        16,
+        52
+      ],
+      "checkpointCases": []
+    },
+    "DOC-004": {
+      "status": "Proposed",
+      "passes": [
+        12,
+        13,
+        44,
+        58,
+        62
+      ],
+      "checkpointCases": []
+    },
+    "DOC-005": {
+      "status": "Proposed",
+      "passes": [
+        15,
+        19,
+        44,
+        104,
+        126
+      ],
+      "checkpointCases": []
+    },
+    "DOC-006": {
+      "status": "Proposed",
+      "passes": [
+        30,
+        32,
+        124
+      ],
+      "checkpointCases": []
+    },
+    "DOC-007": {
+      "status": "Proposed",
+      "passes": [
+        22
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "unrelated pages retain cache hits",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "damaged cached HTML is regenerated",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "unrelated pages retain cache hits",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "damaged cached HTML is regenerated",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "unrelated pages retain cache hits",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "damaged cached HTML is regenerated",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-008": {
+      "status": "Proposed",
+      "passes": [
+        2,
+        20,
+        36,
+        143
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "command line rejects repeated and malformed options",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "command line rejects repeated and malformed options",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "command line rejects repeated and malformed options",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-009": {
+      "status": "Proposed",
+      "passes": [
+        28,
+        29,
+        76,
+        77,
+        83
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "render failures dispose staged output and preserve publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "render failures dispose staged output and preserve publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "inventory v2 roundtrip keeps colons and Unicode",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "inventory expanded limit rejects compressed expansion",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "render failures dispose staged output and preserve publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "inventory v2 roundtrip keeps colons and Unicode",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "inventory expanded limit rejects compressed expansion",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-010": {
+      "status": "Proposed",
+      "passes": [
+        23,
+        28,
+        108,
+        149
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "warm builds reuse render outputs and match clean publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "damaged cached HTML is regenerated",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "warm builds reuse render outputs and match clean publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "damaged cached HTML is regenerated",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "warm builds reuse render outputs and match clean publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "damaged cached HTML is regenerated",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "build receipt records pinned semantic generation without machine paths",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-011": {
+      "status": "Proposed",
+      "passes": [
+        63,
+        66
+      ],
+      "checkpointCases": []
+    },
+    "DOC-012": {
+      "status": "Proposed",
+      "passes": [
+        51,
+        60
+      ],
+      "checkpointCases": []
+    },
+    "DOC-013": {
+      "status": "Proposed",
+      "passes": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        61,
+        119
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "literal code does not expand an include directive",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "literal code does not expand an include directive",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "nested reST figures share one document counter",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-014": {
+      "status": "Proposed",
+      "passes": [
+        39
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "published symbol inventory has stable source-independent URLs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "published symbol inventory has stable source-independent URLs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "published symbol inventory has stable source-independent URLs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-015": {
+      "status": "Proposed",
+      "passes": [
+        69,
+        70
+      ],
+      "checkpointCases": []
+    },
+    "DOC-016": {
+      "status": "Proposed",
+      "passes": [
+        68,
+        71,
+        73,
+        74
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "stream redaction masks secrets across all split boundaries",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "stream redaction masks secrets across all split boundaries",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-017": {
+      "status": "Proposed",
+      "passes": [
+        64,
+        65
+      ],
+      "checkpointCases": []
+    },
+    "DOC-018": {
+      "status": "Proposed",
+      "passes": [
+        67,
+        75
+      ],
+      "checkpointCases": []
+    },
+    "DOC-019": {
+      "status": "Proposed",
+      "passes": [
+        85
+      ],
+      "checkpointCases": []
+    },
+    "DOC-020": {
+      "status": "Proposed",
+      "passes": [
+        29,
+        35,
+        63,
+        91
+      ],
+      "checkpointCases": []
+    },
+    "DOC-021": {
+      "status": "Proposed",
+      "passes": [
+        101,
+        102,
+        103,
+        131
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 150,
+          "case": "publication preserves canonical prefix and version locale scope",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "publication refuses duplicate identity variants and credential URLs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-022": {
+      "status": "Proposed",
+      "passes": [
+        111,
+        112,
+        113,
+        115,
+        133
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 150,
+          "case": "pinned component export resolves local links without identity leakage",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-023": {
+      "status": "Proposed",
+      "passes": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        132,
+        146
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 150,
+          "case": "book outputs retain configured chapter order and deterministic EPUB bytes",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "missing chapter never replaces an existing publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "advanced authored example builds with print EPUB and no executable integration",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-024": {
+      "status": "Proposed",
+      "passes": [
+        33,
+        56,
+        61,
+        62,
+        116,
+        117,
+        118,
+        119,
+        134,
+        146
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 150,
+          "case": "nested reST figures share one document counter",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "tabs and diagrams remain static accessible content",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "advanced authored example builds with print EPUB and no executable integration",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-025": {
+      "status": "Proposed",
+      "passes": [
+        15,
+        41,
+        102,
+        104,
+        118,
+        126,
+        130,
+        134
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 150,
+          "case": "base path rejects encoded traversal and controls",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-026": {
+      "status": "Proposed",
+      "passes": [
+        1,
+        40,
+        48,
+        49,
+        142
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "packed tool contains runtime assets and notices and installs outside checkout",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "packed tool contains runtime assets and notices and installs outside checkout",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "packed tool contains runtime assets and notices and installs outside checkout",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-027": {
+      "status": "Proposed",
+      "passes": [
+        21,
+        45,
+        72,
+        122
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "content failure preserves the last successful generation",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "changed captured inputs reject publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "nonempty unmanaged output is preserved",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "content failure preserves the last successful generation",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "changed captured inputs reject publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "nonempty unmanaged output is preserved",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "content failure preserves the last successful generation",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "changed captured inputs reject publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "nonempty unmanaged output is preserved",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "changed staging marker rejects publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-028": {
+      "status": "Proposed",
+      "passes": [
+        11,
+        26,
+        39,
+        43,
+        77
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "published symbol inventory has stable source-independent URLs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "published symbol inventory has stable source-independent URLs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "inventory v2 roundtrip keeps colons and Unicode",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "published symbol inventory has stable source-independent URLs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "inventory v2 roundtrip keeps colons and Unicode",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-029": {
+      "status": "Proposed",
+      "passes": [
+        24,
+        25,
+        144,
+        147
+      ],
+      "checkpointCases": []
+    },
+    "DOC-030": {
+      "status": "Proposed",
+      "passes": [
+        7,
+        27,
+        31,
+        50,
+        120,
+        130
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "nonempty unmanaged output is preserved",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "filesystem links cannot escape source roots",
+          "outcome": "skipped",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "nonempty unmanaged output is preserved",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "filesystem links cannot escape source roots",
+          "outcome": "skipped",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "XML documentation refuses external entities",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "nonempty unmanaged output is preserved",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "filesystem links cannot escape source roots",
+          "outcome": "skipped",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "XML documentation refuses external entities",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "base path rejects encoded traversal and controls",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-031": {
+      "status": "Proposed",
+      "passes": [
+        6
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "configuration discovery never searches ancestors",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "configuration discovery never searches ancestors",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "configuration discovery never searches ancestors",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-032": {
+      "status": "Proposed",
+      "passes": [
+        6
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "configuration discovery never searches ancestors",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "CLI resolves explicit config from a separate working directory",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "configuration discovery never searches ancestors",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "CLI resolves explicit config from a separate working directory",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "configuration discovery never searches ancestors",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "CLI resolves explicit config from a separate working directory",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-033": {
+      "status": "Proposed",
+      "passes": [
+        5,
+        42,
+        123,
+        128,
+        136
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "schema and unknown fields fail closed",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "schema and unknown fields fail closed",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "schema and unknown fields fail closed",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "publication refuses duplicate identity variants and credential URLs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "configuration rejects invalid UTF8",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "advanced configuration rejects null contracts before parsing",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-034": {
+      "status": "Proposed",
+      "passes": [
+        37
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "native defaults and CLI precedence",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "native defaults and CLI precedence",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "native defaults and CLI precedence",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-035": {
+      "status": "Proposed",
+      "passes": [
+        4
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "native defaults and CLI precedence",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "native defaults and CLI precedence",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "native defaults and CLI precedence",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-036": {
+      "status": "Proposed",
+      "passes": [
+        8
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "initialization never overwrites existing content",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "CLI preserves structured errors and reports nonoverwriting init",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "initialization never overwrites existing content",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "CLI preserves structured errors and reports nonoverwriting init",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "initialization never overwrites existing content",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "CLI preserves structured errors and reports nonoverwriting init",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-037": {
+      "status": "Proposed",
+      "passes": [
+        3,
+        145
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "command line rejects repeated and malformed options",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "command line rejects repeated and malformed options",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "command line rejects repeated and malformed options",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-038": {
+      "status": "Proposed",
+      "passes": [
+        4
+      ],
+      "checkpointCases": []
+    },
+    "DOC-039": {
+      "status": "Proposed",
+      "passes": [
+        16,
+        41,
+        47
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "two-page site resolves semantic links under a URL prefix",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "CLI resolves explicit config from a separate working directory",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "two-page site resolves semantic links under a URL prefix",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "CLI resolves explicit config from a separate working directory",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "two-page site resolves semantic links under a URL prefix",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "CLI resolves explicit config from a separate working directory",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-040": {
+      "status": "Proposed",
+      "passes": [
+        17,
+        125,
+        138
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "two-page site resolves semantic links under a URL prefix",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "two-page site resolves semantic links under a URL prefix",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "two-page site resolves semantic links under a URL prefix",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "preview rejects traversal malformed escapes and private markers",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-041": {
+      "status": "Proposed",
+      "passes": [
+        5,
+        123,
+        140
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "schema and unknown fields fail closed",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "schema and unknown fields fail closed",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "schema and unknown fields fail closed",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "advanced configuration rejects null contracts before parsing",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-042": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": []
+    },
+    "DOC-043": {
+      "status": "Proposed",
+      "passes": [
+        10
+      ],
+      "checkpointCases": []
+    },
+    "DOC-044": {
+      "status": "Proposed",
+      "passes": [
+        12,
+        53
+      ],
+      "checkpointCases": []
+    },
+    "DOC-045": {
+      "status": "Proposed",
+      "passes": [
+        14,
+        110,
+        115
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "source-relative images are copied and missing navigation fails",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "source-relative images are copied and missing navigation fails",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "source-relative images are copied and missing navigation fails",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-046": {
+      "status": "Proposed",
+      "passes": [
+        14
+      ],
+      "checkpointCases": []
+    },
+    "DOC-047": {
+      "status": "Proposed",
+      "passes": [
+        17
+      ],
+      "checkpointCases": []
+    },
+    "DOC-048": {
+      "status": "Proposed",
+      "passes": [
+        127
+      ],
+      "checkpointCases": []
+    },
+    "DOC-049": {
+      "status": "Proposed",
+      "passes": [
+        9,
+        88
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "source coordinates count Unicode scalars",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "source coordinates count Unicode scalars",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "source coordinates count Unicode scalars",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-050": {
+      "status": "Proposed",
+      "passes": [
+        51
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "literal code does not expand an include directive",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "equivalent Markdown and reST section labels share semantic identity",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "literal code does not expand an include directive",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "equivalent Markdown and reST section labels share semantic identity",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-051": {
+      "status": "Proposed",
+      "passes": [
+        80,
+        103,
+        114,
+        131
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 150,
+          "case": "publication preserves canonical prefix and version locale scope",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-052": {
+      "status": "Proposed",
+      "passes": [
+        13
+      ],
+      "checkpointCases": []
+    },
+    "DOC-053": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "missing and duplicate targets fail a strict build",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "missing and duplicate targets fail a strict build",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "excluded conditional labels never satisfy visible references",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "missing and duplicate targets fail a strict build",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "excluded conditional labels never satisfy visible references",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-054": {
+      "status": "Proposed",
+      "passes": [
+        18,
+        57,
+        106
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "unlisted pages build and search without reading-order links",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "unlisted pages build and search without reading-order links",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "unlisted pages build and search without reading-order links",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-055": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": []
+    },
+    "DOC-056": {
+      "status": "Proposed",
+      "passes": [
+        18,
+        19
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "unlisted pages build and search without reading-order links",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "unlisted pages build and search without reading-order links",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "unlisted pages build and search without reading-order links",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-057": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "source-relative images are copied and missing navigation fails",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "source-relative images are copied and missing navigation fails",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "source-relative images are copied and missing navigation fails",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-058": {
+      "status": "Proposed",
+      "passes": [
+        30
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "preview port conflicts fail before announcing readiness",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "preview port conflicts fail before announcing readiness",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "preview port conflicts fail before announcing readiness",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-059": {
+      "status": "Proposed",
+      "passes": [
+        31
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "preview port conflicts fail before announcing readiness",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "preview port conflicts fail before announcing readiness",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "preview port conflicts fail before announcing readiness",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-060": {
+      "status": "Proposed",
+      "passes": [
+        32,
+        46
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "preview serves prefix assets and recovers after a failed rebuild",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "preview serves prefix assets and recovers after a failed rebuild",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "preview serves prefix assets and recovers after a failed rebuild",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-061": {
+      "status": "Proposed",
+      "passes": [
+        22,
+        86,
+        93,
+        124
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 150,
+          "case": "API source edits invalidate generated pages and narrative consumers",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-062": {
+      "status": "Proposed",
+      "passes": [
+        80,
+        139
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "unrelated pages retain cache hits",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "unrelated pages retain cache hits",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "unrelated pages retain cache hits",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "API source edits invalidate generated pages and narrative consumers",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-063": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "deleted unlisted pages and assets leave no stale output",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "deleted unlisted pages and assets leave no stale output",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "deleted unlisted pages and assets leave no stale output",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-064": {
+      "status": "Proposed",
+      "passes": [
+        45,
+        100,
+        139,
+        150
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "warm builds reuse render outputs and match clean publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "warm builds reuse render outputs and match clean publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "ordinary native builds never modify pinned input receipts",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "warm builds reuse render outputs and match clean publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "ordinary native builds never modify pinned input receipts",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-065": {
+      "status": "Proposed",
+      "passes": [
+        2
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "CLI preserves structured errors and reports nonoverwriting init",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "CLI preserves structured errors and reports nonoverwriting init",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "CLI preserves structured errors and reports nonoverwriting init",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-066": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": []
+    },
+    "DOC-067": {
+      "status": "Proposed",
+      "passes": [
+        20,
+        82,
+        145
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "diagnostic envelopes sort and omit invented locations",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "CLI emits a single finite result and native build needs no Python PATH",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "diagnostic envelopes sort and omit invented locations",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "CLI emits a single finite result and native build needs no Python PATH",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "diagnostic envelopes sort and omit invented locations",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "CLI emits a single finite result and native build needs no Python PATH",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-068": {
+      "status": "Proposed",
+      "passes": [
+        38
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "diagnostic envelopes sort and omit invented locations",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "diagnostic envelopes sort and omit invented locations",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "diagnostic envelopes sort and omit invented locations",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-069": {
+      "status": "Proposed",
+      "passes": [
+        36,
+        43,
+        128,
+        136
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "source coordinates count Unicode scalars",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "source coordinates count Unicode scalars",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "source coordinates count Unicode scalars",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "configuration rejects invalid UTF8",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "source rejects invalid UTF8 before publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-070": {
+      "status": "Proposed",
+      "passes": [
+        38
+      ],
+      "checkpointCases": []
+    },
+    "DOC-071": {
+      "status": "Proposed",
+      "passes": [
+        34,
+        46
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "preview event JSON has ordered envelopes and separate logs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "preview event JSON has ordered envelopes and separate logs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "preview event JSON has ordered envelopes and separate logs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-072": {
+      "status": "Proposed",
+      "passes": [
+        34
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "preview event JSON has ordered envelopes and separate logs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "preview event JSON has ordered envelopes and separate logs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "preview event JSON has ordered envelopes and separate logs",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-073": {
+      "status": "Proposed",
+      "passes": [
+        78,
+        79,
+        111,
+        129
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "offline pinned inventory resolves and detects tampering",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "offline pinned inventory resolves and detects tampering",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-074": {
+      "status": "Proposed",
+      "passes": [
+        81,
+        82
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "ordinary native builds never modify pinned input receipts",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "ordinary native builds never modify pinned input receipts",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-075": {
+      "status": "Proposed",
+      "passes": [
+        78,
+        83,
+        112,
+        133
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "offline pinned inventory resolves and detects tampering",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "offline pinned inventory resolves and detects tampering",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "pinned component export resolves local links without identity leakage",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-076": {
+      "status": "Proposed",
+      "passes": [
+        76,
+        81
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "inventory expanded limit rejects compressed expansion",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "inventory expanded limit rejects compressed expansion",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-077": {
+      "status": "Proposed",
+      "passes": [
+        66,
+        99
+      ],
+      "checkpointCases": []
+    },
+    "DOC-078": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "bridge output cannot satisfy native expected manifest",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "bridge output cannot satisfy native expected manifest",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-079": {
+      "status": "Proposed",
+      "passes": [
+        52,
+        55,
+        84
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "reST nested includes preserve missing target provenance",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "reST nested includes preserve missing target provenance",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-080": {
+      "status": "Proposed",
+      "passes": [
+        54
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "reST nested includes preserve missing target provenance",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "reST nested includes preserve missing target provenance",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-081": {
+      "status": "Proposed",
+      "passes": [
+        59,
+        84
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "excluded conditional labels never satisfy visible references",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "excluded conditional labels never satisfy visible references",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-082": {
+      "status": "Proposed",
+      "passes": [
+        95
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "pinned Sphinx builds separately and strict failure preserves publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "pinned Sphinx builds separately and strict failure preserves publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-083": {
+      "status": "Proposed",
+      "passes": [
+        69,
+        129
+      ],
+      "checkpointCases": []
+    },
+    "DOC-084": {
+      "status": "Proposed",
+      "passes": [
+        70
+      ],
+      "checkpointCases": []
+    },
+    "DOC-085": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": []
+    },
+    "DOC-086": {
+      "status": "Proposed",
+      "passes": [
+        37
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "mode combinations and applicability",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "mode combinations and applicability",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "mode combinations and applicability",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-087": {
+      "status": "Proposed",
+      "passes": [
+        140
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "mode combinations and applicability",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "mode combinations and applicability",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "mode combinations and applicability",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "bridge rejects advanced native settings before execution",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-088": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": [
+        {
+          "checkpoint": 150,
+          "case": "bridge rejects advanced native settings before execution",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-089": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": []
+    },
+    "DOC-090": {
+      "status": "Proposed",
+      "passes": [
+        71,
+        95
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "pinned Sphinx builds separately and strict failure preserves publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "pinned Sphinx builds separately and strict failure preserves publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-091": {
+      "status": "Proposed",
+      "passes": [
+        68,
+        96
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "subprocess cancellation and output limits are bounded",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "subprocess cancellation and output limits are bounded",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-092": {
+      "status": "Proposed",
+      "passes": [
+        73
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "subprocess cancellation and output limits are bounded",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "subprocess cancellation and output limits are bounded",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-093": {
+      "status": "Proposed",
+      "passes": [
+        74,
+        96
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "stream redaction masks secrets across all split boundaries",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "stream redaction masks secrets across all split boundaries",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-094": {
+      "status": "Proposed",
+      "passes": [
+        64,
+        97
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "static assessment never executes executable configuration",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "static assessment never executes executable configuration",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-095": {
+      "status": "Proposed",
+      "passes": [
+        65,
+        97
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "static assessment never executes executable configuration",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "static assessment never executes executable configuration",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-096": {
+      "status": "Proposed",
+      "passes": [
+        75,
+        98
+      ],
+      "checkpointCases": []
+    },
+    "DOC-097": {
+      "status": "Proposed",
+      "passes": [
+        67,
+        98,
+        100
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "bridge output cannot satisfy native expected manifest",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "equivalent Markdown and reST section labels share semantic identity",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "bridge output cannot satisfy native expected manifest",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "equivalent Markdown and reST section labels share semantic identity",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-098": {
+      "status": "Proposed",
+      "passes": [
+        85,
+        87,
+        89,
+        99,
+        127,
+        137
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "XML documentation refuses external entities",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "generic XML IDs and see links resolve in generated API pages",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "XML documentation refuses external entities",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-099": {
+      "status": "Proposed",
+      "passes": [
+        87,
+        90,
+        137
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "Roslyn distinguishes overloads and reports missing comments",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "Roslyn distinguishes overloads and reports missing comments",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "generic XML IDs and see links resolve in generated API pages",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-100": {
+      "status": "Proposed",
+      "passes": [
+        89
+      ],
+      "checkpointCases": []
+    },
+    "DOC-101": {
+      "status": "Proposed",
+      "passes": [
+        88,
+        90
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "Roslyn distinguishes overloads and reports missing comments",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "Roslyn distinguishes overloads and reports missing comments",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-102": {
+      "status": "Proposed",
+      "passes": [
+        35,
+        92
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "unknown extension dependencies disable render reuse",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "extension registration order and version rejection",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "unknown extension dependencies disable render reuse",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "extension registration order and version rejection",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "unknown extension dependencies disable render reuse",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "extension registration order and version rejection",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-103": {
+      "status": "Proposed",
+      "passes": [
+        91,
+        92,
+        94
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "extension registration order and version rejection",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "extension registration order and version rejection",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "managed plugin symbols participate in resolution and disable cache",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "future plugin contract fails before transform",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "extension registration order and version rejection",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "managed plugin symbols participate in resolution and disable cache",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "future plugin contract fails before transform",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-104": {
+      "status": "Proposed",
+      "passes": [
+        93,
+        94
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "unknown extension dependencies disable render reuse",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "unknown extension dependencies disable render reuse",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "managed plugin symbols participate in resolution and disable cache",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "unknown extension dependencies disable render reuse",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "managed plugin symbols participate in resolution and disable cache",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-105": {
+      "status": "Proposed",
+      "passes": [
+        105,
+        107,
+        109,
+        116,
+        117,
+        132
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 150,
+          "case": "book outputs retain configured chapter order and deterministic EPUB bytes",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "tabs and diagrams remain static accessible content",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-106": {
+      "status": "Proposed",
+      "passes": [
+        141
+      ],
+      "checkpointCases": []
+    },
+    "DOC-107": {
+      "status": "Proposed",
+      "passes": [
+        40,
+        49,
+        141,
+        148
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "packed tool contains runtime assets and notices and installs outside checkout",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "packed tool contains runtime assets and notices and installs outside checkout",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "packed tool contains runtime assets and notices and installs outside checkout",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-108": {
+      "status": "Proposed",
+      "passes": [
+        148
+      ],
+      "checkpointCases": []
+    },
+    "DOC-109": {
+      "status": "Proposed",
+      "passes": [
+        48,
+        50,
+        142,
+        143,
+        144,
+        147,
+        149,
+        150
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 150,
+          "case": "build receipt records pinned semantic generation without machine paths",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-110": {
+      "status": "Proposed",
+      "passes": [
+        72
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 100,
+          "case": "pinned Sphinx builds separately and strict failure preserves publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "pinned Sphinx builds separately and strict failure preserves publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-111": {
+      "status": "Proposed",
+      "passes": [
+        21
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "content failure preserves the last successful generation",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "render failures dispose staged output and preserve publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "content failure preserves the last successful generation",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "render failures dispose staged output and preserve publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "future plugin contract fails before transform",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "content failure preserves the last successful generation",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "render failures dispose staged output and preserve publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "future plugin contract fails before transform",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "missing chapter never replaces an existing publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "source rejects invalid UTF8 before publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-112": {
+      "status": "Proposed",
+      "passes": [
+        23
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "deleted unlisted pages and assets leave no stale output",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "deleted unlisted pages and assets leave no stale output",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "deleted unlisted pages and assets leave no stale output",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-113": {
+      "status": "Proposed",
+      "passes": [
+        11,
+        101,
+        114
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "symbols normalize NFC and preserve identity namespaces",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "symbols normalize NFC and preserve identity namespaces",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "symbols normalize NFC and preserve identity namespaces",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-114": {
+      "status": "Proposed",
+      "passes": [
+        26,
+        113
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "route registry rejects portability collisions",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "route registry rejects portability collisions",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "route registry rejects portability collisions",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-115": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "duplicate explicit and generated anchors are diagnosed",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "duplicate explicit and generated anchors are diagnosed",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "duplicate explicit and generated anchors are diagnosed",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-116": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "symbols normalize NFC and preserve identity namespaces",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "symbols normalize NFC and preserve identity namespaces",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "symbols normalize NFC and preserve identity namespaces",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-117": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "duplicate explicit and generated anchors are diagnosed",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "missing and duplicate targets fail a strict build",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "duplicate explicit and generated anchors are diagnosed",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "missing and duplicate targets fail a strict build",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "duplicate explicit and generated anchors are diagnosed",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "missing and duplicate targets fail a strict build",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-118": {
+      "status": "Proposed",
+      "passes": [
+        25
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "writer leases reject concurrent ownership and recover after disposal",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "writer leases reject concurrent ownership and recover after disposal",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "writer leases reject concurrent ownership and recover after disposal",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-119": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "writer leases reject concurrent ownership and recover after disposal",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "writer leases reject concurrent ownership and recover after disposal",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "writer leases reject concurrent ownership and recover after disposal",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-120": {
+      "status": "Proposed",
+      "passes": [
+        24,
+        79,
+        86,
+        120
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "changed captured inputs reject publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "changed captured inputs reject publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "changed captured inputs reject publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-121": {
+      "status": "Proposed",
+      "passes": [
+        33
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "preview serves prefix assets and recovers after a failed rebuild",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "preview serves prefix assets and recovers after a failed rebuild",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "preview serves prefix assets and recovers after a failed rebuild",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-122": {
+      "status": "Proposed",
+      "passes": [
+        7,
+        27
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "overlapping roots and source traversal are rejected",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "filesystem links cannot escape source roots",
+          "outcome": "skipped",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "overlapping roots and source traversal are rejected",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "filesystem links cannot escape source roots",
+          "outcome": "skipped",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "overlapping roots and source traversal are rejected",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "filesystem links cannot escape source roots",
+          "outcome": "skipped",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-123": {
+      "status": "Proposed",
+      "passes": [],
+      "checkpointCases": []
+    },
+    "DOC-124": {
+      "status": "Proposed",
+      "passes": [
+        121,
+        122,
+        125,
+        135,
+        138
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 50,
+          "case": "route registry rejects portability collisions",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 50,
+          "case": "overlapping roots and source traversal are rejected",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "176aab33314e6215afc728f8818d0e9f5059c203"
+        },
+        {
+          "checkpoint": 100,
+          "case": "route registry rejects portability collisions",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 100,
+          "case": "overlapping roots and source traversal are rejected",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "33e9fa6b63a4db3a44b3c3c536506827020325ff"
+        },
+        {
+          "checkpoint": 150,
+          "case": "route registry rejects portability collisions",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "overlapping roots and source traversal are rejected",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "fake ownership marker never authorizes site replacement",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "preview rejects traversal malformed escapes and private markers",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    },
+    "DOC-125": {
+      "status": "Proposed",
+      "passes": [
+        121,
+        135
+      ],
+      "checkpointCases": [
+        {
+          "checkpoint": 150,
+          "case": "fake ownership marker never authorizes site replacement",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        },
+        {
+          "checkpoint": 150,
+          "case": "changed staging marker rejects publication",
+          "outcome": "passed",
+          "platform": "win-x64",
+          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+        }
+      ]
+    }
+  }
+}

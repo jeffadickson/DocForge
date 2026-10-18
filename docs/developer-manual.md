@@ -2,7 +2,7 @@
 
 Draft design manual, revision 6.
 
-This manual defines the proposed behavior of DocForge for technical manuals and API references. The first release builds Markdown into a static site. Later milestones add Sphinx source migration, an optional Python bridge, .NET API extraction, and additional publishing formats. No CLI or engine has been implemented yet; all examples below describe the intended interface.
+This manual defines the target behavior of DocForge for technical manuals and API references. Native Markdown, a reST subset, an explicitly locked Sphinx bridge, Roslyn API extraction and limited publishing adapters now have implementations. Some interfaces below remain design targets: use [implementation status](implementation-status.md), [build instructions](building.md), and the CLI help for current behavior and limits. The requirement catalogue retains Proposed status until each full acceptance gate is satisfied.
 
 ## Build model
 
@@ -10,7 +10,7 @@ The engine reads configuration, discovers sources, parses documents, registers s
 
 Markdown, reStructuredText, and API metadata feed a common semantic document model. A node carries its kind, attributes, children, and source location. Symbols use project/version/locale/domain/kind/canonical-name keys and carry a target. Routes normalize separators and URL encoding once; routes that differ only by case are rejected for portable hosting. Duplicate explicit labels and generated anchor collisions produce diagnostics instead of order-dependent suffixes. Renderers consume resolved nodes rather than parsing source syntax again.
 
-Proposed components are Core, Markdown, ReStructuredText, References, Build, Html, Cli, DotNet, and PythonBridge. The core has no Python or Node dependency. Markdig is a candidate Markdown parser; selecting it does not imply MyST compatibility.
+The implementation currently packages Core and Cli, with Markdown, reST, references, native HTML, Roslyn and bridge adapters in Core. Native mode has no Python or Node dependency. Markdig 1.4.1 is the Markdown parser; selecting it does not imply MyST compatibility.
 
 ## Proposed author workflow
 

@@ -3,7 +3,7 @@
   "project": "DocForge",
   "revision": 6,
   "canonicalSource": "requirements/docforge.sdoc",
-  "canonicalSha256": "7ead6c410a56122e0925ed9b69f2a182dffa4029556b71bbc9a4fb80da35662e",
+  "canonicalSha256": "6c37e67bdfbc1b56f76b42cef0040e16cf05de2ac33c3052bdb86085b500ee0e",
   "trackerStatus": "Canonical StrictDoc catalogue",
   "requirements": [
     {
@@ -15,7 +15,9 @@
       "acceptance": "Build/serve same fixture Windows/Linux without Python/Node; test exact quickstart, explicit config from another cwd, precedence/defaults/unknown keys, help and init no-overwrite.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-001 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-001",
       "kind": "Baseline"
     },
@@ -28,7 +30,9 @@
       "acceptance": "Versioned fixtures cover headings, lists, tables, fenced code, links, and source locations; unsupported declared extensions are diagnosed; copyable label/page/anchor/xref/escaping/image examples have parser fixtures.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-002 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-002",
       "kind": "Baseline"
     },
@@ -41,7 +45,9 @@
       "acceptance": "M1 Markdown and synthetic semantic fixtures preserve provenance and identity; M2 equivalent Markdown/reST fixtures resolve to identical semantic targets.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-003 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-003",
       "kind": "Baseline"
     },
@@ -54,7 +60,9 @@
       "acceptance": "Missing and ambiguous targets produce file and line diagnostics; strict builds fail; forward references work; qualified xref syntax and stable diagnostic codes are specified.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-004 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-004",
       "kind": "Baseline"
     },
@@ -67,7 +75,9 @@
       "acceptance": "Ordered navigation/title overrides/unlisted-page behavior are specified; missing navigation targets fail; order drives sidebar and previous/next; anchors and local search work.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-005 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-005",
       "kind": "Baseline"
     },
@@ -80,7 +90,9 @@
       "acceptance": "Preview binds loopback, reports URL/port conflicts, keeps last good output and exposes failures; correction updates site; clean and incremental outputs match.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-006 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-006",
       "kind": "Baseline"
     },
@@ -93,7 +105,9 @@
       "acceptance": "M1 page, asset, config, navigation, and reference changes invalidate consumers; M2 adds includes and M3 plugin invalidation; unrelated pages retain cache hits.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-007 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-007",
       "kind": "Baseline"
     },
@@ -106,7 +120,9 @@
       "acceptance": "Finite JSON commands emit one envelope; serve emits versioned sequenced NDJSON ready/rebuild/shutdown events; stderr holds all logs; ordering, one-based source coordinates, warning policy and outcomes are tested.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-008 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-008",
       "kind": "Baseline"
     },
@@ -119,7 +135,9 @@
       "acceptance": "A theme changes templates, styles, and assets without modifying the engine; incompatible versions are rejected clearly.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-009 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-009",
       "kind": "Baseline"
     },
@@ -132,7 +150,9 @@
       "acceptance": "Two clean builds of pinned identical inputs have identical artifact hashes excluding declared volatile metadata; external inputs have provenance and content hashes, explicit lock refresh, bounded fetches, and defined warm/cold offline behavior.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-010 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-010",
       "kind": "Baseline"
     },
@@ -145,7 +165,9 @@
       "acceptance": "A matrix lists supported syntax, directives, roles, domains, config, themes, extensions, and exclusions against pinned Sphinx versions; native/bridge configuration applicability is documented and tested.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-011 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-011",
       "kind": "Baseline"
     },
@@ -158,7 +180,9 @@
       "acceptance": "Fixtures cover sections, inline markup, lists, tables, labels, substitutions, footnotes, and nested directive bodies; unsupported syntax is reported.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-012 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-012",
       "kind": "Baseline"
     },
@@ -171,7 +195,9 @@
       "acceptance": "Tests cover toctree, include, literalinclude, admonitions, code blocks, glossary, index entries, conditional content, and cross references.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-013 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-013",
       "kind": "Baseline"
     },
@@ -184,7 +210,9 @@
       "acceptance": "Import/export objects.inv against pinned Sphinx; inventory hashes/provenance are locked; changed remote bytes fail verification; warm offline succeeds and cold offline reports missing inputs.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-014 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-014",
       "kind": "Baseline"
     },
@@ -197,7 +225,9 @@
       "acceptance": "Verify interpreter version and installed distributions against a lock covering Sphinx, Docutils, themes, and extensions before conf.py execution; mismatch fails; no implicit installs; native mode needs no Python.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-015 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-015",
       "kind": "Baseline"
     },
@@ -210,7 +240,9 @@
       "acceptance": "Native mode starts no Python; bridge records version fingerprint, raw exit status and engine outcome separately; strict warnings fail; mode/enabled combinations and required settings are validated before Python; native-only settings fail in bridge mode; launch error, timeout, cancellation, arbitrary logs, process-tree cleanup, and high-volume output are tested.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-016 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-016",
       "kind": "Baseline"
     },
@@ -223,7 +255,9 @@
       "acceptance": "Without importing project code, report supported/unsupported/unknown findings with inspected file coverage; dynamic config, generated sources, unresolved includes, and extension-dependent content remain unknown.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-017 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-017",
       "kind": "Baseline"
     },
@@ -236,7 +270,9 @@
       "acceptance": "A licensed pinned manual with conf.py, extension and included/generated content has a versioned expected manifest of pages, targets, references, navigation, assets and diagnostics; native and bridge evidence are separate; missing expected native content fails.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-018 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-018",
       "kind": "Baseline"
     },
@@ -249,7 +285,9 @@
       "acceptance": "XML-documentation-ID references cover overloads, generics/inheritance and missing comments; exact overload resolution/overload-group policy is specified and tested.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-019 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-019",
       "kind": "Baseline"
     },
@@ -262,7 +300,9 @@
       "acceptance": "M1 provides an internal versioned extension seam; M3 sample public plugin verifies deterministic registration/lifecycle order, version rejection, dependencies, and conservative invalidation.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-020 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-020",
       "kind": "Baseline"
     },
@@ -275,7 +315,9 @@
       "acceptance": "Version and locale routing, fallback, canonical links, and search scope pass fixture tests without cross-version reference leakage.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-021 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-021",
       "kind": "Baseline"
     },
@@ -288,7 +330,9 @@
       "acceptance": "Pinned revisions and input content hashes compose into one site; duplicate routes/symbols fail; explicit refresh never silently updates a lock; offline behavior is tested.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-022 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-022",
       "kind": "Baseline"
     },
@@ -301,7 +345,9 @@
       "acceptance": "A book fixture preserves chapter order, numbered references, images, code, and links; external renderer dependencies are documented.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-023 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-023",
       "kind": "Baseline"
     },
@@ -314,7 +360,9 @@
       "acceptance": "Tabs, annotations, math, diagrams, and numbered figures have defined HTML and print behavior; executable examples require explicit opt-in.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-024 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-024",
       "kind": "Baseline"
     },
@@ -327,7 +375,9 @@
       "acceptance": "Default theme supports keyboard navigation, focus visibility, landmarks, and contrast checks; site works under a non-root URL prefix.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-025 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-025",
       "kind": "Baseline"
     },
@@ -340,7 +390,9 @@
       "acceptance": "Actual packaged artifact is installed outside checkout on clean declared Windows/Linux runtime/architecture targets; init/build/serve, assets, search under basePath, spaces/Unicode, upgrade/rollback pass without Python/Node; include hashes and license notices.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-026 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-026",
       "kind": "Baseline"
     },
@@ -353,7 +405,9 @@
       "acceptance": "Native and bridge builds use isolated staging and separate caches; failure, strict warnings, timeout or cancellation preserves prior artifact hashes; bridge child processes terminate; recovery/deletion leaves no stale artifacts.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-027 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-027",
       "kind": "Baseline"
     },
@@ -366,7 +420,9 @@
       "acceptance": "Symbol keys include project/version/locale/domain/kind/canonical name; duplicate explicit labels, normalized route collisions, case collisions, and anchor collisions fail on Windows and Linux.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-028 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-028",
       "kind": "Baseline"
     },
@@ -379,7 +435,9 @@
       "acceptance": "Canonical output/cache writer locks prevent races; input changes before publish cause defined retry/failure; lock cancellation/recovery preserves valid site and cache; include tests added M2.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-029 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-029",
       "kind": "Baseline"
     },
@@ -392,7 +450,9 @@
       "acceptance": "Source/output/cache roots are validated after resolving symlinks/junctions; traversal, unsafe cleanup, overlapping roots and reserved output names fail; permitted external inputs are hashed dependencies; unrelated files survive.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-030 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "requirements/archive/baseline-r5.json DOC-030",
       "kind": "Baseline"
     },
@@ -405,7 +465,9 @@
       "acceptance": "Build in a child directory with an ancestor config and confirm missing-config failure; explicit --config selects that file.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-031 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -418,7 +480,9 @@
       "acceptance": "Invoke the same configuration from two working directories and compare resolved input and output paths.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-032 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -431,7 +495,9 @@
       "acceptance": "Omitted/unsupported schema versions and a misspelled key fail before parsing sources.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-033 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -444,7 +510,9 @@
       "acceptance": "Supply conflicting values through each channel and verify the documented precedence.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-034 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -457,7 +525,9 @@
       "acceptance": "A minimal schemaVersion-only config resolves to the exact defaults listed in the manual.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-035 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -470,7 +540,9 @@
       "acceptance": "Initialize over an existing config or authored page and verify nonzero outcome and unchanged file bytes.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-036 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -483,7 +555,9 @@
       "acceptance": "The help output documents config, strict, diagnostics, host and port flags in the manual's examples.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-037 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -496,7 +570,9 @@
       "acceptance": "Build without identity overrides and inspect the symbol keys for these three default values.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-038 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -509,7 +585,9 @@
       "acceptance": "Follow the manual using an installed package on Windows/Linux; both HTML pages and their reciprocal links resolve.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-039 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -522,7 +600,9 @@
       "acceptance": "Request /manual/, /manual/guide.html and referenced search/theme assets and verify successful responses.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-040 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -535,7 +615,9 @@
       "acceptance": "Instrument parser and Python-launch hooks; invalid config invokes neither.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-041 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -561,7 +643,9 @@
       "acceptance": "Parse the manual's Installation heading and register its explicit label.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-043 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
     },
@@ -574,7 +658,9 @@
       "acceptance": "Parse a std label and a .NET XML documentation ID with additional colons without truncating the canonical name.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-044 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
     },
@@ -587,7 +673,9 @@
       "acceptance": "A nested page links to a sibling page and nested image at the expected output paths.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-045 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
     },
@@ -600,7 +688,9 @@
       "acceptance": "A source-root image link from a nested page renders beneath /manual/ rather than the host root.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-046 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
     },
@@ -613,7 +703,9 @@
       "acceptance": "Fixtures with escaped delimiters, spaces, percent signs and encoded reserved characters preserve the intended target without double decoding.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-047 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
     },
@@ -626,7 +718,9 @@
       "acceptance": "A forward reference resolves; renderer instrumentation verifies it receives resolved semantic targets rather than raw syntax.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-048 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#build-model",
       "kind": "Refinement"
     },
@@ -639,7 +733,9 @@
       "acceptance": "A parsed nested construct retains its source path/span through resolution and rendering.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-049 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#build-model",
       "kind": "Refinement"
     },
@@ -652,7 +748,9 @@
       "acceptance": "M1 exercises Markdown and synthetic nodes; M2 paired Markdown/reST fixtures resolve equivalent targets.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-050 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#build-model",
       "kind": "Refinement"
     },
@@ -665,7 +763,9 @@
       "acceptance": "Duplicate canonical names in different namespaces do not cross-resolve without explicit selection.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-051 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
     },
@@ -678,7 +778,9 @@
       "acceptance": "Reorder duplicate candidates and verify the same ambiguity outcome and related locations.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-052 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
     },
@@ -704,7 +806,9 @@
       "acceptance": "Swap two entries and verify both navigation surfaces change consistently.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-054 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -730,7 +834,9 @@
       "acceptance": "An unlisted fixture is reachable and searchable but absent from the ordered reading chain.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-056 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -756,7 +862,9 @@
       "acceptance": "Default serve is reachable through loopback and does not listen on wildcard interfaces.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-058 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -769,7 +877,9 @@
       "acceptance": "Occupy the configured port; serve reports the conflict without announcing readiness.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-059 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -782,7 +892,9 @@
       "acceptance": "Introduce then fix a source error; prior content remains during failure and corrected content appears after success.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-060 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -795,7 +907,9 @@
       "acceptance": "Inspect a versioned manifest and verify each enabled dependency category contributes to cache identity.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-061 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#incremental-builds",
       "kind": "Refinement"
     },
@@ -808,7 +922,9 @@
       "acceptance": "Change a label target's route and verify referring pages rebuild with the new URL.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-062 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#incremental-builds",
       "kind": "Refinement"
     },
@@ -834,7 +950,9 @@
       "acceptance": "Compare artifact paths and hashes after source/config/asset changes; add include/plugin cases in their milestones.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-064 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#incremental-builds",
       "kind": "Refinement"
     },
@@ -847,7 +965,9 @@
       "acceptance": "Exercise all four outcomes and compare actual process exit statuses.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-065 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#output-and-diagnostics",
       "kind": "Refinement"
     },
@@ -873,7 +993,9 @@
       "acceptance": "Capture streams separately during success/failure with arbitrary subprocess logs; stdout contains one valid envelope.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-067 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#output-and-diagnostics",
       "kind": "Refinement"
     },
@@ -886,7 +1008,9 @@
       "acceptance": "Permute discovery order and verify byte-identical ordered diagnostic entries.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-068 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#output-and-diagnostics",
       "kind": "Refinement"
     },
@@ -899,7 +1023,9 @@
       "acceptance": "Use non-BMP characters and nested includes to verify coordinates; unavailable locations are absent rather than fabricated.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-069 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#output-and-diagnostics",
       "kind": "Refinement"
     },
@@ -912,7 +1038,9 @@
       "acceptance": "A warning-only fixture succeeds normally and fails strict mode; an error fails both.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-070 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#output-and-diagnostics",
       "kind": "Refinement"
     },
@@ -925,7 +1053,9 @@
       "acceptance": "Capture readiness, two builds, one failed build and shutdown; sequences increase per process and payloads match event type.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-071 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#output-and-diagnostics",
       "kind": "Refinement"
     },
@@ -938,7 +1068,9 @@
       "acceptance": "Cancel finite and ready preview processes and verify outcome/exit; forced termination is explicitly outside event-delivery guarantees.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-072 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#output-and-diagnostics",
       "kind": "Refinement"
     },
@@ -951,7 +1083,9 @@
       "acceptance": "An inventory/theme/asset fixture records origin and expected hash; repository input coverage is added in M4.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-073 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#external-inputs-and-release-installation",
       "kind": "Refinement"
     },
@@ -964,7 +1098,9 @@
       "acceptance": "Ordinary builds leave lock bytes unchanged; explicit refresh records intentional content changes.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-074 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#external-inputs-and-release-installation",
       "kind": "Refinement"
     },
@@ -977,7 +1113,9 @@
       "acceptance": "Disconnect network; populated verified cache builds identically, empty cache reports the missing resource.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-075 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#external-inputs-and-release-installation",
       "kind": "Refinement"
     },
@@ -990,7 +1128,9 @@
       "acceptance": "Stalled and oversized fixture responses stop at configured limits with operational diagnostics.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-076 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#external-inputs-and-release-installation",
       "kind": "Refinement"
     },
@@ -1003,7 +1143,9 @@
       "acceptance": "Matrix entries identify tested syntax/domain/config/theme/extension scope and supporting fixture revisions.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-077 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#sphinx-migration",
       "kind": "Refinement"
     },
@@ -1029,7 +1171,9 @@
       "acceptance": "A diagnostic inside an included file points to that file and original line.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-079 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
     },
@@ -1042,7 +1186,9 @@
       "acceptance": "A three-file include cycle terminates with all participating paths in the diagnostic.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-080 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
     },
@@ -1055,7 +1201,9 @@
       "acceptance": "An excluded target cannot satisfy a visible reference; enabled content resolves normally.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-081 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#build-model",
       "kind": "Refinement"
     },
@@ -1068,7 +1216,9 @@
       "acceptance": "A bridge fixture runs via Sphinx and produces separate outputs; no Python nodes are passed into native transforms.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-082 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#optional-python-bridge",
       "kind": "Refinement"
     },
@@ -1081,7 +1231,9 @@
       "acceptance": "Matching lock succeeds; changed interpreter or missing/mismatched distribution fails before conf.py runs.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-083 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#optional-python-bridge",
       "kind": "Refinement"
     },
@@ -1094,7 +1246,9 @@
       "acceptance": "Run with an incomplete environment and observe a setup error with no package-manager or activation process.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-084 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#optional-python-bridge",
       "kind": "Refinement"
     },
@@ -1120,7 +1274,9 @@
       "acceptance": "Test all mode/enabled combinations and CLI overrides; contradictions fail before launching Python.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-086 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#configuration-applicability",
       "kind": "Refinement"
     },
@@ -1133,7 +1289,9 @@
       "acceptance": "Test missing required settings and explicit bridge-only fields in native configs.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-087 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#configuration-applicability",
       "kind": "Refinement"
     },
@@ -1172,7 +1330,9 @@
       "acceptance": "An unresolved-reference warning fails strict bridge mode; success, launch failure, timeout and cancellation have distinct outcomes.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-090 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#optional-python-bridge",
       "kind": "Refinement"
     },
@@ -1185,7 +1345,9 @@
       "acceptance": "A child-spawning high-output fixture is cancelled; parent/child terminate and pipes drain within the configured shutdown bound.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-091 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#optional-python-bridge",
       "kind": "Refinement"
     },
@@ -1198,7 +1360,9 @@
       "acceptance": "Executable/source paths with spaces and shell metacharacters remain literal on Windows/Linux.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-092 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#optional-python-bridge",
       "kind": "Refinement"
     },
@@ -1211,7 +1375,9 @@
       "acceptance": "Malformed/nonstandard extension output remains visible on stderr and does not corrupt JSON results.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-093 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#optional-python-bridge",
       "kind": "Refinement"
     },
@@ -1224,7 +1390,9 @@
       "acceptance": "A fixture with a conf.py side-effect marker produces no marker during static assessment.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-094 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#sphinx-migration",
       "kind": "Refinement"
     },
@@ -1237,7 +1405,9 @@
       "acceptance": "Dynamic extension selection and unresolved includes are reported unknown rather than passing by absence of detected errors.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-095 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#sphinx-migration",
       "kind": "Refinement"
     },
@@ -1250,7 +1420,9 @@
       "acceptance": "Acceptance records source revision/license and demonstrates each required corpus feature.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-096 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#sphinx-migration",
       "kind": "Refinement"
     },
@@ -1263,7 +1435,9 @@
       "acceptance": "Omit an expected native page and confirm native comparison fails even when bridge passes; explicit omissions are recorded.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-097 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#sphinx-migration",
       "kind": "Refinement"
     },
@@ -1276,7 +1450,9 @@
       "acceptance": "A C# fixture maps declared types/members and XML comments to narrative-resolvable semantic symbols.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-098 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#plugins-and-api-documentation",
       "kind": "Refinement"
     },
@@ -1289,7 +1465,9 @@
       "acceptance": "The manual's Start(System.Int32) link selects only the matching method; generic variants remain distinct.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-099 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#plugins-and-api-documentation",
       "kind": "Refinement"
     },
@@ -1302,7 +1480,9 @@
       "acceptance": "A link naming an overloaded method group fails with candidates instead of choosing one overload.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-100 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#plugins-and-api-documentation",
       "kind": "Refinement"
     },
@@ -1315,7 +1495,9 @@
       "acceptance": "Normal mode renders the signature and warning; strict mode fails.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-101 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#plugins-and-api-documentation",
       "kind": "Refinement"
     },
@@ -1328,7 +1510,9 @@
       "acceptance": "M1 internal extensions register and execute in a declared stable order.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-102 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#plugins-and-api-documentation",
       "kind": "Refinement"
     },
@@ -1341,7 +1525,9 @@
       "acceptance": "M3 sample plugin registers syntax/symbols/builders; incompatible contract versions fail before execution.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-103 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#plugins-and-api-documentation",
       "kind": "Refinement"
     },
@@ -1354,7 +1540,9 @@
       "acceptance": "Change an undeclared fixture dependency and verify cache reuse is disabled for that plugin's affected work.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-104 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#plugins-and-api-documentation",
       "kind": "Refinement"
     },
@@ -1367,7 +1555,9 @@
       "acceptance": "A book fixture with interactive tabs/diagrams renders meaningful static content or a documented unsupported diagnostic.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-105 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#output-and-diagnostics",
       "kind": "Refinement"
     },
@@ -1380,7 +1570,9 @@
       "acceptance": "Release metadata names each tested combination and links its CI evidence.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-106 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#external-inputs-and-release-installation",
       "kind": "Refinement"
     },
@@ -1393,7 +1585,9 @@
       "acceptance": "Installed init/build/serve works with packaged templates/search/theme assets and Unicode/spaced paths.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-107 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#external-inputs-and-release-installation",
       "kind": "Refinement"
     },
@@ -1406,7 +1600,9 @@
       "acceptance": "Upgrade and restore the prior package version while preserving the authored project files.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-108 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#external-inputs-and-release-installation",
       "kind": "Refinement"
     },
@@ -1419,7 +1615,9 @@
       "acceptance": "A release evidence inventory links each package/version to these records and all required notices.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-109 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#external-inputs-and-release-installation",
       "kind": "Refinement"
     },
@@ -1432,7 +1630,9 @@
       "acceptance": "Native/bridge cache paths differ; failed/warning-strict/timeout/cancelled bridge runs leave prior published hashes unchanged.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-110 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#optional-python-bridge",
       "kind": "Refinement"
     },
@@ -1445,7 +1645,9 @@
       "acceptance": "Inject failure after partial staging output; published artifact set/hashes remain unchanged.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-111 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#incremental-builds",
       "kind": "Refinement"
     },
@@ -1458,7 +1660,9 @@
       "acceptance": "Fail a build, fix it and delete a source; final output equals a clean build of those inputs.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-112 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#incremental-builds",
       "kind": "Refinement"
     },
@@ -1471,7 +1675,9 @@
       "acceptance": "Create symbols differing in each component and verify identity separation.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-113 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#build-model",
       "kind": "Refinement"
     },
@@ -1484,7 +1690,9 @@
       "acceptance": "Case/separator/encoding collision fixtures fail predictably on Windows/Linux.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-114 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#build-model",
       "kind": "Refinement"
     },
@@ -1536,7 +1744,9 @@
       "acceptance": "Start concurrent builds using equivalent paths and verify one writer with an actionable contention diagnostic.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-118 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#build-reliability-and-filesystem-boundaries",
       "kind": "Refinement"
     },
@@ -1562,7 +1772,9 @@
       "acceptance": "Edit a dependency during rendering; mixed-generation output is never published.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-120 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#build-reliability-and-filesystem-boundaries",
       "kind": "Refinement"
     },
@@ -1575,7 +1787,9 @@
       "acceptance": "Rapid edits produce a final site for the newest stable input generation, with no stale generation overwriting it.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-121 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#build-reliability-and-filesystem-boundaries",
       "kind": "Refinement"
     },
@@ -1588,7 +1802,9 @@
       "acceptance": "Overlap hidden behind Windows junctions or Linux symlinks is rejected before output modification.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-122 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#build-reliability-and-filesystem-boundaries",
       "kind": "Refinement"
     },
@@ -1614,7 +1830,9 @@
       "acceptance": "Traversal/reserved-name cases fail and cleanup preserves sentinel files outside managed output.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-124 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#build-reliability-and-filesystem-boundaries",
       "kind": "Refinement"
     },
@@ -1627,7 +1845,9 @@
       "acceptance": "Inspect staging ownership/path checks and verify failure cleanup cannot remove a user-selected external directory.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "iterations/evidence.json#/requirements/DOC-125 (scoped assignments and checkpoint associations; full verification pending)"
+      ],
       "source": "docs/developer-manual.md#build-reliability-and-filesystem-boundaries",
       "kind": "Refinement"
     }
