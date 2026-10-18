@@ -22,6 +22,7 @@ public static class Suite
   Directory.CreateDirectory(Artifacts);
   ConfigurationCases.Register();
   ModelCases.Register();
+  SiteCases.Register();
   var results = new List<object>(); int failed = 0, skipped = 0;
   foreach (var test in Cases)
   {
