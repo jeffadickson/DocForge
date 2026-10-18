@@ -8,6 +8,7 @@ public sealed class BuildEngine
  internal BuildEngine(ExtensionPipeline extensions) => this.extensions = extensions;
  public async Task<BuildResult> BuildAsync(ResolvedBuild build, CancellationToken token = default)
  {
+  ConfigurationValidator.Validate(build.Document);
   PathRules.ValidateRoots(build);
   using var lease = BuildLease.Acquire(build);
   var diagnostics = new DiagnosticBag();

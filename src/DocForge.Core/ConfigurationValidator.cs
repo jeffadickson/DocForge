@@ -4,6 +4,8 @@ public static class ConfigurationValidator
  public static void Validate(ConfigurationDocument document)
  {
   var c = document.Config;
+  if(c.SchemaVersion!=1 || new[]{c.Source,c.Output,c.Cache,c.Entry,c.Project,c.Version,c.Locale,c.Mode}.Any(string.IsNullOrWhiteSpace) || c.Python is null)throw new DocForgeException("DOC_CONFIG_VALUE","Schema 1, nonempty paths/identity and a Python options object are required.");
+  if(c.Navigation?.Any(n=>n is null || string.IsNullOrWhiteSpace(n.Page))==true)throw new DocForgeException("DOC_NAV_ENTRY","Navigation entries require a page.");
   if (c.IncludeRoots is null || c.Tags is null || c.Exclude is null || c.IncludeRoots.Any(string.IsNullOrWhiteSpace) || c.Tags.Any(string.IsNullOrWhiteSpace) || c.Exclude.Any(string.IsNullOrWhiteSpace)) throw new DocForgeException("DOC_CONFIG_COLLECTION", "Include roots, tags, and exclude patterns must be nonnull arrays of nonempty strings.");
   if(c.Components is null || c.Components.Any(p=>p is null || new[]{p.Root,p.Prefix,p.Origin,p.Revision,p.Sha256,p.Project,p.Version,p.Locale}.Any(string.IsNullOrWhiteSpace) || p.Prefix.Split('/').Any(RouteRegistry.InvalidSegment) || p.Sha256.Length!=64 || !p.Sha256.All(Uri.IsHexDigit)))throw new DocForgeException("DOC_COMPONENT_CONFIG","Components require root, portable prefix, origin, pinned revision/hash and complete identity.");
   if(c.Components.Select(p=>p.Prefix).Distinct(StringComparer.OrdinalIgnoreCase).Count()!=c.Components.Count)throw new DocForgeException("DOC_COMPONENT_CONFIG","Component prefixes must be unique.");
