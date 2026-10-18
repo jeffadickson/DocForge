@@ -18,6 +18,7 @@ public sealed class SphinxBridge
   if(result.TimedOut)return new(false,[new("DOC_BRIDGE_TIMEOUT","Sphinx exceeded the configured build timeout.")],0,Outcome:"operational-failure",RawExitCode:result.ExitCode);
   if(result.ExitCode!=0)return new(false,[new("DOC_SPHINX_FAILED","Sphinx failed under the requested warning policy. See stderr for its original diagnostics.")],0,Outcome:"content-failure",RawExitCode:result.ExitCode);
   await SiteAssets.WriteAsync(publication.StageRoot,token);
+  await BridgeEvidence.WriteAsync(build,publication.StageRoot,verified.Lock,verified.Fingerprint,result,token);
   await ArtifactManifest.WriteAsync(publication.StageRoot,token); publication.Publish(token);
   int pages=Directory.EnumerateFiles(build.OutputRoot,"*.html",SearchOption.AllDirectories).Count();
   return new(true,[],pages,Outcome:"success",RawExitCode:result.ExitCode);
