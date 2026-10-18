@@ -26,13 +26,17 @@ public sealed class BuildEngine
    ContentLinks.Resolve(page, targets, build, assets, diagnostics);
   }
   var navigation = NavigationBuilder.Create(build, targets, diagnostics);
+  var cache = RenderCache.Open(build); int cacheHits = 0;
   if (diagnostics.Failed(build.Config.Strict)) return new(false, diagnostics.Items, pages.Count);
   using var publication = new OutputTransaction(build.OutputRoot);
   string destination = publication.StageRoot;
   foreach (var page in pages)
   {
    string output = PathRules.Confined(destination, page.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
-   await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build, NavigationBuilder.ForPage(page, navigation)), token);
+   string fingerprint = cache.Fingerprint(page, navigation);
+   if (cache.Reuse(page, fingerprint, output)) cacheHits++;
+   else await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build, NavigationBuilder.ForPage(page, navigation)), token);
+   cache.Record(page, fingerprint, output);
   }
   foreach (var asset in assets.Values)
   {
@@ -41,7 +45,8 @@ public sealed class BuildEngine
   }
   await SiteAssets.WriteAsync(destination, token);
   await SearchIndex.WriteAsync(pages, build, destination, token);
+  await cache.SaveAsync(token);
   publication.Publish(token);
-  return new(true, diagnostics.Items, pages.Count);
+  return new(true, diagnostics.Items, pages.Count, cacheHits);
  }
 }
