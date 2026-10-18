@@ -4,7 +4,15 @@ public sealed class PreviewWatch : IDisposable
 {
  private readonly List<FileSystemWatcher> watchers = [];
  private readonly Channel<bool> pending = Channel.CreateBounded<bool>(new BoundedChannelOptions(1) { FullMode = BoundedChannelFullMode.DropWrite, SingleReader = true });
- public PreviewWatch(ResolvedBuild build) { Add(build.SourceRoot, "*", true); Add(Path.GetDirectoryName(build.Document.FilePath)!, Path.GetFileName(build.Document.FilePath), false); }
+ private ResolvedBuild watched;
+ public PreviewWatch(ResolvedBuild build) { watched = build; Configure(build); }
+ private void Configure(ResolvedBuild build)
+ {
+  foreach (var watcher in watchers) watcher.Dispose(); watchers.Clear();
+  Add(build.SourceRoot, "*", true); Add(Path.GetDirectoryName(build.Document.FilePath)!, Path.GetFileName(build.Document.FilePath), false);
+  if (build.Config.Theme is { } theme) Add(Path.GetFullPath(theme.Path, build.Directory), "*", true);
+  watched = build;
+ }
  private void Add(string path, string filter, bool recursive)
  {
   var watcher = new FileSystemWatcher(path, filter) { IncludeSubdirectories = recursive, NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.LastWrite | NotifyFilters.Size };
@@ -17,12 +25,15 @@ public sealed class PreviewWatch : IDisposable
   long generation = 0;
   await foreach (bool _ in pending.Reader.ReadAllAsync(token))
   {
+   await Task.Delay(120, token);
+   while (pending.Reader.TryRead(out _)) { }
    try
    {
     var options = new Dictionary<string, string> { ["config"] = original.Document.FilePath };
     if (original.Config.Strict) options["strict"] = "true";
     var current = ResolvedBuild.Load(original.Directory, new("build", options));
     if (current.OutputRoot != original.OutputRoot || current.Config.BasePath != original.Config.BasePath) throw new DocForgeException("DOC_PREVIEW_RESTART", "Restart preview after changing output or basePath.");
+    if (current.SourceRoot != watched.SourceRoot || current.Config.Theme != watched.Config.Theme) Configure(current);
     var result = await new BuildEngine().BuildAsync(current, token);
     update(result); callbacks.Build(result, ++generation);
    }
