@@ -12,3 +12,4 @@
 {"pass": 12, "requirements": ["DOC-004", "DOC-044"], "summary": "Resolve semantic xref links after document registration", "files": ["src/DocForge.Core/SemanticResolver.cs", "src/DocForge.Core/UrlPaths.cs"], "verification": "pending scheduled checkpoint"}
 {"pass": 13, "requirements": ["DOC-004", "DOC-052"], "summary": "Reject ambiguous and missing page fragment targets", "files": ["src/DocForge.Core/PageTargets.cs"], "verification": "pending scheduled checkpoint"}
 {"pass": 14, "requirements": ["DOC-045", "DOC-046"], "summary": "Resolve authored page and image paths with asset dependencies", "files": ["src/DocForge.Core/ContentLinks.cs"], "verification": "pending scheduled checkpoint"}
+{"pass": 15, "requirements": ["DOC-005", "DOC-025"], "summary": "Render accessible static pages and a local theme stylesheet", "files": ["src/DocForge.Core/HtmlRenderer.cs", "src/DocForge.Core/SiteAssets.cs"], "verification": "pending scheduled checkpoint"}
