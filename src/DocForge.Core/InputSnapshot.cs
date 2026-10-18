@@ -7,7 +7,10 @@ public sealed class InputSnapshot
  public IReadOnlyDictionary<string, byte[]> Files => files;
  private InputSnapshot(Dictionary<string, byte[]> files, string directory) { this.files = files; this.directory = directory; }
  public byte[] ReadBytes(string path) => files.TryGetValue(path, out var bytes) ? bytes : throw new DocForgeException("DOC_INPUT_UNCAPTURED", $"Input was not captured: {path}");
- public string ReadText(string path) => Encoding.UTF8.GetString(ReadBytes(path)).TrimStart('\uFEFF');
+ public string ReadText(string path) {
+  try { return new UTF8Encoding(false,true).GetString(ReadBytes(path)).TrimStart('\uFEFF'); }
+  catch(DecoderFallbackException) { throw new DocForgeException("DOC_INPUT_ENCODING",$"Expected valid UTF-8 input: {PathRules.Portable(Path.GetRelativePath(directory,path))}"); }
+ }
  public static InputSnapshot Capture(ResolvedBuild build)
  {
   long totalBytes=0;

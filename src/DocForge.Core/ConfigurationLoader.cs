@@ -18,7 +18,8 @@ public static class ConfigurationLoader
   string text = "";
   try
   {
-   text = File.ReadAllText(path);
+   if(new FileInfo(path).Exists && new FileInfo(path).Length>1024*1024)throw new DocForgeException("DOC_CONFIG_LIMIT","Configuration exceeds 1 MiB.");
+   text = File.ReadAllText(path,new System.Text.UTF8Encoding(false,true));
    using var json = JsonDocument.Parse(text);
    if (json.RootElement.ValueKind != JsonValueKind.Object) throw new DocForgeException("DOC_CONFIG_OBJECT", "Configuration must be a JSON object.");
    RejectDuplicates(json.RootElement, "$");
@@ -34,6 +35,7 @@ public static class ConfigurationLoader
    var document = new ConfigurationDocument(config, Path.GetFullPath(path), keys, RenderCache.HashText(text), pythonKeys);
    ConfigurationValidator.Validate(document); return document;
   }
+  catch(System.Text.DecoderFallbackException) { throw new DocForgeException("DOC_CONFIG_ENCODING","Configuration must be valid UTF-8."); }
   catch (JsonException error) { throw new DocForgeException("DOC_CONFIG_JSON", error.Message, SourceCoordinates.AtUtf8(Path.GetFileName(path), text, error.LineNumber ?? 0, error.BytePositionInLine ?? 0)); }
   catch (FileNotFoundException) { throw new DocForgeException("DOC_CONFIG_MISSING", $"Configuration not found: {path}"); }
  }
