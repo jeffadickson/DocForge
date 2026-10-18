@@ -25,12 +25,13 @@ public sealed class BuildEngine
    SemanticResolver.Resolve(page, symbols, build.Config, diagnostics);
    ContentLinks.Resolve(page, targets, build, assets, diagnostics);
   }
+  var navigation = NavigationBuilder.Create(build, targets, diagnostics);
   if (diagnostics.Failed(build.Config.Strict)) return new(false, diagnostics.Items, pages.Count);
   Directory.CreateDirectory(build.OutputRoot);
   foreach (var page in pages)
   {
    string output = PathRules.Confined(build.OutputRoot, page.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
-   await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build), token);
+   await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build, NavigationBuilder.ForPage(page, navigation)), token);
   }
   foreach (var asset in assets.Values)
   {
