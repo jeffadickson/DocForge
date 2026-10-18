@@ -32,6 +32,20 @@ public static class ReStructuredTextFrontend
     if (pendingLabel is not null) diagnostics.Add(new("DOC_RST_LABEL_UNSUPPORTED", "Multiple labels before one section require bridge mode in this revision.", Source: source.Position(i, 0)));
     pendingLabel = label.Groups[1].Value.Trim(); continue;
    }
+   if (!text.TrimStart().StartsWith(".. ", StringComparison.Ordinal) && text.TrimEnd().EndsWith("::", StringComparison.Ordinal) && i + 1 < source.Lines.Count)
+   {
+    int next = i + 1; while (next < source.Lines.Count && source.Lines[next].Text.Trim().Length == 0) next++;
+    int indent = text.Length - text.TrimStart().Length;
+    if (next < source.Lines.Count && source.Lines[next].Text.Length - source.Lines[next].Text.TrimStart().Length > indent)
+    {
+     Emit(text.TrimEnd()[..^1], i); Emit("", i); var literal = new List<MappedLine>();
+     while (next < source.Lines.Count) { var row = source.Lines[next]; if (row.Text.Trim().Length > 0 && row.Text.Length - row.Text.TrimStart().Length <= indent) break; literal.Add(row); next++; }
+     int dedent = literal.Where(l => l.Text.Trim().Length > 0).Min(l => l.Text.Length - l.Text.TrimStart().Length);
+     int ticks = Math.Max(3, literal.Select(l => l.Text.Split((char)96).Length).DefaultIfEmpty(3).Max()); string fence = new((char)96, ticks);
+     Emit(fence, i); output.AddRange(literal.Select(l => l with { Text = l.Text.Length >= dedent ? l.Text[dedent..] : "", ColumnOffset = l.ColumnOffset + dedent })); Emit(fence, i); Emit("", i); i = next - 1; continue;
+    }
+   }
+   if (i + 2 < source.Lines.Count && IsUnderline(text, source.Lines[i + 1].Text.Trim().Length) && source.Lines[i + 2].Text.Trim() == text.Trim()) { i++; text = source.Lines[i].Text; }
    if (i + 1 < source.Lines.Count && text.Trim().Length > 0 && IsUnderline(source.Lines[i + 1].Text, text.Trim().Length))
    {
     char style = source.Lines[i + 1].Text.Trim()[0]; if (!levels.TryGetValue(style, out int level)) levels[style] = level = levels.Count + 1;

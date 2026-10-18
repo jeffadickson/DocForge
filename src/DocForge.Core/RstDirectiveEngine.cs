@@ -43,6 +43,15 @@ public static class RstDirectiveEngine
    var converted = ReStructuredTextFrontend.Convert(source with { Lines = body }, diagnostics, state.Config, state.Depth + 1);
    lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</aside>"); Emit("");
   }
+  else if (d.Name is "code" or "code-block" or "sourcecode")
+  {
+   CheckOptions(d, ["caption"]); string language = d.Argument.Trim();
+   if (!Regex.IsMatch(language, @"^[\w+-]*$")) throw new DocForgeException("DOC_RST_LANGUAGE", "Invalid code-block language.");
+   int ticks = Math.Max(3, d.Body.Select(l => l.Text.Split((char)96).Length).DefaultIfEmpty(3).Max());
+   string fence = new((char)96, ticks);
+   if (d.Options.TryGetValue("caption", out var caption)) { Emit("**" + Label(caption) + "**"); Emit(""); }
+   Emit(fence + language); lines.AddRange(d.Body); Emit(fence); Emit("");
+  }
   else if (d.Name == "only")
   {
    CheckOptions(d, []);
