@@ -39,6 +39,7 @@ public static class Suite
   PublishingCases.Register();
   BookCases.Register();
   ComponentCases.Register();
+  RichContentCases.Register();
   var results = new List<object>(); int failed = 0, skipped = 0;
   foreach (var test in Cases)
   {
