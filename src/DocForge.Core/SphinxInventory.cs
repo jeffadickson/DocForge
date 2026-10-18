@@ -24,5 +24,18 @@ public static partial class SphinxInventory
    return new(project[11..],version[11..],objects);
   } catch (Exception e) when (e is InvalidDataException or DecoderFallbackException) { throw new DocForgeException("DOC_INVENTORY_FORMAT",e.Message); }
  }
+ public static byte[] Write(InventoryData inventory)
+ {
+  if (new[] { inventory.Project, inventory.Version }.Any(v=>v.Contains('\n') || v.Contains('\r'))) throw new DocForgeException("DOC_INVENTORY_IDENTITY","Inventory identity cannot contain newlines.");
+  using var output = new MemoryStream();
+  output.Write(Encoding.UTF8.GetBytes($"# Sphinx inventory version 2\n# Project: {inventory.Project}\n# Version: {inventory.Version}\n# The remainder of this file is compressed using zlib.\n"));
+  using (var compressed = new ZLibStream(output,CompressionLevel.SmallestSize,true)) {
+   foreach (var item in inventory.Objects.OrderBy(o=>o.Domain,StringComparer.Ordinal).ThenBy(o=>o.Kind,StringComparer.Ordinal).ThenBy(o=>o.Name,StringComparer.Ordinal)) {
+    if (new[] {item.Name,item.Domain,item.Kind,item.Uri}.Any(v=>v.Any(char.IsWhiteSpace)) || item.DisplayName.Contains('\n') || item.DisplayName.Contains('\r')) continue;
+    compressed.Write(Encoding.UTF8.GetBytes($"{item.Name} {item.Domain}:{item.Kind} 1 {item.Uri} {(item.DisplayName == item.Name ? "-" : item.DisplayName)}\n"));
+   }
+  }
+  return output.ToArray();
+ }
  [GeneratedRegex(@"^(\S+) (\S+):(\S+) (-?\d+) (\S+) (.*)$",RegexOptions.CultureInvariant)] private static partial Regex Row();
 }
