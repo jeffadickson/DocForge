@@ -1,0 +1,545 @@
+{
+  "sourceCommit": "73f7afd229260c6e530864decd8c130e486c1d0b",
+  "checkpoint": 100,
+  "outcome": "failed",
+  "passed": 51,
+  "failed": 1,
+  "skipped": 1,
+  "platform": "win-x64",
+  "framework": ".NET 10.0.13",
+  "utc": "2026-10-18T23:18:44.8731906+00:00",
+  "scope": "Local acceptance cases; requirement IDs are associations, not blanket or cross-platform verification.",
+  "cases": [
+    {
+      "name": "configuration discovery never searches ancestors",
+      "requirements": [
+        "DOC-031",
+        "DOC-032"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 303
+    },
+    {
+      "name": "schema and unknown fields fail closed",
+      "requirements": [
+        "DOC-033",
+        "DOC-041"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 88
+    },
+    {
+      "name": "native defaults and CLI precedence",
+      "requirements": [
+        "DOC-034",
+        "DOC-035"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 32
+    },
+    {
+      "name": "mode combinations and applicability",
+      "requirements": [
+        "DOC-086",
+        "DOC-087"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 41
+    },
+    {
+      "name": "initialization never overwrites existing content",
+      "requirements": [
+        "DOC-036",
+        "DOC-001"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 13
+    },
+    {
+      "name": "command line rejects repeated and malformed options",
+      "requirements": [
+        "DOC-037",
+        "DOC-008"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 1
+    },
+    {
+      "name": "source coordinates count Unicode scalars",
+      "requirements": [
+        "DOC-069",
+        "DOC-049"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 1
+    },
+    {
+      "name": "symbols normalize NFC and preserve identity namespaces",
+      "requirements": [
+        "DOC-113",
+        "DOC-116"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 4
+    },
+    {
+      "name": "duplicate explicit and generated anchors are diagnosed",
+      "requirements": [
+        "DOC-115",
+        "DOC-117"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 144
+    },
+    {
+      "name": "diagnostic envelopes sort and omit invented locations",
+      "requirements": [
+        "DOC-067",
+        "DOC-068"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 39
+    },
+    {
+      "name": "route registry rejects portability collisions",
+      "requirements": [
+        "DOC-114",
+        "DOC-124"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 2
+    },
+    {
+      "name": "two-page site resolves semantic links under a URL prefix",
+      "requirements": [
+        "DOC-039",
+        "DOC-040"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 490
+    },
+    {
+      "name": "missing and duplicate targets fail a strict build",
+      "requirements": [
+        "DOC-053",
+        "DOC-117"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 144
+    },
+    {
+      "name": "unlisted pages build and search without reading-order links",
+      "requirements": [
+        "DOC-054",
+        "DOC-056"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 187
+    },
+    {
+      "name": "source-relative images are copied and missing navigation fails",
+      "requirements": [
+        "DOC-045",
+        "DOC-057"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 343
+    },
+    {
+      "name": "published symbol inventory has stable source-independent URLs",
+      "requirements": [
+        "DOC-014",
+        "DOC-028"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 214
+    },
+    {
+      "name": "warm builds reuse render outputs and match clean publication",
+      "requirements": [
+        "DOC-064",
+        "DOC-010"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 379
+    },
+    {
+      "name": "content failure preserves the last successful generation",
+      "requirements": [
+        "DOC-111",
+        "DOC-027"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 293
+    },
+    {
+      "name": "deleted unlisted pages and assets leave no stale output",
+      "requirements": [
+        "DOC-063",
+        "DOC-112"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 433
+    },
+    {
+      "name": "unrelated pages retain cache hits",
+      "requirements": [
+        "DOC-007",
+        "DOC-062"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 378
+    },
+    {
+      "name": "changed captured inputs reject publication",
+      "requirements": [
+        "DOC-120",
+        "DOC-027"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 312
+    },
+    {
+      "name": "writer leases reject concurrent ownership and recover after disposal",
+      "requirements": [
+        "DOC-118",
+        "DOC-119"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 16
+    },
+    {
+      "name": "render failures dispose staged output and preserve publication",
+      "requirements": [
+        "DOC-111",
+        "DOC-009"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 417
+    },
+    {
+      "name": "damaged cached HTML is regenerated",
+      "requirements": [
+        "DOC-007",
+        "DOC-010"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 284
+    },
+    {
+      "name": "preview event JSON has ordered envelopes and separate logs",
+      "requirements": [
+        "DOC-071",
+        "DOC-072"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 36
+    },
+    {
+      "name": "preview port conflicts fail before announcing readiness",
+      "requirements": [
+        "DOC-059",
+        "DOC-058"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 57
+    },
+    {
+      "name": "preview serves prefix assets and recovers after a failed rebuild",
+      "requirements": [
+        "DOC-060",
+        "DOC-121"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 901
+    },
+    {
+      "name": "CLI emits a single finite result and native build needs no Python PATH",
+      "requirements": [
+        "DOC-001",
+        "DOC-067"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 1272
+    },
+    {
+      "name": "CLI preserves structured errors and reports nonoverwriting init",
+      "requirements": [
+        "DOC-036",
+        "DOC-065"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 884
+    },
+    {
+      "name": "CLI resolves explicit config from a separate working directory",
+      "requirements": [
+        "DOC-032",
+        "DOC-039"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 1382
+    },
+    {
+      "name": "packed tool contains runtime assets and notices and installs outside checkout",
+      "requirements": [
+        "DOC-026",
+        "DOC-107"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 13399
+    },
+    {
+      "name": "nonempty unmanaged output is preserved",
+      "requirements": [
+        "DOC-030",
+        "DOC-027"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 107
+    },
+    {
+      "name": "overlapping roots and source traversal are rejected",
+      "requirements": [
+        "DOC-122",
+        "DOC-124"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 24
+    },
+    {
+      "name": "unknown extension dependencies disable render reuse",
+      "requirements": [
+        "DOC-104",
+        "DOC-102"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 296
+    },
+    {
+      "name": "extension registration order and version rejection",
+      "requirements": [
+        "DOC-102",
+        "DOC-103"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 3
+    },
+    {
+      "name": "filesystem links cannot escape source roots",
+      "requirements": [
+        "DOC-122",
+        "DOC-030"
+      ],
+      "outcome": "skipped",
+      "message": "Filesystem link creation unavailable: A required privilege is not held by the client. : \u0027C:\\Users\\jeffd\\Documents\\Codex\\2026-10-18\\can-we-port-sphinx-to-cshsrp\\build\\checkpoint-data\\100\\849776912df041cbae99178e915fafd6\\docs/link\u0027.",
+      "durationMs": 23
+    },
+    {
+      "name": "inventory v2 roundtrip keeps colons and Unicode",
+      "requirements": [
+        "DOC-009",
+        "DOC-028"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 9
+    },
+    {
+      "name": "inventory expanded limit rejects compressed expansion",
+      "requirements": [
+        "DOC-009",
+        "DOC-076"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 1
+    },
+    {
+      "name": "offline pinned inventory resolves and detects tampering",
+      "requirements": [
+        "DOC-073",
+        "DOC-075"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 321
+    },
+    {
+      "name": "reST nested includes preserve missing target provenance",
+      "requirements": [
+        "DOC-079",
+        "DOC-080"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 224
+    },
+    {
+      "name": "excluded conditional labels never satisfy visible references",
+      "requirements": [
+        "DOC-081",
+        "DOC-053"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 82
+    },
+    {
+      "name": "literal code does not expand an include directive",
+      "requirements": [
+        "DOC-013",
+        "DOC-050"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 154
+    },
+    {
+      "name": "Roslyn distinguishes overloads and reports missing comments",
+      "requirements": [
+        "DOC-099",
+        "DOC-101"
+      ],
+      "outcome": "failed",
+      "message": "DocForge.DocForgeException: Input was not captured: C:\\Users\\jeffd\\Documents\\Codex\\2026-10-18\\can-we-port-sphinx-to-cshsrp\\build\\checkpoint-data\\100\\ef15140d7ef64ebcb7d2ea579f375752\\docs\\api/reference.md\r\n   at DocForge.InputSnapshot.ReadBytes(String path) in C:\\Users\\jeffd\\Documents\\Codex\\2026-10-18\\can-we-port-sphinx-to-cshsrp\\src\\DocForge.Core\\InputSnapshot.cs:line 9\r\n   at DocForge.RenderCache.\u003C\u003Ec__DisplayClass8_0.\u003CFingerprint\u003Eb__0(String path) in C:\\Users\\jeffd\\Documents\\Codex\\2026-10-18\\can-we-port-sphinx-to-cshsrp\\src\\DocForge.Core\\RenderCache.cs:line 36\r\n   at System.Linq.Enumerable.IteratorSelectIterator\u00602.MoveNext()\r\n   at System.String.Join(String separator, IEnumerable\u00601 values)\r\n   at DocForge.RenderCache.Fingerprint(DocPage page, IReadOnlyList\u00601 navigation, String extra, InputSnapshot snapshot) in C:\\Users\\jeffd\\Documents\\Codex\\2026-10-18\\can-we-port-sphinx-to-cshsrp\\src\\DocForge.Core\\RenderCache.cs:line 37\r\n   at DocForge.BuildEngine.BuildAsync(ResolvedBuild build, CancellationToken token) in C:\\Users\\jeffd\\Documents\\Codex\\2026-10-18\\can-we-port-sphinx-to-cshsrp\\src\\DocForge.Core\\BuildEngine.cs:line 53\r\n   at DocForge.Tests.ApiCases.\u003C\u003Ec.\u003C\u003CRegister\u003Eb__0_0\u003Ed.MoveNext() in C:\\Users\\jeffd\\Documents\\Codex\\2026-10-18\\can-we-port-sphinx-to-cshsrp\\tests\\DocForge.Tests\\ApiCases.cs:line 12\r\n--- End of stack trace from previous location ---\r\n   at DocForge.Tests.Suite.Main(String[] args) in C:\\Users\\jeffd\\Documents\\Codex\\2026-10-18\\can-we-port-sphinx-to-cshsrp\\tests\\DocForge.Tests\\Program.cs:line 43",
+      "durationMs": 3597
+    },
+    {
+      "name": "XML documentation refuses external entities",
+      "requirements": [
+        "DOC-098",
+        "DOC-030"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 12
+    },
+    {
+      "name": "managed plugin symbols participate in resolution and disable cache",
+      "requirements": [
+        "DOC-103",
+        "DOC-104"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 1424
+    },
+    {
+      "name": "future plugin contract fails before transform",
+      "requirements": [
+        "DOC-103",
+        "DOC-111"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 125
+    },
+    {
+      "name": "pinned Sphinx builds separately and strict failure preserves publication",
+      "requirements": [
+        "DOC-082",
+        "DOC-090",
+        "DOC-110"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 78818
+    },
+    {
+      "name": "stream redaction masks secrets across all split boundaries",
+      "requirements": [
+        "DOC-016",
+        "DOC-093"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 7
+    },
+    {
+      "name": "subprocess cancellation and output limits are bounded",
+      "requirements": [
+        "DOC-091",
+        "DOC-092"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 734
+    },
+    {
+      "name": "static assessment never executes executable configuration",
+      "requirements": [
+        "DOC-094",
+        "DOC-095"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 53
+    },
+    {
+      "name": "bridge output cannot satisfy native expected manifest",
+      "requirements": [
+        "DOC-078",
+        "DOC-097"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 7
+    },
+    {
+      "name": "equivalent Markdown and reST section labels share semantic identity",
+      "requirements": [
+        "DOC-050",
+        "DOC-097"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 3
+    },
+    {
+      "name": "ordinary native builds never modify pinned input receipts",
+      "requirements": [
+        "DOC-074",
+        "DOC-064"
+      ],
+      "outcome": "passed",
+      "message": null,
+      "durationMs": 370
+    }
+  ]
+}

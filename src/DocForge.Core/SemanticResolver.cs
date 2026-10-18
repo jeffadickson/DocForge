@@ -18,7 +18,7 @@ public static class SemanticResolver
    if (target is null) continue;
    if (automaticTitle) { for (var child = link.Node.FirstChild; child is not null;) { var next = child.NextSibling; child.Remove(); child = next; } link.Node.AppendChild(new Markdig.Syntax.Inlines.LiteralInline(target.Title)); }
    link.Node.Url = UrlPaths.Site(config.BasePath, target.Page.Route, target.Anchor);
-   page.Dependencies.Add(target.Page.FullPath);
+   page.Dependencies.UnionWith(target.Page.Dependencies);
   }
  }
 }
