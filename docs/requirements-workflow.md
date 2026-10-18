@@ -1,6 +1,6 @@
 # DocForge requirements workflow
 
-The canonical tracker is [requirements/docforge.sdoc](../requirements/docforge.sdoc). It contains 30 preserved capability parents and 95 refinements derived from the developer manual. Each refinement has a StrictDoc Parent relation, milestone, source section, normative statement and verification criterion. All 125 currently remain Proposed with no product acceptance evidence.
+The canonical tracker is [requirements/docforge.sdoc](../requirements/docforge.sdoc). It contains 30 preserved capability parents and 95 refinements derived from the developer manual. Each refinement has a StrictDoc Parent relation, milestone, source section, normative statement and verification criterion. All 125 remain Proposed pending their full acceptance gates. EVIDENCE links point to scoped implementation assignments and checkpoint associations in iterations/evidence.json; these are not blanket verification.
 
 ## Edit and regenerate
 
@@ -24,7 +24,7 @@ For local editing, run the installed strictdoc executable with server requiremen
 
 ## Status and evidence
 
-The migration establishes traceability and test criteria. It does not establish that DocForge implements any requirement. Record implementation and acceptance evidence before changing status to Verified. A baseline's milestone describes its first delivery; refinements in a later milestone do not silently become M1 release gates.
+The catalogue establishes traceability and test criteria. The implementation journal and checkpoint reports provide scoped evidence. Compare that evidence with every acceptance clause before changing a requirement to Verified. A baseline's milestone describes its first delivery; refinements in a later milestone do not silently become M1 release gates.
 
 [The manual traceability map](requirements-traceability.md) identifies which sections supplied refinements. The map does not imply that every prose sentence is a requirement. Product naming, package/runtime versions, corpus choice, the bridge-lock schema and numerical performance budgets remain explicit design decisions.
 

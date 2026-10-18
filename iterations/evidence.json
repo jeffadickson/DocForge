@@ -45,14 +45,14 @@
           "case": "initialization never overwrites existing content",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "CLI emits a single finite result and native build needs no Python PATH",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -143,14 +143,14 @@
           "case": "unrelated pages retain cache hits",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "damaged cached HTML is regenerated",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -182,7 +182,7 @@
           "case": "command line rejects repeated and malformed options",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -229,21 +229,21 @@
           "case": "render failures dispose staged output and preserve publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "inventory v2 roundtrip keeps colons and Unicode",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "inventory expanded limit rejects compressed expansion",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -289,21 +289,21 @@
           "case": "warm builds reuse render outputs and match clean publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "damaged cached HTML is regenerated",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "build receipt records pinned semantic generation without machine paths",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -349,14 +349,14 @@
           "case": "literal code does not expand an include directive",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "nested reST figures share one document counter",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -385,7 +385,7 @@
           "case": "published symbol inventory has stable source-independent URLs",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -418,7 +418,7 @@
           "case": "stream redaction masks secrets across all split boundaries",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -469,14 +469,14 @@
           "case": "publication preserves canonical prefix and version locale scope",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "publication refuses duplicate identity variants and credential URLs",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -495,7 +495,7 @@
           "case": "pinned component export resolves local links without identity leakage",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -517,21 +517,21 @@
           "case": "book outputs retain configured chapter order and deterministic EPUB bytes",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "missing chapter never replaces an existing publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "advanced authored example builds with print EPUB and no executable integration",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -555,21 +555,21 @@
           "case": "nested reST figures share one document counter",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "tabs and diagrams remain static accessible content",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "advanced authored example builds with print EPUB and no executable integration",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -591,7 +591,7 @@
           "case": "base path rejects encoded traversal and controls",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -624,7 +624,7 @@
           "case": "packed tool contains runtime assets and notices and installs outside checkout",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -684,28 +684,28 @@
           "case": "content failure preserves the last successful generation",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "changed captured inputs reject publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "nonempty unmanaged output is preserved",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "changed staging marker rejects publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -745,14 +745,14 @@
           "case": "published symbol inventory has stable source-independent URLs",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "inventory v2 roundtrip keeps colons and Unicode",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -817,28 +817,28 @@
           "case": "nonempty unmanaged output is preserved",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "filesystem links cannot escape source roots",
           "outcome": "skipped",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "XML documentation refuses external entities",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "base path rejects encoded traversal and controls",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -867,7 +867,7 @@
           "case": "configuration discovery never searches ancestors",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -910,14 +910,14 @@
           "case": "configuration discovery never searches ancestors",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "CLI resolves explicit config from a separate working directory",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -950,28 +950,28 @@
           "case": "schema and unknown fields fail closed",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "publication refuses duplicate identity variants and credential URLs",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "configuration rejects invalid UTF8",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "advanced configuration rejects null contracts before parsing",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1000,7 +1000,7 @@
           "case": "native defaults and CLI precedence",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1029,7 +1029,7 @@
           "case": "native defaults and CLI precedence",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1072,14 +1072,14 @@
           "case": "initialization never overwrites existing content",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "CLI preserves structured errors and reports nonoverwriting init",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1109,7 +1109,7 @@
           "case": "command line rejects repeated and malformed options",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1161,14 +1161,14 @@
           "case": "two-page site resolves semantic links under a URL prefix",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "CLI resolves explicit config from a separate working directory",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1199,14 +1199,14 @@
           "case": "two-page site resolves semantic links under a URL prefix",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "preview rejects traversal malformed escapes and private markers",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1237,14 +1237,14 @@
           "case": "schema and unknown fields fail closed",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "advanced configuration rejects null contracts before parsing",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1295,7 +1295,7 @@
           "case": "source-relative images are copied and missing navigation fails",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1346,7 +1346,7 @@
           "case": "source coordinates count Unicode scalars",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1375,14 +1375,14 @@
           "case": "literal code does not expand an include directive",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "equivalent Markdown and reST section labels share semantic identity",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1400,7 +1400,7 @@
           "case": "publication preserves canonical prefix and version locale scope",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1441,14 +1441,14 @@
           "case": "missing and duplicate targets fail a strict build",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "excluded conditional labels never satisfy visible references",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1479,7 +1479,7 @@
           "case": "unlisted pages build and search without reading-order links",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1514,7 +1514,7 @@
           "case": "unlisted pages build and search without reading-order links",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1541,7 +1541,7 @@
           "case": "source-relative images are copied and missing navigation fails",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1570,7 +1570,7 @@
           "case": "preview port conflicts fail before announcing readiness",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1599,7 +1599,7 @@
           "case": "preview port conflicts fail before announcing readiness",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1629,7 +1629,7 @@
           "case": "preview serves prefix assets and recovers after a failed rebuild",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1647,7 +1647,7 @@
           "case": "API source edits invalidate generated pages and narrative consumers",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1677,14 +1677,14 @@
           "case": "unrelated pages retain cache hits",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "API source edits invalidate generated pages and narrative consumers",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1711,7 +1711,7 @@
           "case": "deleted unlisted pages and assets leave no stale output",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1750,14 +1750,14 @@
           "case": "warm builds reuse render outputs and match clean publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "ordinary native builds never modify pinned input receipts",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1786,7 +1786,7 @@
           "case": "CLI preserves structured errors and reports nonoverwriting init",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1836,14 +1836,14 @@
           "case": "diagnostic envelopes sort and omit invented locations",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "CLI emits a single finite result and native build needs no Python PATH",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1872,7 +1872,7 @@
           "case": "diagnostic envelopes sort and omit invented locations",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1904,21 +1904,21 @@
           "case": "source coordinates count Unicode scalars",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "configuration rejects invalid UTF8",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "source rejects invalid UTF8 before publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1955,7 +1955,7 @@
           "case": "preview event JSON has ordered envelopes and separate logs",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -1984,7 +1984,7 @@
           "case": "preview event JSON has ordered envelopes and separate logs",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2009,7 +2009,7 @@
           "case": "offline pinned inventory resolves and detects tampering",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2032,7 +2032,7 @@
           "case": "ordinary native builds never modify pinned input receipts",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2057,14 +2057,14 @@
           "case": "offline pinned inventory resolves and detects tampering",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "pinned component export resolves local links without identity leakage",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2087,7 +2087,7 @@
           "case": "inventory expanded limit rejects compressed expansion",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2115,7 +2115,7 @@
           "case": "bridge output cannot satisfy native expected manifest",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2139,7 +2139,7 @@
           "case": "reST nested includes preserve missing target provenance",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2161,7 +2161,7 @@
           "case": "reST nested includes preserve missing target provenance",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2184,7 +2184,7 @@
           "case": "excluded conditional labels never satisfy visible references",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2206,7 +2206,7 @@
           "case": "pinned Sphinx builds separately and strict failure preserves publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2255,7 +2255,7 @@
           "case": "mode combinations and applicability",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2284,14 +2284,14 @@
           "case": "mode combinations and applicability",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "bridge rejects advanced native settings before execution",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2304,7 +2304,7 @@
           "case": "bridge rejects advanced native settings before execution",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2332,7 +2332,7 @@
           "case": "pinned Sphinx builds separately and strict failure preserves publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2355,7 +2355,7 @@
           "case": "subprocess cancellation and output limits are bounded",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2377,7 +2377,7 @@
           "case": "subprocess cancellation and output limits are bounded",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2400,7 +2400,7 @@
           "case": "stream redaction masks secrets across all split boundaries",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2423,7 +2423,7 @@
           "case": "static assessment never executes executable configuration",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2446,7 +2446,7 @@
           "case": "static assessment never executes executable configuration",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2485,14 +2485,14 @@
           "case": "bridge output cannot satisfy native expected manifest",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "equivalent Markdown and reST section labels share semantic identity",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2519,14 +2519,14 @@
           "case": "generic XML IDs and see links resolve in generated API pages",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "XML documentation refuses external entities",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2550,14 +2550,14 @@
           "case": "Roslyn distinguishes overloads and reports missing comments",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "generic XML IDs and see links resolve in generated API pages",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2587,7 +2587,7 @@
           "case": "Roslyn distinguishes overloads and reports missing comments",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2631,14 +2631,14 @@
           "case": "unknown extension dependencies disable render reuse",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "extension registration order and version rejection",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2683,21 +2683,21 @@
           "case": "extension registration order and version rejection",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "managed plugin symbols participate in resolution and disable cache",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "future plugin contract fails before transform",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2734,14 +2734,14 @@
           "case": "unknown extension dependencies disable render reuse",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "managed plugin symbols participate in resolution and disable cache",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2761,14 +2761,14 @@
           "case": "book outputs retain configured chapter order and deterministic EPUB bytes",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "tabs and diagrams remain static accessible content",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2807,7 +2807,7 @@
           "case": "packed tool contains runtime assets and notices and installs outside checkout",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2836,7 +2836,7 @@
           "case": "build receipt records pinned semantic generation without machine paths",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2858,7 +2858,7 @@
           "case": "pinned Sphinx builds separately and strict failure preserves publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2908,35 +2908,35 @@
           "case": "content failure preserves the last successful generation",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "render failures dispose staged output and preserve publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "future plugin contract fails before transform",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "missing chapter never replaces an existing publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "source rejects invalid UTF8 before publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2965,7 +2965,7 @@
           "case": "deleted unlisted pages and assets leave no stale output",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -2996,7 +2996,7 @@
           "case": "symbols normalize NFC and preserve identity namespaces",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -3026,7 +3026,7 @@
           "case": "route registry rejects portability collisions",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -3053,7 +3053,7 @@
           "case": "duplicate explicit and generated anchors are diagnosed",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -3080,7 +3080,7 @@
           "case": "symbols normalize NFC and preserve identity namespaces",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -3121,14 +3121,14 @@
           "case": "duplicate explicit and generated anchors are diagnosed",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "missing and duplicate targets fail a strict build",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -3157,7 +3157,7 @@
           "case": "writer leases reject concurrent ownership and recover after disposal",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -3184,7 +3184,7 @@
           "case": "writer leases reject concurrent ownership and recover after disposal",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -3216,7 +3216,7 @@
           "case": "changed captured inputs reject publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -3245,7 +3245,7 @@
           "case": "preview serves prefix assets and recovers after a failed rebuild",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -3289,14 +3289,14 @@
           "case": "overlapping roots and source traversal are rejected",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "filesystem links cannot escape source roots",
           "outcome": "skipped",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -3348,28 +3348,28 @@
           "case": "route registry rejects portability collisions",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "overlapping roots and source traversal are rejected",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "fake ownership marker never authorizes site replacement",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "preview rejects traversal malformed escapes and private markers",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     },
@@ -3385,14 +3385,14 @@
           "case": "fake ownership marker never authorizes site replacement",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         },
         {
           "checkpoint": 150,
           "case": "changed staging marker rejects publication",
           "outcome": "passed",
           "platform": "win-x64",
-          "commit": "ff1d7d3935c918ab393501444147a661191d4c48"
+          "commit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957"
         }
       ]
     }

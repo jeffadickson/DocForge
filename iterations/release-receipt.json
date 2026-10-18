@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957",
+  "environment": "Windows-11-10.0.26300-SP0",
+  "packages": [
+    {
+      "name": "docforge.cli.0.1.0-dev.nupkg",
+      "sha256": "8e041a22db891d13f4a22ed548d05004369047098dc846812ea372b860c4745e",
+      "bytes": 6062872
+    },
+    {
+      "name": "DocForge.Cli.nupkg",
+      "sha256": "8e041a22db891d13f4a22ed548d05004369047098dc846812ea372b860c4745e",
+      "bytes": 6062872
+    }
+  ],
+  "notices": "THIRD-PARTY-NOTICES.txt",
+  "acceptance": "iterations/checkpoints/150.json",
+  "scope": "Candidate artifacts; no release or cross-platform acceptance inferred."
+}

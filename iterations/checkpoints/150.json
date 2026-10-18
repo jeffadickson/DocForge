@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "ff1d7d3935c918ab393501444147a661191d4c48",
+  "sourceCommit": "3a1ef37d59c536e4437aad741bf3081d6ec2d957",
   "checkpoint": 150,
   "outcome": "passed",
   "passed": 71,
@@ -7,7 +7,7 @@
   "skipped": 1,
   "platform": "win-x64",
   "framework": ".NET 10.0.13",
-  "utc": "2026-10-18T23:43:43.9994205+00:00",
+  "utc": "2026-10-18T23:45:15.9651246+00:00",
   "scope": "Local acceptance cases; requirement IDs are associations, not blanket or cross-platform verification.",
   "cases": [
     {
@@ -18,7 +18,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 67
+      "durationMs": 55
     },
     {
       "name": "schema and unknown fields fail closed",
@@ -28,7 +28,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 21
+      "durationMs": 11
     },
     {
       "name": "native defaults and CLI precedence",
@@ -38,7 +38,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 9
+      "durationMs": 6
     },
     {
       "name": "mode combinations and applicability",
@@ -48,7 +48,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 15
+      "durationMs": 10
     },
     {
       "name": "initialization never overwrites existing content",
@@ -98,7 +98,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 52
+      "durationMs": 38
     },
     {
       "name": "diagnostic envelopes sort and omit invented locations",
@@ -108,7 +108,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 14
+      "durationMs": 9
     },
     {
       "name": "route registry rejects portability collisions",
@@ -118,7 +118,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 1
+      "durationMs": 0
     },
     {
       "name": "two-page site resolves semantic links under a URL prefix",
@@ -128,7 +128,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 227
+      "durationMs": 162
     },
     {
       "name": "missing and duplicate targets fail a strict build",
@@ -138,7 +138,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 40
+      "durationMs": 36
     },
     {
       "name": "unlisted pages build and search without reading-order links",
@@ -148,7 +148,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 64
+      "durationMs": 57
     },
     {
       "name": "source-relative images are copied and missing navigation fails",
@@ -158,7 +158,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 107
+      "durationMs": 85
     },
     {
       "name": "published symbol inventory has stable source-independent URLs",
@@ -168,7 +168,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 54
+      "durationMs": 48
     },
     {
       "name": "warm builds reuse render outputs and match clean publication",
@@ -178,7 +178,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 158
+      "durationMs": 125
     },
     {
       "name": "content failure preserves the last successful generation",
@@ -188,7 +188,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 77
+      "durationMs": 71
     },
     {
       "name": "deleted unlisted pages and assets leave no stale output",
@@ -198,7 +198,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 139
+      "durationMs": 122
     },
     {
       "name": "unrelated pages retain cache hits",
@@ -208,7 +208,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 145
+      "durationMs": 123
     },
     {
       "name": "changed captured inputs reject publication",
@@ -218,7 +218,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 139
+      "durationMs": 281
     },
     {
       "name": "writer leases reject concurrent ownership and recover after disposal",
@@ -228,7 +228,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 8
+      "durationMs": 40
     },
     {
       "name": "render failures dispose staged output and preserve publication",
@@ -238,7 +238,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 127
+      "durationMs": 357
     },
     {
       "name": "damaged cached HTML is regenerated",
@@ -248,7 +248,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 124
+      "durationMs": 261
     },
     {
       "name": "preview event JSON has ordered envelopes and separate logs",
@@ -258,7 +258,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 7
+      "durationMs": 13
     },
     {
       "name": "preview port conflicts fail before announcing readiness",
@@ -268,7 +268,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 23
+      "durationMs": 26
     },
     {
       "name": "preview serves prefix assets and recovers after a failed rebuild",
@@ -278,7 +278,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 491
+      "durationMs": 543
     },
     {
       "name": "CLI emits a single finite result and native build needs no Python PATH",
@@ -288,7 +288,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 416
+      "durationMs": 523
     },
     {
       "name": "CLI preserves structured errors and reports nonoverwriting init",
@@ -298,7 +298,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 266
+      "durationMs": 309
     },
     {
       "name": "CLI resolves explicit config from a separate working directory",
@@ -308,7 +308,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 340
+      "durationMs": 338
     },
     {
       "name": "packed tool contains runtime assets and notices and installs outside checkout",
@@ -318,7 +318,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 6258
+      "durationMs": 6207
     },
     {
       "name": "nonempty unmanaged output is preserved",
@@ -328,7 +328,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 25
+      "durationMs": 27
     },
     {
       "name": "overlapping roots and source traversal are rejected",
@@ -338,7 +338,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 6
+      "durationMs": 13
     },
     {
       "name": "unknown extension dependencies disable render reuse",
@@ -348,7 +348,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 103
+      "durationMs": 111
     },
     {
       "name": "extension registration order and version rejection",
@@ -358,7 +358,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 0
+      "durationMs": 3
     },
     {
       "name": "filesystem links cannot escape source roots",
@@ -367,8 +367,8 @@
         "DOC-030"
       ],
       "outcome": "skipped",
-      "message": "Filesystem link creation unavailable: A required privilege is not held by the client. : \u0027C:\\Users\\jeffd\\Documents\\Codex\\2026-10-18\\can-we-port-sphinx-to-cshsrp\\build\\checkpoint-data\\150\\cafa5e7387884b79a91eda1d3ca15743\\docs/link\u0027.",
-      "durationMs": 5
+      "message": "Filesystem link creation unavailable: A required privilege is not held by the client. : \u0027C:\\Users\\jeffd\\Documents\\Codex\\2026-10-18\\can-we-port-sphinx-to-cshsrp\\build\\checkpoint-data\\150\\ece71c55318640a5b39e48e43e76c41c\\docs/link\u0027.",
+      "durationMs": 9
     },
     {
       "name": "inventory v2 roundtrip keeps colons and Unicode",
@@ -398,7 +398,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 76
+      "durationMs": 70
     },
     {
       "name": "reST nested includes preserve missing target provenance",
@@ -408,7 +408,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 54
+      "durationMs": 56
     },
     {
       "name": "excluded conditional labels never satisfy visible references",
@@ -418,7 +418,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 30
+      "durationMs": 29
     },
     {
       "name": "literal code does not expand an include directive",
@@ -428,7 +428,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 47
+      "durationMs": 48
     },
     {
       "name": "Roslyn distinguishes overloads and reports missing comments",
@@ -438,7 +438,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 788
+      "durationMs": 807
     },
     {
       "name": "generic XML IDs and see links resolve in generated API pages",
@@ -448,7 +448,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 163
+      "durationMs": 200
     },
     {
       "name": "XML documentation refuses external entities",
@@ -458,7 +458,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 2
+      "durationMs": 3
     },
     {
       "name": "managed plugin symbols participate in resolution and disable cache",
@@ -468,7 +468,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 301
+      "durationMs": 332
     },
     {
       "name": "future plugin contract fails before transform",
@@ -478,7 +478,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 24
+      "durationMs": 32
     },
     {
       "name": "pinned Sphinx builds separately and strict failure preserves publication",
@@ -489,7 +489,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 7222
+      "durationMs": 7404
     },
     {
       "name": "stream redaction masks secrets across all split boundaries",
@@ -509,7 +509,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 641
+      "durationMs": 644
     },
     {
       "name": "static assessment never executes executable configuration",
@@ -519,7 +519,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 14
+      "durationMs": 15
     },
     {
       "name": "bridge output cannot satisfy native expected manifest",
@@ -549,7 +549,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 115
+      "durationMs": 112
     },
     {
       "name": "publication preserves canonical prefix and version locale scope",
@@ -559,7 +559,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 65
+      "durationMs": 57
     },
     {
       "name": "publication refuses duplicate identity variants and credential URLs",
@@ -579,7 +579,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 131
+      "durationMs": 156
     },
     {
       "name": "missing chapter never replaces an existing publication",
@@ -589,7 +589,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 72
+      "durationMs": 73
     },
     {
       "name": "pinned component export resolves local links without identity leakage",
@@ -599,7 +599,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 139
+      "durationMs": 124
     },
     {
       "name": "nested reST figures share one document counter",
@@ -629,7 +629,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 24
+      "durationMs": 41
     },
     {
       "name": "changed staging marker rejects publication",
@@ -639,7 +639,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 9
+      "durationMs": 8
     },
     {
       "name": "configuration rejects invalid UTF8",
@@ -649,7 +649,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 3
+      "durationMs": 5
     },
     {
       "name": "source rejects invalid UTF8 before publication",
@@ -659,7 +659,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 69
+      "durationMs": 65
     },
     {
       "name": "preview rejects traversal malformed escapes and private markers",
@@ -679,7 +679,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 41
+      "durationMs": 36
     },
     {
       "name": "API source edits invalidate generated pages and narrative consumers",
@@ -689,7 +689,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 615
+      "durationMs": 606
     },
     {
       "name": "advanced configuration rejects null contracts before parsing",
@@ -699,7 +699,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 9
+      "durationMs": 14
     },
     {
       "name": "bridge rejects advanced native settings before execution",
@@ -709,7 +709,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 4
+      "durationMs": 5
     },
     {
       "name": "advanced authored example builds with print EPUB and no executable integration",
@@ -719,7 +719,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 58
+      "durationMs": 61
     },
     {
       "name": "build receipt records pinned semantic generation without machine paths",
@@ -729,7 +729,7 @@
       ],
       "outcome": "passed",
       "message": null,
-      "durationMs": 42
+      "durationMs": 45
     }
   ]
 }
