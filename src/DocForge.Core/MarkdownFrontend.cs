@@ -8,9 +8,10 @@ namespace DocForge;
 public static class MarkdownFrontend
 {
  public static MarkdownPipeline Pipeline { get; } = new MarkdownPipelineBuilder().UsePipeTables().UseGenericAttributes().Build();
- public static DocPage Parse(string relativePath, string fullPath, string text, DiagnosticBag diagnostics)
+ public static DocPage Parse(string relativePath, string fullPath, string text, DiagnosticBag diagnostics, SourceText? provenance = null)
  {
   var ast = Markdown.Parse(text, Pipeline);
+  SourcePosition Position(int line, int column) => provenance?.Position(line, column) ?? SourceCoordinates.At(relativePath, text, line, column);
   var headings = Blocks(ast).OfType<HeadingBlock>().ToArray();
   string title = headings.Length > 0 ? Plain(headings[0].Inline) : Path.GetFileNameWithoutExtension(relativePath);
   var page = new DocPage { RelativePath = PathRules.Portable(relativePath), FullPath = fullPath, Text = text, Ast = ast, Title = title };
@@ -25,15 +26,16 @@ public static class MarkdownFrontend
    var label = Regex.Match(authoredLine, @"(?<!\\)\{#([^\s{}]+)\}\s*#*\s*$");
    bool explicitId = label.Success;
    string id = (explicitId ? label.Groups[1].Value : Slug(headingTitle)).Normalize(NormalizationForm.FormC);
-   var source = SourceCoordinates.At(relativePath, text, heading.Line, heading.Column);
+   var source = Position(heading.Line, heading.Column);
    if (!anchors.Add(id)) diagnostics.Add(new(explicitId ? "DOC_LABEL_DUPLICATE" : "DOC_ANCHOR_DUPLICATE", $"Duplicate anchor: {id}", Source: source));
    attributes.Id = id;
    page.Headings.Add(new(id, headingTitle, explicitId, source));
   }
   foreach (var leaf in Blocks(ast).OfType<LeafBlock>())
    foreach (var link in Inlines(leaf.Inline).OfType<LinkInline>())
-    page.Links.Add(new(link, link.Url ?? "", SourceCoordinates.At(relativePath, text, link.Line < 0 ? leaf.Line : link.Line, Math.Max(0, link.Column))));
+    page.Links.Add(new(link, link.Url ?? "", Position(link.Line < 0 ? leaf.Line : link.Line, Math.Max(0, link.Column)), provenance?.Origin(link.Line < 0 ? leaf.Line : link.Line).FullPath ?? fullPath));
   page.Dependencies.Add(fullPath);
+  if (provenance is not null) foreach (string dependency in provenance.Dependencies) page.Dependencies.Add(dependency);
   return page;
  }
  public static IEnumerable<Block> Blocks(ContainerBlock parent)

@@ -16,7 +16,7 @@ public static class ContentLinks
    if (path.Length == 0) { PageTargets.FragmentExists(page, fragment, link.Source, diagnostics); continue; }
    try
    {
-    string full = path.StartsWith('/') ? PathRules.Confined(build.SourceRoot, path.TrimStart('/')) : PathRules.Confined(build.SourceRoot, Path.GetRelativePath(build.SourceRoot, Path.GetFullPath(path, Path.GetDirectoryName(page.FullPath)!)));
+    string full = path.StartsWith('/') ? PathRules.Confined(build.SourceRoot, path.TrimStart('/')) : PathRules.Confined(build.SourceRoot, Path.GetRelativePath(build.SourceRoot, Path.GetFullPath(path, Path.GetDirectoryName(link.OriginFullPath ?? page.FullPath)!)));
     string relative = PathRules.Portable(Path.GetRelativePath(build.SourceRoot, full));
     var target = targets.Find(relative);
     if (target is not null)

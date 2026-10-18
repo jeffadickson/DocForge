@@ -2,20 +2,27 @@ using System.Text.RegularExpressions;
 namespace DocForge;
 public static class ReStructuredTextFrontend
 {
- public static DocPage Parse(string relative, string full, string text, DiagnosticBag diagnostics)
+ public static DocPage Parse(SourceText source, DiagnosticBag diagnostics, BuildConfig? config = null)
  {
-  string[] lines = text.Replace("\r\n", "\n").Split('\n'); var output = new List<string>(); var levels = new Dictionary<char,int>();
-  for (int i = 0; i < lines.Length; i++)
+  var converted = Convert(source, diagnostics, config);
+  return MarkdownFrontend.Parse(source.RelativePath, source.FullPath, converted.Text, diagnostics, converted);
+ }
+ public static SourceText Convert(SourceText source, DiagnosticBag diagnostics, BuildConfig? config = null)
+ {
+  var output = new List<MappedLine>(); var levels = new Dictionary<char,int>();
+  void Emit(string value, int line, int shift = 0) { var original = source.Origin(line); output.Add(original with { Text = value, ColumnOffset = original.ColumnOffset + shift }); }
+  for (int i = 0; i < source.Lines.Count; i++)
   {
-   if (i + 1 < lines.Length && lines[i].Trim().Length > 0 && IsUnderline(lines[i + 1], lines[i].Trim().Length))
+   string text = source.Lines[i].Text;
+   if (i + 1 < source.Lines.Count && text.Trim().Length > 0 && IsUnderline(source.Lines[i + 1].Text, text.Trim().Length))
    {
-    char style = lines[i + 1].Trim()[0]; if (!levels.TryGetValue(style, out int level)) levels[style] = level = levels.Count + 1;
-    output.Add(new string('#', Math.Min(6, level)) + " " + lines[i].Trim()); i++; continue;
+    char style = source.Lines[i + 1].Text.Trim()[0]; if (!levels.TryGetValue(style, out int level)) levels[style] = level = levels.Count + 1;
+    string prefix = new string('#', Math.Min(6, level)) + " "; Emit(prefix + text.Trim(), i, -prefix.Length); i++; continue;
    }
-   if (Regex.IsMatch(lines[i].TrimStart(), @"^\.\.\s+[\w:-]+::")) diagnostics.Add(new("DOC_RST_UNSUPPORTED", $"Unsupported reStructuredText directive: {lines[i].Trim()}", Source: new(relative, i + 1, 1)));
-   output.Add(lines[i]);
+   if (Regex.IsMatch(text.TrimStart(), @"^\.\.\s+[\w:-]+::")) diagnostics.Add(new("DOC_RST_UNSUPPORTED", $"Unsupported reStructuredText directive: {text.Trim()}", Source: source.Position(i, 0)));
+   Emit(text, i);
   }
-  return MarkdownFrontend.Parse(relative, full, string.Join("\n", output), diagnostics);
+  return source with { Lines = output };
  }
  public static bool IsUnderline(string text, int length)
  {

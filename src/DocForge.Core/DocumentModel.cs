@@ -4,7 +4,7 @@ using System.Text;
 namespace DocForge;
 public sealed record SymbolKey(string Project, string Version, string Locale, string Domain, string Kind, string Name);
 public sealed record HeadingInfo(string Id, string Title, bool Explicit, SourcePosition Source);
-public sealed record LinkInfo(LinkInline Node, string OriginalUrl, SourcePosition Source);
+public sealed record LinkInfo(LinkInline Node, string OriginalUrl, SourcePosition Source, string? OriginFullPath = null);
 public sealed class DocPage
 {
  public required string RelativePath { get; init; }
