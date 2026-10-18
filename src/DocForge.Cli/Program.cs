@@ -18,9 +18,15 @@ public static class App
    if (command.Command == "init") { ProjectInitializer.Create(Environment.CurrentDirectory); return Finish("success", ExitCodes.Success, message: "Created docforge.json and two source pages."); }
    var build = ResolvedBuild.Load(Environment.CurrentDirectory, command);
    if (command.Command == "serve") {
-    var callbacks = new PreviewCallbacks(url => Console.Error.WriteLine($"Preview: {url}"), (r, _) => Reporting.Write(new(r.Success ? "success" : "content-failure", r.Diagnostics, r.Pages, r.CacheHits), false, Console.Error, Console.Error), Console.Error.WriteLine);
-    var initial = new PreviewServer().RunAsync(build, command.Get("host") ?? "127.0.0.1", int.Parse(command.Get("port") ?? "8080", System.Globalization.CultureInfo.InvariantCulture), callbacks, cancellation.Token).GetAwaiter().GetResult();
-    return Finish(initial.Success ? "success" : "content-failure", initial.Success ? ExitCodes.Success : ExitCodes.Content, initial.Diagnostics);
+    var events = new PreviewEvents(json, Console.Out, Console.Error);
+    var callbacks = new PreviewCallbacks(events.Ready, events.Build, Console.Error.WriteLine);
+    try {
+     var initial = new PreviewServer().RunAsync(build, command.Get("host") ?? "127.0.0.1", int.Parse(command.Get("port") ?? "8080", System.Globalization.CultureInfo.InvariantCulture), callbacks, cancellation.Token).GetAwaiter().GetResult();
+     if (!events.IsReady) events.Build(initial, 0);
+     events.Shutdown(initial.Success ? "success" : "content-failure");
+     return initial.Success ? ExitCodes.Success : ExitCodes.Content;
+    }
+    catch (OperationCanceledException) { events.Shutdown("cancelled"); return ExitCodes.Cancelled; }
    }
    var result = new BuildEngine().BuildAsync(build, cancellation.Token).GetAwaiter().GetResult();
    return Finish(result.Success ? "success" : "content-failure", result.Success ? ExitCodes.Success : ExitCodes.Content, result.Diagnostics, result.Pages, result.CacheHits, result.Success ? $"Built {result.Pages} pages." : null);
