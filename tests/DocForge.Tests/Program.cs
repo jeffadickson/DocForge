@@ -30,6 +30,7 @@ public static class Suite
   SafetyCases.Register();
   InventoryCases.Register();
   RstCases.Register();
+  ApiCases.Register();
   var results = new List<object>(); int failed = 0, skipped = 0;
   foreach (var test in Cases)
   {
