@@ -10,48 +10,55 @@ public sealed class InputSnapshot
  public string ReadText(string path) => Encoding.UTF8.GetString(ReadBytes(path)).TrimStart('\uFEFF');
  public static InputSnapshot Capture(ResolvedBuild build)
  {
+  long totalBytes=0;
+  byte[] CaptureFile(string path) {
+   long length=new FileInfo(path).Length;
+   if(length>64L*1024*1024 || totalBytes+length>256L*1024*1024)throw new DocForgeException("DOC_INPUT_LIMIT","Native snapshot exceeds the 64 MiB file or 256 MiB generation budget.");
+   byte[] bytes=File.ReadAllBytes(path); totalBytes+=bytes.LongLength; return bytes;
+  }
   var files = new Dictionary<string, byte[]>(PathRules.Comparison == StringComparison.OrdinalIgnoreCase ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
-  foreach (string file in PathRules.SourceFiles(build.SourceRoot).Order(StringComparer.Ordinal)) files.Add(file, File.ReadAllBytes(file));
+  foreach (string file in PathRules.SourceFiles(build.SourceRoot).Order(StringComparer.Ordinal)) files.Add(file, CaptureFile(file));
   if (build.Config.Theme is { } theme)
   {
    if (string.IsNullOrWhiteSpace(theme.Path)) throw new DocForgeException("DOC_THEME_PATH", "Theme path is required.");
    string themeRoot = PathRules.Canonical(Path.GetFullPath(theme.Path, build.Directory));
    if (PathRules.Contains(build.OutputRoot, themeRoot) || PathRules.Contains(themeRoot, build.OutputRoot) || PathRules.Contains(build.CacheRoot, themeRoot) || PathRules.Contains(themeRoot, build.CacheRoot)) throw new DocForgeException("DOC_THEME_OVERLAP", "Theme root must not overlap output or cache.");
-   foreach (string file in PathRules.SourceFiles(themeRoot)) files[file] = File.ReadAllBytes(file);
+   foreach (string file in PathRules.SourceFiles(themeRoot)) files[file] = CaptureFile(file);
   }
   foreach (string allowed in build.Config.IncludeRoots) {
    string root = PathRules.Canonical(Path.GetFullPath(allowed, build.Directory));
    if (PathRules.Contains(root, build.OutputRoot) || PathRules.Contains(build.OutputRoot, root) || PathRules.Contains(root, build.CacheRoot) || PathRules.Contains(build.CacheRoot, root)) throw new DocForgeException("DOC_INCLUDE_OVERLAP", "Include roots must not overlap output or cache.");
-   foreach (string file in PathRules.SourceFiles(root)) files[file] = File.ReadAllBytes(file);
+   foreach (string file in PathRules.SourceFiles(root)) files[file] = CaptureFile(file);
   }
   foreach(var component in build.Config.Components) {
    string root=ComponentSources.Root(build,component);
    if(PathRules.Contains(root,build.OutputRoot) || PathRules.Contains(build.OutputRoot,root) || PathRules.Contains(root,build.CacheRoot) || PathRules.Contains(build.CacheRoot,root) || PathRules.Contains(root,build.SourceRoot) || PathRules.Contains(build.SourceRoot,root))throw new DocForgeException("DOC_COMPONENT_OVERLAP","Component roots must be distinct from source/output/cache.");
    if(!Directory.Exists(root))throw new DocForgeException("DOC_INPUT_MISSING",$"Missing pinned component: {component.Origin}@{component.Revision}");
-   foreach(string file in PathRules.SourceFiles(root))files[file]=File.ReadAllBytes(file);
+   foreach(string file in PathRules.SourceFiles(root))files[file]=CaptureFile(file);
    if(!ComponentSources.Digest(root,files).Equals(component.Sha256,StringComparison.OrdinalIgnoreCase))throw new DocForgeException("DOC_INPUT_HASH",$"Component digest mismatch: {component.Origin}@{component.Revision}");
   }
   foreach(var plugin in build.Config.Plugins) foreach(string input in plugin.Inputs.Prepend(plugin.Assembly)) {
    string path=PathRules.Canonical(Path.GetFullPath(input,build.Directory));
    if(PathRules.Contains(build.OutputRoot,path) || PathRules.Contains(build.CacheRoot,path))throw new DocForgeException("DOC_PLUGIN_OVERLAP","Plugin inputs must be outside output/cache.");
    if(!File.Exists(path))throw new DocForgeException("DOC_PLUGIN_INPUT",$"Missing plugin input: {input}");
-   files[path]=File.ReadAllBytes(path);
+   files[path]=CaptureFile(path);
   }
   if (build.Config.Api is { } api) foreach (string input in api.Sources.Concat(api.References)) {
    string path = PathRules.Canonical(Path.GetFullPath(input,build.Directory));
    if (PathRules.Contains(build.OutputRoot,path) || PathRules.Contains(build.CacheRoot,path)) throw new DocForgeException("DOC_API_OVERLAP","API inputs cannot be in output or cache.");
    if (!File.Exists(path)) throw new DocForgeException("DOC_API_INPUT",$"Missing API input: {input}");
-   files[path] = File.ReadAllBytes(path);
+   files[path] = CaptureFile(path);
   }
   foreach (var inventory in build.Config.Inventories) {
    string path = PathRules.Canonical(Path.GetFullPath(inventory.Path,build.Directory));
    if (PathRules.Contains(build.OutputRoot,path) || PathRules.Contains(build.CacheRoot,path)) throw new DocForgeException("DOC_INVENTORY_OVERLAP","Inventory inputs cannot be in output or cache.");
    if (!File.Exists(path)) throw new DocForgeException("DOC_INPUT_MISSING",$"Missing pinned inventory: {inventory.Name}");
-   byte[] bytes = File.ReadAllBytes(path);
+   byte[] bytes = CaptureFile(path);
    if (!RenderCache.Hash(bytes).Equals(inventory.Sha256,StringComparison.OrdinalIgnoreCase)) throw new DocForgeException("DOC_INPUT_HASH",$"Inventory hash mismatch: {inventory.Name}");
    files[path] = bytes;
   }
-  files[build.Document.FilePath] = File.ReadAllBytes(build.Document.FilePath);
+  files[build.Document.FilePath] = CaptureFile(build.Document.FilePath);
+  if(files.Count>10000)throw new DocForgeException("DOC_INPUT_LIMIT","Native snapshot exceeds 10,000 files.");
   var snapshot = new InputSnapshot(files, build.Directory);
   if (build.Document.ContentHash.Length > 0 && RenderCache.HashText(snapshot.ReadText(build.Document.FilePath)) != build.Document.ContentHash) throw new DocForgeException("DOC_INPUT_CHANGED", "Configuration changed during the build. Retry with stable inputs.");
   return snapshot;
