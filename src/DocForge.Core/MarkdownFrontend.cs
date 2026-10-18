@@ -19,8 +19,12 @@ public static class MarkdownFrontend
   {
    string headingTitle = Plain(heading.Inline);
    var attributes = heading.GetAttributes();
-   bool explicitId = !string.IsNullOrWhiteSpace(attributes.Id);
-   string id = (explicitId ? attributes.Id! : Slug(headingTitle)).Normalize(NormalizationForm.FormC);
+   // Markdig may make duplicate HTML IDs unique. Validate the author's label
+   // before accepting that rewrite, and own generated IDs independently.
+   string authoredLine = text.Replace("\r\n", "\n").Split('\n')[Math.Clamp(heading.Line, 0, text.Split('\n').Length - 1)];
+   var label = Regex.Match(authoredLine, @"(?<!\\)\{#([^\s{}]+)\}\s*#*\s*$");
+   bool explicitId = label.Success;
+   string id = (explicitId ? label.Groups[1].Value : Slug(headingTitle)).Normalize(NormalizationForm.FormC);
    var source = SourceCoordinates.At(relativePath, text, heading.Line, heading.Column);
    if (!anchors.Add(id)) diagnostics.Add(new(explicitId ? "DOC_LABEL_DUPLICATE" : "DOC_ANCHOR_DUPLICATE", $"Duplicate anchor: {id}", Source: source));
    attributes.Id = id;
