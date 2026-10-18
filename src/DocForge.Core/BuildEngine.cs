@@ -45,6 +45,7 @@ public sealed class BuildEngine
   }
   await SiteAssets.WriteAsync(destination, token);
   await SearchIndex.WriteAsync(pages, build, destination, token);
+  await ArtifactManifest.WriteAsync(destination, token);
   await cache.SaveAsync(token);
   publication.Publish(token);
   return new(true, diagnostics.Items, pages.Count, cacheHits);
