@@ -1,0 +1,32 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+namespace DocForge;
+public sealed record NavigationEntry(string Page, string? Title = null);
+public sealed record PythonOptions
+{
+ public bool Enabled { get; init; }
+ public string? Executable { get; init; }
+ public string? EnvironmentLock { get; init; }
+ public int TimeoutSeconds { get; init; }
+}
+public sealed record BuildConfig
+{
+ [JsonRequired] public int SchemaVersion { get; init; } = 1;
+ public string Source { get; init; } = "docs";
+ public string Output { get; init; } = "_site";
+ public string Cache { get; init; } = ".docforge/cache";
+ public string BasePath { get; init; } = "/";
+ public string Entry { get; init; } = "index.md";
+ public bool Strict { get; init; }
+ public string Mode { get; init; } = "native";
+ public string Project { get; init; } = "local";
+ public string Version { get; init; } = "current";
+ public string Locale { get; init; } = "en";
+ public IReadOnlyList<NavigationEntry>? Navigation { get; init; }
+ public PythonOptions Python { get; init; } = new();
+}
+public sealed record ConfigurationDocument(BuildConfig Config, string FilePath, IReadOnlySet<string> DeclaredKeys);
+public static class ConfigurationJson
+{
+ public static JsonSerializerOptions Options { get; } = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, WriteIndented = true };
+}
