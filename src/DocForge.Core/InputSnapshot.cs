@@ -24,6 +24,13 @@ public sealed class InputSnapshot
    if (PathRules.Contains(root, build.OutputRoot) || PathRules.Contains(build.OutputRoot, root) || PathRules.Contains(root, build.CacheRoot) || PathRules.Contains(build.CacheRoot, root)) throw new DocForgeException("DOC_INCLUDE_OVERLAP", "Include roots must not overlap output or cache.");
    foreach (string file in PathRules.SourceFiles(root)) files[file] = File.ReadAllBytes(file);
   }
+  foreach(var component in build.Config.Components) {
+   string root=ComponentSources.Root(build,component);
+   if(PathRules.Contains(root,build.OutputRoot) || PathRules.Contains(build.OutputRoot,root) || PathRules.Contains(root,build.CacheRoot) || PathRules.Contains(build.CacheRoot,root) || PathRules.Contains(root,build.SourceRoot) || PathRules.Contains(build.SourceRoot,root))throw new DocForgeException("DOC_COMPONENT_OVERLAP","Component roots must be distinct from source/output/cache.");
+   if(!Directory.Exists(root))throw new DocForgeException("DOC_INPUT_MISSING",$"Missing pinned component: {component.Origin}@{component.Revision}");
+   foreach(string file in PathRules.SourceFiles(root))files[file]=File.ReadAllBytes(file);
+   if(!ComponentSources.Digest(root,files).Equals(component.Sha256,StringComparison.OrdinalIgnoreCase))throw new DocForgeException("DOC_INPUT_HASH",$"Component digest mismatch: {component.Origin}@{component.Revision}");
+  }
   foreach(var plugin in build.Config.Plugins) foreach(string input in plugin.Inputs.Prepend(plugin.Assembly)) {
    string path=PathRules.Canonical(Path.GetFullPath(input,build.Directory));
    if(PathRules.Contains(build.OutputRoot,path) || PathRules.Contains(build.CacheRoot,path))throw new DocForgeException("DOC_PLUGIN_OVERLAP","Plugin inputs must be outside output/cache.");
