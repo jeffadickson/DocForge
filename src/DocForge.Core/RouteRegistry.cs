@@ -11,7 +11,7 @@ public sealed class RouteRegistry(DiagnosticBag diagnostics)
   if (routes.TryGetValue(route, out var existing) && existing != owner) diagnostics.Add(new("DOC_ROUTE_COLLISION", $"Output route {route} collides between {existing} and {owner}."));
   else routes[route] = owner;
  }
- private static bool InvalidSegment(string value)
+ public static bool InvalidSegment(string value)
  {
   if (value.Length == 0 || value is "." or ".." || value.EndsWith(' ') || value.EndsWith('.')) return true;
   if (Regex.IsMatch(value, "[<>:\"\\\\|?*\\x00-\\x1f]")) return true;
