@@ -18,7 +18,7 @@ public static class App
    var result = new BuildEngine().BuildAsync(build).GetAwaiter().GetResult();
    return Finish(result.Success ? "success" : "content-failure", result.Success ? ExitCodes.Success : ExitCodes.Content, result.Diagnostics, result.Pages, result.CacheHits, result.Success ? $"Built {result.Pages} pages." : null);
   }
-  catch (DocForgeException error) { return Finish("content-failure", ExitCodes.Content, [error.Diagnostic]); }
+  catch (DocForgeException error) { return Finish(error.Operational ? "operational-failure" : "content-failure", error.Operational ? ExitCodes.Operational : ExitCodes.Content, [error.Diagnostic]); }
   catch (OperationCanceledException) { return Finish("cancelled", ExitCodes.Cancelled); }
   catch (Exception error) when (error is IOException or UnauthorizedAccessException) { return Finish("operational-failure", ExitCodes.Operational, [new("DOC_IO", error.Message)]); }
  }

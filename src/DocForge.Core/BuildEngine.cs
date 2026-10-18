@@ -5,6 +5,7 @@ public sealed class BuildEngine
  public async Task<BuildResult> BuildAsync(ResolvedBuild build, CancellationToken token = default)
  {
   PathRules.ValidateRoots(build);
+  using var lease = BuildLease.Acquire(build);
   var diagnostics = new DiagnosticBag();
   if (build.Config.Mode != "native") throw new DocForgeException("DOC_BRIDGE_UNAVAILABLE", "Only native mode is available in this development revision.");
   if (!Directory.Exists(build.SourceRoot)) throw new DocForgeException("DOC_SOURCE_MISSING", $"Source directory does not exist: {build.SourceRoot}");

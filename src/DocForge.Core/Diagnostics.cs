@@ -10,9 +10,10 @@ public sealed class DiagnosticBag
  public IReadOnlyList<Diagnostic> Items => items.OrderBy(d => d.Source?.Path ?? "", StringComparer.Ordinal).ThenBy(d => d.Source?.Line ?? 0).ThenBy(d => d.Source?.Column ?? 0).ThenBy(d => d.Code, StringComparer.Ordinal).ThenBy(d => d.Message, StringComparer.Ordinal).ToArray();
  public bool Failed(bool strict) => items.Any(d => d.Severity == Severity.Error || strict);
 }
-public sealed class DocForgeException(string code, string message, SourcePosition? source = null) : Exception(message)
+public sealed class DocForgeException(string code, string message, SourcePosition? source = null, bool operational = false) : Exception(message)
 {
  public Diagnostic Diagnostic { get; } = new(code, message, Source: source);
+ public bool Operational { get; } = operational;
 }
 public static class ExitCodes
 {
