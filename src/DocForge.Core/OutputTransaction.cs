@@ -29,7 +29,9 @@ public sealed class OutputTransaction : IDisposable
  public void Publish(CancellationToken token)
  {
   token.ThrowIfCancellationRequested();
+  if(!IsOwned(StageRoot) || !string.Equals(PathRules.Canonical(StageRoot),Path.GetFullPath(StageRoot),PathRules.Comparison))throw new DocForgeException("DOC_STAGE_OWNERSHIP","Staging ownership changed before publication.");
   bool hadOutput = Directory.Exists(output);
+  if(hadOutput && Directory.EnumerateFileSystemEntries(output).Any() && !IsOwned(output))throw new DocForgeException("DOC_OUTPUT_UNMANAGED","Output ownership changed before publication.");
   if (hadOutput) Directory.Move(output, backup);
   try { Directory.Move(StageRoot, output); published = true; }
   catch { if (hadOutput && !Directory.Exists(output)) Directory.Move(backup, output); throw; }
@@ -42,6 +44,8 @@ public sealed class OutputTransaction : IDisposable
    throw new InvalidOperationException("Refusing cleanup outside the owned publication directory.");
   if (Directory.Exists(path)) {
    if (!string.Equals(PathRules.Canonical(path), Path.GetFullPath(path), PathRules.Comparison)) throw new IOException("Refusing cleanup of a replaced staging link.");
+   if(!IsOwned(path))throw new IOException("Refusing cleanup without a valid ownership marker.");
+   _=PathRules.SourceFiles(path).ToArray();
    Directory.Delete(path, true);
   }
  }
