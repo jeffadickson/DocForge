@@ -5,6 +5,11 @@ public static class ConfigurationValidator
  {
   var c = document.Config;
   if (c.IncludeRoots is null || c.Tags is null || c.Exclude is null || c.IncludeRoots.Any(string.IsNullOrWhiteSpace) || c.Tags.Any(string.IsNullOrWhiteSpace) || c.Exclude.Any(string.IsNullOrWhiteSpace)) throw new DocForgeException("DOC_CONFIG_COLLECTION", "Include roots, tags, and exclude patterns must be nonnull arrays of nonempty strings.");
+  if(c.Publishing is { } publishing) {
+   if(!Uri.TryCreate(publishing.SiteUrl,UriKind.Absolute,out var site) || site.Scheme is not ("http" or "https") || !string.IsNullOrEmpty(site.UserInfo) || site.Query.Length>0 || site.Fragment.Length>0 || !publishing.SiteUrl.EndsWith('/'))throw new DocForgeException("DOC_PUBLISHING_URL","siteUrl requires an absolute HTTP(S) directory URL without credentials, query or fragment.");
+   if(publishing.Variants is null || publishing.Variants.Any(v=>v is null || new[]{v.Version,v.Locale,v.Title,v.Url}.Any(string.IsNullOrWhiteSpace) || !Uri.TryCreate(v.Url,UriKind.Absolute,out var u) || u.Scheme is not ("http" or "https") || !string.IsNullOrEmpty(u.UserInfo)))throw new DocForgeException("DOC_PUBLISHING_VARIANTS","Publication variants require explicit version, locale, title and HTTP(S) URL.");
+   if(publishing.Variants.Select(v=>(v.Version.Normalize(),v.Locale.Normalize())).Distinct().Count()!=publishing.Variants.Count)throw new DocForgeException("DOC_PUBLISHING_VARIANTS","Version/locale variants must be unique.");
+  }
   if (c.Plugins is null || c.Plugins.Any(p=>p is null || string.IsNullOrWhiteSpace(p.Assembly) || string.IsNullOrWhiteSpace(p.Type) || p.Inputs is null || p.Inputs.Any(string.IsNullOrWhiteSpace))) throw new DocForgeException("DOC_PLUGIN_CONFIG","Plugins require an assembly, type and explicit input list.");
   if (c.Api is { } api && (api.Sources is null || api.References is null || api.Sources.Count == 0 || api.Sources.Concat(api.References).Any(string.IsNullOrWhiteSpace) || string.IsNullOrWhiteSpace(api.Output))) throw new DocForgeException("DOC_API_CONFIG","API extraction requires explicit sources, references and a generated output path.");
   if (c.Inventories is null || c.Inventories.Any(i=>i is null || new[] { i.Name,i.Path,i.Sha256,i.BaseUrl,i.Project,i.Version,i.Locale }.Any(string.IsNullOrWhiteSpace))) throw new DocForgeException("DOC_INVENTORY_CONFIG","Inventories require name, path, sha256, baseUrl, project, version and locale.");
@@ -22,7 +27,7 @@ public static class ConfigurationValidator
   else
   {
    if (!c.Python.Enabled || string.IsNullOrWhiteSpace(c.Python.Executable) || string.IsNullOrWhiteSpace(c.Python.EnvironmentLock) || c.Python.TimeoutSeconds <= 0) throw new DocForgeException("DOC_CONFIG_BRIDGE", "Sphinx mode requires enabled Python, executable, environmentLock and a positive timeoutSeconds.");
-   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "includeRoots", "inventories", "api", "plugins"];
+   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "includeRoots", "inventories", "api", "plugins", "publishing"];
    string? supplied = native.FirstOrDefault(document.DeclaredKeys.Contains);
    if (supplied is not null) throw new DocForgeException("DOC_CONFIG_APPLICABILITY", $"{supplied} is owned by Sphinx configuration in bridge mode.");
   }

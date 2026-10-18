@@ -11,6 +11,8 @@ public sealed record PythonOptions
 }
 public sealed record InventoryInput(string Name, string Path, string Sha256, string BaseUrl, string Project, string Version, string Locale);
 public sealed record ApiOptions(IReadOnlyList<string> Sources, IReadOnlyList<string> References, string Output = "api/reference.md");
+public sealed record PublicationVariant(string Version,string Locale,string Url,string Title);
+public sealed record PublishingOptions(string SiteUrl,IReadOnlyList<PublicationVariant> Variants);
 public sealed record ThemeOptions(string Path);
 public sealed record BuildConfig
 {
@@ -30,6 +32,7 @@ public sealed record BuildConfig
  public PythonOptions Python { get; init; } = new();
  public IReadOnlyList<InventoryInput> Inventories { get; init; } = [];
  public IReadOnlyList<PluginOptions> Plugins { get; init; } = [];
+ public PublishingOptions? Publishing { get; init; }
  public ApiOptions? Api { get; init; }
  public ThemeOptions? Theme { get; init; }
  public IReadOnlyList<string> Tags { get; init; } = [];
