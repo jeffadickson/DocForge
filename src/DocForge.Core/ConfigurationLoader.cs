@@ -17,7 +17,7 @@ public static class ConfigurationLoader
    foreach (string value in new[] { config.Source, config.Output, config.Cache, config.Entry, config.Mode, config.Project, config.Version, config.Locale })
     if (string.IsNullOrWhiteSpace(value)) throw new DocForgeException("DOC_CONFIG_VALUE", "Configuration names and paths must not be empty.");
    if (config.Python is null) throw new DocForgeException("DOC_CONFIG_PYTHON", "python must be an object.");
-   return new(config, Path.GetFullPath(path), keys);
+   return new(config, Path.GetFullPath(path), keys, RenderCache.HashText(text));
   }
   catch (JsonException error) { throw new DocForgeException("DOC_CONFIG_JSON", error.Message, new(path.Replace('\\', '/'), (int)(error.LineNumber ?? 0) + 1, (int)(error.BytePositionInLine ?? 0) + 1)); }
   catch (FileNotFoundException) { throw new DocForgeException("DOC_CONFIG_MISSING", $"Configuration not found: {path}"); }

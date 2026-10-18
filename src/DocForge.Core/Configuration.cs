@@ -25,7 +25,7 @@ public sealed record BuildConfig
  public IReadOnlyList<NavigationEntry>? Navigation { get; init; }
  public PythonOptions Python { get; init; } = new();
 }
-public sealed record ConfigurationDocument(BuildConfig Config, string FilePath, IReadOnlySet<string> DeclaredKeys);
+public sealed record ConfigurationDocument(BuildConfig Config, string FilePath, IReadOnlySet<string> DeclaredKeys, string ContentHash = "");
 public static class ConfigurationJson
 {
  public static JsonSerializerOptions Options { get; } = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, WriteIndented = true };

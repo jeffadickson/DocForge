@@ -8,11 +8,12 @@ public sealed class BuildEngine
   var diagnostics = new DiagnosticBag();
   if (build.Config.Mode != "native") throw new DocForgeException("DOC_BRIDGE_UNAVAILABLE", "Only native mode is available in this development revision.");
   if (!Directory.Exists(build.SourceRoot)) throw new DocForgeException("DOC_SOURCE_MISSING", $"Source directory does not exist: {build.SourceRoot}");
+  var snapshot = InputSnapshot.Capture(build);
   var pages = new List<DocPage>();
-  foreach (string file in Directory.EnumerateFiles(build.SourceRoot, "*.md", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
+  foreach (string file in snapshot.Files.Keys.Where(f => PathRules.Contains(build.SourceRoot, f) && f.EndsWith(".md", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.Ordinal))
   {
    token.ThrowIfCancellationRequested();
-   string text = await File.ReadAllTextAsync(file, token);
+   string text = snapshot.ReadText(file);
    var page = MarkdownFrontend.Parse(Path.GetRelativePath(build.SourceRoot, file), file, text, diagnostics);
    page.Route = UrlPaths.RouteFor(page.RelativePath); pages.Add(page);
   }
@@ -33,7 +34,7 @@ public sealed class BuildEngine
   foreach (var page in pages)
   {
    string output = PathRules.Confined(destination, page.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
-   string fingerprint = cache.Fingerprint(page, navigation);
+   string fingerprint = cache.Fingerprint(page, navigation, snapshot: snapshot);
    if (cache.Reuse(page, fingerprint, output)) cacheHits++;
    else await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build, NavigationBuilder.ForPage(page, navigation)), token);
    cache.Record(page, fingerprint, output);
@@ -41,12 +42,13 @@ public sealed class BuildEngine
   foreach (var asset in assets.Values)
   {
    string output = PathRules.Confined(destination, asset.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
-   File.Copy(asset.FullPath, output, true);
+   await File.WriteAllBytesAsync(output, snapshot.ReadBytes(asset.FullPath), token);
   }
   await SiteAssets.WriteAsync(destination, token);
   await SearchIndex.WriteAsync(pages, build, destination, token);
   await ArtifactManifest.WriteAsync(destination, token);
   await cache.SaveAsync(token);
+  snapshot.Verify(build);
   publication.Publish(token);
   return new(true, diagnostics.Items, pages.Count, cacheHits);
  }

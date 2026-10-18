@@ -31,9 +31,9 @@ public sealed class RenderCache
   catch (Exception error) when (error is IOException or JsonException or UnauthorizedAccessException) { }
   return new(build, manifest);
  }
- public string Fingerprint(DocPage page, IReadOnlyList<NavigationItem> navigation, string extra = "")
+ public string Fingerprint(DocPage page, IReadOnlyList<NavigationItem> navigation, string extra = "", InputSnapshot? snapshot = null)
  {
-  var inputs = page.Dependencies.Order(StringComparer.Ordinal).Select(path => PathRules.Portable(Path.GetRelativePath(build.SourceRoot, path)) + ":" + Hash(File.ReadAllBytes(path)));
+  var inputs = page.Dependencies.Order(StringComparer.Ordinal).Select(path => PathRules.Portable(Path.GetRelativePath(build.SourceRoot, path)) + ":" + Hash(snapshot is null ? File.ReadAllBytes(path) : snapshot.ReadBytes(path)));
   return HashText(context + extra + "\n" + string.Join("\n", inputs) + "\n" + string.Join("\n", navigation.Select(n => n.Page.Route + ":" + n.Title)));
  }
  public bool Reuse(DocPage page, string fingerprint, string target)
