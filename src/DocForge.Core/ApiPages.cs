@@ -1,0 +1,24 @@
+namespace DocForge;
+public static class ApiPages
+{
+ public static DocPage? Create(ResolvedBuild build,InputSnapshot snapshot,DiagnosticBag diagnostics,CancellationToken token)
+ {
+  if (build.Config.Api is not { } options) return null;
+  string relative=PathRules.Portable(options.Output);
+  if (!relative.EndsWith(".md",StringComparison.Ordinal) || relative.StartsWith('_')) throw new DocForgeException("DOC_API_OUTPUT","API output must be a portable Markdown page path outside reserved routes.");
+  _=PathRules.Confined(build.SourceRoot,relative);
+  var members=ApiExtractor.Extract(build,snapshot,diagnostics,token); var text=new System.Text.StringBuilder("# API reference\n\n");
+  foreach(var m in members) {
+   string anchor="api-"+RenderCache.HashText(m.Id)[..24];
+   text.AppendLine("## "+Escape(m.Name)+" {#"+anchor+"}").AppendLine().AppendLine("~~~csharp").AppendLine(m.Signature).AppendLine("~~~").AppendLine().AppendLine(ApiDocumentation.Render(m,diagnostics)).AppendLine();
+  }
+  var page=MarkdownFrontend.Parse(relative,Path.Combine(build.SourceRoot,relative),text.ToString(),diagnostics); page.Route=UrlPaths.RouteFor(relative); page.Dependencies.Clear();
+  foreach(string input in options.Sources.Concat(options.References)) page.Dependencies.Add(PathRules.Canonical(Path.GetFullPath(input,build.Directory)));
+  foreach(var m in members) {
+   string anchor="api-"+RenderCache.HashText(m.Id)[..24]; page.LocalSymbols.Add(new("dotnet","member",m.Id,anchor,m.Name,m.Source));
+   if(m.Id.StartsWith("M:") && m.Id.Contains('(')) page.LocalSymbols.Add(new("dotnet","member",m.Id[..m.Id.IndexOf('(')],anchor,m.Name,m.Source,true));
+  }
+  return page;
+ }
+ private static string Escape(string value)=>value.Replace("\\","\\\\").Replace("*","\\*").Replace("_","\\_").Replace("<","&lt;").Replace(">","&gt;").Replace("[","\\[").Replace("]","\\]");
+}
