@@ -30,7 +30,7 @@ public sealed class PreviewWatch : IDisposable
    try
    {
     var options = new Dictionary<string, string> { ["config"] = original.Document.FilePath };
-    if (original.Config.Strict) options["strict"] = "true";
+    if (original.StrictOverride) options["strict"] = "true";
     var current = ResolvedBuild.Load(original.Directory, new("build", options));
     if (current.OutputRoot != original.OutputRoot || current.Config.BasePath != original.Config.BasePath) throw new DocForgeException("DOC_PREVIEW_RESTART", "Restart preview after changing output or basePath.");
     if (current.SourceRoot != watched.SourceRoot || current.Config.Theme != watched.Config.Theme) Configure(current);

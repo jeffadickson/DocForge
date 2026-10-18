@@ -27,7 +27,7 @@ public sealed record BuildConfig
  public PythonOptions Python { get; init; } = new();
  public ThemeOptions? Theme { get; init; }
 }
-public sealed record ConfigurationDocument(BuildConfig Config, string FilePath, IReadOnlySet<string> DeclaredKeys, string ContentHash = "");
+public sealed record ConfigurationDocument(BuildConfig Config, string FilePath, IReadOnlySet<string> DeclaredKeys, string ContentHash = "", IReadOnlySet<string>? DeclaredPythonKeys = null);
 public static class ConfigurationJson
 {
  public static JsonSerializerOptions Options { get; } = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, WriteIndented = true };
