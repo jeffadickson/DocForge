@@ -14,3 +14,4 @@
 {"pass": 14, "requirements": ["DOC-045", "DOC-046"], "summary": "Resolve authored page and image paths with asset dependencies", "files": ["src/DocForge.Core/ContentLinks.cs"], "verification": "pending scheduled checkpoint"}
 {"pass": 15, "requirements": ["DOC-005", "DOC-025"], "summary": "Render accessible static pages and a local theme stylesheet", "files": ["src/DocForge.Core/HtmlRenderer.cs", "src/DocForge.Core/SiteAssets.cs"], "verification": "pending scheduled checkpoint"}
 {"pass": 16, "requirements": ["DOC-003", "DOC-039"], "summary": "Build the two-page manual through semantic resolution and rendering", "files": ["src/DocForge.Cli/Program.cs", "src/DocForge.Core/BuildEngine.cs"], "verification": "pending scheduled checkpoint"}
+{"pass": 17, "requirements": ["DOC-040", "DOC-047"], "summary": "Define portable preview URLs and static content media types", "files": ["src/DocForge.Core/StaticPaths.cs"], "verification": "pending scheduled checkpoint"}
