@@ -1,0 +1,11 @@
+{
+ "schemaVersion":1,
+ "project":"DocForge advanced example",
+ "version":"1",
+ "locale":"en",
+ "basePath":"/manual/",
+ "entry":"index.rst",
+ "strict":true,
+ "navigation":[{"page":"index.rst"},{"page":"guide.md"}],
+ "book":{"title":"Advanced example","chapters":["index.rst","guide.md"],"printHtml":true,"epub":true}
+}
