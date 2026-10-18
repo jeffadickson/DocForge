@@ -6,6 +6,7 @@ public static class ReStructuredTextFrontend
  {
   var converted = Convert(source, diagnostics, config);
   var page = MarkdownFrontend.Parse(source.RelativePath, source.FullPath, converted.Text, diagnostics, converted);
+  page.LocalSymbols.AddRange(converted.Symbols);
   page.SuggestedNavigation.AddRange(converted.Navigation); page.SuggestedNavigationDepth = converted.NavigationDepth; return page;
  }
  public static SourceText Convert(SourceText source, DiagnosticBag diagnostics, BuildConfig? config = null, int depth = 0)
@@ -37,7 +38,7 @@ public static class ReStructuredTextFrontend
    Emit(RstInline.Convert(text, source.Position(i, 0), diagnostics), i);
   }
   if (pendingLabel is not null) diagnostics.Add(new("DOC_RST_LABEL_UNSUPPORTED", "A section label must precede a supported heading.", Source: source.Position(Math.Max(0, source.Lines.Count - 1), 0)));
-  return source with { Lines = output, Navigation = state.Navigation, NavigationDepth = state.NavigationDepth };
+  return source with { Lines = output, Navigation = state.Navigation, NavigationDepth = state.NavigationDepth, Symbols = state.Symbols };
  }
  public static bool IsUnderline(string text, int length)
  {

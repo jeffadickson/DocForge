@@ -27,7 +27,7 @@ public sealed class BuildEngine
   foreach (var page in pages) routes.Add(page.Route, page.RelativePath);
   var targets = new PageTargets(pages, diagnostics);
   var symbols = new SymbolIndex(build.Config, diagnostics);
-  foreach (var page in pages) symbols.Register(page);
+  foreach (var page in pages) { symbols.Register(page); symbols.RegisterLocalSymbols(page); }
   var assets = new Dictionary<string, AssetEntry>(StringComparer.Ordinal);
   foreach (var page in pages)
   {
@@ -60,6 +60,7 @@ public sealed class BuildEngine
   await SearchIndex.WriteAsync(pages, build, destination, token);
   if (theme is not null) await theme.WriteAsync(destination, token);
   await NativeInventory.WriteAsync(symbols, build, destination, token);
+  await GeneralIndex.WriteAsync(pages, build, destination, token);
   await ArtifactManifest.WriteAsync(destination, token);
   await cache.SaveAsync(token);
   snapshot.Verify(build);

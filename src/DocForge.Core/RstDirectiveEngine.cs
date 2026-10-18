@@ -6,6 +6,7 @@ public sealed class RstState(BuildConfig config, int depth)
 {
  public BuildConfig Config { get; } = config;
  public int Depth { get; } = depth;
+ public List<LocalSymbolDefinition> Symbols { get; } = [];
  public List<NavigationEntry> Navigation { get; } = [];
  public int NavigationDepth { get; set; } = 1;
 }
@@ -40,7 +41,35 @@ public static class RstDirectiveEngine
    Emit("<aside class=\"admonition " + d.Name + "\" role=\"note\"><p class=\"admonition-title\">" + HtmlRenderer.Escape(title) + "</p>"); Emit("");
    var body = d.Body.ToList(); if (d.Name != "admonition" && d.Argument.Length > 0) body.Insert(0, d.Header with { Text = d.Argument });
    var converted = ReStructuredTextFrontend.Convert(source with { Lines = body }, diagnostics, state.Config, state.Depth + 1);
-   lines.AddRange(converted.Lines); Emit(""); Emit("</aside>"); Emit("");
+   lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</aside>"); Emit("");
+  }
+  else if (d.Name == "glossary")
+  {
+   CheckOptions(d, ["sorted"]); var terms = new List<(MappedLine Term, List<MappedLine> Definition)>();
+   foreach (var line in d.Body) {
+    if (line.Text.Trim().Length > 0 && !char.IsWhiteSpace(line.Text[0])) terms.Add((line, []));
+    else if (terms.Count > 0) terms[^1].Definition.Add(line);
+   }
+   Emit("<dl class=\"glossary\">");
+   foreach (var term in (d.Options.ContainsKey("sorted") ? terms.OrderBy(t => t.Term.Text, StringComparer.Ordinal) : terms.AsEnumerable())) {
+    string name = term.Term.Text.Trim(), id = "term-" + MarkdownFrontend.Slug(name);
+    state.Symbols.Add(new("std", "term", name, id, name, new(term.Term.Path, term.Term.Line, 1)));
+    Emit("<dt id=\"" + HtmlRenderer.Escape(id) + "\">" + HtmlRenderer.Escape(name) + "</dt><dd>"); Emit("");
+    int indent = term.Definition.Where(l => l.Text.Trim().Length > 0).Select(l => l.Text.Length - l.Text.TrimStart().Length).DefaultIfEmpty(0).Min();
+    var body = term.Definition.Select(l => l with { Text = l.Text.Length >= indent ? l.Text[indent..] : "", ColumnOffset = l.ColumnOffset + indent }).ToArray();
+    var converted = ReStructuredTextFrontend.Convert(source with { Lines = body }, diagnostics, state.Config, state.Depth + 1); lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</dd>");
+   }
+   Emit("</dl>"); Emit("");
+  }
+  else if (d.Name == "index")
+  {
+   CheckOptions(d, []); foreach (var entry in new[] { d.Header with { Text = d.Argument } }.Concat(d.Body).Where(l => l.Text.Trim().Length > 0)) {
+    string name = entry.Text.Trim(); if (name.StartsWith("single:", StringComparison.Ordinal)) name = name[7..].Trim();
+    if (name.StartsWith("pair:", StringComparison.Ordinal) || name.StartsWith("triple:", StringComparison.Ordinal)) throw new DocForgeException("DOC_INDEX_UNSUPPORTED", "Native index currently supports single entries.");
+    string id = "index-" + RenderCache.HashText(entry.Path + ":" + entry.Line + ":" + name)[..16];
+    state.Symbols.Add(new("std", "index", name, id, name, new(entry.Path, entry.Line, 1))); Emit("<span id=\"" + id + "\"></span>");
+   }
+   Emit("");
   }
   else if (d.Name == "toctree")
   {

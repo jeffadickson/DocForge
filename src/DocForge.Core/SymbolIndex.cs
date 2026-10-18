@@ -8,10 +8,10 @@ public sealed class SymbolIndex
  private readonly DiagnosticBag diagnostics;
  public SymbolIndex(BuildConfig config, DiagnosticBag diagnostics) { this.config = config; this.diagnostics = diagnostics; }
  public SymbolKey Key(string domain, string kind, string name) => new(config.Project.Normalize(), config.Version.Normalize(), config.Locale.Normalize(), domain.Normalize(), kind.Normalize(), name.Normalize(NormalizationForm.FormC));
- public void Add(SymbolKey key, SymbolTarget target)
+ public void Add(SymbolKey key, SymbolTarget target, bool allowAmbiguity = false)
  {
   if (!symbols.TryGetValue(key, out var values)) symbols[key] = values = [];
-  if (values.Count > 0 && !values.Any(v => v.Page == target.Page && v.Anchor == target.Anchor))
+  if (!allowAmbiguity && values.Count > 0 && !values.Any(v => v.Page == target.Page && v.Anchor == target.Anchor))
    diagnostics.Add(new("DOC_LABEL_DUPLICATE", $"Duplicate symbol: {key.Domain}:{key.Kind}:{key.Name}", Source: target.Source, Related: values.Select(v => v.Source).ToArray()));
   if (!values.Any(v => v.Page == target.Page && v.Anchor == target.Anchor)) values.Add(target);
  }
@@ -27,6 +27,7 @@ public sealed class SymbolIndex
    if (heading.Explicit) Add(Key("std", "label", heading.Id), target);
   }
  }
+ public void RegisterLocalSymbols(DocPage page) { foreach (var symbol in page.LocalSymbols) Add(Key(symbol.Domain, symbol.Kind, symbol.Name), new(page, symbol.Anchor, symbol.Title, symbol.Source), symbol.Alias); }
  public SymbolTarget? Resolve(string domain, string kind, string name, SourcePosition source)
  {
   if (!symbols.TryGetValue(Key(domain, kind, name), out var values)) { diagnostics.Add(new("DOC_REF_MISSING", $"Unknown target: {domain}:{kind}:{name}", Source: source)); return null; }

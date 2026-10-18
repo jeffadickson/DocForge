@@ -5,6 +5,7 @@ namespace DocForge;
 public sealed record SymbolKey(string Project, string Version, string Locale, string Domain, string Kind, string Name);
 public sealed record HeadingInfo(string Id, string Title, bool Explicit, SourcePosition Source, int Level = 1);
 public sealed record LinkInfo(LinkInline Node, string OriginalUrl, SourcePosition Source, string? OriginFullPath = null);
+public sealed record LocalSymbolDefinition(string Domain, string Kind, string Name, string Anchor, string Title, SourcePosition Source, bool Alias = false);
 public sealed class DocPage
 {
  public required string RelativePath { get; init; }
@@ -16,6 +17,7 @@ public sealed class DocPage
  public List<HeadingInfo> Headings { get; } = [];
  public List<LinkInfo> Links { get; } = [];
  public List<NavigationEntry> SuggestedNavigation { get; } = [];
+ public List<LocalSymbolDefinition> LocalSymbols { get; } = [];
  public int SuggestedNavigationDepth { get; set; } = 1;
  public HashSet<string> Dependencies { get; } = new(PathRules.Comparison == StringComparison.OrdinalIgnoreCase ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
 }
