@@ -3,8 +3,9 @@ namespace DocForge;
 public sealed class InputSnapshot
 {
  private readonly Dictionary<string, byte[]> files;
+ private readonly string directory;
  public IReadOnlyDictionary<string, byte[]> Files => files;
- private InputSnapshot(Dictionary<string, byte[]> files) => this.files = files;
+ private InputSnapshot(Dictionary<string, byte[]> files, string directory) { this.files = files; this.directory = directory; }
  public byte[] ReadBytes(string path) => files.TryGetValue(path, out var bytes) ? bytes : throw new DocForgeException("DOC_INPUT_UNCAPTURED", $"Input was not captured: {path}");
  public string ReadText(string path) => Encoding.UTF8.GetString(ReadBytes(path)).TrimStart('\uFEFF');
  public static InputSnapshot Capture(ResolvedBuild build)
@@ -24,11 +25,11 @@ public sealed class InputSnapshot
    foreach (string file in PathRules.SourceFiles(root)) files[file] = File.ReadAllBytes(file);
   }
   files[build.Document.FilePath] = File.ReadAllBytes(build.Document.FilePath);
-  var snapshot = new InputSnapshot(files);
+  var snapshot = new InputSnapshot(files, build.Directory);
   if (build.Document.ContentHash.Length > 0 && RenderCache.HashText(snapshot.ReadText(build.Document.FilePath)) != build.Document.ContentHash) throw new DocForgeException("DOC_INPUT_CHANGED", "Configuration changed during the build. Retry with stable inputs.");
   return snapshot;
  }
- public string Digest() => RenderCache.HashText(string.Join("\n", files.OrderBy(f=>f.Key,StringComparer.Ordinal).Select(f=>Path.GetFileName(f.Key)+":"+RenderCache.Hash(f.Value))));
+ public string Digest() => RenderCache.HashText(string.Join("\n", files.OrderBy(f=>f.Key,StringComparer.Ordinal).Select(f=>PathRules.Portable(Path.GetRelativePath(directory,f.Key))+":"+RenderCache.Hash(f.Value))));
  public void Verify(ResolvedBuild build)
  {
   var current = Capture(build);
