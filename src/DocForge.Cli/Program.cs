@@ -26,6 +26,12 @@ public static class App
     return Finish("success", ExitCodes.Success, message: $"Inspected {assessment.InspectedFiles.Count} files; static findings do not guarantee a build.", details: assessment);
    }
    var build = ResolvedBuild.Load(Environment.CurrentDirectory, command);
+   if (command.Command == "lock-python") {
+    PathRules.ValidateRoots(build);
+    string wheelhouse = command.Get("wheelhouse") ?? throw new DocForgeException("DOC_WHEELHOUSE_MISSING", "lock-python requires --wheelhouse with matching package artifacts.");
+    var locked = PythonEnvironment.CreateAsync(build, Path.GetFullPath(wheelhouse), cancellation.Token).GetAwaiter().GetResult();
+    return Finish("success", ExitCodes.Success, message: "Created the explicit Python environment lock.", details: new { locked.PythonVersion, packages = locked.Distributions.Count });
+   }
    if (command.Command == "verify-manual") {
     string manifest = command.Get("manifest") ?? throw new DocForgeException("DOC_CLI_MANIFEST", "verify-manual requires --manifest.");
     var comparison = BuildSemantics.BuildAndCompareAsync(build, Path.GetFullPath(manifest), cancellation.Token).GetAwaiter().GetResult();
