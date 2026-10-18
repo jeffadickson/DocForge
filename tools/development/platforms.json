@@ -1,0 +1,8 @@
+{
+ "schemaVersion": 1,
+ "candidateTargets": [
+  {"os":"Windows","architecture":"x64","runtime":".NET 10","evidence":"iterations/checkpoints/150.json"},
+  {"os":"Linux","architecture":"x64","runtime":".NET 10","evidence":"GitHub acceptance workflow, pending remote execution"}
+ ],
+ "policy": "A target is released-supported only after its own package acceptance passes. Local Windows evidence does not verify Linux."
+}

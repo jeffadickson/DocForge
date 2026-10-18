@@ -1,0 +1,38 @@
+name: Acceptance
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.402
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare explicit bridge environment and artifacts
+        shell: pwsh
+        run: |
+          python -m venv build/sphinx-venv
+          $python = if ($IsWindows) { 'build/sphinx-venv/Scripts/python.exe' } else { 'build/sphinx-venv/bin/python' }
+          & $python -m pip install -r requirements/sphinx.txt
+          & $python -m pip freeze --all | Out-File -Encoding ascii build/sphinx-runtime.txt
+          & $python -m pip download --only-binary=:all: -r build/sphinx-runtime.txt -d build/sphinx-wheels
+          if ($LASTEXITCODE -ne 0) { throw 'Bridge preparation failed.' }
+      - name: Scheduled final checkpoint
+        shell: pwsh
+        run: ./tools/development/checkpoint.ps1 -Number 150
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acceptance-${{ matrix.os }}
+          path: |
+            iterations/checkpoints/150.json
+            build/checkpoint-data/150/package-*/packages/*.nupkg
