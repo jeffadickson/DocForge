@@ -14,6 +14,7 @@ public sealed class BuildEngine
   if (build.Config.Mode == "sphinx") return await new SphinxBridge().BuildAsync(build, Log, token);
   if (!Directory.Exists(build.SourceRoot)) throw new DocForgeException("DOC_SOURCE_MISSING", $"Source directory does not exist: {build.SourceRoot}");
   var snapshot = InputSnapshot.Capture(build);
+  using var plugins = ManagedPlugins.Load(build,snapshot);
   var external = ExternalSymbols.Load(build,snapshot);
   var theme = ThemePackage.Load(build, snapshot);
   var pages = new List<DocPage>();
@@ -25,7 +26,7 @@ public sealed class BuildEngine
    page.Route = UrlPaths.RouteFor(page.RelativePath); pages.Add(page);
   }
   if (ApiPages.Create(build,snapshot,diagnostics,token) is { } apiPage) pages.Add(apiPage);
-  foreach (var page in pages) extensions.Apply(page, build.Config);
+  foreach (var page in pages) { extensions.Apply(page, build.Config); plugins.Apply(page,build,snapshot); foreach(var plugin in build.Config.Plugins) foreach(string input in plugin.Inputs.Prepend(plugin.Assembly)) page.Dependencies.Add(PathRules.Canonical(Path.GetFullPath(input,build.Directory))); }
   var routes = new RouteRegistry(diagnostics);
   foreach (var page in pages) routes.Add(page.Route, page.RelativePath);
   var targets = new PageTargets(pages, diagnostics);
@@ -50,7 +51,7 @@ public sealed class BuildEngine
   {
    string output = PathRules.Confined(destination, page.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
    string fingerprint = cache.Fingerprint(page, navigation, extra: theme?.Fingerprint ?? "", snapshot: snapshot);
-   if (!extensions.RequiresFullRebuild && cache.Reuse(page, fingerprint, output)) cacheHits++;
+   if (!extensions.RequiresFullRebuild && !plugins.RequiresFullRebuild && cache.Reuse(page, fingerprint, output)) cacheHits++;
    else await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build, NavigationBuilder.ForPage(page, navigation), theme), token);
    cache.Record(page, fingerprint, output);
   }
