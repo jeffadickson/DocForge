@@ -14,6 +14,9 @@ public sealed class PreviewServer
   var listener = new TcpListener(address, port);
   try { listener.Start(); } catch (SocketException error) { throw new DocForgeException("DOC_PREVIEW_BIND", error.Message, operational: true); }
   var requests = new List<Task>();
+  Task? watchTask = null;
+  using var watch = new PreviewWatch(build);
+  using var lifetime = CancellationTokenSource.CreateLinkedTokenSource(token); token = lifetime.Token;
   try
   {
    var result = await new BuildEngine().BuildAsync(build, token);
@@ -21,6 +24,7 @@ public sealed class PreviewServer
    if (!result.Success && !File.Exists(Path.Combine(build.OutputRoot, OutputTransaction.Marker))) return result;
    string url = $"http://{(address.AddressFamily == AddressFamily.InterNetworkV6 ? "[" + host + "]" : host)}:{port}{build.Config.BasePath}";
    callbacks.Ready(url); callbacks.Build(result, 0);
+   watchTask = watch.RunAsync(build, callbacks, r => Volatile.Write(ref status, Reporting.Serialize(new(r.Success ? "success" : "content-failure", r.Diagnostics, r.Pages, r.CacheHits))), token);
    while (true)
    {
     token.ThrowIfCancellationRequested();
@@ -30,7 +34,7 @@ public sealed class PreviewServer
     requests.Add(HandleAsync(client, build, callbacks, token));
    }
   }
-  finally { listener.Stop(); try { await Task.WhenAll(requests); } catch (OperationCanceledException) { } }
+  finally { lifetime.Cancel(); listener.Stop(); try { await Task.WhenAll(requests); if (watchTask is not null) await watchTask; } catch (OperationCanceledException) { } }
  }
  private async Task HandleAsync(TcpClient client, ResolvedBuild build, PreviewCallbacks callbacks, CancellationToken token)
  {
