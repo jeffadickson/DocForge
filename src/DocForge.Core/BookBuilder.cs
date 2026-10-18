@@ -16,6 +16,7 @@ public static class BookBuilder
  {
   if(build.Config.Book is not { } options)return;
   string directory=Path.Combine(output,"_docforge","book"); Directory.CreateDirectory(directory);
+  if(options.Epub)await EpubBook.WriteAsync(build,chapters,directory,token);
   if(options.PrintHtml)await File.WriteAllTextAsync(Path.Combine(directory,"print.html"),PrintBook.Render(build,chapters),token);
   await File.WriteAllTextAsync(Path.Combine(directory,"chapters.json"),System.Text.Json.JsonSerializer.Serialize(new {schemaVersion=1,options.Title,chapters=chapters.Select(p=>new{p.RelativePath,p.Route,p.Title})},ConfigurationJson.Options),token);
  }
