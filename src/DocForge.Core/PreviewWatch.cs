@@ -23,7 +23,7 @@ public sealed class PreviewWatch : IDisposable
  public async Task RunAsync(ResolvedBuild original, PreviewCallbacks callbacks, Action<BuildResult> update, CancellationToken token)
  {
   long generation = 0;
-  await foreach (bool _ in pending.Reader.ReadAllAsync(token))
+  await foreach (bool signal in pending.Reader.ReadAllAsync(token))
   {
    await Task.Delay(120, token);
    while (pending.Reader.TryRead(out _)) { }

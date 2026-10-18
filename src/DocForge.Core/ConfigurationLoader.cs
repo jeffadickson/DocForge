@@ -4,9 +4,10 @@ public static class ConfigurationLoader
 {
  public static ConfigurationDocument Read(string path)
  {
+  string text = "";
   try
   {
-   string text = File.ReadAllText(path);
+   text = File.ReadAllText(path);
    using var json = JsonDocument.Parse(text);
    if (json.RootElement.ValueKind != JsonValueKind.Object) throw new DocForgeException("DOC_CONFIG_OBJECT", "Configuration must be a JSON object.");
    var keys = new HashSet<string>(StringComparer.Ordinal);
@@ -19,7 +20,7 @@ public static class ConfigurationLoader
    if (config.Python is null) throw new DocForgeException("DOC_CONFIG_PYTHON", "python must be an object.");
    return new(config, Path.GetFullPath(path), keys, RenderCache.HashText(text));
   }
-  catch (JsonException error) { throw new DocForgeException("DOC_CONFIG_JSON", error.Message, new(path.Replace('\\', '/'), (int)(error.LineNumber ?? 0) + 1, (int)(error.BytePositionInLine ?? 0) + 1)); }
+  catch (JsonException error) { throw new DocForgeException("DOC_CONFIG_JSON", error.Message, SourceCoordinates.AtUtf8(Path.GetFileName(path), text, error.LineNumber ?? 0, error.BytePositionInLine ?? 0)); }
   catch (FileNotFoundException) { throw new DocForgeException("DOC_CONFIG_MISSING", $"Configuration not found: {path}"); }
  }
 }

@@ -19,6 +19,13 @@ public sealed class DocPage
 }
 public static class SourceCoordinates
 {
+ public static SourcePosition AtUtf8(string path, string text, long line, long byteColumn)
+ {
+  string[] lines = text.Replace("\r\n", "\n").Split('\n'); int index = (int)Math.Clamp(line, 0, Math.Max(0, lines.Length - 1));
+  byte[] encoded = Encoding.UTF8.GetBytes(lines[index]);
+  string prefix = Encoding.UTF8.GetString(encoded.AsSpan(0, (int)Math.Clamp(byteColumn, 0, encoded.Length)));
+  return new(PathRules.Portable(path), index + 1, prefix.EnumerateRunes().Count() + 1);
+ }
  public static SourcePosition At(string path, string text, int line, int utf16Column)
  {
   string[] lines = text.Replace("\r\n", "\n").Split('\n');
