@@ -14,6 +14,7 @@ public sealed class BuildEngine
   if (build.Config.Mode == "sphinx") return await new SphinxBridge().BuildAsync(build, Log, token);
   if (!Directory.Exists(build.SourceRoot)) throw new DocForgeException("DOC_SOURCE_MISSING", $"Source directory does not exist: {build.SourceRoot}");
   var snapshot = InputSnapshot.Capture(build);
+  var external = ExternalSymbols.Load(build,snapshot);
   var theme = ThemePackage.Load(build, snapshot);
   var pages = new List<DocPage>();
   foreach (string file in snapshot.Files.Keys.Where(f => SourceDiscovery.IsDocument(f, build)).Order(StringComparer.Ordinal))
@@ -32,7 +33,7 @@ public sealed class BuildEngine
   var assets = new Dictionary<string, AssetEntry>(StringComparer.Ordinal);
   foreach (var page in pages)
   {
-   SemanticResolver.Resolve(page, symbols, build.Config, diagnostics);
+   SemanticResolver.Resolve(page, symbols, build.Config, diagnostics, external);
    ContentLinks.Resolve(page, targets, build, assets, diagnostics);
   }
   foreach (var asset in assets.Values) routes.Add(asset.Route, asset.FullPath);
