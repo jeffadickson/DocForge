@@ -8,3 +8,4 @@
 {"pass": 8, "requirements": ["DOC-001", "DOC-036"], "summary": "Initialize a copyable two-page project without overwriting content", "files": ["src/DocForge.Cli/Program.cs", "src/DocForge.Core/ProjectInitializer.cs"], "verification": "pending scheduled checkpoint"}
 {"pass": 9, "requirements": ["DOC-003", "DOC-049"], "summary": "Introduce semantic pages and source-bearing document nodes", "files": ["src/DocForge.Core/DocumentModel.cs"], "verification": "pending scheduled checkpoint"}
 {"pass": 10, "requirements": ["DOC-002", "DOC-043"], "summary": "Parse Markdown into source-aware headings and links", "files": ["src/DocForge.Core/MarkdownFrontend.cs"], "verification": "pending scheduled checkpoint"}
+{"pass": 11, "requirements": ["DOC-028", "DOC-113"], "summary": "Index namespaced documents and explicit labels with duplicate detection", "files": ["src/DocForge.Core/SymbolIndex.cs"], "verification": "pending scheduled checkpoint"}
