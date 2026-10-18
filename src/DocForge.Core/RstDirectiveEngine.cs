@@ -53,6 +53,12 @@ public static class RstDirectiveEngine
    var converted = ReStructuredTextFrontend.Convert(source with { Lines = body }, diagnostics, state.Config, state.Depth + 1);
    lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</aside>"); Emit("");
   }
+  else if(d.Name=="code-annotations")
+  {
+   CheckOptions(d,[]); Emit("<aside class=\"code-annotations\" aria-label=\"Code annotations\"><ol>");
+   foreach(var item in d.Body.Where(l=>l.Text.Trim().Length>0))Emit("<li>"+HtmlRenderer.Escape(item.Text.Trim())+"</li>");
+   Emit("</ol></aside>"); Emit("");
+  }
   else if(d.Name is "mermaid" or "graphviz")
   {
    CheckOptions(d,["caption"]);
