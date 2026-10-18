@@ -14,7 +14,7 @@ public static class SemanticResolver
     if (remote is null) { diagnostics.Add(new("DOC_REF_MISSING",$"Unknown external target: {parts[2]}",Source:link.Source)); continue; }
     link.Node.Url = remote.Url; page.Dependencies.Add(remote.Dependency); continue;
    }
-   var target = index.Resolve(parts[0], kind, parts[2], link.Source);
+   var target = index.Resolve(parts[0], kind, parts[2], link.Source, page);
    if (target is null) continue;
    if (automaticTitle) { for (var child = link.Node.FirstChild; child is not null;) { var next = child.NextSibling; child.Remove(); child = next; } link.Node.AppendChild(new Markdig.Syntax.Inlines.LiteralInline(target.Title)); }
    link.Node.Url = UrlPaths.Site(config.BasePath, target.Page.Route, target.Anchor);

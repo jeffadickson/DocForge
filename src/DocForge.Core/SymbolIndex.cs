@@ -7,7 +7,7 @@ public sealed class SymbolIndex
  private readonly BuildConfig config;
  private readonly DiagnosticBag diagnostics;
  public SymbolIndex(BuildConfig config, DiagnosticBag diagnostics) { this.config = config; this.diagnostics = diagnostics; }
- public SymbolKey Key(string domain, string kind, string name) => new(config.Project.Normalize(), config.Version.Normalize(), config.Locale.Normalize(), domain.Normalize(), kind.Normalize(), name.Normalize(NormalizationForm.FormC));
+ public SymbolKey Key(string domain, string kind, string name, DocPage? page = null) => new((page?.Scope?.Project ?? config.Project).Normalize(), (page?.Scope?.Version ?? config.Version).Normalize(), (page?.Scope?.Locale ?? config.Locale).Normalize(), domain.Normalize(), kind.Normalize(), name.Normalize(NormalizationForm.FormC));
  public void Add(SymbolKey key, SymbolTarget target, bool allowAmbiguity = false)
  {
   if (!symbols.TryGetValue(key, out var values)) symbols[key] = values = [];
@@ -18,19 +18,19 @@ public sealed class SymbolIndex
  public void Register(DocPage page)
  {
   var source = new SourcePosition(page.RelativePath, 1, 1);
-  Add(Key("std", "doc", page.RelativePath), new(page, "", page.Title, source));
-  Add(Key("std", "doc", PathRules.Portable(Path.ChangeExtension(page.RelativePath, null))), new(page, "", page.Title, source));
+  Add(Key("std", "doc", page.RelativePath, page), new(page, "", page.Title, source));
+  Add(Key("std", "doc", PathRules.Portable(Path.ChangeExtension(page.RelativePath, null)), page), new(page, "", page.Title, source));
   foreach (var heading in page.Headings)
   {
    var target = new SymbolTarget(page, heading.Id, heading.Title, heading.Source);
-   Add(Key("std", "label", page.RelativePath + "#" + heading.Id), target);
-   if (heading.Explicit) Add(Key("std", "label", heading.Id), target);
+   Add(Key("std", "label", page.RelativePath + "#" + heading.Id, page), target);
+   if (heading.Explicit) Add(Key("std", "label", heading.Id, page), target);
   }
  }
- public void RegisterLocalSymbols(DocPage page) { foreach (var symbol in page.LocalSymbols) Add(Key(symbol.Domain, symbol.Kind, symbol.Name), new(page, symbol.Anchor, symbol.Title, symbol.Source), symbol.Alias); }
- public SymbolTarget? Resolve(string domain, string kind, string name, SourcePosition source)
+ public void RegisterLocalSymbols(DocPage page) { foreach (var symbol in page.LocalSymbols) Add(Key(symbol.Domain, symbol.Kind, symbol.Name, page), new(page, symbol.Anchor, symbol.Title, symbol.Source), symbol.Alias); }
+ public SymbolTarget? Resolve(string domain, string kind, string name, SourcePosition source, DocPage? page = null)
  {
-  if (!symbols.TryGetValue(Key(domain, kind, name), out var values)) { diagnostics.Add(new("DOC_REF_MISSING", $"Unknown target: {domain}:{kind}:{name}", Source: source)); return null; }
+  if (!symbols.TryGetValue(Key(domain, kind, name, page), out var values)) { diagnostics.Add(new("DOC_REF_MISSING", $"Unknown target: {domain}:{kind}:{name}", Source: source)); return null; }
   if (values.Count != 1) { diagnostics.Add(new("DOC_REF_AMBIGUOUS", $"Qualify ambiguous target: {domain}:{kind}:{name}", Source: source, Related: values.Select(v => v.Source).ToArray())); return null; }
   return values[0];
  }
