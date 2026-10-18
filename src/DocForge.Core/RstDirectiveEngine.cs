@@ -9,6 +9,7 @@ public sealed class RstState(BuildConfig config, int depth)
  public List<LocalSymbolDefinition> Symbols { get; } = [];
  public List<NavigationEntry> Navigation { get; } = [];
  public int NavigationDepth { get; set; } = 1;
+ public Dictionary<string,string> Modules { get; } = new(StringComparer.Ordinal);
  public int FigureNumber { get; set; }
 }
 public static class RstDirectiveEngine
@@ -128,6 +129,7 @@ public static class RstDirectiveEngine
    CheckOptions(d, ["alt"]); string alt = d.Options.GetValueOrDefault("alt") ?? "";
    Emit("![" + Label(alt) + "](" + d.Argument.Replace(" ", "%20") + ")"); Emit("");
   }
+  else if (RstDomains.Render(source, d, state, diagnostics, out var domain)) lines.AddRange(domain.Lines);
   else return false;
   rendered = new(source with { Lines = lines }, d.Next); return true;
  }
