@@ -18,7 +18,7 @@ public static class App
    if (command.Command == "init") { ProjectInitializer.Create(Environment.CurrentDirectory); return Finish("success", ExitCodes.Success, message: "Created docforge.json and two source pages."); }
    if (command.Command == "capabilities") {
     if (command.Get("output") is { } path) File.WriteAllText(path, Capabilities.Markdown());
-    return Finish("success", ExitCodes.Success, message: Capabilities.Markdown(), details: Capabilities.Current);
+    return Finish("success", ExitCodes.Success, message: Capabilities.Markdown(), details: new { syntax = Capabilities.Current, features = FeatureCoverage.Current });
    }
    if (command.Command == "assess") {
     var assessment = MigrationAssessor.Assess(Path.GetFullPath(command.Get("source") ?? "."));
