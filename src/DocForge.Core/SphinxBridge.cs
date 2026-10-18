@@ -13,7 +13,7 @@ public sealed class SphinxBridge
   arguments.Add(build.SourceRoot); arguments.Add(publication.StageRoot);
   TimeSpan remaining=total-elapsed.Elapsed;
   if(remaining<=TimeSpan.Zero)throw new DocForgeException("DOC_BRIDGE_TIMEOUT","Bridge verification exhausted the build timeout.",operational:true);
-  var result=await ExternalProcess.RunAsync(new(PythonEnvironment.Executable(build),arguments,build.Directory,remaining,log),token);
+  var result=await ExternalProcess.RunAsync(new(PythonEnvironment.Executable(build),arguments,build.Directory,remaining,log,SensitiveValues:StreamingRedactor.EnvironmentSecrets()),token);
   if(result.Cancelled)throw new OperationCanceledException(token);
   if(result.TimedOut)return new(false,[new("DOC_BRIDGE_TIMEOUT","Sphinx exceeded the configured build timeout.")],0,Outcome:"operational-failure",RawExitCode:result.ExitCode);
   if(result.ExitCode!=0)return new(false,[new("DOC_SPHINX_FAILED","Sphinx failed under the requested warning policy. See stderr for its original diagnostics.")],0,Outcome:result.ExitCode is 1 or 2 ? "content-failure" : "operational-failure",RawExitCode:result.ExitCode);

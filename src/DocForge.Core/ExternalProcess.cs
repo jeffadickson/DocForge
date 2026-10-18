@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using System.Text;
 namespace DocForge;
-public sealed record ExternalCommand(string Executable, IReadOnlyList<string> Arguments, string Directory, TimeSpan Timeout, Action<string>? Log = null, int CaptureCharacters = 1024 * 1024);
-public sealed record ExternalResult(int? ExitCode, string Output, string Error, bool TimedOut, bool Cancelled, bool Truncated);
+public sealed record ExternalCommand(string Executable, IReadOnlyList<string> Arguments, string Directory, TimeSpan Timeout, Action<string>? Log = null, int CaptureCharacters = 1024 * 1024, IReadOnlyList<string>? SensitiveValues = null);
+public sealed record ExternalResult(int? ExitCode, string Output, string Error, bool TimedOut, bool Cancelled, bool Truncated, bool Redacted = false);
 public static class ExternalProcess
 {
  public static async Task<ExternalResult> RunAsync(ExternalCommand command, CancellationToken token)
@@ -17,19 +17,19 @@ public static class ExternalProcess
   catch (Exception error) when (error is IOException or System.ComponentModel.Win32Exception) { throw new DocForgeException("DOC_PROCESS_LAUNCH", error.Message, operational: true); }
   using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token); deadline.CancelAfter(command.Timeout);
   using var drain = new CancellationTokenSource(); var gate = new object();
-  async Task<(string Text,bool Truncated)> Pump(StreamReader reader)
+  async Task<(string Text,bool Truncated,bool Redacted)> Pump(StreamReader reader)
   {
-   var captured = new StringBuilder(); bool truncated = false; char[] buffer = new char[4096];
+   var captured = new StringBuilder(); bool truncated = false; char[] buffer = new char[4096]; var filter=new StreamingRedactor(command.SensitiveValues??[]);
+   void Accept(string value) { if(value.Length==0)return; if(command.Log is not null)lock(gate)command.Log(value); int keep=Math.Min(value.Length,Math.Max(0,command.CaptureCharacters-captured.Length)); captured.Append(value.AsSpan(0,keep)); if(keep<value.Length)truncated=true; }
    try {
     while (true) {
      int count = await reader.ReadAsync(buffer.AsMemory(), drain.Token); if (count == 0) break;
-     string value = new(buffer, 0, count); if (command.Log is not null) lock (gate) command.Log(value);
-     int keep = Math.Min(count, Math.Max(0, command.CaptureCharacters - captured.Length)); captured.Append(buffer, 0, keep); if (keep < count) truncated = true;
+     Accept(filter.Transform(new string(buffer,0,count)));
     }
    }
    catch (OperationCanceledException) { truncated = true; }
    catch (IOException) { truncated = true; }
-   return (captured.ToString(),truncated);
+   Accept(filter.Transform("",true)); return (captured.ToString(),truncated,filter.Redacted);
   }
   var stdout = Pump(child.StandardOutput); var stderr = Pump(child.StandardError); bool timedOut = false, cancelled = false;
   try { await child.WaitForExitAsync(deadline.Token); }
@@ -42,6 +42,6 @@ public static class ExternalProcess
   var pumps = Task.WhenAll(stdout, stderr);
   if (await Task.WhenAny(pumps, Task.Delay(TimeSpan.FromSeconds(5), CancellationToken.None)) != pumps) drain.Cancel();
   var output = await stdout; var errorOutput = await stderr;
-  return new(child.ExitCode, output.Text, errorOutput.Text, timedOut, cancelled, output.Truncated || errorOutput.Truncated);
+  return new(child.ExitCode, output.Text, errorOutput.Text, timedOut, cancelled, output.Truncated || errorOutput.Truncated,output.Redacted || errorOutput.Redacted);
  }
 }
