@@ -1,1 +1,2 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><Description>DocForge semantic documentation engine.</Description></PropertyGroup><ItemGroup><PackageReference Include="Markdig" Version="1.4.1" /></ItemGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><Description>DocForge semantic documentation engine.</Description></PropertyGroup><ItemGroup><PackageReference Include="Markdig" Version="1.4.1" /></ItemGroup>  <ItemGroup><PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" /></ItemGroup>
+</Project>
