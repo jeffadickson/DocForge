@@ -3,7 +3,11 @@ namespace DocForge;
 public static class PythonEnvironment
 {
  public const string SupportedSphinx = "9.1.0";
- public static string Executable(ResolvedBuild build) => Path.GetFullPath(build.Config.Python.Executable!,build.Directory);
+ public static string Executable(ResolvedBuild build) {
+  string path=Path.GetFullPath(build.Config.Python.Executable!,build.Directory);
+  if(!File.Exists(path))throw new DocForgeException("DOC_PROCESS_LAUNCH",$"Configured Python executable does not exist: {path}",operational:true);
+  return path;
+ }
  public static string LockPath(ResolvedBuild build) => Path.GetFullPath(build.Config.Python.EnvironmentLock!,build.Directory);
  public static async Task<PythonProbe> ProbeAsync(ResolvedBuild build,TimeSpan timeout,CancellationToken token)
  {

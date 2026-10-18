@@ -7,6 +7,8 @@ public static class ExternalProcess
 {
  public static async Task<ExternalResult> RunAsync(ExternalCommand command, CancellationToken token)
  {
+  token.ThrowIfCancellationRequested();
+  if (!Directory.Exists(command.Directory)) throw new DocForgeException("DOC_PROCESS_DIRECTORY", "Process working directory does not exist.", operational: true);
   if (command.Timeout <= TimeSpan.Zero || command.CaptureCharacters < 1) throw new DocForgeException("DOC_PROCESS_LIMIT", "Process timeout and output budget must be positive.");
   var info = new ProcessStartInfo(command.Executable) { WorkingDirectory = command.Directory, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true };
   foreach (string argument in command.Arguments) info.ArgumentList.Add(argument);
@@ -34,6 +36,7 @@ public static class ExternalProcess
   catch (OperationCanceledException) {
    cancelled = token.IsCancellationRequested; timedOut = !cancelled;
    try { if (!child.HasExited) child.Kill(true); } catch (InvalidOperationException) { }
+   catch (System.ComponentModel.Win32Exception error) { throw new DocForgeException("DOC_PROCESS_CANCEL", error.Message, operational: true); }
    await child.WaitForExitAsync(CancellationToken.None);
   }
   var pumps = Task.WhenAll(stdout, stderr);
