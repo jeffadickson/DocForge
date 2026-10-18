@@ -18,6 +18,8 @@ public sealed class BuildEngine
    var page = MarkdownFrontend.Parse(Path.GetRelativePath(build.SourceRoot, file), file, text, diagnostics);
    page.Route = UrlPaths.RouteFor(page.RelativePath); pages.Add(page);
   }
+  var routes = new RouteRegistry(diagnostics);
+  foreach (var page in pages) routes.Add(page.Route, page.RelativePath);
   var targets = new PageTargets(pages, diagnostics);
   var symbols = new SymbolIndex(build.Config, diagnostics);
   foreach (var page in pages) symbols.Register(page);
@@ -27,6 +29,7 @@ public sealed class BuildEngine
    SemanticResolver.Resolve(page, symbols, build.Config, diagnostics);
    ContentLinks.Resolve(page, targets, build, assets, diagnostics);
   }
+  foreach (var asset in assets.Values) routes.Add(asset.Route, asset.FullPath);
   var navigation = NavigationBuilder.Create(build, targets, diagnostics);
   var cache = RenderCache.Open(build); int cacheHits = 0;
   if (diagnostics.Failed(build.Config.Strict)) return new(false, diagnostics.Items, pages.Count);
