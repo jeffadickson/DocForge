@@ -1,0 +1,26 @@
+using System.Xml;
+using System.Xml.Linq;
+namespace DocForge;
+public static class ApiDocumentation
+{
+ public static string Render(ApiMember member,DiagnosticBag diagnostics)
+ {
+  if (string.IsNullOrWhiteSpace(member.Xml)) { diagnostics.Add(new("DOC_API_COMMENT_MISSING",$"Missing XML comment: {member.Id}",Severity.Warning,member.Source)); return ""; }
+  try {
+   using var reader=XmlReader.Create(new StringReader(member.Xml),new XmlReaderSettings { DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=1024*1024 });
+   var root=XElement.Load(reader); var result=new System.Text.StringBuilder();
+   foreach (var node in root.Elements()) {
+    if (node.Name.LocalName=="summary") result.AppendLine("<p>"+Inline(node)+"</p>");
+    else if (node.Name.LocalName is "remarks" or "returns" or "value" or "example" or "param" or "typeparam" or "exception") result.AppendLine("<section><strong>"+HtmlRenderer.Escape(node.Name.LocalName+" "+(string?)node.Attribute("name"))+"</strong><p>"+Inline(node)+"</p></section>");
+    else if (node.Name.LocalName=="inheritdoc") diagnostics.Add(new("DOC_API_INHERITDOC_UNSUPPORTED",$"Explicit inherited comments require expansion before extraction: {member.Id}",Severity.Warning,member.Source));
+   }
+   return result.ToString();
+  } catch(XmlException e) { diagnostics.Add(new("DOC_API_XML",e.Message,Source:member.Source)); return ""; }
+ }
+ private static string Inline(XContainer element) => string.Concat(element.Nodes().Select(n=>n switch {
+  XText text=>HtmlRenderer.Escape(text.Value),
+  XElement e when e.Name.LocalName=="see" && e.Attribute("cref") is { } cref => "<a href=\"xref:dotnet:member:"+HtmlRenderer.Escape(Uri.EscapeDataString(cref.Value))+"\">"+HtmlRenderer.Escape(e.Value.Length>0?e.Value:cref.Value)+"</a>",
+  XElement e when e.Name.LocalName is "c" or "code" => "<code>"+HtmlRenderer.Escape(e.Value)+"</code>",
+  XElement e=>Inline(e), _=>""
+ }));
+}
