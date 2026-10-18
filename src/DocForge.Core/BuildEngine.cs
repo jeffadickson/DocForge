@@ -19,7 +19,7 @@ public sealed class BuildEngine
   {
    token.ThrowIfCancellationRequested();
    string text = snapshot.ReadText(file);
-   var page = file.EndsWith(".rst", StringComparison.OrdinalIgnoreCase) ? ReStructuredTextFrontend.Parse(SourceText.From(Path.GetRelativePath(build.SourceRoot, file), file, text), diagnostics, build.Config) : MarkdownFrontend.Parse(Path.GetRelativePath(build.SourceRoot, file), file, text, diagnostics);
+   var page = file.EndsWith(".rst", StringComparison.OrdinalIgnoreCase) ? ReStructuredTextFrontend.Parse(NativeSourceReader.Read(build, snapshot, file), diagnostics, build.Config) : MarkdownFrontend.Parse(Path.GetRelativePath(build.SourceRoot, file), file, text, diagnostics);
    page.Route = UrlPaths.RouteFor(page.RelativePath); pages.Add(page);
   }
   foreach (var page in pages) extensions.Apply(page, build.Config);

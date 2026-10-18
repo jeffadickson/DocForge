@@ -18,6 +18,11 @@ public sealed class InputSnapshot
    if (PathRules.Contains(build.OutputRoot, themeRoot) || PathRules.Contains(themeRoot, build.OutputRoot) || PathRules.Contains(build.CacheRoot, themeRoot) || PathRules.Contains(themeRoot, build.CacheRoot)) throw new DocForgeException("DOC_THEME_OVERLAP", "Theme root must not overlap output or cache.");
    foreach (string file in PathRules.SourceFiles(themeRoot)) files[file] = File.ReadAllBytes(file);
   }
+  foreach (string allowed in build.Config.IncludeRoots) {
+   string root = PathRules.Canonical(Path.GetFullPath(allowed, build.Directory));
+   if (PathRules.Contains(root, build.OutputRoot) || PathRules.Contains(build.OutputRoot, root) || PathRules.Contains(root, build.CacheRoot) || PathRules.Contains(build.CacheRoot, root)) throw new DocForgeException("DOC_INCLUDE_OVERLAP", "Include roots must not overlap output or cache.");
+   foreach (string file in PathRules.SourceFiles(root)) files[file] = File.ReadAllBytes(file);
+  }
   files[build.Document.FilePath] = File.ReadAllBytes(build.Document.FilePath);
   var snapshot = new InputSnapshot(files);
   if (build.Document.ContentHash.Length > 0 && RenderCache.HashText(snapshot.ReadText(build.Document.FilePath)) != build.Document.ContentHash) throw new DocForgeException("DOC_INPUT_CHANGED", "Configuration changed during the build. Retry with stable inputs.");

@@ -26,6 +26,7 @@ public sealed record BuildConfig
  public IReadOnlyList<NavigationEntry>? Navigation { get; init; }
  public PythonOptions Python { get; init; } = new();
  public ThemeOptions? Theme { get; init; }
+ public IReadOnlyList<string> IncludeRoots { get; init; } = [];
 }
 public sealed record ConfigurationDocument(BuildConfig Config, string FilePath, IReadOnlySet<string> DeclaredKeys, string ContentHash = "", IReadOnlySet<string>? DeclaredPythonKeys = null);
 public static class ConfigurationJson
