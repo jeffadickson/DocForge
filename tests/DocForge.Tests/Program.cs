@@ -28,6 +28,7 @@ public static class Suite
   CliCases.Register();
   PackageCases.Register();
   SafetyCases.Register();
+  InventoryCases.Register();
   var results = new List<object>(); int failed = 0, skipped = 0;
   foreach (var test in Cases)
   {
