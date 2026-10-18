@@ -72,6 +72,7 @@ public sealed class BuildEngine
   await GeneralIndex.WriteAsync(pages, build, destination, token);
   await BuildSemantics.WriteAsync(destination, pages, assets, navigation, diagnostics.Items, snapshot, token);
   await BookBuilder.WriteAsync(build,chapters,destination,token);
+  await BuildReceipt.WriteAsync(build,snapshot,destination,token);
   await ArtifactManifest.WriteAsync(destination, token);
   await cache.SaveAsync(token);
   snapshot.Verify(build);
