@@ -5,3 +5,4 @@
 {"pass": 5, "requirements": ["DOC-033", "DOC-041"], "summary": "Validate schema and unknown fields before engine execution", "files": ["src/DocForge.Core/ConfigurationLoader.cs"], "verification": "pending scheduled checkpoint"}
 {"pass": 6, "requirements": ["DOC-031", "DOC-032"], "summary": "Resolve explicit configuration and project-relative paths", "files": ["src/DocForge.Core/ResolvedBuild.cs"], "verification": "pending scheduled checkpoint"}
 {"pass": 7, "requirements": ["DOC-030", "DOC-122"], "summary": "Reject overlapping project roots and invalid deployment prefixes", "files": ["src/DocForge.Core/PathRules.cs"], "verification": "pending scheduled checkpoint"}
+{"pass": 8, "requirements": ["DOC-001", "DOC-036"], "summary": "Initialize a copyable two-page project without overwriting content", "files": ["src/DocForge.Cli/Program.cs", "src/DocForge.Core/ProjectInitializer.cs"], "verification": "pending scheduled checkpoint"}
