@@ -36,7 +36,7 @@ public static class Suite
    results.Add(new { test.Name, test.Requirements, outcome, message, durationMs = elapsed.ElapsedMilliseconds });
    Console.WriteLine($"{outcome.ToUpperInvariant()}: {test.Name}" + (message is null ? "" : "\n" + message));
   }
-  var report = new { checkpoint = Checkpoint, outcome = failed == 0 ? "passed" : "failed", passed = Cases.Count - failed - skipped, failed, skipped, platform = RuntimeInformation.RuntimeIdentifier, framework = RuntimeInformation.FrameworkDescription, utc = DateTimeOffset.UtcNow, scope = "Local acceptance cases; requirement IDs are associations, not blanket or cross-platform verification.", cases = results };
+  var report = new { sourceCommit = Value("--commit"), checkpoint = Checkpoint, outcome = failed == 0 ? "passed" : "failed", passed = Cases.Count - failed - skipped, failed, skipped, platform = RuntimeInformation.RuntimeIdentifier, framework = RuntimeInformation.FrameworkDescription, utc = DateTimeOffset.UtcNow, scope = "Local acceptance cases; requirement IDs are associations, not blanket or cross-platform verification.", cases = results };
   string target = Path.GetFullPath(Value("--report")); Directory.CreateDirectory(Path.GetDirectoryName(target)!);
   await File.WriteAllTextAsync(target, JsonSerializer.Serialize(report, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, WriteIndented = true }) + "\n");
   Console.WriteLine($"Checkpoint {Checkpoint}: {Cases.Count - failed - skipped} passed, {failed} failed, {skipped} skipped.");
