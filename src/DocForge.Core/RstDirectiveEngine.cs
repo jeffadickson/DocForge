@@ -36,7 +36,15 @@ public static class RstDirectiveEngine
   rendered = null!; if (!Read(source, index, out var d)) return false;
   var lines = new List<MappedLine>();
   void Emit(string text) => lines.Add(d.Header with { Text = text });
-  if (Admonitions.Contains(d.Name))
+  if (d.Name is "tab-set" or "tab-item")
+  {
+   CheckOptions(d,[]);
+   if(d.Name=="tab-item" && string.IsNullOrWhiteSpace(d.Argument))throw new DocForgeException("DOC_TAB_TITLE","tab-item requires a visible title.",new(d.Header.Path,d.Header.Line,1));
+   Emit(d.Name=="tab-set"?"<section class=\"tab-set\" aria-label=\"Alternative content\">":"<details class=\"tab-item\" open><summary>"+HtmlRenderer.Escape(d.Argument)+"</summary>"); Emit("");
+   var converted=ReStructuredTextFrontend.Convert(source with {Lines=d.Body},diagnostics,state.Config,state.Depth+1);
+   lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit(d.Name=="tab-set"?"</section>":"</details>"); Emit("");
+  }
+  else if (Admonitions.Contains(d.Name))
   {
    CheckOptions(d, []);
    string title = d.Name == "admonition" ? d.Argument : char.ToUpperInvariant(d.Name[0]) + d.Name[1..];
