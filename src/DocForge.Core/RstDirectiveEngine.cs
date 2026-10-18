@@ -53,6 +53,12 @@ public static class RstDirectiveEngine
    var converted = ReStructuredTextFrontend.Convert(source with { Lines = body }, diagnostics, state.Config, state.Depth + 1);
    lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</aside>"); Emit("");
   }
+  else if(d.Name is "mermaid" or "graphviz")
+  {
+   CheckOptions(d,["caption"]);
+   string title=d.Options.GetValueOrDefault("caption")??(d.Name+" diagram source");
+   Emit("<figure class=\"diagram-source\"><figcaption>"+HtmlRenderer.Escape(title)+"</figcaption><pre><code>"+HtmlRenderer.Escape(string.Join("\n",new[]{d.Argument}.Concat(d.Body.Select(l=>l.Text))).Trim())+"</code></pre></figure>"); Emit("");
+  }
   else if (d.Name is "code" or "code-block" or "sourcecode")
   {
    CheckOptions(d, ["caption"]); string language = d.Argument.Trim();
