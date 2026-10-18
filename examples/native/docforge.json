@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "source": "docs",
+  "output": "site",
+  "cache": ".docforge/cache",
+  "basePath": "/manual/",
+  "strict": true,
+  "navigation": [
+    {
+      "page": "index.md"
+    },
+    {
+      "page": "guide.md",
+      "title": "Guide"
+    }
+  ]
+}
