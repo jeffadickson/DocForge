@@ -2,6 +2,9 @@ namespace DocForge;
 public sealed record BuildResult(bool Success, IReadOnlyList<Diagnostic> Diagnostics, int Pages, int CacheHits = 0);
 public sealed class BuildEngine
 {
+ private readonly ExtensionPipeline extensions;
+ public BuildEngine() : this(new ExtensionPipeline()) { }
+ internal BuildEngine(ExtensionPipeline extensions) => this.extensions = extensions;
  public async Task<BuildResult> BuildAsync(ResolvedBuild build, CancellationToken token = default)
  {
   PathRules.ValidateRoots(build);
@@ -19,6 +22,7 @@ public sealed class BuildEngine
    var page = MarkdownFrontend.Parse(Path.GetRelativePath(build.SourceRoot, file), file, text, diagnostics);
    page.Route = UrlPaths.RouteFor(page.RelativePath); pages.Add(page);
   }
+  foreach (var page in pages) extensions.Apply(page, build.Config);
   var routes = new RouteRegistry(diagnostics);
   foreach (var page in pages) routes.Add(page.Route, page.RelativePath);
   var targets = new PageTargets(pages, diagnostics);
@@ -40,7 +44,7 @@ public sealed class BuildEngine
   {
    string output = PathRules.Confined(destination, page.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
    string fingerprint = cache.Fingerprint(page, navigation, extra: theme?.Fingerprint ?? "", snapshot: snapshot);
-   if (cache.Reuse(page, fingerprint, output)) cacheHits++;
+   if (!extensions.RequiresFullRebuild && cache.Reuse(page, fingerprint, output)) cacheHits++;
    else await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build, NavigationBuilder.ForPage(page, navigation), theme), token);
    cache.Record(page, fingerprint, output);
   }
