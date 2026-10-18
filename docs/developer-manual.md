@@ -1,8 +1,8 @@
 # DocForge developer manual
 
-Draft design manual, revision 5.
+Draft design manual, revision 6.
 
-This manual defines the proposed behavior of a DocForge for technical manuals and API references. The first release builds Markdown into a static site. Later milestones add Sphinx source migration, an optional Python bridge, .NET API extraction, and additional publishing formats. No CLI or engine has been implemented yet; all examples below describe the intended interface.
+This manual defines the proposed behavior of DocForge for technical manuals and API references. The first release builds Markdown into a static site. Later milestones add Sphinx source migration, an optional Python bridge, .NET API extraction, and additional publishing formats. No CLI or engine has been implemented yet; all examples below describe the intended interface.
 
 ## Build model
 
@@ -190,7 +190,7 @@ For serve --diagnostics json, stdout is newline-delimited JSON event envelopes w
 - M3 adds .NET API extraction and the public plugin contract.
 - M4 adds versions, locales, multiple repositories, print/EPUB adapters, and richer content.
 
-Requirements DOC-001 through DOC-030 are staged in [the requirements register](../requirements/register.md). No requirement is marked implemented until linked test evidence passes.
+The canonical [StrictDoc tracker](../requirements/docforge.sdoc) contains DOC-001 through DOC-125: 30 capability parents and 95 manual-derived refinements. See the [manual traceability map](requirements-traceability.md) and [requirements workflow](requirements-workflow.md). No requirement is marked implemented until linked test evidence passes.
 
 ## Verification
 

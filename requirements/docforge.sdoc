@@ -1,0 +1,2334 @@
+[DOCUMENT]
+TITLE: DocForge requirements
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATUS
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TAGS
+    TYPE: Tag
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: MILESTONE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: SOURCE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: OWNER
+    TYPE: String
+    REQUIRED: True
+  - TITLE: EVIDENCE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: VERIFICATION
+    TYPE: String
+    REQUIRED: True
+  RELATIONS:
+  - TYPE: Parent
+
+[[SECTION]]
+TITLE: Capability baseline
+
+[REQUIREMENT]
+UID: DOC-001
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Supply a native .NET CLI on Windows and Linux
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-001
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall supply a native .NET CLI on Windows and Linux.
+<<<
+VERIFICATION: >>>
+Build/serve same fixture Windows/Linux without Python/Node; test exact quickstart, explicit config from another cwd, precedence/defaults/unknown keys, help and init no-overwrite.
+<<<
+
+[REQUIREMENT]
+UID: DOC-002
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Parse CommonMark Markdown with selected extensions
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-002
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall parse CommonMark Markdown with selected extensions.
+<<<
+VERIFICATION: >>>
+Versioned fixtures cover headings, lists, tables, fenced code, links, and source locations; unsupported declared extensions are diagnosed; copyable label/page/anchor/xref/escaping/image examples have parser fixtures.
+<<<
+
+[REQUIREMENT]
+UID: DOC-003
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Use one semantic document model for all frontends and builders
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-003
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall use one semantic document model for all frontends and builders.
+<<<
+VERIFICATION: >>>
+M1 Markdown and synthetic semantic fixtures preserve provenance and identity; M2 equivalent Markdown/reST fixtures resolve to identical semantic targets.
+<<<
+
+[REQUIREMENT]
+UID: DOC-004
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Resolve page, anchor, and symbol references
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-004
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall resolve page, anchor, and symbol references.
+<<<
+VERIFICATION: >>>
+Missing and ambiguous targets produce file and line diagnostics; strict builds fail; forward references work; qualified xref syntax and stable diagnostic codes are specified.
+<<<
+
+[REQUIREMENT]
+UID: DOC-005
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Generate static HTML with navigation and local search
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-005
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall generate static HTML with navigation and local search.
+<<<
+VERIFICATION: >>>
+Ordered navigation/title overrides/unlisted-page behavior are specified; missing navigation targets fail; order drives sidebar and previous/next; anchors and local search work.
+<<<
+
+[REQUIREMENT]
+UID: DOC-006
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Supply local preview with rebuild on changes
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-006
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall supply local preview with rebuild on changes.
+<<<
+VERIFICATION: >>>
+Preview binds loopback, reports URL/port conflicts, keeps last good output and exposes failures; correction updates site; clean and incremental outputs match.
+<<<
+
+[REQUIREMENT]
+UID: DOC-007
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Track dependency changes for incremental builds
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-007
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall track dependency changes for incremental builds.
+<<<
+VERIFICATION: >>>
+M1 page, asset, config, navigation, and reference changes invalidate consumers; M2 adds includes and M3 plugin invalidation; unrelated pages retain cache hits.
+<<<
+
+[REQUIREMENT]
+UID: DOC-008
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Provide strict diagnostics and machine readable output
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-008
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall provide strict diagnostics and machine readable output.
+<<<
+VERIFICATION: >>>
+Finite JSON commands emit one envelope; serve emits versioned sequenced NDJSON ready/rebuild/shutdown events; stderr holds all logs; ordering, one-based source coordinates, warning policy and outcomes are tested.
+<<<
+
+[REQUIREMENT]
+UID: DOC-009
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Support theme customization
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-009
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall support theme customization.
+<<<
+VERIFICATION: >>>
+A theme changes templates, styles, and assets without modifying the engine; incompatible versions are rejected clearly.
+<<<
+
+[REQUIREMENT]
+UID: DOC-010
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Produce deterministic output
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-010
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall produce deterministic output.
+<<<
+VERIFICATION: >>>
+Two clean builds of pinned identical inputs have identical artifact hashes excluding declared volatile metadata; external inputs have provenance and content hashes, explicit lock refresh, bounded fetches, and defined warm/cold offline behavior.
+<<<
+
+[REQUIREMENT]
+UID: DOC-011
+STATUS: Proposed
+TAGS: Baseline, M2
+TITLE: Publish explicit Sphinx compatibility coverage
+MILESTONE: M2
+SOURCE: requirements/archive/baseline-r5.json DOC-011
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall publish explicit Sphinx compatibility coverage.
+<<<
+VERIFICATION: >>>
+A matrix lists supported syntax, directives, roles, domains, config, themes, extensions, and exclusions against pinned Sphinx versions; native/bridge configuration applicability is documented and tested.
+<<<
+
+[REQUIREMENT]
+UID: DOC-012
+STATUS: Proposed
+TAGS: Baseline, M2
+TITLE: Parse reStructuredText for the migration fixture
+MILESTONE: M2
+SOURCE: requirements/archive/baseline-r5.json DOC-012
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall parse reStructuredText for the migration fixture.
+<<<
+VERIFICATION: >>>
+Fixtures cover sections, inline markup, lists, tables, labels, substitutions, footnotes, and nested directive bodies; unsupported syntax is reported.
+<<<
+
+[REQUIREMENT]
+UID: DOC-013
+STATUS: Proposed
+TAGS: Baseline, M2
+TITLE: Implement common Sphinx authoring constructs
+MILESTONE: M2
+SOURCE: requirements/archive/baseline-r5.json DOC-013
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall implement common Sphinx authoring constructs.
+<<<
+VERIFICATION: >>>
+Tests cover toctree, include, literalinclude, admonitions, code blocks, glossary, index entries, conditional content, and cross references.
+<<<
+
+[REQUIREMENT]
+UID: DOC-014
+STATUS: Proposed
+TAGS: Baseline, M2
+TITLE: Exchange Intersphinx symbol inventories
+MILESTONE: M2
+SOURCE: requirements/archive/baseline-r5.json DOC-014
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall exchange Intersphinx symbol inventories.
+<<<
+VERIFICATION: >>>
+Import/export objects.inv against pinned Sphinx; inventory hashes/provenance are locked; changed remote bytes fail verification; warm offline succeeds and cold offline reports missing inputs.
+<<<
+
+[REQUIREMENT]
+UID: DOC-015
+STATUS: Proposed
+TAGS: Baseline, M2
+TITLE: Offer an optional Python bridge for migration
+MILESTONE: M2
+SOURCE: requirements/archive/baseline-r5.json DOC-015
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall offer an optional Python bridge for migration.
+<<<
+VERIFICATION: >>>
+Verify interpreter version and installed distributions against a lock covering Sphinx, Docutils, themes, and extensions before conf.py execution; mismatch fails; no implicit installs; native mode needs no Python.
+<<<
+
+[REQUIREMENT]
+UID: DOC-016
+STATUS: Proposed
+TAGS: Baseline, M2
+TITLE: Make bridge execution explicit and diagnosable
+MILESTONE: M2
+SOURCE: requirements/archive/baseline-r5.json DOC-016
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall make bridge execution explicit and diagnosable.
+<<<
+VERIFICATION: >>>
+Native mode starts no Python; bridge records version fingerprint, raw exit status and engine outcome separately; strict warnings fail; mode/enabled combinations and required settings are validated before Python; native-only settings fail in bridge mode; launch error, timeout, cancellation, arbitrary logs, process-tree cleanup, and high-volume output are tested.
+<<<
+
+[REQUIREMENT]
+UID: DOC-017
+STATUS: Proposed
+TAGS: Baseline, M2
+TITLE: Assess migration before enabling execution
+MILESTONE: M2
+SOURCE: requirements/archive/baseline-r5.json DOC-017
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall assess migration before enabling execution.
+<<<
+VERIFICATION: >>>
+Without importing project code, report supported/unsupported/unknown findings with inspected file coverage; dynamic config, generated sources, unresolved includes, and extension-dependent content remain unknown.
+<<<
+
+[REQUIREMENT]
+UID: DOC-018
+STATUS: Proposed
+TAGS: Baseline, M2
+TITLE: Gate migration on a real Sphinx manual
+MILESTONE: M2
+SOURCE: requirements/archive/baseline-r5.json DOC-018
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall gate migration on a real Sphinx manual.
+<<<
+VERIFICATION: >>>
+A licensed pinned manual with conf.py, extension and included/generated content has a versioned expected manifest of pages, targets, references, navigation, assets and diagnostics; native and bridge evidence are separate; missing expected native content fails.
+<<<
+
+[REQUIREMENT]
+UID: DOC-019
+STATUS: Proposed
+TAGS: Baseline, M3
+TITLE: Extract .NET API documentation
+MILESTONE: M3
+SOURCE: requirements/archive/baseline-r5.json DOC-019
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall extract .NET API documentation.
+<<<
+VERIFICATION: >>>
+XML-documentation-ID references cover overloads, generics/inheritance and missing comments; exact overload resolution/overload-group policy is specified and tested.
+<<<
+
+[REQUIREMENT]
+UID: DOC-020
+STATUS: Proposed
+TAGS: Baseline, M3
+TITLE: Provide an extensible domain and plugin API
+MILESTONE: M3
+SOURCE: requirements/archive/baseline-r5.json DOC-020
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall provide an extensible domain and plugin API.
+<<<
+VERIFICATION: >>>
+M1 provides an internal versioned extension seam; M3 sample public plugin verifies deterministic registration/lifecycle order, version rejection, dependencies, and conservative invalidation.
+<<<
+
+[REQUIREMENT]
+UID: DOC-021
+STATUS: Proposed
+TAGS: Baseline, M4
+TITLE: Support documentation versions and locales
+MILESTONE: M4
+SOURCE: requirements/archive/baseline-r5.json DOC-021
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall support documentation versions and locales.
+<<<
+VERIFICATION: >>>
+Version and locale routing, fallback, canonical links, and search scope pass fixture tests without cross-version reference leakage.
+<<<
+
+[REQUIREMENT]
+UID: DOC-022
+STATUS: Proposed
+TAGS: Baseline, M4
+TITLE: Assemble independently versioned repositories
+MILESTONE: M4
+SOURCE: requirements/archive/baseline-r5.json DOC-022
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall assemble independently versioned repositories.
+<<<
+VERIFICATION: >>>
+Pinned revisions and input content hashes compose into one site; duplicate routes/symbols fail; explicit refresh never silently updates a lock; offline behavior is tested.
+<<<
+
+[REQUIREMENT]
+UID: DOC-023
+STATUS: Proposed
+TAGS: Baseline, M4
+TITLE: Supply print/PDF and EPUB output adapters
+MILESTONE: M4
+SOURCE: requirements/archive/baseline-r5.json DOC-023
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall supply print/PDF and EPUB output adapters.
+<<<
+VERIFICATION: >>>
+A book fixture preserves chapter order, numbered references, images, code, and links; external renderer dependencies are documented.
+<<<
+
+[REQUIREMENT]
+UID: DOC-024
+STATUS: Proposed
+TAGS: Baseline, M4
+TITLE: Support rich content and optional execution
+MILESTONE: M4
+SOURCE: requirements/archive/baseline-r5.json DOC-024
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall support rich content and optional execution.
+<<<
+VERIFICATION: >>>
+Tabs, annotations, math, diagrams, and numbered figures have defined HTML and print behavior; executable examples require explicit opt-in.
+<<<
+
+[REQUIREMENT]
+UID: DOC-025
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Preserve accessibility and portable static hosting
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-025
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall preserve accessibility and portable static hosting.
+<<<
+VERIFICATION: >>>
+Default theme supports keyboard navigation, focus visibility, landmarks, and contrast checks; site works under a non-root URL prefix.
+<<<
+
+[REQUIREMENT]
+UID: DOC-026
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Verify packaging and dependency obligations
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-026
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall verify packaging and dependency obligations.
+<<<
+VERIFICATION: >>>
+Actual packaged artifact is installed outside checkout on clean declared Windows/Linux runtime/architecture targets; init/build/serve, assets, search under basePath, spaces/Unicode, upgrade/rollback pass without Python/Node; include hashes and license notices.
+<<<
+
+[REQUIREMENT]
+UID: DOC-027
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Publish outputs transactionally
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-027
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall publish outputs transactionally.
+<<<
+VERIFICATION: >>>
+Native and bridge builds use isolated staging and separate caches; failure, strict warnings, timeout or cancellation preserves prior artifact hashes; bridge child processes terminate; recovery/deletion leaves no stale artifacts.
+<<<
+
+[REQUIREMENT]
+UID: DOC-028
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Define stable symbol and route identity
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-028
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall define stable symbol and route identity.
+<<<
+VERIFICATION: >>>
+Symbol keys include project/version/locale/domain/kind/canonical name; duplicate explicit labels, normalized route collisions, case collisions, and anchor collisions fail on Windows and Linux.
+<<<
+
+[REQUIREMENT]
+UID: DOC-029
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Serialize build writers and prevent mixed inputs
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-029
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall serialize build writers and prevent mixed inputs.
+<<<
+VERIFICATION: >>>
+Canonical output/cache writer locks prevent races; input changes before publish cause defined retry/failure; lock cancellation/recovery preserves valid site and cache; include tests added M2.
+<<<
+
+[REQUIREMENT]
+UID: DOC-030
+STATUS: Proposed
+TAGS: Baseline, M1
+TITLE: Enforce canonical filesystem boundaries
+MILESTONE: M1
+SOURCE: requirements/archive/baseline-r5.json DOC-030
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall enforce canonical filesystem boundaries.
+<<<
+VERIFICATION: >>>
+Source/output/cache roots are validated after resolving symlinks/junctions; traversal, unsafe cleanup, overlapping roots and reserved output names fail; permitted external inputs are hashed dependencies; unrelated files survive.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Manual derived requirements
+
+[REQUIREMENT]
+UID: DOC-031
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Configuration discovery
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall load --config when supplied and otherwise only ./docforge.json, without searching ancestor directories.
+<<<
+VERIFICATION: >>>
+Build in a child directory with an ancestor config and confirm missing-config failure; explicit --config selects that file.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-001
+
+[REQUIREMENT]
+UID: DOC-032
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Configuration path resolution
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall resolve --config relative to the working directory and configured paths relative to the selected configuration file.
+<<<
+VERIFICATION: >>>
+Invoke the same configuration from two working directories and compare resolved input and output paths.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-001
+
+[REQUIREMENT]
+UID: DOC-033
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Configuration version validation
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall require schemaVersion 1 and reject unknown configuration keys.
+<<<
+VERIFICATION: >>>
+Omitted/unsupported schema versions and a misspelled key fail before parsing sources.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-001
+
+[REQUIREMENT]
+UID: DOC-034
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Configuration precedence
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall apply CLI settings over explicit configuration over defaults, without environment-variable configuration overrides.
+<<<
+VERIFICATION: >>>
+Supply conflicting values through each channel and verify the documented precedence.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-001
+
+[REQUIREMENT]
+UID: DOC-035
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Native configuration defaults
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall apply the documented source, output, cache, basePath, entry, strict, mode, Python-enable and navigation defaults in native mode.
+<<<
+VERIFICATION: >>>
+A minimal schemaVersion-only config resolves to the exact defaults listed in the manual.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-001
+
+[REQUIREMENT]
+UID: DOC-036
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Nonoverwriting initialization
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall refuse to overwrite existing files during init.
+<<<
+VERIFICATION: >>>
+Initialize over an existing config or authored page and verify nonzero outcome and unchanged file bytes.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-001
+
+[REQUIREMENT]
+UID: DOC-037
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: CLI help
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall provide help for the proposed init, build and serve command interfaces.
+<<<
+VERIFICATION: >>>
+The help output documents config, strict, diagnostics, host and port flags in the manual's examples.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-001
+
+[REQUIREMENT]
+UID: DOC-038
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Native identity defaults
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall use local/current/en as default project/version/locale identity namespaces before versioned publishing is enabled.
+<<<
+VERIFICATION: >>>
+Build without identity overrides and inspect the symbol keys for these three default values.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-001
+
+[REQUIREMENT]
+UID: DOC-039
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Two-page manual example
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall build the manual's two-file example with its semantic links and declared output paths.
+<<<
+VERIFICATION: >>>
+Follow the manual using an installed package on Windows/Linux; both HTML pages and their reciprocal links resolve.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-001
+
+[REQUIREMENT]
+UID: DOC-040
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Native output prefix
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall serve the example output directory under the configured /manual/ prefix.
+<<<
+VERIFICATION: >>>
+Request /manual/, /manual/guide.html and referenced search/theme assets and verify successful responses.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-001
+
+[REQUIREMENT]
+UID: DOC-041
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Validation before execution
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall validate configuration before starting parsing or executable integrations.
+<<<
+VERIFICATION: >>>
+Instrument parser and Python-launch hooks; invalid config invokes neither.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-001
+
+[REQUIREMENT]
+UID: DOC-042
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Positive bridge timeout
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#configuration-applicability
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall reject a nonpositive timeoutSeconds value in bridge configuration.
+<<<
+VERIFICATION: >>>
+Zero, negative, absent and nonnumeric timeout values fail configuration validation; positive input is accepted.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-001
+
+[REQUIREMENT]
+UID: DOC-043
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Explicit Markdown heading labels
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#author-content
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall recognize the proposed {#label} heading extension separately from CommonMark syntax.
+<<<
+VERIFICATION: >>>
+Parse the manual's Installation heading and register its explicit label.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-002
+
+[REQUIREMENT]
+UID: DOC-044
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Semantic link grammar
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#author-content
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall parse xref destinations as domain:kind:canonical-name by splitting only the first two colons after xref:.
+<<<
+VERIFICATION: >>>
+Parse a std label and a .NET XML documentation ID with additional colons without truncating the canonical name.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-002
+
+[REQUIREMENT]
+UID: DOC-045
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Source-relative content paths
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#author-content
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall resolve relative page and image paths against the containing source file.
+<<<
+VERIFICATION: >>>
+A nested page links to a sibling page and nested image at the expected output paths.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-002
+
+[REQUIREMENT]
+UID: DOC-046
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Docset-root content paths
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#author-content
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall resolve leading-slash authored page/image paths against the docset source root and render them under basePath.
+<<<
+VERIFICATION: >>>
+A source-root image link from a nested page renders beneath /manual/ rather than the host root.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-002
+
+[REQUIREMENT]
+UID: DOC-047
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Escaping and URL encoding
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#author-content
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall apply Markdown escaping and a single URL-encoding normalization to link destinations.
+<<<
+VERIFICATION: >>>
+Fixtures with escaped delimiters, spaces, percent signs and encoded reserved characters preserve the intended target without double decoding.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-002
+
+[REQUIREMENT]
+UID: DOC-048
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Build pipeline order
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#build-model
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall register discovered symbols before reference resolution and render only resolved document nodes.
+<<<
+VERIFICATION: >>>
+A forward reference resolves; renderer instrumentation verifies it receives resolved semantic targets rather than raw syntax.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-003
+
+[REQUIREMENT]
+UID: DOC-049
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Semantic node provenance
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#build-model
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall retain node kind, attributes, children and source location in the common document model.
+<<<
+VERIFICATION: >>>
+A parsed nested construct retains its source path/span through resolution and rendering.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-003
+
+[REQUIREMENT]
+UID: DOC-050
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Frontend model equivalence
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#build-model
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall represent equivalent Markdown and supported reST constructs in the same semantic model.
+<<<
+VERIFICATION: >>>
+M1 exercises Markdown and synthetic nodes; M2 paired Markdown/reST fixtures resolve equivalent targets.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-003
+
+[REQUIREMENT]
+UID: DOC-051
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Reference namespace boundaries
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#author-content
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall resolve a reference within its project/version/locale/domain without silently selecting a different namespace.
+<<<
+VERIFICATION: >>>
+Duplicate canonical names in different namespaces do not cross-resolve without explicit selection.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-004
+
+[REQUIREMENT]
+UID: DOC-052
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Ambiguous reference diagnostics
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#author-content
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall require qualification for ambiguous references instead of choosing a target by traversal order.
+<<<
+VERIFICATION: >>>
+Reorder duplicate candidates and verify the same ambiguity outcome and related locations.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-004
+
+[REQUIREMENT]
+UID: DOC-053
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Stable missing-reference code
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#author-content
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall emit DOC_REF_MISSING when a semantic target cannot be resolved.
+<<<
+VERIFICATION: >>>
+The manual's missing scheduler target produces that code and its source span; strict build fails.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-004
+
+[REQUIREMENT]
+UID: DOC-054
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Navigation ordering
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall use configured navigation order for both the sidebar and previous/next links.
+<<<
+VERIFICATION: >>>
+Swap two entries and verify both navigation surfaces change consistently.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-005
+
+[REQUIREMENT]
+UID: DOC-055
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Navigation title overrides
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall use page titles by default and limit configured title overrides to navigation.
+<<<
+VERIFICATION: >>>
+An override changes the sidebar label without changing the page heading or semantic label.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-005
+
+[REQUIREMENT]
+UID: DOC-056
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Unlisted page behavior
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall build and index unlisted pages while excluding them from previous/next navigation.
+<<<
+VERIFICATION: >>>
+An unlisted fixture is reachable and searchable but absent from the ordered reading chain.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-005
+
+[REQUIREMENT]
+UID: DOC-057
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Missing navigation target
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall fail with the configuration location when navigation names a nonexistent page.
+<<<
+VERIFICATION: >>>
+A missing entry yields a diagnostic pointing to its configuration path rather than an unrelated source page.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-005
+
+[REQUIREMENT]
+UID: DOC-058
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Loopback preview default
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall bind the preview server to loopback by default and report its actual URL.
+<<<
+VERIFICATION: >>>
+Default serve is reachable through loopback and does not listen on wildcard interfaces.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-006
+
+[REQUIREMENT]
+UID: DOC-059
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Preview port conflict
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall report a busy requested port as an operational failure.
+<<<
+VERIFICATION: >>>
+Occupy the configured port; serve reports the conflict without announcing readiness.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-006
+
+[REQUIREMENT]
+UID: DOC-060
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Preview failure recovery
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#proposed-author-workflow
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall expose rebuild failure while serving the last successful site and update the site after correction.
+<<<
+VERIFICATION: >>>
+Introduce then fix a source error; prior content remains during failure and corrected content appears after success.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-006
+
+[REQUIREMENT]
+UID: DOC-061
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Build manifest fingerprints
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#incremental-builds
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall record source, include, configuration, parser/plugin, renderer and symbol dependencies as the corresponding features become available.
+<<<
+VERIFICATION: >>>
+Inspect a versioned manifest and verify each enabled dependency category contributes to cache identity.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-007
+
+[REQUIREMENT]
+UID: DOC-062
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Reference consumer invalidation
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#incremental-builds
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall invalidate consumers when a referenced symbol target changes.
+<<<
+VERIFICATION: >>>
+Change a label target's route and verify referring pages rebuild with the new URL.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-007
+
+[REQUIREMENT]
+UID: DOC-063
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Deleted source cleanup
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#incremental-builds
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall remove generated artifacts for deleted sources from the next successful published generation.
+<<<
+VERIFICATION: >>>
+Delete a source and verify its HTML/search entry disappears without deleting unrelated files.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-007
+
+[REQUIREMENT]
+UID: DOC-064
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Incremental equivalence
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#incremental-builds
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall produce the same published artifacts from incremental and clean builds with identical inputs.
+<<<
+VERIFICATION: >>>
+Compare artifact paths and hashes after source/config/asset changes; add include/plugin cases in their milestones.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-007
+
+[REQUIREMENT]
+UID: DOC-065
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: CLI exit mapping
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#output-and-diagnostics
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall return 0 for success, 1 for content/configuration failure, 2 for operational failure and 130 for cancellation.
+<<<
+VERIFICATION: >>>
+Exercise all four outcomes and compare actual process exit statuses.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-008
+
+[REQUIREMENT]
+UID: DOC-066
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Diagnostic payload
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#output-and-diagnostics
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall provide code, severity, message, optional source span and related locations in JSON diagnostics.
+<<<
+VERIFICATION: >>>
+Validate examples with and without source metadata against the documented result schema.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-008
+
+[REQUIREMENT]
+UID: DOC-067
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Finite JSON result stream
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#output-and-diagnostics
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall emit exactly one schemaVersion=1 result envelope on stdout for a finite JSON-mode command and send logs to stderr.
+<<<
+VERIFICATION: >>>
+Capture streams separately during success/failure with arbitrary subprocess logs; stdout contains one valid envelope.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-008
+
+[REQUIREMENT]
+UID: DOC-068
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Deterministic diagnostic ordering
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#output-and-diagnostics
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall sort diagnostics by normalized relative path, line, column, code and message.
+<<<
+VERIFICATION: >>>
+Permute discovery order and verify byte-identical ordered diagnostic entries.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-008
+
+[REQUIREMENT]
+UID: DOC-069
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Source coordinate convention
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#output-and-diagnostics
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall report one-based Unicode-scalar line/column coordinates with slash-normalized source paths and omit unavailable positions.
+<<<
+VERIFICATION: >>>
+Use non-BMP characters and nested includes to verify coordinates; unavailable locations are absent rather than fabricated.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-008
+
+[REQUIREMENT]
+UID: DOC-070
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Strict warning policy
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#output-and-diagnostics
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall make errors fail every build and promote warnings to failure in strict mode.
+<<<
+VERIFICATION: >>>
+A warning-only fixture succeeds normally and fails strict mode; an error fails both.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-008
+
+[REQUIREMENT]
+UID: DOC-071
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Preview JSON events
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#output-and-diagnostics
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall emit sequenced schemaVersion=1 NDJSON ready, rebuild-complete, rebuild-failed and shutdown events for JSON-mode serve.
+<<<
+VERIFICATION: >>>
+Capture readiness, two builds, one failed build and shutdown; sequences increase per process and payloads match event type.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-008
+
+[REQUIREMENT]
+UID: DOC-072
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Graceful cancellation reporting
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#output-and-diagnostics
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall emit a cancelled result or shutdown event when graceful cancellation is possible and exit 130.
+<<<
+VERIFICATION: >>>
+Cancel finite and ready preview processes and verify outcome/exit; forced termination is explicitly outside event-delivery guarantees.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-008
+
+[REQUIREMENT]
+UID: DOC-073
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: External input provenance
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall record pinned identity, provenance and content hashes for external inputs.
+<<<
+VERIFICATION: >>>
+An inventory/theme/asset fixture records origin and expected hash; repository input coverage is added in M4.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-010
+
+[REQUIREMENT]
+UID: DOC-074
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Explicit input refresh
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall change the external input lock only through an explicit refresh action.
+<<<
+VERIFICATION: >>>
+Ordinary builds leave lock bytes unchanged; explicit refresh records intentional content changes.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-010
+
+[REQUIREMENT]
+UID: DOC-075
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Offline input behavior
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall verify cached inputs and support warm offline builds while reporting missing input identities in cold offline builds.
+<<<
+VERIFICATION: >>>
+Disconnect network; populated verified cache builds identically, empty cache reports the missing resource.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-010
+
+[REQUIREMENT]
+UID: DOC-076
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Bounded external fetches
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall enforce configured time and size limits on external input downloads.
+<<<
+VERIFICATION: >>>
+Stalled and oversized fixture responses stop at configured limits with operational diagnostics.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-010
+
+[REQUIREMENT]
+UID: DOC-077
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Compatibility dimensions
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#sphinx-migration
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall publish separate coverage for source constructs, Python extensions and themes against exact reference versions.
+<<<
+VERIFICATION: >>>
+Matrix entries identify tested syntax/domain/config/theme/extension scope and supporting fixture revisions.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-011
+
+[REQUIREMENT]
+UID: DOC-078
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: No bridge parity inference
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#sphinx-migration
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall keep successful bridge execution from being counted as native source compatibility.
+<<<
+VERIFICATION: >>>
+A fixture supported only through bridge remains unsupported/unknown in native compatibility reporting.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-011
+
+[REQUIREMENT]
+UID: DOC-079
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Include source provenance
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#author-content
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall retain the original included file and line through nested includes.
+<<<
+VERIFICATION: >>>
+A diagnostic inside an included file points to that file and original line.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-013
+
+[REQUIREMENT]
+UID: DOC-080
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Include cycle detection
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#author-content
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall reject cyclic includes with the dependency chain.
+<<<
+VERIFICATION: >>>
+A three-file include cycle terminates with all participating paths in the diagnostic.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-013
+
+[REQUIREMENT]
+UID: DOC-081
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Conditional target visibility
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#build-model
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall evaluate conditional content before reference resolution.
+<<<
+VERIFICATION: >>>
+An excluded target cannot satisfy a visible reference; enabled content resolves normally.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-013
+
+[REQUIREMENT]
+UID: DOC-082
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Whole-build bridge boundary
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#optional-python-bridge
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall invoke a pinned Sphinx whole build in a subprocess rather than running Python extensions inside the native model.
+<<<
+VERIFICATION: >>>
+A bridge fixture runs via Sphinx and produces separate outputs; no Python nodes are passed into native transforms.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-015
+
+[REQUIREMENT]
+UID: DOC-083
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Bridge environment verification
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#optional-python-bridge
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall verify interpreter and installed Sphinx/Docutils/theme/extension versions against the environment lock before executing project configuration.
+<<<
+VERIFICATION: >>>
+Matching lock succeeds; changed interpreter or missing/mismatched distribution fails before conf.py runs.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-015
+
+[REQUIREMENT]
+UID: DOC-084
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: No implicit Python installation
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#optional-python-bridge
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall invoke a supplied environment directly without shell activation or implicit dependency installation.
+<<<
+VERIFICATION: >>>
+Run with an incomplete environment and observe a setup error with no package-manager or activation process.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-015
+
+[REQUIREMENT]
+UID: DOC-085
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Bridge environment evidence
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#optional-python-bridge
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall record the resolved interpreter version and dependency fingerprint for each bridge build.
+<<<
+VERIFICATION: >>>
+Build evidence identifies the exact interpreter and verified locked distribution set.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-015
+
+[REQUIREMENT]
+UID: DOC-086
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Bridge mode consistency
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#configuration-applicability
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall require mode=native with Python disabled or mode=sphinx with Python enabled and complete bridge settings, after CLI overrides.
+<<<
+VERIFICATION: >>>
+Test all mode/enabled combinations and CLI overrides; contradictions fail before launching Python.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-016
+
+[REQUIREMENT]
+UID: DOC-087
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Bridge-only setting validation
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#configuration-applicability
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall require executable, environmentLock and positive timeoutSeconds for bridge mode and reject explicitly supplied bridge-only fields in native mode.
+<<<
+VERIFICATION: >>>
+Test missing required settings and explicit bridge-only fields in native configs.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-016
+
+[REQUIREMENT]
+UID: DOC-088
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Native-only setting rejection
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#configuration-applicability
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall reject explicit native-only navigation/entry/basePath/theme/Markdown settings in bridge mode rather than ignoring them.
+<<<
+VERIFICATION: >>>
+Each native-only setting fails bridge validation; omitted native defaults are not injected.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-016
+
+[REQUIREMENT]
+UID: DOC-089
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Bridge setting ownership
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#configuration-applicability
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall map shared source/output/cache/strict settings through the adapter while leaving site structure, themes and metadata to Sphinx.
+<<<
+VERIFICATION: >>>
+Inspect invocation and Sphinx output; no native navigation or HTML URL rewriting occurs.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-016
+
+[REQUIREMENT]
+UID: DOC-090
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Bridge strict outcome translation
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#optional-python-bridge
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall apply the pinned Sphinx warning/reference strictness options and preserve raw exit status separately from the engine outcome.
+<<<
+VERIFICATION: >>>
+An unresolved-reference warning fails strict bridge mode; success, launch failure, timeout and cancellation have distinct outcomes.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-016
+
+[REQUIREMENT]
+UID: DOC-091
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Bridge process-tree termination
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#optional-python-bridge
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall terminate bridge descendants on timeout/cancellation and drain stdout/stderr without deadlock.
+<<<
+VERIFICATION: >>>
+A child-spawning high-output fixture is cancelled; parent/child terminate and pipes drain within the configured shutdown bound.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-016
+
+[REQUIREMENT]
+UID: DOC-092
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Bridge argument passing
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#optional-python-bridge
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall pass the interpreter command as an argument list without shell interpolation.
+<<<
+VERIFICATION: >>>
+Executable/source paths with spaces and shell metacharacters remain literal on Windows/Linux.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-016
+
+[REQUIREMENT]
+UID: DOC-093
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Unstructured bridge logs
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#optional-python-bridge
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall retain arbitrary Sphinx/extension log text without fabricating source positions or mixing logs into structured stdout.
+<<<
+VERIFICATION: >>>
+Malformed/nonstandard extension output remains visible on stderr and does not corrupt JSON results.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-016
+
+[REQUIREMENT]
+UID: DOC-094
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Nonexecuting assessment
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#sphinx-migration
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall inspect a project without importing conf.py, project modules or configured extensions.
+<<<
+VERIFICATION: >>>
+A fixture with a conf.py side-effect marker produces no marker during static assessment.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-017
+
+[REQUIREMENT]
+UID: DOC-095
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Assessment unknowns and coverage
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#sphinx-migration
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall classify supported/unsupported/unknown findings with inspected-file coverage and leave dynamic/generated/extension-dependent content unknown.
+<<<
+VERIFICATION: >>>
+Dynamic extension selection and unresolved includes are reported unknown rather than passing by absence of detected errors.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-017
+
+[REQUIREMENT]
+UID: DOC-096
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Representative migration corpus
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#sphinx-migration
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall pin a legally reusable real manual with executable config, an extension, and included/generated content.
+<<<
+VERIFICATION: >>>
+Acceptance records source revision/license and demonstrates each required corpus feature.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-018
+
+[REQUIREMENT]
+UID: DOC-097
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Migration expected manifest
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#sphinx-migration
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall compare native and bridge outputs separately against versioned expected pages, targets, references, navigation, assets and diagnostics.
+<<<
+VERIFICATION: >>>
+Omit an expected native page and confirm native comparison fails even when bridge passes; explicit omissions are recorded.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-018
+
+[REQUIREMENT]
+UID: DOC-098
+STATUS: Proposed
+TAGS: Refinement, M3
+TITLE: Roslyn API metadata
+MILESTONE: M3
+SOURCE: docs/developer-manual.md#plugins-and-api-documentation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall extract .NET source/API metadata with Roslyn and XML documentation into the shared symbol model.
+<<<
+VERIFICATION: >>>
+A C# fixture maps declared types/members and XML comments to narrative-resolvable semantic symbols.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-019
+
+[REQUIREMENT]
+UID: DOC-099
+STATUS: Proposed
+TAGS: Refinement, M3
+TITLE: Canonical .NET member IDs
+MILESTONE: M3
+SOURCE: docs/developer-manual.md#plugins-and-api-documentation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall use XML documentation member IDs to distinguish method overloads and generic arity.
+<<<
+VERIFICATION: >>>
+The manual's Start(System.Int32) link selects only the matching method; generic variants remain distinct.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-019
+
+[REQUIREMENT]
+UID: DOC-100
+STATUS: Proposed
+TAGS: Refinement, M3
+TITLE: Overload group ambiguity
+MILESTONE: M3
+SOURCE: docs/developer-manual.md#plugins-and-api-documentation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall reject bare overload-group references unless a specific member is qualified.
+<<<
+VERIFICATION: >>>
+A link naming an overloaded method group fails with candidates instead of choosing one overload.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-019
+
+[REQUIREMENT]
+UID: DOC-101
+STATUS: Proposed
+TAGS: Refinement, M3
+TITLE: Missing API comments
+MILESTONE: M3
+SOURCE: docs/developer-manual.md#plugins-and-api-documentation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall emit DOC_API_COMMENT_MISSING and a signature-only entry for a member without XML comments.
+<<<
+VERIFICATION: >>>
+Normal mode renders the signature and warning; strict mode fails.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-019
+
+[REQUIREMENT]
+UID: DOC-102
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Internal extension seam
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#plugins-and-api-documentation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall provide deterministic internal registration/lifecycle ordering before public plugin API stabilization.
+<<<
+VERIFICATION: >>>
+M1 internal extensions register and execute in a declared stable order.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-020
+
+[REQUIREMENT]
+UID: DOC-103
+STATUS: Proposed
+TAGS: Refinement, M3
+TITLE: Public plugin compatibility
+MILESTONE: M3
+SOURCE: docs/developer-manual.md#plugins-and-api-documentation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall reject incompatible public plugin versions through a versioned lifecycle contract.
+<<<
+VERIFICATION: >>>
+M3 sample plugin registers syntax/symbols/builders; incompatible contract versions fail before execution.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-020
+
+[REQUIREMENT]
+UID: DOC-104
+STATUS: Proposed
+TAGS: Refinement, M3
+TITLE: Plugin cache fallback
+MILESTONE: M3
+SOURCE: docs/developer-manual.md#plugins-and-api-documentation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall conservatively rebuild when a plugin cannot declare all its input dependencies.
+<<<
+VERIFICATION: >>>
+Change an undeclared fixture dependency and verify cache reuse is disabled for that plugin's affected work.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-020
+
+[REQUIREMENT]
+UID: DOC-105
+STATUS: Proposed
+TAGS: Refinement, M4
+TITLE: Interactive output fallbacks
+MILESTONE: M4
+SOURCE: docs/developer-manual.md#output-and-diagnostics
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall define print/EPUB fallbacks for interactive author content.
+<<<
+VERIFICATION: >>>
+A book fixture with interactive tabs/diagrams renders meaningful static content or a documented unsupported diagnostic.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-025
+
+[REQUIREMENT]
+UID: DOC-106
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Release platform matrix
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall declare supported operating-system/runtime/architecture combinations for each released package.
+<<<
+VERIFICATION: >>>
+Release metadata names each tested combination and links its CI evidence.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-026
+
+[REQUIREMENT]
+UID: DOC-107
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Installed package acceptance
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall test the actual released artifact outside the checkout on clean supported targets without Python or Node for native mode.
+<<<
+VERIFICATION: >>>
+Installed init/build/serve works with packaged templates/search/theme assets and Unicode/spaced paths.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-026
+
+[REQUIREMENT]
+UID: DOC-108
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Upgrade and rollback
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall document and verify installation upgrade and rollback using released artifacts.
+<<<
+VERIFICATION: >>>
+Upgrade and restore the prior package version while preserving the authored project files.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-026
+
+[REQUIREMENT]
+UID: DOC-109
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Release evidence
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#external-inputs-and-release-installation
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall publish package hashes, dependency/license notices, environment details and acceptance CI results.
+<<<
+VERIFICATION: >>>
+A release evidence inventory links each package/version to these records and all required notices.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-026
+
+[REQUIREMENT]
+UID: DOC-110
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Bridge staging isolation
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#optional-python-bridge
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall separate bridge doctree/cache data from native caches and publish bridge output only after the requested policy passes.
+<<<
+VERIFICATION: >>>
+Native/bridge cache paths differ; failed/warning-strict/timeout/cancelled bridge runs leave prior published hashes unchanged.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-027
+
+[REQUIREMENT]
+UID: DOC-111
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Transactional native publication
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#incremental-builds
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall retain the previous complete native site after parse/render failure or cancellation.
+<<<
+VERIFICATION: >>>
+Inject failure after partial staging output; published artifact set/hashes remain unchanged.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-027
+
+[REQUIREMENT]
+UID: DOC-112
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Clean recovery generation
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#incremental-builds
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall publish corrected output without stale artifacts after failure recovery or source deletion.
+<<<
+VERIFICATION: >>>
+Fail a build, fix it and delete a source; final output equals a clean build of those inputs.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-027
+
+[REQUIREMENT]
+UID: DOC-113
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Full symbol identity
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#build-model
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall key each symbol by project, version, locale, domain, kind and canonical name.
+<<<
+VERIFICATION: >>>
+Create symbols differing in each component and verify identity separation.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-028
+
+[REQUIREMENT]
+UID: DOC-114
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Portable route collisions
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#build-model
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall reject normalized output routes and routes differing only by case that would collide on supported hosts.
+<<<
+VERIFICATION: >>>
+Case/separator/encoding collision fixtures fail predictably on Windows/Linux.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-028
+
+[REQUIREMENT]
+UID: DOC-115
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Anchor collision diagnostics
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#build-model
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall diagnose generated-anchor collisions rather than assign traversal-order suffixes.
+<<<
+VERIFICATION: >>>
+Reorder duplicate generated headings and verify deterministic collision diagnostics.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-028
+
+[REQUIREMENT]
+UID: DOC-116
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Identifier normalization
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#author-content
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall compare case-sensitive identifiers after Unicode NFC normalization.
+<<<
+VERIFICATION: >>>
+Composed/decomposed forms compare equal while differently cased labels remain distinct.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-028
+
+[REQUIREMENT]
+UID: DOC-117
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Stable explicit labels
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#author-content
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall retain explicit-label identity across heading text edits and diagnose duplicates with DOC_LABEL_DUPLICATE.
+<<<
+VERIFICATION: >>>
+Rename a labeled heading and preserve incoming links; duplicate the explicit label and verify that code.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-028
+
+[REQUIREMENT]
+UID: DOC-118
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Writer serialization
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall serialize writers by canonical output/cache locations and report lock contention.
+<<<
+VERIFICATION: >>>
+Start concurrent builds using equivalent paths and verify one writer with an actionable contention diagnostic.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-029
+
+[REQUIREMENT]
+UID: DOC-119
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Writer lock recovery
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall release owned locks on cancellation/process death and recover stale staging only after confirming no active owner.
+<<<
+VERIFICATION: >>>
+Cancel/kill the lock holder; a subsequent build acquires the lock without corrupting valid output.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-029
+
+[REQUIREMENT]
+UID: DOC-120
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Build generation stability
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall verify input fingerprints before publication and reject a generation whose inputs changed.
+<<<
+VERIFICATION: >>>
+Edit a dependency during rendering; mixed-generation output is never published.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-029
+
+[REQUIREMENT]
+UID: DOC-121
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Preview event coalescing
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall coalesce watch events and schedule a fresh generation when pending work is superseded.
+<<<
+VERIFICATION: >>>
+Rapid edits produce a final site for the newest stable input generation, with no stale generation overwriting it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-029
+
+[REQUIREMENT]
+UID: DOC-122
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Canonical root separation
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall resolve symlinks/junctions before rejecting overlapping source/output/cache roots.
+<<<
+VERIFICATION: >>>
+Overlap hidden behind Windows junctions or Linux symlinks is rejected before output modification.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-030
+
+[REQUIREMENT]
+UID: DOC-123
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: External include roots
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall require explicit allowed roots for includes outside source and hash permitted external files as dependencies.
+<<<
+VERIFICATION: >>>
+Unallowed external include fails; allowed include succeeds and changes invalidate consumers.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-030
+
+[REQUIREMENT]
+UID: DOC-124
+STATUS: Proposed
+TAGS: Refinement, M1
+TITLE: Managed output confinement
+MILESTONE: M1
+SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall confine generated routes and cleanup to the managed output boundary using portable path names.
+<<<
+VERIFICATION: >>>
+Traversal/reserved-name cases fail and cleanup preserves sentinel files outside managed output.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-030
+
+[REQUIREMENT]
+UID: DOC-125
+STATUS: Proposed
+TAGS: Refinement, M2
+TITLE: Engine-owned staging paths
+MILESTONE: M2
+SOURCE: docs/developer-manual.md#build-reliability-and-filesystem-boundaries
+OWNER: Unassigned
+EVIDENCE: None
+STATEMENT: >>>
+DocForge shall use an engine-owned staging sibling on the output filesystem rather than arbitrary user deletion targets.
+<<<
+VERIFICATION: >>>
+Inspect staging ownership/path checks and verify failure cleanup cannot remove a user-selected external directory.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: DOC-030
+
+[[/SECTION]]
