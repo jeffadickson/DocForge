@@ -45,6 +45,7 @@ public static class Suite
   StaticPathCases.Register();
   AdvancedCacheCases.Register();
   AdvancedConfigurationCases.Register();
+  if(Cases.Select(c=>c.Name).Distinct(StringComparer.Ordinal).Count()!=Cases.Count)throw new InvalidOperationException("Acceptance case names must be unique.");
   var results = new List<object>(); int failed = 0, skipped = 0;
   foreach (var test in Cases)
   {
