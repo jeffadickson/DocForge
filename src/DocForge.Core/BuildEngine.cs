@@ -1,0 +1,43 @@
+namespace DocForge;
+public sealed record BuildResult(bool Success, IReadOnlyList<Diagnostic> Diagnostics, int Pages, int CacheHits = 0);
+public sealed class BuildEngine
+{
+ public async Task<BuildResult> BuildAsync(ResolvedBuild build, CancellationToken token = default)
+ {
+  PathRules.ValidateRoots(build);
+  var diagnostics = new DiagnosticBag();
+  if (build.Config.Mode != "native") throw new DocForgeException("DOC_BRIDGE_UNAVAILABLE", "Only native mode is available in this development revision.");
+  if (!Directory.Exists(build.SourceRoot)) throw new DocForgeException("DOC_SOURCE_MISSING", $"Source directory does not exist: {build.SourceRoot}");
+  var pages = new List<DocPage>();
+  foreach (string file in Directory.EnumerateFiles(build.SourceRoot, "*.md", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
+  {
+   token.ThrowIfCancellationRequested();
+   string text = await File.ReadAllTextAsync(file, token);
+   var page = MarkdownFrontend.Parse(Path.GetRelativePath(build.SourceRoot, file), file, text, diagnostics);
+   page.Route = UrlPaths.RouteFor(page.RelativePath); pages.Add(page);
+  }
+  var targets = new PageTargets(pages, diagnostics);
+  var symbols = new SymbolIndex(build.Config, diagnostics);
+  foreach (var page in pages) symbols.Register(page);
+  var assets = new Dictionary<string, AssetEntry>(StringComparer.Ordinal);
+  foreach (var page in pages)
+  {
+   SemanticResolver.Resolve(page, symbols, build.Config, diagnostics);
+   ContentLinks.Resolve(page, targets, build, assets, diagnostics);
+  }
+  if (diagnostics.Failed(build.Config.Strict)) return new(false, diagnostics.Items, pages.Count);
+  Directory.CreateDirectory(build.OutputRoot);
+  foreach (var page in pages)
+  {
+   string output = PathRules.Confined(build.OutputRoot, page.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
+   await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build), token);
+  }
+  foreach (var asset in assets.Values)
+  {
+   string output = PathRules.Confined(build.OutputRoot, asset.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
+   File.Copy(asset.FullPath, output, true);
+  }
+  await SiteAssets.WriteAsync(build.OutputRoot, token);
+  return new(true, diagnostics.Items, pages.Count);
+ }
+}
