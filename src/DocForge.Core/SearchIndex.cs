@@ -8,6 +8,7 @@ public static class SearchIndex
  {
   var entries = pages.Select(p => new SearchEntry(p.Title, UrlPaths.Site(build.Config.BasePath, p.Route), string.Join(" ", MarkdownFrontend.Blocks(p.Ast).OfType<LeafBlock>().Select(b => MarkdownFrontend.Plain(b.Inline))))).OrderBy(e => e.Url, StringComparer.Ordinal).ToArray();
   string directory = Path.Combine(output, "_docforge"); Directory.CreateDirectory(directory);
+  await File.WriteAllTextAsync(Path.Combine(directory,"search-scope.json"),JsonSerializer.Serialize(new { schemaVersion=1, project=build.Config.Project,version=build.Config.Version,locale=build.Config.Locale },ConfigurationJson.Options),token);
   await File.WriteAllTextAsync(Path.Combine(directory, "search.json"), JsonSerializer.Serialize(entries, ConfigurationJson.Options), token);
   await File.WriteAllTextAsync(Path.Combine(directory, "search.js"), Script, token);
  }

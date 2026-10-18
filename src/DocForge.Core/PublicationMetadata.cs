@@ -1,6 +1,10 @@
 namespace DocForge;
 public static class PublicationMetadata
 {
+ public static async Task WriteAsync(ResolvedBuild build,string output,CancellationToken token)
+ {
+  await File.WriteAllTextAsync(Path.Combine(output,"_docforge","publication.json"),System.Text.Json.JsonSerializer.Serialize(new {schemaVersion=1,build.Config.Project,build.Config.Version,build.Config.Locale,build.Config.BasePath,build.Config.Publishing},ConfigurationJson.Options),token);
+ }
  public static string Head(DocPage page,ResolvedBuild build)
  {
   if(build.Config.Publishing is not { } options)return "";
