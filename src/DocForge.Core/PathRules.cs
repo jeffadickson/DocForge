@@ -2,9 +2,33 @@ namespace DocForge;
 public static class PathRules
 {
  public static StringComparison Comparison => OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+ public static string Canonical(string path)
+ {
+  string full = Path.GetFullPath(path), current = Path.GetPathRoot(full)!;
+  foreach (string part in full[current.Length..].Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries))
+  {
+   current = Path.Combine(current, part);
+   FileSystemInfo? info = Directory.Exists(current) ? new DirectoryInfo(current) : File.Exists(current) ? new FileInfo(current) : null;
+   if (info?.LinkTarget is not null) current = info.ResolveLinkTarget(true)?.FullName ?? throw new DocForgeException("DOC_PATH_LINK", $"Unresolved filesystem link: {current}");
+  }
+  return Path.TrimEndingDirectorySeparator(current);
+ }
+ public static IEnumerable<string> SourceFiles(string root)
+ {
+  var stack = new Stack<string>(); var visited = new HashSet<string>(Comparison == StringComparison.OrdinalIgnoreCase ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal); stack.Push(root);
+  while (stack.TryPop(out string? directory))
+  {
+   if (!visited.Add(Canonical(directory))) throw new DocForgeException("DOC_PATH_CYCLE", $"Repeated or cyclic source directory: {directory}");
+   foreach (string entry in Directory.EnumerateFileSystemEntries(directory).Order(StringComparer.Ordinal))
+   {
+    if (!Contains(root, entry)) throw new DocForgeException("DOC_PATH_ESCAPE", $"Source filesystem link leaves its root: {entry}");
+    if (Directory.Exists(entry)) stack.Push(entry); else yield return entry;
+   }
+  }
+ }
  public static bool Contains(string root, string path)
  {
-  string relative = Path.GetRelativePath(Path.GetFullPath(root), Path.GetFullPath(path));
+  string relative = Path.GetRelativePath(Canonical(root), Canonical(path));
   return !Path.IsPathRooted(relative) && relative != ".." && !relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal);
  }
  public static void ValidateRoots(ResolvedBuild build)

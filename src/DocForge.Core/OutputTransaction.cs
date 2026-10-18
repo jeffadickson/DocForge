@@ -31,7 +31,10 @@ public sealed class OutputTransaction : IDisposable
   string expectedParent = Path.GetDirectoryName(output)!;
   if (!string.Equals(Path.GetDirectoryName(path), expectedParent, PathRules.Comparison) || !Path.GetFileName(path).StartsWith(Path.GetFileName(output) + suffix, StringComparison.Ordinal))
    throw new InvalidOperationException("Refusing cleanup outside the owned publication directory.");
-  if (Directory.Exists(path)) Directory.Delete(path, true);
+  if (Directory.Exists(path)) {
+   if (!string.Equals(PathRules.Canonical(path), Path.GetFullPath(path), PathRules.Comparison)) throw new IOException("Refusing cleanup of a replaced staging link.");
+   Directory.Delete(path, true);
+  }
  }
  public void Dispose() { if (!published) DeleteOwned(StageRoot, ".docforge-stage-"); }
 }

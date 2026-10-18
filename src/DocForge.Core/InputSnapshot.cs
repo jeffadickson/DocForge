@@ -10,7 +10,7 @@ public sealed class InputSnapshot
  public static InputSnapshot Capture(ResolvedBuild build)
  {
   var files = new Dictionary<string, byte[]>(PathRules.Comparison == StringComparison.OrdinalIgnoreCase ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
-  foreach (string file in Directory.EnumerateFiles(build.SourceRoot, "*", SearchOption.AllDirectories).Order(StringComparer.Ordinal)) files.Add(file, File.ReadAllBytes(file));
+  foreach (string file in PathRules.SourceFiles(build.SourceRoot).Order(StringComparer.Ordinal)) files.Add(file, File.ReadAllBytes(file));
   files[build.Document.FilePath] = File.ReadAllBytes(build.Document.FilePath);
   var snapshot = new InputSnapshot(files);
   if (build.Document.ContentHash.Length > 0 && RenderCache.HashText(snapshot.ReadText(build.Document.FilePath)) != build.Document.ContentHash) throw new DocForgeException("DOC_INPUT_CHANGED", "Configuration changed during the build. Retry with stable inputs.");

@@ -11,6 +11,6 @@ public sealed record ResolvedBuild(ConfigurationDocument Document, string Direct
   if (config.Mode == "native" && config.Navigation is null) config = config with { Navigation = [new(config.Entry)] };
   document = document with { Config = config };
   string directory = Path.GetDirectoryName(configPath)!;
-  return new(document, directory, Path.GetFullPath(config.Source, directory), Path.GetFullPath(config.Output, directory), Path.GetFullPath(config.Cache, directory));
+  return new(document, directory, PathRules.Canonical(Path.GetFullPath(config.Source, directory)), PathRules.Canonical(Path.GetFullPath(config.Output, directory)), PathRules.Canonical(Path.GetFullPath(config.Cache, directory)));
  }
 }
