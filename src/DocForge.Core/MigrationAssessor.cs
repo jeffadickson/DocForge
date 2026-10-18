@@ -15,7 +15,8 @@ public static class MigrationAssessor
    if (Path.GetExtension(file).ToLowerInvariant() is not (".rst" or ".md" or ".py")) continue;
    if (new FileInfo(file).Length > 4 * 1024 * 1024) { findings.Add(new("unknown","file","size","File exceeds static assessment budget.",relative)); continue; }
    string text = File.ReadAllText(file); inspected.Add(relative);
-   if (Path.GetExtension(file).Equals(".py", StringComparison.OrdinalIgnoreCase)) { findings.Add(new("unknown","executable","python","Python source was read as text and not imported.",relative)); continue; }
+   if (Path.GetExtension(file).Equals(".py", StringComparison.OrdinalIgnoreCase)) { findings.Add(new("unknown","executable","python","Python source was read as text and not imported.",relative));
+    if (Path.GetFileName(file) == "conf.py") findings.AddRange(PythonConfigurationScan.Scan(text, relative)); continue; }
    var source = SourceText.From(relative, file, text);
    for (int i = 0; i < source.Lines.Count; i++)
    {
@@ -24,6 +25,11 @@ public static class MigrationAssessor
     {
      string classification = NativeSyntax.Directive(directive.Name) ? "supported" : "unknown";
      findings.Add(new(classification,"directive",directive.Name,classification == "supported" ? "Native directive subset exists; options and project behavior still require a build." : "Unknown or extension-dependent directive.",relative,i+1));
+     if (directive.Name is "automodule" or "autoclass" or "autofunction" or "autosummary") findings.Add(new("unknown","generated-content",directive.Name,"Runtime-generated API content cannot be established by static assessment.",relative,i+1));
+     if (directive.Name is "include" or "literalinclude") {
+      string target = Path.GetFullPath(directive.Argument, Path.GetDirectoryName(file)!);
+      if (!PathRules.Contains(root, target) || !File.Exists(target)) findings.Add(new("unknown","include",directive.Argument,"Include target is missing or outside inspected file coverage.",relative,i+1));
+     }
      if (directive.Name is "code" or "code-block" or "sourcecode" or "literalinclude") { i = directive.Next - 1; continue; }
     }
     foreach (Match role in Regex.Matches(line, @":([\w:+-]+):\x60"))
