@@ -1,0 +1,37 @@
+using System.Text.Json;
+namespace DocForge;
+public sealed class OutputTransaction : IDisposable
+{
+ public const string Marker = ".docforge-output.json";
+ private readonly string output;
+ private readonly string backup;
+ private bool published;
+ public string StageRoot { get; }
+ public OutputTransaction(string output)
+ {
+  this.output = Path.GetFullPath(output);
+  if (Directory.Exists(output) && Directory.EnumerateFileSystemEntries(output).Any() && !File.Exists(Path.Combine(output, Marker)))
+   throw new DocForgeException("DOC_OUTPUT_UNMANAGED", "Refusing to replace a nonempty directory without a DocForge ownership marker.");
+  StageRoot = output + ".docforge-stage-" + Guid.NewGuid().ToString("N");
+  backup = output + ".docforge-backup-" + Guid.NewGuid().ToString("N");
+  Directory.CreateDirectory(StageRoot);
+  File.WriteAllText(Path.Combine(StageRoot, Marker), "{\"schemaVersion\":1,\"engine\":\"DocForge\"}\n");
+ }
+ public void Publish(CancellationToken token)
+ {
+  token.ThrowIfCancellationRequested();
+  bool hadOutput = Directory.Exists(output);
+  if (hadOutput) Directory.Move(output, backup);
+  try { Directory.Move(StageRoot, output); published = true; }
+  catch { if (hadOutput && !Directory.Exists(output)) Directory.Move(backup, output); throw; }
+  if (hadOutput) { try { DeleteOwned(backup, ".docforge-backup-"); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+ }
+ private void DeleteOwned(string path, string suffix)
+ {
+  string expectedParent = Path.GetDirectoryName(output)!;
+  if (!string.Equals(Path.GetDirectoryName(path), expectedParent, PathRules.Comparison) || !Path.GetFileName(path).StartsWith(Path.GetFileName(output) + suffix, StringComparison.Ordinal))
+   throw new InvalidOperationException("Refusing cleanup outside the owned publication directory.");
+  if (Directory.Exists(path)) Directory.Delete(path, true);
+ }
+ public void Dispose() { if (!published) DeleteOwned(StageRoot, ".docforge-stage-"); }
+}

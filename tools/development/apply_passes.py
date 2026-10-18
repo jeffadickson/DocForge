@@ -35,12 +35,13 @@ def main():
         if len(set(requirements)) != 2 or not set(requirements) <= known:
             raise ValueError("Every pass must name two distinct existing requirements")
         changed = []
+        pending = {}
         for op in item["operations"]:
             relative = Path(op["path"])
             if relative.is_absolute() or ".." in relative.parts or ".git" in relative.parts:
                 raise ValueError("Unsafe pass path")
             path = ROOT / relative
-            before = path.read_text(encoding="utf-8-sig") if path.exists() else None
+            before = pending.get(relative.as_posix(), path.read_text(encoding="utf-8-sig") if path.exists() else None)
             if "content" in op:
                 after = op["content"]
             else:
@@ -52,11 +53,14 @@ def main():
             after = after.replace("\r\n", "\n").rstrip() + "\n"
             if before == after:
                 continue
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(after, encoding="utf-8", newline="\n")
+            pending[relative.as_posix()] = after
             changed.append(relative.as_posix())
         if not changed or not any(p.startswith(("src/", "tests/", "examples/", "tools/")) for p in changed):
             raise ValueError("A pass needs actual implementation, tooling, fixture or test changes")
+        for relative, content in pending.items():
+            path = ROOT / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8", newline="\n")
         for path in item.get("include", []):
             if Path(path).is_absolute() or ".." in Path(path).parts:
                 raise ValueError("Unsafe additional path")

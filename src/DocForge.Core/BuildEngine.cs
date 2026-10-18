@@ -27,19 +27,21 @@ public sealed class BuildEngine
   }
   var navigation = NavigationBuilder.Create(build, targets, diagnostics);
   if (diagnostics.Failed(build.Config.Strict)) return new(false, diagnostics.Items, pages.Count);
-  Directory.CreateDirectory(build.OutputRoot);
+  using var publication = new OutputTransaction(build.OutputRoot);
+  string destination = publication.StageRoot;
   foreach (var page in pages)
   {
-   string output = PathRules.Confined(build.OutputRoot, page.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
+   string output = PathRules.Confined(destination, page.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
    await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build, NavigationBuilder.ForPage(page, navigation)), token);
   }
   foreach (var asset in assets.Values)
   {
-   string output = PathRules.Confined(build.OutputRoot, asset.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
+   string output = PathRules.Confined(destination, asset.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
    File.Copy(asset.FullPath, output, true);
   }
-  await SiteAssets.WriteAsync(build.OutputRoot, token);
-  await SearchIndex.WriteAsync(pages, build, build.OutputRoot, token);
+  await SiteAssets.WriteAsync(destination, token);
+  await SearchIndex.WriteAsync(pages, build, destination, token);
+  publication.Publish(token);
   return new(true, diagnostics.Items, pages.Count);
  }
 }
