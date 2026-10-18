@@ -23,6 +23,7 @@ public static class Suite
   ConfigurationCases.Register();
   ModelCases.Register();
   SiteCases.Register();
+  BuildSafetyCases.Register();
   var results = new List<object>(); int failed = 0, skipped = 0;
   foreach (var test in Cases)
   {
