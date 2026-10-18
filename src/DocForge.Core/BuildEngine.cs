@@ -10,6 +10,7 @@ public sealed class BuildEngine
   if (build.Config.Mode != "native") throw new DocForgeException("DOC_BRIDGE_UNAVAILABLE", "Only native mode is available in this development revision.");
   if (!Directory.Exists(build.SourceRoot)) throw new DocForgeException("DOC_SOURCE_MISSING", $"Source directory does not exist: {build.SourceRoot}");
   var snapshot = InputSnapshot.Capture(build);
+  var theme = ThemePackage.Load(build, snapshot);
   var pages = new List<DocPage>();
   foreach (string file in snapshot.Files.Keys.Where(f => PathRules.Contains(build.SourceRoot, f) && f.EndsWith(".md", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.Ordinal))
   {
@@ -38,9 +39,9 @@ public sealed class BuildEngine
   foreach (var page in pages)
   {
    string output = PathRules.Confined(destination, page.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
-   string fingerprint = cache.Fingerprint(page, navigation, snapshot: snapshot);
+   string fingerprint = cache.Fingerprint(page, navigation, extra: theme?.Fingerprint ?? "", snapshot: snapshot);
    if (cache.Reuse(page, fingerprint, output)) cacheHits++;
-   else await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build, NavigationBuilder.ForPage(page, navigation)), token);
+   else await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build, NavigationBuilder.ForPage(page, navigation), theme), token);
    cache.Record(page, fingerprint, output);
   }
   foreach (var asset in assets.Values)
@@ -50,6 +51,7 @@ public sealed class BuildEngine
   }
   await SiteAssets.WriteAsync(destination, token);
   await SearchIndex.WriteAsync(pages, build, destination, token);
+  if (theme is not null) await theme.WriteAsync(destination, token);
   await ArtifactManifest.WriteAsync(destination, token);
   await cache.SaveAsync(token);
   snapshot.Verify(build);

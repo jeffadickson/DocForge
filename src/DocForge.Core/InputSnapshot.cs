@@ -11,6 +11,13 @@ public sealed class InputSnapshot
  {
   var files = new Dictionary<string, byte[]>(PathRules.Comparison == StringComparison.OrdinalIgnoreCase ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
   foreach (string file in PathRules.SourceFiles(build.SourceRoot).Order(StringComparer.Ordinal)) files.Add(file, File.ReadAllBytes(file));
+  if (build.Config.Theme is { } theme)
+  {
+   if (string.IsNullOrWhiteSpace(theme.Path)) throw new DocForgeException("DOC_THEME_PATH", "Theme path is required.");
+   string themeRoot = PathRules.Canonical(Path.GetFullPath(theme.Path, build.Directory));
+   if (PathRules.Contains(build.OutputRoot, themeRoot) || PathRules.Contains(themeRoot, build.OutputRoot) || PathRules.Contains(build.CacheRoot, themeRoot) || PathRules.Contains(themeRoot, build.CacheRoot)) throw new DocForgeException("DOC_THEME_OVERLAP", "Theme root must not overlap output or cache.");
+   foreach (string file in PathRules.SourceFiles(themeRoot)) files[file] = File.ReadAllBytes(file);
+  }
   files[build.Document.FilePath] = File.ReadAllBytes(build.Document.FilePath);
   var snapshot = new InputSnapshot(files);
   if (build.Document.ContentHash.Length > 0 && RenderCache.HashText(snapshot.ReadText(build.Document.FilePath)) != build.Document.ContentHash) throw new DocForgeException("DOC_INPUT_CHANGED", "Configuration changed during the build. Retry with stable inputs.");

@@ -9,6 +9,7 @@ public sealed record PythonOptions
  public string? EnvironmentLock { get; init; }
  public int TimeoutSeconds { get; init; }
 }
+public sealed record ThemeOptions(string Path);
 public sealed record BuildConfig
 {
  [JsonRequired] public int SchemaVersion { get; init; } = 1;
@@ -24,6 +25,7 @@ public sealed record BuildConfig
  public string Locale { get; init; } = "en";
  public IReadOnlyList<NavigationEntry>? Navigation { get; init; }
  public PythonOptions Python { get; init; } = new();
+ public ThemeOptions? Theme { get; init; }
 }
 public sealed record ConfigurationDocument(BuildConfig Config, string FilePath, IReadOnlySet<string> DeclaredKeys, string ContentHash = "");
 public static class ConfigurationJson
