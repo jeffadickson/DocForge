@@ -19,6 +19,17 @@ public static class NativeSourceReader
     literalIndent = null;
     if (Regex.IsMatch(trimmed, @"^\.\.\s+(code|code-block|sourcecode|literalinclude|parsed-literal)::") || (!trimmed.StartsWith(".. ", StringComparison.Ordinal) && trimmed.EndsWith("::", StringComparison.Ordinal))) literalIndent = indent;
     var include = Regex.Match(trimmed, @"^\.\.\s+include::\s*(.+?)\s*$");
+    var literal = Regex.Match(trimmed, @"^\.\.\s+literalinclude::\s*(.+?)\s*$");
+    if (literal.Success) {
+     var options = new Dictionary<string,string>(StringComparer.Ordinal);
+     while (i + 1 < source.Lines.Count) {
+      string next = source.Lines[i + 1].Text; var option = Regex.Match(next, @"^\s+:([\w-]+):\s*(.*?)\s*$");
+      if (next.Trim().Length == 0) { i++; continue; }
+      if (!option.Success) break;
+      if (!options.TryAdd(option.Groups[1].Value, option.Groups[2].Value)) throw new DocForgeException("DOC_RST_OPTION_DUPLICATE", $"Duplicate option: {option.Groups[1].Value}"); i++;
+     }
+     output.AddRange(LiteralIncludes.Expand(build, snapshot, line, literal.Groups[1].Value.Trim(), options, dependencies)); literalIndent = null; continue;
+    }
     if (!include.Success) { output.Add(line); continue; }
     string target = Resolve(build, Path.GetDirectoryName(canonical)!, include.Groups[1].Value.Trim());
     foreach (var child in Expand(target)) output.Add(child with { Text = new string(' ', indent) + child.Text, ColumnOffset = child.ColumnOffset - indent });

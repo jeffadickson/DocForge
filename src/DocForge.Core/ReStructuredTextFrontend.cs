@@ -11,10 +11,14 @@ public static class ReStructuredTextFrontend
  {
   var output = new List<MappedLine>(); var levels = new Dictionary<char,int>();
   string? pendingLabel = null;
+  int fenceLength = 0;
   void Emit(string value, int line, int shift = 0) { var original = source.Origin(line); output.Add(original with { Text = value, ColumnOffset = original.ColumnOffset + shift }); }
   for (int i = 0; i < source.Lines.Count; i++)
   {
    string text = source.Lines[i].Text;
+   int leadingTicks = text.TakeWhile(c => c == (char)96).Count();
+   if (leadingTicks >= 3) { if (fenceLength == 0) fenceLength = leadingTicks; else if (leadingTicks >= fenceLength) fenceLength = 0; Emit(text, i); continue; }
+   if (fenceLength > 0) { Emit(text, i); continue; }
    var label = Regex.Match(text.Trim(), @"^\.\.\s+_([^:]+):\s*$");
    if (label.Success) {
     if (pendingLabel is not null) diagnostics.Add(new("DOC_RST_LABEL_UNSUPPORTED", "Multiple labels before one section require bridge mode in this revision.", Source: source.Position(i, 0)));
