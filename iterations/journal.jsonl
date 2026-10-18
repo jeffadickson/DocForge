@@ -2,3 +2,4 @@
 {"pass": 2, "requirements": ["DOC-008", "DOC-065"], "summary": "Define diagnostics and stable process outcomes", "files": ["src/DocForge.Core/Diagnostics.cs"], "verification": "pending scheduled checkpoint"}
 {"pass": 3, "requirements": ["DOC-001", "DOC-037"], "summary": "Parse documented commands and reject ambiguous options", "files": ["src/DocForge.Core/CommandLine.cs"], "verification": "pending scheduled checkpoint"}
 {"pass": 4, "requirements": ["DOC-035", "DOC-038"], "summary": "Model native configuration defaults and identity namespaces", "files": ["src/DocForge.Core/Configuration.cs"], "verification": "pending scheduled checkpoint"}
+{"pass": 5, "requirements": ["DOC-033", "DOC-041"], "summary": "Validate schema and unknown fields before engine execution", "files": ["src/DocForge.Core/ConfigurationLoader.cs"], "verification": "pending scheduled checkpoint"}
