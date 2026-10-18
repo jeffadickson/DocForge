@@ -4,6 +4,7 @@ public static class ConfigurationValidator
  public static void Validate(ConfigurationDocument document)
  {
   var c = document.Config;
+  if (c.IncludeRoots is null || c.Tags is null || c.Exclude is null || c.IncludeRoots.Any(string.IsNullOrWhiteSpace) || c.Tags.Any(string.IsNullOrWhiteSpace) || c.Exclude.Any(string.IsNullOrWhiteSpace)) throw new DocForgeException("DOC_CONFIG_COLLECTION", "Include roots, tags, and exclude patterns must be nonnull arrays of nonempty strings.");
   if (c.NavigationDepth is < 1 or > 6) throw new DocForgeException("DOC_NAV_DEPTH", "navigationDepth must be between 1 and 6.");
   if (c.Mode is not ("native" or "sphinx")) throw new DocForgeException("DOC_CONFIG_MODE", "mode must be native or sphinx.");
   if (c.Mode == "native")

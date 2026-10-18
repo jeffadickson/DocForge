@@ -12,6 +12,7 @@ public static class ReStructuredTextFrontend
  public static SourceText Convert(SourceText source, DiagnosticBag diagnostics, BuildConfig? config = null, int depth = 0)
  {
   if (depth > 32) throw new DocForgeException("DOC_RST_DEPTH", "Directive nesting exceeds 32 levels.");
+  source = RstPreparation.Prepare(source, diagnostics);
   var state = new RstState(config ?? new(), depth);
   var output = new List<MappedLine>(); var levels = new Dictionary<char,int>();
   string? pendingLabel = null;
@@ -23,6 +24,8 @@ public static class ReStructuredTextFrontend
    int leadingTicks = text.TakeWhile(c => c == (char)96).Count();
    if (leadingTicks >= 3) { if (fenceLength == 0) fenceLength = leadingTicks; else if (leadingTicks >= fenceLength) fenceLength = 0; Emit(text, i); continue; }
    if (fenceLength > 0) { Emit(text, i); continue; }
+   if (RstTables.TryRender(source, i, diagnostics, out var table)) { output.AddRange(table.Source.Lines); i = table.Next - 1; continue; }
+   if (Regex.IsMatch(text.Trim(), @"^\+[-=+]+\+$")) diagnostics.Add(new("DOC_RST_TABLE_UNSUPPORTED", "Grid tables require bridge mode in this revision.", Source: source.Position(i, 0)));
    if (RstDirectiveEngine.TryRender(source, i, state, diagnostics, out var block)) { output.AddRange(block.Source.Lines); i = block.Next - 1; continue; }
    var label = Regex.Match(text.Trim(), @"^\.\.\s+_([^:]+):\s*$");
    if (label.Success) {
@@ -35,7 +38,7 @@ public static class ReStructuredTextFrontend
     string prefix = new string('#', Math.Min(6, level)) + " "; Emit(prefix + text.Trim() + (pendingLabel is null ? "" : " {#" + pendingLabel + "}"), i, -prefix.Length); pendingLabel = null; i++; continue;
    }
    if (Regex.IsMatch(text.TrimStart(), @"^\.\.\s+[\w:-]+::")) diagnostics.Add(new("DOC_RST_UNSUPPORTED", $"Unsupported reStructuredText directive: {text.Trim()}", Source: source.Position(i, 0)));
-   Emit(RstInline.Convert(text, source.Position(i, 0), diagnostics), i);
+   Emit(RstInline.Convert(text, source.Position(i, 0), diagnostics, source.Substitutions), i);
   }
   if (pendingLabel is not null) diagnostics.Add(new("DOC_RST_LABEL_UNSUPPORTED", "A section label must precede a supported heading.", Source: source.Position(Math.Max(0, source.Lines.Count - 1), 0)));
   return source with { Lines = output, Navigation = state.Navigation, NavigationDepth = state.NavigationDepth, Symbols = state.Symbols };

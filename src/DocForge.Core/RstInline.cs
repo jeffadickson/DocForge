@@ -2,8 +2,9 @@ using System.Text.RegularExpressions;
 namespace DocForge;
 public static class RstInline
 {
- public static string Convert(string text, SourcePosition source, DiagnosticBag diagnostics)
+ public static string Convert(string text, SourcePosition source, DiagnosticBag diagnostics, IReadOnlyDictionary<string,string>? substitutions = null)
  {
+  if (substitutions is not null) text = RstPreparation.Substitute(text, substitutions);
   text = Regex.Replace(text, @"\x60([^\x60<>]+)\s+<([^<>]+)>\x60_", m => "[" + m.Groups[1].Value.Trim() + "](" + m.Groups[2].Value + ")");
   return Regex.Replace(text, @":([\w:+-]+):\x60([^\x60]+)\x60", m => {
    string role = m.Groups[1].Value, target = m.Groups[2].Value, title = target;

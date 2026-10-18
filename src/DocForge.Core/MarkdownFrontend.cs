@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 namespace DocForge;
 public static class MarkdownFrontend
 {
- public static MarkdownPipeline Pipeline { get; } = new MarkdownPipelineBuilder().UsePipeTables().UseGenericAttributes().Build();
+ public static MarkdownPipeline Pipeline { get; } = new MarkdownPipelineBuilder().UsePipeTables().UseFootnotes().UseGenericAttributes().Build();
  public static DocPage Parse(string relativePath, string fullPath, string text, DiagnosticBag diagnostics, SourceText? provenance = null)
  {
   var ast = Markdown.Parse(text, Pipeline);
