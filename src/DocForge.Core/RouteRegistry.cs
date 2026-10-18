@@ -7,7 +7,7 @@ public sealed class RouteRegistry(DiagnosticBag diagnostics)
  {
   route = PathRules.Portable(route).Normalize();
   if (route.Split('/').Any(InvalidSegment)) { diagnostics.Add(new("DOC_ROUTE_INVALID", $"Output route is not portable: {route}")); return; }
-  if (route == OutputTransaction.Marker || route.Equals("genindex.html", StringComparison.OrdinalIgnoreCase) || route.StartsWith("_docforge/", StringComparison.OrdinalIgnoreCase)) { diagnostics.Add(new("DOC_ROUTE_RESERVED", $"Output route is reserved: {route}")); return; }
+  if (route == OutputTransaction.Marker || route.Equals("sitemap.xml",StringComparison.OrdinalIgnoreCase) || route.Equals("objects.inv",StringComparison.OrdinalIgnoreCase) || route.Equals("genindex.html", StringComparison.OrdinalIgnoreCase) || route.StartsWith("_docforge/", StringComparison.OrdinalIgnoreCase)) { diagnostics.Add(new("DOC_ROUTE_RESERVED", $"Output route is reserved: {route}")); return; }
   if (routes.TryGetValue(route, out var existing) && existing != owner) diagnostics.Add(new("DOC_ROUTE_COLLISION", $"Output route {route} collides between {existing} and {owner}."));
   else routes[route] = owner;
  }

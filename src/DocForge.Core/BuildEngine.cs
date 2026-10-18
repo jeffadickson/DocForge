@@ -63,6 +63,7 @@ public sealed class BuildEngine
   await SiteAssets.WriteAsync(destination, token);
   await SearchIndex.WriteAsync(pages, build, destination, token);
   if (theme is not null) await theme.WriteAsync(destination, token);
+  await SiteMap.WriteAsync(build,pages,destination,token);
   await PublicationMetadata.WriteAsync(build,destination,token);
   await NativeInventory.WriteAsync(symbols, build, destination, token);
   await GeneralIndex.WriteAsync(pages, build, destination, token);
