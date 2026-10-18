@@ -1,0 +1,37 @@
+using System.Text.RegularExpressions;
+namespace DocForge;
+public sealed record AssessmentFinding(string Classification, string Kind, string Name, string Message, string Path, int? Line = null);
+public sealed record MigrationAssessment(int SchemaVersion, IReadOnlyList<string> InspectedFiles, IReadOnlyList<AssessmentFinding> Findings, bool RuntimeCodeExecuted = false, bool GuaranteesBuild = false);
+public static class MigrationAssessor
+{
+ public static MigrationAssessment Assess(string directory)
+ {
+  string root = PathRules.Canonical(directory); var inspected = new List<string>(); var findings = new List<AssessmentFinding>(); var files = new List<string>();
+  try { files.AddRange(PathRules.SourceFiles(root)); }
+  catch (DocForgeException error) { findings.Add(new("unknown", "filesystem", "scope", error.Message, "<project>")); }
+  foreach (string file in files.Order(StringComparer.Ordinal))
+  {
+   string relative = PathRules.Portable(Path.GetRelativePath(root, file));
+   if (Path.GetExtension(file).ToLowerInvariant() is not (".rst" or ".md" or ".py")) continue;
+   if (new FileInfo(file).Length > 4 * 1024 * 1024) { findings.Add(new("unknown","file","size","File exceeds static assessment budget.",relative)); continue; }
+   string text = File.ReadAllText(file); inspected.Add(relative);
+   if (Path.GetExtension(file).Equals(".py", StringComparison.OrdinalIgnoreCase)) { findings.Add(new("unknown","executable","python","Python source was read as text and not imported.",relative)); continue; }
+   var source = SourceText.From(relative, file, text);
+   for (int i = 0; i < source.Lines.Count; i++)
+   {
+    string line = source.Lines[i].Text;
+    if (RstDirectiveEngine.Read(source, i, out var directive))
+    {
+     string classification = NativeSyntax.Directive(directive.Name) ? "supported" : "unknown";
+     findings.Add(new(classification,"directive",directive.Name,classification == "supported" ? "Native directive subset exists; options and project behavior still require a build." : "Unknown or extension-dependent directive.",relative,i+1));
+     if (directive.Name is "code" or "code-block" or "sourcecode" or "literalinclude") { i = directive.Next - 1; continue; }
+    }
+    foreach (Match role in Regex.Matches(line, @":([\w:+-]+):\x60"))
+     findings.Add(new(NativeSyntax.Role(role.Groups[1].Value) ? "supported" : "unknown", "role", role.Groups[1].Value, "Static role inventory; no extension was executed.",relative,i+1));
+    if (Regex.IsMatch(line.Trim(), @"^\+[-=+]+\+$")) findings.Add(new("unsupported","table","grid","Grid tables are not in the current native subset.",relative,i+1));
+    if (Regex.IsMatch(line.Trim(), "^" + new string((char)96,3) + @"\{")) findings.Add(new("unknown","syntax","myst","MyST directive behavior depends on an external parser/extension.",relative,i+1));
+   }
+  }
+  return new(1, inspected, findings);
+ }
+}

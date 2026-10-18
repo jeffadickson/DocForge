@@ -5,8 +5,8 @@ public static class App
  public static int Main(string[] args)
  {
   bool json = Array.IndexOf(args, "--diagnostics") is int i && i >= 0 && i + 1 < args.Length && args[i + 1] == "json";
-  int Finish(string outcome, int exit, IReadOnlyList<Diagnostic>? diagnostics = null, int pages = 0, int hits = 0, string? message = null)
-  { Reporting.Write(new(outcome, diagnostics ?? [], pages, hits, message), json, Console.Out, Console.Error); return exit; }
+  int Finish(string outcome, int exit, IReadOnlyList<Diagnostic>? diagnostics = null, int pages = 0, int hits = 0, string? message = null, object? details = null)
+  { Reporting.Write(new(outcome, diagnostics ?? [], pages, hits, message, Details: details), json, Console.Out, Console.Error); return exit; }
   using var cancellation = new CancellationTokenSource();
   ConsoleCancelEventHandler handler = (_, e) => { e.Cancel = true; cancellation.Cancel(); };
   Console.CancelKeyPress += handler;
@@ -16,6 +16,11 @@ public static class App
    if (command.Get("version") is not null) return Finish("success", ExitCodes.Success, message: EngineVersion.Value);
    if (command.Command == "help" || command.Get("help") is not null) return Finish("success", ExitCodes.Success, message: "DocForge: init | build | serve\nOptions: --config FILE --strict --diagnostics json --host ADDRESS --port NUMBER");
    if (command.Command == "init") { ProjectInitializer.Create(Environment.CurrentDirectory); return Finish("success", ExitCodes.Success, message: "Created docforge.json and two source pages."); }
+   if (command.Command == "assess") {
+    var assessment = MigrationAssessor.Assess(Path.GetFullPath(command.Get("source") ?? "."));
+    if (command.Get("output") is { } target) File.WriteAllText(target, System.Text.Json.JsonSerializer.Serialize(assessment, ConfigurationJson.Options));
+    return Finish("success", ExitCodes.Success, message: $"Inspected {assessment.InspectedFiles.Count} files; static findings do not guarantee a build.", details: assessment);
+   }
    var build = ResolvedBuild.Load(Environment.CurrentDirectory, command);
    if (command.Command == "serve") {
     var events = new PreviewEvents(json, Console.Out, Console.Error);
