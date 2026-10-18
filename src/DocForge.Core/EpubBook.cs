@@ -32,7 +32,18 @@ public static class EpubBook
  }
  private static string Chapter(ResolvedBuild build,DocPage page)
  {
-  var body=new XElement(Xhtml+"body",new XElement(Xhtml+"h1",page.Title),new XElement(Xhtml+"pre",page.Text));
+  var body=new XElement(Xhtml+"body");
+  foreach(var block in MarkdownFrontend.Blocks(page.Ast).OfType<Markdig.Syntax.LeafBlock>()) {
+   if(block is Markdig.Syntax.CodeBlock code)body.Add(new XElement(Xhtml+"pre",new XElement(Xhtml+"code",code.Lines.ToString())));
+   else if(block is Markdig.Syntax.HeadingBlock heading) {
+    string? id=page.Headings.FirstOrDefault(h=>h.Source.Line==heading.Line+1)?.Id;
+    var element=new XElement(Xhtml+("h"+heading.Level),MarkdownFrontend.Plain(heading.Inline)); if(id is not null)element.SetAttributeValue("id",id); body.Add(element);
+   }
+   else if(block is Markdig.Syntax.HtmlBlock html)body.Add(new XElement(Xhtml+"pre",html.Lines.ToString()));
+   else if(block.Inline is not null)body.Add(new XElement(Xhtml+"p",MarkdownFrontend.Plain(block.Inline)));
+  }
+  if(page.Links.Count>0)body.Add(new XElement(Xhtml+"section",new XElement(Xhtml+"h2","References"),new XElement(Xhtml+"ul",page.Links.Select(l=>new XElement(Xhtml+"li",new XElement(Xhtml+"a",new XAttribute("href",l.Node.Url??""),MarkdownFrontend.Plain(l.Node)))))));
+
   return new XDocument(new XElement(Xhtml+"html",new XAttribute(XNamespace.Xml+"lang",build.Config.Locale),new XElement(Xhtml+"head",new XElement(Xhtml+"title",page.Title)),body)).ToString();
  }
 }
