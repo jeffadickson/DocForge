@@ -9,6 +9,7 @@ public sealed record PythonOptions
  public string? EnvironmentLock { get; init; }
  public int TimeoutSeconds { get; init; }
 }
+public sealed record InventoryInput(string Name, string Path, string Sha256, string BaseUrl, string Project, string Version, string Locale);
 public sealed record ThemeOptions(string Path);
 public sealed record BuildConfig
 {
@@ -26,6 +27,7 @@ public sealed record BuildConfig
  public int NavigationDepth { get; init; } = 1;
  public IReadOnlyList<NavigationEntry>? Navigation { get; init; }
  public PythonOptions Python { get; init; } = new();
+ public IReadOnlyList<InventoryInput> Inventories { get; init; } = [];
  public ThemeOptions? Theme { get; init; }
  public IReadOnlyList<string> Tags { get; init; } = [];
  public IReadOnlyList<string> Exclude { get; init; } = [];
