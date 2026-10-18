@@ -26,6 +26,7 @@ public static class Suite
   BuildSafetyCases.Register();
   PreviewCases.Register();
   CliCases.Register();
+  PackageCases.Register();
   var results = new List<object>(); int failed = 0, skipped = 0;
   foreach (var test in Cases)
   {
