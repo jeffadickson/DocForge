@@ -10,7 +10,7 @@ public sealed record CommandLine(string Command, IReadOnlyDictionary<string, str
   string command = args.FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal)) ?? "help";
   int offset = args.Length > 0 && !args[0].StartsWith("--", StringComparison.Ordinal) ? 1 : 0;
   if (offset == 0) command = "help";
-  if (command is not ("help" or "init" or "build" or "serve" or "assess")) throw new DocForgeException("DOC_CLI_COMMAND", $"Unknown command: {command}");
+  if (command is not ("help" or "init" or "build" or "serve" or "assess" or "capabilities")) throw new DocForgeException("DOC_CLI_COMMAND", $"Unknown command: {command}");
   var options = new Dictionary<string, string>(StringComparer.Ordinal);
   for (int i = offset; i < args.Length; i++)
   {
