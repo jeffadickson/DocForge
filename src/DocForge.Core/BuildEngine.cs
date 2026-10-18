@@ -43,6 +43,7 @@ public sealed class BuildEngine
    build = build with { Document = build.Document with { Config = build.Config with { Navigation = new[] { new NavigationEntry(build.Config.Entry) }.Concat(entry.SuggestedNavigation).DistinctBy(n => n.Page, StringComparer.Ordinal).ToArray(), NavigationDepth = entry.SuggestedNavigationDepth } } };
   }
   var navigation = NavigationBuilder.Create(build, targets, diagnostics);
+  var chapters = BookBuilder.Chapters(build,pages,diagnostics);
   var cache = RenderCache.Open(build); int cacheHits = 0;
   if (diagnostics.Failed(build.Config.Strict)) return new(false, diagnostics.Items, pages.Count);
   using var publication = new OutputTransaction(build.OutputRoot);
@@ -68,6 +69,7 @@ public sealed class BuildEngine
   await NativeInventory.WriteAsync(symbols, build, destination, token);
   await GeneralIndex.WriteAsync(pages, build, destination, token);
   await BuildSemantics.WriteAsync(destination, pages, assets, navigation, diagnostics.Items, snapshot, token);
+  await BookBuilder.WriteAsync(build,chapters,destination,token);
   await ArtifactManifest.WriteAsync(destination, token);
   await cache.SaveAsync(token);
   snapshot.Verify(build);
