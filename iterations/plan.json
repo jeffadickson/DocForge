@@ -1,0 +1,24 @@
+{
+  "target": 150,
+  "requirementsPerPass": 2,
+  "testCheckpoints": [
+    50,
+    100,
+    150
+  ],
+  "pushAfter": 150,
+  "phases": [
+    {
+      "passes": "001-050",
+      "scope": "Native CLI, semantic Markdown, HTML, search, preview, staging, incremental builds and initial acceptance suite"
+    },
+    {
+      "passes": "051-100",
+      "scope": "Sphinx syntax, inventories, explicit Python bridge, .NET API extraction and plugins"
+    },
+    {
+      "passes": "101-150",
+      "scope": "Versioning, localization, composed sites, publishing adapters and integration hardening"
+    }
+  ]
+}

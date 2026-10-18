@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><Description>DocForge semantic documentation engine.</Description></PropertyGroup><ItemGroup><PackageReference Include="Markdig" Version="1.4.1" /></ItemGroup></Project>

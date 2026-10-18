@@ -1,0 +1,11 @@
+{
+  "target": 150,
+  "completed": 1,
+  "next": 2,
+  "testCheckpoints": [
+    50,
+    100,
+    150
+  ],
+  "pushAfter": 150
+}
