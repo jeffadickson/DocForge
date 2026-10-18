@@ -6,6 +6,7 @@ public sealed record SymbolKey(string Project, string Version, string Locale, st
 public sealed record HeadingInfo(string Id, string Title, bool Explicit, SourcePosition Source, int Level = 1);
 public sealed record LinkInfo(LinkInline Node, string OriginalUrl, SourcePosition Source, string? OriginFullPath = null);
 public sealed record LocalSymbolDefinition(string Domain, string Kind, string Name, string Anchor, string Title, SourcePosition Source, bool Alias = false);
+public sealed record DocumentScope(string Project,string Version,string Locale,string Root,string Prefix);
 public sealed class DocPage
 {
  public required string RelativePath { get; init; }
@@ -13,6 +14,7 @@ public sealed class DocPage
  public required string Text { get; init; }
  public required MarkdownDocument Ast { get; init; }
  public required string Title { get; init; }
+ public DocumentScope? Scope { get; set; }
  public string Route { get; set; } = "";
  public List<HeadingInfo> Headings { get; } = [];
  public List<LinkInfo> Links { get; } = [];

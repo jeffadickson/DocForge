@@ -25,6 +25,7 @@ public sealed class BuildEngine
    var page = file.EndsWith(".rst", StringComparison.OrdinalIgnoreCase) ? ReStructuredTextFrontend.Parse(NativeSourceReader.Read(build, snapshot, file), diagnostics, build.Config) : MarkdownFrontend.Parse(Path.GetRelativePath(build.SourceRoot, file), file, text, diagnostics);
    page.Route = UrlPaths.RouteFor(page.RelativePath); pages.Add(page);
   }
+  pages.AddRange(ComponentSources.Parse(build,snapshot,diagnostics));
   if (ApiPages.Create(build,snapshot,diagnostics,token) is { } apiPage) pages.Add(apiPage);
   foreach (var page in pages) { extensions.Apply(page, build.Config); plugins.Apply(page,build,snapshot); foreach(var plugin in build.Config.Plugins) foreach(string input in plugin.Inputs.Prepend(plugin.Assembly)) page.Dependencies.Add(PathRules.Canonical(Path.GetFullPath(input,build.Directory))); }
   var routes = new RouteRegistry(diagnostics);
