@@ -1,8 +1,9 @@
 namespace DocForge;
-public sealed record BuildResult(bool Success, IReadOnlyList<Diagnostic> Diagnostics, int Pages, int CacheHits = 0);
+public sealed record BuildResult(bool Success, IReadOnlyList<Diagnostic> Diagnostics, int Pages, int CacheHits = 0, string? Outcome = null, int? RawExitCode = null);
 public sealed class BuildEngine
 {
  private readonly ExtensionPipeline extensions;
+ public Action<string>? Log { get; init; }
  public BuildEngine() : this(new ExtensionPipeline()) { }
  internal BuildEngine(ExtensionPipeline extensions) => this.extensions = extensions;
  public async Task<BuildResult> BuildAsync(ResolvedBuild build, CancellationToken token = default)
@@ -10,7 +11,7 @@ public sealed class BuildEngine
   PathRules.ValidateRoots(build);
   using var lease = BuildLease.Acquire(build);
   var diagnostics = new DiagnosticBag();
-  if (build.Config.Mode != "native") throw new DocForgeException("DOC_BRIDGE_UNAVAILABLE", "Only native mode is available in this development revision.");
+  if (build.Config.Mode == "sphinx") return await new SphinxBridge().BuildAsync(build, Log, token);
   if (!Directory.Exists(build.SourceRoot)) throw new DocForgeException("DOC_SOURCE_MISSING", $"Source directory does not exist: {build.SourceRoot}");
   var snapshot = InputSnapshot.Capture(build);
   var theme = ThemePackage.Load(build, snapshot);

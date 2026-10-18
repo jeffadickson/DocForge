@@ -5,8 +5,8 @@ public static class App
  public static int Main(string[] args)
  {
   bool json = Array.IndexOf(args, "--diagnostics") is int i && i >= 0 && i + 1 < args.Length && args[i + 1] == "json";
-  int Finish(string outcome, int exit, IReadOnlyList<Diagnostic>? diagnostics = null, int pages = 0, int hits = 0, string? message = null, object? details = null)
-  { Reporting.Write(new(outcome, diagnostics ?? [], pages, hits, message, Details: details), json, Console.Out, Console.Error); return exit; }
+  int Finish(string outcome, int exit, IReadOnlyList<Diagnostic>? diagnostics = null, int pages = 0, int hits = 0, string? message = null, object? details = null, int? rawExitCode = null)
+  { Reporting.Write(new(outcome, diagnostics ?? [], pages, hits, message, RawExitCode: rawExitCode, Details: details), json, Console.Out, Console.Error); return exit; }
   using var cancellation = new CancellationTokenSource();
   ConsoleCancelEventHandler handler = (_, e) => { e.Cancel = true; cancellation.Cancel(); };
   Console.CancelKeyPress += handler;
@@ -48,8 +48,8 @@ public static class App
     }
     catch (OperationCanceledException) { events.Shutdown("cancelled"); return ExitCodes.Cancelled; }
    }
-   var result = new BuildEngine().BuildAsync(build, cancellation.Token).GetAwaiter().GetResult();
-   return Finish(result.Success ? "success" : "content-failure", result.Success ? ExitCodes.Success : ExitCodes.Content, result.Diagnostics, result.Pages, result.CacheHits, result.Success ? $"Built {result.Pages} pages." : null);
+   var result = new BuildEngine { Log = text => Console.Error.Write(text) }.BuildAsync(build, cancellation.Token).GetAwaiter().GetResult();
+   return Finish(result.Outcome ?? (result.Success ? "success" : "content-failure"), result.Success ? ExitCodes.Success : result.Outcome == "operational-failure" ? ExitCodes.Operational : ExitCodes.Content, result.Diagnostics, result.Pages, result.CacheHits, result.Success ? $"Built {result.Pages} pages." : null, rawExitCode: result.RawExitCode);
   }
   catch (DocForgeException error) { return Finish(error.Operational ? "operational-failure" : "content-failure", error.Operational ? ExitCodes.Operational : ExitCodes.Content, [error.Diagnostic]); }
   catch (OperationCanceledException) { return Finish("cancelled", ExitCodes.Cancelled); }
