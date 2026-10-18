@@ -24,6 +24,12 @@ public sealed class InputSnapshot
    if (PathRules.Contains(root, build.OutputRoot) || PathRules.Contains(build.OutputRoot, root) || PathRules.Contains(root, build.CacheRoot) || PathRules.Contains(build.CacheRoot, root)) throw new DocForgeException("DOC_INCLUDE_OVERLAP", "Include roots must not overlap output or cache.");
    foreach (string file in PathRules.SourceFiles(root)) files[file] = File.ReadAllBytes(file);
   }
+  if (build.Config.Api is { } api) foreach (string input in api.Sources.Concat(api.References)) {
+   string path = PathRules.Canonical(Path.GetFullPath(input,build.Directory));
+   if (PathRules.Contains(build.OutputRoot,path) || PathRules.Contains(build.CacheRoot,path)) throw new DocForgeException("DOC_API_OVERLAP","API inputs cannot be in output or cache.");
+   if (!File.Exists(path)) throw new DocForgeException("DOC_API_INPUT",$"Missing API input: {input}");
+   files[path] = File.ReadAllBytes(path);
+  }
   foreach (var inventory in build.Config.Inventories) {
    string path = PathRules.Canonical(Path.GetFullPath(inventory.Path,build.Directory));
    if (PathRules.Contains(build.OutputRoot,path) || PathRules.Contains(build.CacheRoot,path)) throw new DocForgeException("DOC_INVENTORY_OVERLAP","Inventory inputs cannot be in output or cache.");
