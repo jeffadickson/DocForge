@@ -32,6 +32,7 @@ public static class Suite
   RstCases.Register();
   ApiCases.Register();
   PluginCases.Register();
+  BridgeCases.Register();
   var results = new List<object>(); int failed = 0, skipped = 0;
   foreach (var test in Cases)
   {
