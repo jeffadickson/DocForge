@@ -43,6 +43,11 @@ public static class RstDirectiveEngine
    var converted = ReStructuredTextFrontend.Convert(source with { Lines = body }, diagnostics, state.Config, state.Depth + 1);
    lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</aside>"); Emit("");
   }
+  else if (d.Name == "only")
+  {
+   CheckOptions(d, []);
+   if (TagExpression.Evaluate(d.Argument, state.Config.Tags)) { var converted = ReStructuredTextFrontend.Convert(source with { Lines = d.Body }, diagnostics, state.Config, state.Depth + 1); lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); state.Navigation.AddRange(converted.Navigation); }
+  }
   else if (d.Name == "glossary")
   {
    CheckOptions(d, ["sorted"]); var terms = new List<(MappedLine Term, List<MappedLine> Definition)>();
