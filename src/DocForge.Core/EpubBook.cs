@@ -18,9 +18,22 @@ public static class EpubBook
    string identity=RenderCache.HashText(build.Config.Project+":"+build.Config.Version+":"+build.Config.Locale+":"+string.Join("\n",chapters.Select(p=>p.Text)));
    var manifest=new XElement(opf+"manifest",new XElement(opf+"item",new XAttribute("id","nav"),new XAttribute("href","nav.xhtml"),new XAttribute("media-type","application/xhtml+xml"),new XAttribute("properties","nav")));
    var spine=new XElement(opf+"spine");
+   var pageUrls=chapters.Select((p,i)=>(url:UrlPaths.Site(build.Config.BasePath,p.Route),file:"c"+i+".xhtml")).ToDictionary(x=>x.url,x=>x.file,StringComparer.Ordinal);
+   var images=new Dictionary<string,string>(StringComparer.Ordinal);
+   foreach(var link in chapters.SelectMany(p=>p.Links).Where(l=>l.Node.IsImage)) {
+    string url=link.Node.Url??"";
+    if(!url.StartsWith(build.Config.BasePath,StringComparison.Ordinal) || Uri.TryCreate(url,UriKind.Absolute,out _))continue;
+    string route=Uri.UnescapeDataString(url[build.Config.BasePath.Length..].Split('#','?')[0]); string local=PathRules.Confined(Path.GetDirectoryName(Path.GetDirectoryName(output)!)!,route);
+    if(!File.Exists(local))continue;
+    string media=StaticPaths.ContentType(local).Split(';')[0]; if(!media.StartsWith("image/",StringComparison.Ordinal))continue;
+    if(images.ContainsKey(url))continue;
+    string name="images/"+RenderCache.HashText(url)[..24]+Path.GetExtension(local); images[url]=name;
+    var asset=zip.CreateEntry("OEBPS/"+name); asset.LastWriteTime=new DateTimeOffset(2000,1,1,0,0,0,TimeSpan.Zero); using(var target=asset.Open())using(var source=File.OpenRead(local))source.CopyTo(target);
+    manifest.Add(new XElement(opf+"item",new XAttribute("id","image"+images.Count),new XAttribute("href",name),new XAttribute("media-type",media)));
+   }
    for(int i=0;i<chapters.Count;i++) {
     string id="c"+i; manifest.Add(new XElement(opf+"item",new XAttribute("id",id),new XAttribute("href",id+".xhtml"),new XAttribute("media-type","application/xhtml+xml"))); spine.Add(new XElement(opf+"itemref",new XAttribute("idref",id)));
-    Entry("OEBPS/"+id+".xhtml",Chapter(build,chapters[i]));
+    Entry("OEBPS/"+id+".xhtml",Chapter(build,chapters[i],pageUrls,images));
    }
    var package=new XElement(opf+"package",new XAttribute("version","3.0"),new XAttribute("unique-identifier","book-id"),
     new XElement(opf+"metadata",new XElement(dc+"identifier",new XAttribute("id","book-id"),"urn:sha256:"+identity),new XElement(dc+"title",build.Config.Book!.Title),new XElement(dc+"language",build.Config.Locale),new XElement(opf+"meta",new XAttribute("property","dcterms:modified"),"2000-01-01T00:00:00Z")),manifest,spine);
@@ -30,7 +43,7 @@ public static class EpubBook
   }
   await File.WriteAllBytesAsync(Path.Combine(output,"manual.epub"),buffer.ToArray(),token);
  }
- private static string Chapter(ResolvedBuild build,DocPage page)
+ private static string Chapter(ResolvedBuild build,DocPage page,IReadOnlyDictionary<string,string> pageUrls,IReadOnlyDictionary<string,string> images)
  {
   var body=new XElement(Xhtml+"body");
   foreach(var block in MarkdownFrontend.Blocks(page.Ast).OfType<Markdig.Syntax.LeafBlock>()) {
@@ -42,7 +55,9 @@ public static class EpubBook
    else if(block is Markdig.Syntax.HtmlBlock html)body.Add(new XElement(Xhtml+"pre",html.Lines.ToString()));
    else if(block.Inline is not null)body.Add(new XElement(Xhtml+"p",MarkdownFrontend.Plain(block.Inline)));
   }
-  if(page.Links.Count>0)body.Add(new XElement(Xhtml+"section",new XElement(Xhtml+"h2","References"),new XElement(Xhtml+"ul",page.Links.Select(l=>new XElement(Xhtml+"li",new XElement(Xhtml+"a",new XAttribute("href",l.Node.Url??""),MarkdownFrontend.Plain(l.Node)))))));
+  string Link(string value) { string[] parts=value.Split('#',2); return pageUrls.TryGetValue(parts[0],out var file)?file+(parts.Length==2?"#"+parts[1]:""):value; }
+  foreach(var image in page.Links.Where(l=>l.Node.IsImage && images.ContainsKey(l.Node.Url??"")))body.Add(new XElement(Xhtml+"figure",new XElement(Xhtml+"img",new XAttribute("src",images[image.Node.Url!]),new XAttribute("alt",MarkdownFrontend.Plain(image.Node)))));
+  if(page.Links.Count>0)body.Add(new XElement(Xhtml+"section",new XElement(Xhtml+"h2","References"),new XElement(Xhtml+"ul",page.Links.Select(l=>new XElement(Xhtml+"li",new XElement(Xhtml+"a",new XAttribute("href",Link(l.Node.Url??"")),MarkdownFrontend.Plain(l.Node)))))));
 
   return new XDocument(new XElement(Xhtml+"html",new XAttribute(XNamespace.Xml+"lang",build.Config.Locale),new XElement(Xhtml+"head",new XElement(Xhtml+"title",page.Title)),body)).ToString();
  }
