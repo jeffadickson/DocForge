@@ -10,12 +10,21 @@ public sealed class OutputTransaction : IDisposable
  public OutputTransaction(string output)
  {
   this.output = Path.GetFullPath(output);
-  if (Directory.Exists(output) && Directory.EnumerateFileSystemEntries(output).Any() && !File.Exists(Path.Combine(output, Marker)))
+  if (Directory.Exists(output) && Directory.EnumerateFileSystemEntries(output).Any() && !IsOwned(output))
    throw new DocForgeException("DOC_OUTPUT_UNMANAGED", "Refusing to replace a nonempty directory without a DocForge ownership marker.");
   StageRoot = output + ".docforge-stage-" + Guid.NewGuid().ToString("N");
   backup = output + ".docforge-backup-" + Guid.NewGuid().ToString("N");
   Directory.CreateDirectory(StageRoot);
   File.WriteAllText(Path.Combine(StageRoot, Marker), "{\"schemaVersion\":1,\"engine\":\"DocForge\"}\n");
+ }
+ public static bool IsOwned(string directory)
+ {
+  string marker=Path.Combine(directory,Marker);
+  try {
+   if(!File.Exists(marker) || new FileInfo(marker).Length>4096 || !PathRules.Contains(directory,marker))return false;
+   using var json=JsonDocument.Parse(File.ReadAllText(marker)); var root=json.RootElement;
+   return root.ValueKind==JsonValueKind.Object && root.TryGetProperty("schemaVersion",out var version) && version.TryGetInt32(out int number) && number==1 && root.TryGetProperty("engine",out var engine) && engine.ValueKind==JsonValueKind.String && engine.GetString()=="DocForge";
+  } catch(Exception e) when(e is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException) { return false; }
  }
  public void Publish(CancellationToken token)
  {
