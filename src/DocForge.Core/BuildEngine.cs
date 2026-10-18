@@ -39,6 +39,7 @@ public sealed class BuildEngine
    File.Copy(asset.FullPath, output, true);
   }
   await SiteAssets.WriteAsync(build.OutputRoot, token);
+  await SearchIndex.WriteAsync(pages, build, build.OutputRoot, token);
   return new(true, diagnostics.Items, pages.Count);
  }
 }

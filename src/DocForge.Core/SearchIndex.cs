@@ -1,0 +1,18 @@
+using System.Text.Json;
+using Markdig.Syntax;
+namespace DocForge;
+public sealed record SearchEntry(string Title, string Url, string Text);
+public static class SearchIndex
+{
+ public static async Task WriteAsync(IReadOnlyList<DocPage> pages, ResolvedBuild build, string output, CancellationToken token)
+ {
+  var entries = pages.Select(p => new SearchEntry(p.Title, UrlPaths.Site(build.Config.BasePath, p.Route), string.Join(" ", MarkdownFrontend.Blocks(p.Ast).OfType<LeafBlock>().Select(b => MarkdownFrontend.Plain(b.Inline))))).OrderBy(e => e.Url, StringComparer.Ordinal).ToArray();
+  string directory = Path.Combine(output, "_docforge"); Directory.CreateDirectory(directory);
+  await File.WriteAllTextAsync(Path.Combine(directory, "search.json"), JsonSerializer.Serialize(entries, ConfigurationJson.Options), token);
+  await File.WriteAllTextAsync(Path.Combine(directory, "search.js"), Script, token);
+ }
+ public static string Form(ResolvedBuild build) => "<form role=\"search\" id=\"docforge-search\"><label for=\"search-query\">Search documentation</label> <input id=\"search-query\" type=\"search\" autocomplete=\"off\"><button>Search</button><ol id=\"search-results\" aria-live=\"polite\"></ol></form><script defer src=\"" + UrlPaths.Site(build.Config.BasePath, "_docforge/search.js") + "\" data-index=\"" + UrlPaths.Site(build.Config.BasePath, "_docforge/search.json") + "\"></script>";
+ public const string Script = """
+(()=>{'use strict';const script=document.currentScript,form=document.getElementById('docforge-search'),input=document.getElementById('search-query'),list=document.getElementById('search-results');let data;form.addEventListener('submit',async event=>{event.preventDefault();list.replaceChildren();const query=input.value.trim().toLocaleLowerCase();if(!query)return;try{data??=await fetch(script.dataset.index).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});const terms=query.split(/\s+/);const results=data.filter(e=>terms.every(t=>(e.title+' '+e.text).toLocaleLowerCase().includes(t))).slice(0,30);for(const item of results){const li=document.createElement('li'),a=document.createElement('a');a.href=item.url;a.textContent=item.title;li.append(a);list.append(li)}if(!results.length){const li=document.createElement('li');li.textContent='No matching pages';list.append(li)}}catch{const li=document.createElement('li');li.textContent='Search data could not be loaded';list.append(li)}})})();
+""";
+}
