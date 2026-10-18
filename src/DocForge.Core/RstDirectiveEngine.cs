@@ -9,6 +9,7 @@ public sealed class RstState(BuildConfig config, int depth)
  public List<LocalSymbolDefinition> Symbols { get; } = [];
  public List<NavigationEntry> Navigation { get; } = [];
  public int NavigationDepth { get; set; } = 1;
+ public int FigureNumber { get; set; }
 }
 public static class RstDirectiveEngine
 {
@@ -29,7 +30,7 @@ public static class RstDirectiveEngine
   }
   directive = new(match.Groups[2].Value.ToLowerInvariant(), match.Groups[3].Value, header, options, body, next); return true;
  }
- public static bool TryRender(SourceText source, int index, RstState state, DiagnosticBag diagnostics, out RstRendered rendered)
+ public static bool TryRender(SourceText source, int index, RstState state, DiagnosticBag diagnostics, out RstRendered rendered, string? label = null)
  {
   rendered = null!; if (!Read(source, index, out var d)) return false;
   var lines = new List<MappedLine>();
@@ -104,6 +105,23 @@ public static class RstDirectiveEngine
     if (!hidden) Emit("- [" + Label(title) + "](xref:std:" + (explicitTitle ? "doc" : "doc-title") + ":" + Uri.EscapeDataString(relative) + ")");
    }
    Emit("");
+  }
+  else if (d.Name == "figure")
+  {
+   CheckOptions(d, ["alt"]); string id = label ?? "figure-" + RenderCache.HashText(d.Header.Path + ":" + d.Header.Line)[..16]; int number = ++state.FigureNumber;
+   Emit("<figure id=\"" + HtmlRenderer.Escape(id) + "\">"); Emit("");
+   Emit("![" + Label(d.Options.GetValueOrDefault("alt") ?? "") + "](" + d.Argument.Replace(" ", "%20") + ")"); Emit("");
+   Emit("<figcaption>Figure " + number + "</figcaption>"); Emit("");
+   var converted = ReStructuredTextFrontend.Convert(source with { Lines = d.Body }, diagnostics, state.Config, state.Depth + 1); lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</figure>"); Emit("");
+   state.Symbols.Add(new("std", "figure", id, id, "Figure " + number, new(d.Header.Path, d.Header.Line, 1)));
+   state.Symbols.Add(new("std", "label", id, id, "Figure " + number, new(d.Header.Path, d.Header.Line, 1)));
+  }
+  else if (d.Name == "math")
+  {
+   CheckOptions(d, ["label"]); string? id = d.Options.GetValueOrDefault("label") ?? label;
+   string formula = string.Join("\n", new[] { d.Argument }.Concat(d.Body.Select(l => l.Text))).Trim();
+   Emit("<div class=\"math\" role=\"math\"" + (id is null ? "" : " id=\"" + HtmlRenderer.Escape(id) + "\"") + "><pre><code>" + HtmlRenderer.Escape(formula) + "</code></pre></div>"); Emit("");
+   if (id is not null) state.Symbols.Add(new("std", "label", id, id, formula, new(d.Header.Path, d.Header.Line, 1)));
   }
   else if (d.Name == "image")
   {

@@ -26,7 +26,7 @@ public static class ReStructuredTextFrontend
    if (fenceLength > 0) { Emit(text, i); continue; }
    if (RstTables.TryRender(source, i, diagnostics, out var table)) { output.AddRange(table.Source.Lines); i = table.Next - 1; continue; }
    if (Regex.IsMatch(text.Trim(), @"^\+[-=+]+\+$")) diagnostics.Add(new("DOC_RST_TABLE_UNSUPPORTED", "Grid tables require bridge mode in this revision.", Source: source.Position(i, 0)));
-   if (RstDirectiveEngine.TryRender(source, i, state, diagnostics, out var block)) { output.AddRange(block.Source.Lines); i = block.Next - 1; continue; }
+   if (RstDirectiveEngine.TryRender(source, i, state, diagnostics, out var block, pendingLabel)) { output.AddRange(block.Source.Lines); pendingLabel = null; i = block.Next - 1; continue; }
    var label = Regex.Match(text.Trim(), @"^\.\.\s+_([^:]+):\s*$");
    if (label.Success) {
     if (pendingLabel is not null) diagnostics.Add(new("DOC_RST_LABEL_UNSUPPORTED", "Multiple labels before one section require bridge mode in this revision.", Source: source.Position(i, 0)));
