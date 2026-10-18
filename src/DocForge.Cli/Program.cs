@@ -34,6 +34,7 @@ public static class App
    }
    if (command.Command == "verify-manual") {
     string manifest = command.Get("manifest") ?? throw new DocForgeException("DOC_CLI_MANIFEST", "verify-manual requires --manifest.");
+    if (command.Get("corpus") is { } corpus) CorpusProvenance.VerifyAsync(build,Path.GetFullPath(corpus),true,cancellation.Token).GetAwaiter().GetResult();
     var comparison = BuildSemantics.BuildAndCompareAsync(build, Path.GetFullPath(manifest), cancellation.Token).GetAwaiter().GetResult();
     return Finish(comparison.Passed ? "success" : "content-failure", comparison.Passed ? ExitCodes.Success : ExitCodes.Content, message: comparison.Passed ? "Expected manual manifest matched." : string.Join("\n", comparison.Differences), details: comparison);
    }

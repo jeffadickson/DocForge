@@ -3,7 +3,7 @@ namespace DocForge;
 public sealed record CommandLine(string Command, IReadOnlyDictionary<string, string> Options)
 {
  private static readonly HashSet<string> Flags = ["strict", "help", "version"];
- private static readonly HashSet<string> Values = ["config", "diagnostics", "host", "port", "source", "output", "manifest", "wheelhouse"];
+ private static readonly HashSet<string> Values = ["config", "diagnostics", "host", "port", "source", "output", "manifest", "wheelhouse", "corpus"];
  public string? Get(string key) => Options.GetValueOrDefault(key);
  public static CommandLine Parse(string[] args)
  {
