@@ -20,7 +20,7 @@ public static class PythonEnvironment
   PythonProbe probe;
   try { probe=JsonSerializer.Deserialize<PythonProbe>(result.Output,ConfigurationJson.Options) ?? throw new JsonException("Empty probe response."); }
   catch(JsonException error) { throw new DocForgeException("DOC_PYTHON_PROTOCOL",error.Message,operational:true); }
-  if(probe.Distributions is null || probe.Distributions.Any(d=>!d.Integrity))throw new DocForgeException("DOC_PYTHON_INTEGRITY","Installed package payloads do not match their RECORD metadata.");
+  if(probe.Distributions is null || probe.Distributions.Any(d=>d is null || !d.Integrity || string.IsNullOrWhiteSpace(d.Name) || string.IsNullOrWhiteSpace(d.Version)) || probe.Distributions.Select(d=>d.Name).Distinct(StringComparer.Ordinal).Count()!=probe.Distributions.Count)throw new DocForgeException("DOC_PYTHON_INTEGRITY","Installed package payloads do not match their RECORD metadata.");
   return probe;
  }
  public static async Task<PythonLock> CreateAsync(ResolvedBuild build,string wheelhouse,CancellationToken token)
@@ -41,7 +41,7 @@ public static class PythonEnvironment
   PythonLock locked;
   try { locked=JsonSerializer.Deserialize<PythonLock>(await File.ReadAllTextAsync(LockPath(build),token),ConfigurationJson.Options) ?? throw new JsonException("Empty environment lock."); }
   catch(Exception error) when(error is JsonException or FileNotFoundException) { throw new DocForgeException("DOC_PYTHON_LOCK",error.Message); }
-  if(locked.SchemaVersion!=1 || locked.Distributions is null || locked.Distributions.Any(d=>d.ArtifactSha256.Length!=64 || d.PayloadFingerprint.Length!=64))throw new DocForgeException("DOC_PYTHON_LOCK","Invalid environment lock.");
+  if(locked.SchemaVersion!=1 || locked.Distributions is null || locked.Distributions.Any(d=>d is null || new[]{d.Name,d.Version,d.ArtifactSha256,d.PayloadFingerprint,d.ArtifactFile,d.Provenance}.Any(string.IsNullOrWhiteSpace) || d.ArtifactSha256.Length!=64 || !d.ArtifactSha256.All(Uri.IsHexDigit) || d.PayloadFingerprint.Length!=64 || !d.PayloadFingerprint.All(Uri.IsHexDigit)) || locked.Distributions.Select(d=>d.Name).Distinct(StringComparer.Ordinal).Count()!=locked.Distributions.Count || string.IsNullOrWhiteSpace(locked.PythonVersion) || string.IsNullOrWhiteSpace(locked.Implementation))throw new DocForgeException("DOC_PYTHON_LOCK","Invalid environment lock.");
   var actual=await ProbeAsync(build,timeout,token);
   if(locked.PythonVersion!=actual.PythonVersion || locked.Implementation!=actual.Implementation || locked.Distributions.Count!=actual.Distributions.Count)throw new DocForgeException("DOC_PYTHON_MISMATCH","Python interpreter or installed distribution set differs from the lock.");
   foreach(var item in locked.Distributions) if(!actual.Distributions.Any(d=>d.Name==item.Name && d.Version==item.Version && d.PayloadFingerprint==item.PayloadFingerprint))throw new DocForgeException("DOC_PYTHON_MISMATCH",$"Installed distribution differs from lock: {item.Name}.");
