@@ -1,7 +1,7 @@
 {
   "target": 150,
-  "completed": 99,
-  "next": 100,
+  "completed": 100,
+  "next": 101,
   "testCheckpoints": [
     50,
     100,

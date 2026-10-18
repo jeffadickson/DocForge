@@ -35,6 +35,7 @@ public static class Suite
   BridgeCases.Register();
   ProcessCases.Register();
   AssessmentCases.Register();
+  IntegrationCases.Register();
   var results = new List<object>(); int failed = 0, skipped = 0;
   foreach (var test in Cases)
   {
