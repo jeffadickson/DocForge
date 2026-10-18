@@ -14,6 +14,7 @@ public sealed record ApiOptions(IReadOnlyList<string> Sources, IReadOnlyList<str
 public sealed record PublicationVariant(string Version,string Locale,string Url,string Title);
 public sealed record PublishingOptions(string SiteUrl,IReadOnlyList<PublicationVariant> Variants);
 public sealed record BookOptions(string Title,IReadOnlyList<string> Chapters,bool PrintHtml = true,bool Epub = false);
+public sealed record ComponentInput(string Root,string Prefix,string Origin,string Revision,string Sha256,string Project,string Version,string Locale);
 public sealed record ThemeOptions(string Path);
 public sealed record BuildConfig
 {
@@ -35,6 +36,7 @@ public sealed record BuildConfig
  public IReadOnlyList<PluginOptions> Plugins { get; init; } = [];
  public PublishingOptions? Publishing { get; init; }
  public BookOptions? Book { get; init; }
+ public IReadOnlyList<ComponentInput> Components { get; init; } = [];
  public ApiOptions? Api { get; init; }
  public ThemeOptions? Theme { get; init; }
  public IReadOnlyList<string> Tags { get; init; } = [];
