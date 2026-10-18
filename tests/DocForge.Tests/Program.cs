@@ -21,6 +21,7 @@ public static class Suite
   if (last.RootElement.GetProperty("pass").GetInt32() != Checkpoint) throw new InvalidOperationException("Run tests only at the current scheduled checkpoint.");
   Directory.CreateDirectory(Artifacts);
   ConfigurationCases.Register();
+  ModelCases.Register();
   var results = new List<object>(); int failed = 0, skipped = 0;
   foreach (var test in Cases)
   {
