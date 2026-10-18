@@ -7,8 +7,10 @@ public static class ReStructuredTextFrontend
   var converted = Convert(source, diagnostics, config);
   return MarkdownFrontend.Parse(source.RelativePath, source.FullPath, converted.Text, diagnostics, converted);
  }
- public static SourceText Convert(SourceText source, DiagnosticBag diagnostics, BuildConfig? config = null)
+ public static SourceText Convert(SourceText source, DiagnosticBag diagnostics, BuildConfig? config = null, int depth = 0)
  {
+  if (depth > 32) throw new DocForgeException("DOC_RST_DEPTH", "Directive nesting exceeds 32 levels.");
+  var state = new RstState(config ?? new(), depth);
   var output = new List<MappedLine>(); var levels = new Dictionary<char,int>();
   string? pendingLabel = null;
   int fenceLength = 0;
@@ -19,6 +21,7 @@ public static class ReStructuredTextFrontend
    int leadingTicks = text.TakeWhile(c => c == (char)96).Count();
    if (leadingTicks >= 3) { if (fenceLength == 0) fenceLength = leadingTicks; else if (leadingTicks >= fenceLength) fenceLength = 0; Emit(text, i); continue; }
    if (fenceLength > 0) { Emit(text, i); continue; }
+   if (RstDirectiveEngine.TryRender(source, i, state, diagnostics, out var block)) { output.AddRange(block.Source.Lines); i = block.Next - 1; continue; }
    var label = Regex.Match(text.Trim(), @"^\.\.\s+_([^:]+):\s*$");
    if (label.Success) {
     if (pendingLabel is not null) diagnostics.Add(new("DOC_RST_LABEL_UNSUPPORTED", "Multiple labels before one section require bridge mode in this revision.", Source: source.Position(i, 0)));
