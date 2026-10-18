@@ -38,6 +38,8 @@ public static class PathRules
    for (int j = i + 1; j < roots.Length; j++)
     if (Contains(roots[i], roots[j]) || Contains(roots[j], roots[i])) throw new DocForgeException("DOC_PATH_OVERLAP", "Source, output, and cache roots must not overlap.");
   string prefix = build.Config.BasePath;
+  string decoded=prefix is null?"":Uri.UnescapeDataString(prefix);
+  if(decoded.Any(c=>c<=32 || c==127) || decoded.Contains('\\') || decoded.Split('/').Any(s=>s is "." or "..") || System.Text.RegularExpressions.Regex.IsMatch(prefix??"",@"%(?![a-fA-F0-9]{2})"))throw new DocForgeException("DOC_CONFIG_BASEPATH","basePath contains invalid encoded path characters.");
   if (prefix is null || !prefix.StartsWith('/') || !prefix.EndsWith('/') || prefix.Contains('?') || prefix.Contains('#') || prefix.Contains('\\') || prefix.Split('/').Any(s => s is "." or "..") || prefix.Contains("//", StringComparison.Ordinal))
    throw new DocForgeException("DOC_CONFIG_BASEPATH", "basePath must be a URL path beginning and ending with /, without traversal or query components.");
  }
