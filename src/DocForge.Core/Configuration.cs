@@ -29,6 +29,7 @@ public sealed record BuildConfig
  public IReadOnlyList<NavigationEntry>? Navigation { get; init; }
  public PythonOptions Python { get; init; } = new();
  public IReadOnlyList<InventoryInput> Inventories { get; init; } = [];
+ public IReadOnlyList<PluginOptions> Plugins { get; init; } = [];
  public ApiOptions? Api { get; init; }
  public ThemeOptions? Theme { get; init; }
  public IReadOnlyList<string> Tags { get; init; } = [];

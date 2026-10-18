@@ -5,6 +5,7 @@ public static class ConfigurationValidator
  {
   var c = document.Config;
   if (c.IncludeRoots is null || c.Tags is null || c.Exclude is null || c.IncludeRoots.Any(string.IsNullOrWhiteSpace) || c.Tags.Any(string.IsNullOrWhiteSpace) || c.Exclude.Any(string.IsNullOrWhiteSpace)) throw new DocForgeException("DOC_CONFIG_COLLECTION", "Include roots, tags, and exclude patterns must be nonnull arrays of nonempty strings.");
+  if (c.Plugins is null || c.Plugins.Any(p=>p is null || string.IsNullOrWhiteSpace(p.Assembly) || string.IsNullOrWhiteSpace(p.Type) || p.Inputs is null || p.Inputs.Any(string.IsNullOrWhiteSpace))) throw new DocForgeException("DOC_PLUGIN_CONFIG","Plugins require an assembly, type and explicit input list.");
   if (c.Api is { } api && (api.Sources is null || api.References is null || api.Sources.Count == 0 || api.Sources.Concat(api.References).Any(string.IsNullOrWhiteSpace) || string.IsNullOrWhiteSpace(api.Output))) throw new DocForgeException("DOC_API_CONFIG","API extraction requires explicit sources, references and a generated output path.");
   if (c.Inventories is null || c.Inventories.Any(i=>i is null || new[] { i.Name,i.Path,i.Sha256,i.BaseUrl,i.Project,i.Version,i.Locale }.Any(string.IsNullOrWhiteSpace))) throw new DocForgeException("DOC_INVENTORY_CONFIG","Inventories require name, path, sha256, baseUrl, project, version and locale.");
   foreach (var i in c.Inventories) {
@@ -21,7 +22,7 @@ public static class ConfigurationValidator
   else
   {
    if (!c.Python.Enabled || string.IsNullOrWhiteSpace(c.Python.Executable) || string.IsNullOrWhiteSpace(c.Python.EnvironmentLock) || c.Python.TimeoutSeconds <= 0) throw new DocForgeException("DOC_CONFIG_BRIDGE", "Sphinx mode requires enabled Python, executable, environmentLock and a positive timeoutSeconds.");
-   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "includeRoots", "inventories", "api"];
+   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "includeRoots", "inventories", "api", "plugins"];
    string? supplied = native.FirstOrDefault(document.DeclaredKeys.Contains);
    if (supplied is not null) throw new DocForgeException("DOC_CONFIG_APPLICABILITY", $"{supplied} is owned by Sphinx configuration in bridge mode.");
   }
