@@ -51,6 +51,8 @@ public static class EpubBook
   for(var node=container.FirstChild;node is not null;node=node.NextSibling){
    switch(node){
     case LiteralInline text:yield return new XText(text.Content.ToString());break;
+    case HtmlEntityInline entity:yield return new XText(entity.Transcoded.ToString());break;
+    case AutolinkInline auto:yield return new XElement(Xhtml+"a",new XAttribute("href",auto.IsEmail?"mailto:"+auto.Url:auto.Url),auto.Url);break;
     case CodeInline code:yield return new XElement(Xhtml+"code",code.Content);break;
     case LineBreakInline:yield return new XElement(Xhtml+"br");break;
     case LinkInline image when image.IsImage:

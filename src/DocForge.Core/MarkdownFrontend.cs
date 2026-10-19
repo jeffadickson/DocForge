@@ -51,7 +51,7 @@ public static class MarkdownFrontend
    if (child is ContainerInline container) foreach (var nested in Inlines(container)) yield return nested;
   }
  }
- public static string Plain(ContainerInline? inline) => string.Concat(Inlines(inline).Select(i => i switch { LiteralInline literal => literal.Content.ToString(), CodeInline code => code.Content, LineBreakInline => " ", _ => "" }));
+ public static string Plain(ContainerInline? inline) => string.Concat(Inlines(inline).Select(i => i switch { LiteralInline literal => literal.Content.ToString(), CodeInline code => code.Content, HtmlEntityInline entity => entity.Transcoded.ToString(), AutolinkInline auto => auto.Url, LineBreakInline => " ", _ => "" }));
  public static string Slug(string text)
  {
   string slug = Regex.Replace(text.Normalize(NormalizationForm.FormC).ToLowerInvariant(), @"[^\p{L}\p{Nd}_\-\s]", "");

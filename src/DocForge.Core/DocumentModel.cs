@@ -29,8 +29,9 @@ public static class SourceCoordinates
  {
   string[] lines = text.Replace("\r\n", "\n").Split('\n'); int index = (int)Math.Clamp(line, 0, Math.Max(0, lines.Length - 1));
   byte[] encoded = Encoding.UTF8.GetBytes(lines[index]);
-  string prefix = Encoding.UTF8.GetString(encoded.AsSpan(0, (int)Math.Clamp(byteColumn, 0, encoded.Length)));
-  return new(PathRules.Portable(path), index + 1, prefix.EnumerateRunes().Count() + 1);
+  int end=(int)Math.Clamp(byteColumn,0,encoded.Length),offset=0,count=0;
+  while(offset<end){if(Rune.DecodeFromUtf8(encoded.AsSpan(offset,end-offset),out _,out int consumed)!=System.Buffers.OperationStatus.Done)break;offset+=consumed;count++;}
+  return new(PathRules.Portable(path),index+1,count+1);
  }
  public static SourcePosition At(string path, string text, int line, int utf16Column)
  {

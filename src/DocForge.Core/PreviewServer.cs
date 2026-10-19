@@ -48,7 +48,8 @@ public sealed class PreviewServer
     string? headers = await ReadHeaders(stream, token);
     if (headers is null) { await Respond(stream, 400, "text/plain", [], false, token); return; }
     string[] request = headers.Split("\r\n", StringSplitOptions.None)[0].Split(' ');
-    if (request.Length != 3 || request[2] is not ("HTTP/1.0" or "HTTP/1.1") || request[0] is not ("GET" or "HEAD")) { await Respond(stream, 405, "text/plain", Encoding.UTF8.GetBytes("Method not allowed"), false, token); return; }
+    if(request.Length!=3 || request[2] is not ("HTTP/1.0" or "HTTP/1.1")){await Respond(stream,400,"text/plain",[],false,token);return;}
+    if (request[0] is not ("GET" or "HEAD")) { await Respond(stream, 405, "text/plain", Encoding.UTF8.GetBytes("Method not allowed"), false, token); return; }
     string? relative = StaticPaths.RequestFile(request[1].Split('?')[0], build.Config.BasePath);
     if (relative is null) { await Respond(stream, 404, "text/plain", [], request[0] == "HEAD", token); return; }
     if (relative == "_docforge/status.json") { await Respond(stream, 200, "application/json", Encoding.UTF8.GetBytes(Volatile.Read(ref status)), request[0] == "HEAD", token); return; }
@@ -80,7 +81,7 @@ public sealed class PreviewServer
  private static async Task Respond(NetworkStream stream, int statusCode, string contentType, byte[] body, bool head, CancellationToken token)
  {
   string reason = statusCode switch { 200 => "OK", 404 => "Not Found", 405 => "Method Not Allowed", 400 => "Bad Request", 413 => "Content Too Large", _ => "Error" };
-  byte[] headers = Encoding.ASCII.GetBytes($"HTTP/1.1 {statusCode} {reason}\r\nContent-Type: {contentType}\r\nContent-Length: {body.Length}\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\n\r\n");
+  byte[] headers = Encoding.ASCII.GetBytes($"HTTP/1.1 {statusCode} {reason}\r\n{(statusCode==405?"Allow: GET, HEAD\\r\\n":"")}Content-Type: {contentType}\r\nContent-Length: {body.Length}\r\nConnection: close\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n\r\n");
   await stream.WriteAsync(headers, token); if (!head) await stream.WriteAsync(body, token);
  }
 }
