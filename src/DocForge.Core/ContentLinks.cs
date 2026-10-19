@@ -23,6 +23,7 @@ public static class ContentLinks
     var target = targets.Find(relative);
     if (target is not null)
     {
+     if(link.Node.IsImage){diagnostics.Add(new("DOC_IMAGE_DOCUMENT","An image cannot target a documentation page.",Source:link.Source));continue;}
      if (!PageTargets.FragmentExists(target, fragment, link.Source, diagnostics)) continue;
      link.Node.Url = UrlPaths.Site(build.Config.BasePath, target.Route) + suffix + (fragment.Length > 0 ? "#" + Uri.EscapeDataString(fragment) : "");
      page.Dependencies.UnionWith(target.Dependencies);

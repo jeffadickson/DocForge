@@ -27,7 +27,7 @@ public sealed class ThemePackage(string template, byte[] stylesheet, IReadOnlyDi
  {
   var tokens = new Dictionary<string, string>(StringComparer.Ordinal) {
    ["publicationHead"]=PublicationMetadata.Head(page,build), ["variants"]=PublicationMetadata.Switcher(build),
-   ["title"]=HtmlRenderer.Escape(page.Title), ["content"]=content, ["locale"]=HtmlRenderer.Escape(build.Config.Locale), ["project"]=HtmlRenderer.Escape(build.Config.Project),
+   ["title"]=HtmlRenderer.Escape(page.Title), ["content"]=content, ["locale"]=HtmlRenderer.Escape(page.Scope?.Locale ?? build.Config.Locale), ["project"]=HtmlRenderer.Escape(build.Config.Project),
    ["navigation"]=NavigationBuilder.Render(page, build, navigation), ["search"]=SearchIndex.Form(build), ["readingOrder"]=NavigationBuilder.ReadingOrder(build, navigation),
    ["basePath"]=HtmlRenderer.Escape(build.Config.BasePath), ["stylesheet"]=UrlPaths.Site(build.Config.BasePath, "_docforge/style.css"), ["themeBasePath"]=UrlPaths.Site(build.Config.BasePath, "_docforge/theme") + "/"
   };
