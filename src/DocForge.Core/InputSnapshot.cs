@@ -17,7 +17,9 @@ public sealed class InputSnapshot
   byte[] CaptureFile(string path) {
    long length=new FileInfo(path).Length;
    if(length>64L*1024*1024 || totalBytes+length>256L*1024*1024)throw new DocForgeException("DOC_INPUT_LIMIT","Native snapshot exceeds the 64 MiB file or 256 MiB generation budget.");
-   byte[] bytes=File.ReadAllBytes(path); totalBytes+=bytes.LongLength; return bytes;
+   using var input=File.OpenRead(path);using var output=new MemoryStream();byte[] chunk=new byte[8192];int read;
+   while((read=input.Read(chunk))>0){if(output.Length+read>64L*1024*1024 || totalBytes+output.Length+read>256L*1024*1024)throw new DocForgeException("DOC_INPUT_LIMIT","Input grew past the snapshot byte budget.");output.Write(chunk,0,read);}
+   byte[] bytes=output.ToArray();totalBytes+=bytes.LongLength;return bytes;
   }
   var files = new Dictionary<string, byte[]>(PathRules.Comparison == StringComparison.OrdinalIgnoreCase ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
   foreach (string file in PathRules.SourceFiles(build.SourceRoot).Order(StringComparer.Ordinal)) files.Add(file, CaptureFile(file));

@@ -20,7 +20,7 @@ public sealed class ExternalSymbols
  }
  public ExternalTarget? Find(string domain,string kind,string name,SourcePosition source,DiagnosticBag diagnostics)
  {
-  if (!targets.TryGetValue((domain,kind,name.Normalize()),out var values)) return null;
+  if (!targets.TryGetValue((domain,kind,name.Normalize()),out var values)) { diagnostics.Add(new("DOC_REF_MISSING",$"Unknown external target: {domain}:{kind}:{name}",Source:source));return null; }
   if (values.Count != 1) { diagnostics.Add(new("DOC_REF_AMBIGUOUS",$"Ambiguous external target: {name}",Source:source)); return null; }
   return values[0];
  }

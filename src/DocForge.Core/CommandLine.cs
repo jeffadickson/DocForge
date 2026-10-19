@@ -24,6 +24,20 @@ public sealed record CommandLine(string Command, IReadOnlyDictionary<string, str
   }
   if (options.TryGetValue("diagnostics", out var format) && format != "json") throw new DocForgeException("DOC_CLI_FORMAT", "Diagnostics format must be json.");
   if (options.TryGetValue("port", out var port) && (!int.TryParse(port, NumberStyles.None, CultureInfo.InvariantCulture, out int number) || number is < 1 or > 65535)) throw new DocForgeException("DOC_CLI_PORT", "Port must be an integer from 1 to 65535.");
+  foreach(string key in options.Keys) {
+   bool applicable=key switch {
+    "help" or "version" or "diagnostics"=>true,
+    "config" or "strict"=>command is "build" or "serve" or "verify-manual" or "lock-python",
+    "host" or "port"=>command=="serve",
+    "source"=>command=="assess",
+    "output"=>command is "assess" or "capabilities" or "refresh-input",
+    "manifest" or "corpus"=>command=="verify-manual",
+    "wheelhouse"=>command=="lock-python",
+    "url" or "timeout" or "max-bytes"=>command=="refresh-input",
+    _=>false
+   };
+   if(!applicable)throw new DocForgeException("DOC_CLI_APPLICABILITY",$"--{key} does not apply to {command}.");
+  }
   return new(command, options);
  }
 }

@@ -43,6 +43,7 @@ public static class NativeSourceReader
   if (Path.IsPathRooted(path)) throw new DocForgeException("DOC_INCLUDE_ABSOLUTE", "Includes require relative paths.");
   string full = PathRules.Canonical(Path.GetFullPath(path, directory));
   if (!PathRules.Contains(build.SourceRoot, full) && !build.Config.IncludeRoots.Any(root => PathRules.Contains(Path.GetFullPath(root, build.Directory), full))) throw new DocForgeException("DOC_INCLUDE_ROOT", $"Include is outside allowed roots: {path}");
+  if(!File.Exists(full))throw new DocForgeException("DOC_INCLUDE_MISSING",$"Included file does not exist: {path}");
   return full;
  }
 }
