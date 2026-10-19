@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Restore pinned reporting tool
+        run: dotnet tool restore
       - name: Prepare explicit bridge environment and artifacts
         shell: pwsh
         run: |
@@ -26,13 +28,14 @@ jobs:
           & $python -m pip freeze --all | Out-File -Encoding ascii build/sphinx-runtime.txt
           & $python -m pip download --only-binary=:all: -r build/sphinx-runtime.txt -d build/sphinx-wheels
           if ($LASTEXITCODE -ne 0) { throw 'Bridge preparation failed.' }
-      - name: Scheduled final checkpoint
+      - name: Scheduled NUnit and coverage checkpoint
         shell: pwsh
-        run: ./tools/development/checkpoint.ps1 -Number 150
+        run: ./tools/development/coverage-checkpoint.ps1 -Number 150
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: acceptance-${{ matrix.os }}
+          name: coverage-${{ matrix.os }}
           path: |
-            iterations/checkpoints/150.json
+            iterations/runs/coverage-20261018/checkpoints/150*
+            build/coverage-run/150
             build/checkpoint-data/150/package-*/packages/*.nupkg
