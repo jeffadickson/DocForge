@@ -15,7 +15,10 @@ public static class LiteralIncludes
    foreach (string part in selection.Split(','))
    {
     var range = Regex.Match(part.Trim(), @"^(\d+)(?:-(\d*))?$"); if (!range.Success) throw new DocForgeException("DOC_LITERAL_LINES", "Use one-based line numbers or ranges.");
-    int start = int.Parse(range.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture), end = range.Groups[2].Success ? range.Groups[2].Value.Length == 0 ? content.Lines.Count : int.Parse(range.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture) : start;
+    if(!int.TryParse(range.Groups[1].Value,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out int start))throw new DocForgeException("DOC_LITERAL_LINES","Literalinclude line number exceeds the supported range.");
+    int end=start;
+    if(range.Groups[2].Success && range.Groups[2].Value.Length==0)end=content.Lines.Count;
+    else if(range.Groups[2].Success && !int.TryParse(range.Groups[2].Value,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out end))throw new DocForgeException("DOC_LITERAL_LINES","Literalinclude end line exceeds the supported range.");
     if (start < 1 || end < start || end > content.Lines.Count) throw new DocForgeException("DOC_LITERAL_LINES", "Literalinclude line range is outside the source.");
     for (int i = start; i <= end; i++) selected.Add(i - 1);
    }

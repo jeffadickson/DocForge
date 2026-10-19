@@ -16,6 +16,6 @@ public sealed class RouteRegistry(DiagnosticBag diagnostics)
   if (value.Length == 0 || value is "." or ".." || value.EndsWith(' ') || value.EndsWith('.')) return true;
   if (Regex.IsMatch(value, "[<>:\"\\\\|?*\\x00-\\x1f]")) return true;
   string name = value.Split('.')[0].ToUpperInvariant();
-  return name is "CON" or "PRN" or "AUX" or "NUL" || Regex.IsMatch(name, "^(COM|LPT)[1-9]$");
+  return name is "CON" or "PRN" or "AUX" or "NUL" || Regex.IsMatch(name, "^(COM|LPT)[1-9¹²³]$");
  }
 }

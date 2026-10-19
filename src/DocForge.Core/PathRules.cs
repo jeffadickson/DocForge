@@ -37,6 +37,7 @@ public static class PathRules
   for (int i = 0; i < roots.Length; i++)
    for (int j = i + 1; j < roots.Length; j++)
     if (Contains(roots[i], roots[j]) || Contains(roots[j], roots[i])) throw new DocForgeException("DOC_PATH_OVERLAP", "Source, output, and cache roots must not overlap.");
+  if(Contains(build.OutputRoot,build.Document.FilePath) || Contains(build.CacheRoot,build.Document.FilePath))throw new DocForgeException("DOC_CONFIG_OVERLAP","Configuration must be outside generated output and cache.");
   string prefix = build.Config.BasePath;
   string decoded=prefix is null?"":Uri.UnescapeDataString(prefix);
   if(decoded.Any(c=>c<=32 || c==127) || decoded.Contains('\\') || decoded.Split('/').Any(s=>s is "." or "..") || System.Text.RegularExpressions.Regex.IsMatch(prefix??"",@"%(?![a-fA-F0-9]{2})"))throw new DocForgeException("DOC_CONFIG_BASEPATH","basePath contains invalid encoded path characters.");

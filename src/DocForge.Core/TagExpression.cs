@@ -4,6 +4,7 @@ public static class TagExpression
 {
  public static bool Evaluate(string expression, IEnumerable<string> declared)
  {
+  if(expression.Length>16384)throw new DocForgeException("DOC_ONLY_SYNTAX","Conditional expression exceeds 16 KiB.");
   var tags = declared.Concat(["html", "builder_html", "format_html"]).ToHashSet(StringComparer.Ordinal);
   var tokens = Regex.Matches(expression, @"\G\s*([A-Za-z_][\w.-]*|[()])").Select(m => m.Groups[1].Value).ToArray();
   string compact = Regex.Replace(expression, @"\s+", "");
