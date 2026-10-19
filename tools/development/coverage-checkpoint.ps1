@@ -5,6 +5,8 @@ Push-Location $repo
 try {
  $progress=Get-Content iterations/runs/coverage-20261018/progress.json -Raw | ConvertFrom-Json
  if($progress.completed -ne $Number){throw 'Only the current scheduled checkpoint can run tests.'}
+ $dirty=git status --porcelain -- src tests tools .config DocForge.slnx Directory.Build.props global.json
+ if($dirty){throw 'Commit the current ten-iteration source batch before checkpoint execution.'}
  $revision=(git rev-parse HEAD).Trim()
  $artifact=Join-Path $repo ('build/coverage-run/{0:000}/{1}' -f $Number,[guid]::NewGuid().ToString('N'))
  New-Item -ItemType Directory -Path $artifact -Force | Out-Null

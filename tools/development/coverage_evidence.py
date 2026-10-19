@@ -1,5 +1,5 @@
 """Distill existing test/coverage artifacts. Never executes tests or invents coverage."""
-import argparse,hashlib,json,platform,shutil,xml.etree.ElementTree as E
+import argparse,hashlib,json,platform,shutil,subprocess,xml.etree.ElementTree as E
 from pathlib import Path
 def main():
  p=argparse.ArgumentParser();p.add_argument("root",type=Path);p.add_argument("number",type=int);p.add_argument("artifacts",type=Path);p.add_argument("revision");p.add_argument("test_exit",type=int);a=p.parse_args()
@@ -15,7 +15,12 @@ def main():
  shutil.copy2(trx[0],out/"results.trx");shutil.copy2(cov[0],out/"coverage.cobertura.xml")
  normalized=json.loads((a.artifacts/"html/Summary.json").read_text(encoding="utf-8-sig"))
  shutil.copy2(a.artifacts/"html/Summary.json",out/"reportgenerator-summary.json")
- summary={"schemaVersion":1,"checkpoint":a.number,"sourceCommit":a.revision,"outcome":"passed" if a.test_exit==0 and results and counts["Failed"]==0 else "failed","tests":counts,"total":len(results),"platform":platform.platform(),"coverage":{"lineRate":float(coverage.attrib["line-rate"]),"branchRate":float(coverage.attrib["branch-rate"]),"linesCovered":int(coverage.attrib["lines-covered"]),"linesValid":int(coverage.attrib["lines-valid"]),"branchesCovered":int(coverage.attrib["branches-covered"]),"branchesValid":int(coverage.attrib["branches-valid"])},"artifacts":{x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in (out/"results.trx",out/"coverage.cobertura.xml")},"reportGenerator":str(a.artifacts/"html/index.html"),"reportGeneratorSummary":normalized["summary"],"reportGeneratorSummarySha256":hashlib.sha256((out/"reportgenerator-summary.json").read_bytes()).hexdigest(),"scope":"Coverlet in-process managed application assemblies; subprocess CLI/Python and OS behavior require their separate assertions. No blanket requirement acceptance inferred.","cases":results}
- (out.parent/f"{a.number:03}.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
+ summary={"schemaVersion":1,"checkpoint":a.number,"sourceCommit":subprocess.check_output(["git","rev-parse",a.revision],cwd=a.root,text=True).strip(),"sourceTree":subprocess.check_output(["git","rev-parse",a.revision+"^{tree}"],cwd=a.root,text=True).strip(),"outcome":"passed" if a.test_exit==0 and results and counts["Failed"]==0 else "failed","tests":counts,"total":len(results),"platform":platform.platform(),"coverage":{"lineRate":float(coverage.attrib["line-rate"]),"branchRate":float(coverage.attrib["branch-rate"]),"linesCovered":int(coverage.attrib["lines-covered"]),"linesValid":int(coverage.attrib["lines-valid"]),"branchesCovered":int(coverage.attrib["branches-covered"]),"branchesValid":int(coverage.attrib["branches-valid"])},"artifacts":{x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in (out/"results.trx",out/"coverage.cobertura.xml")},"reportGenerator":str(a.artifacts/"html/index.html"),"reportGeneratorSummary":normalized["summary"],"reportGeneratorSummarySha256":hashlib.sha256((out/"reportgenerator-summary.json").read_bytes()).hexdigest(),"scope":"Coverlet in-process managed application assemblies; subprocess CLI/Python and OS behavior require their separate assertions. No blanket requirement acceptance inferred.","cases":results}
+ target=out.parent/f"{a.number:03}.json"
+ if target.exists():
+  attempt=1
+  while (out.parent/f"{a.number:03}-attempt{attempt:03}.json").exists():attempt+=1
+  shutil.copy2(target,out.parent/f"{a.number:03}-attempt{attempt:03}.json")
+ target.write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
  print(json.dumps({k:summary[k] for k in ("checkpoint","outcome","tests","coverage")}))
 if __name__=="__main__":main()
