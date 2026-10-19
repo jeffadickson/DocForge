@@ -1,6 +1,8 @@
 using System.IO.Compression;
 using System.Xml.Linq;
 using System.Text;
+using Markdig.Renderers.Html;
+using Markdig.Syntax.Inlines;
 namespace DocForge;
 public static class EpubBook
 {
@@ -43,22 +45,42 @@ public static class EpubBook
   }
   await File.WriteAllBytesAsync(Path.Combine(output,"manual.epub"),buffer.ToArray(),token);
  }
+ private static IEnumerable<XNode> Nodes(ContainerInline? container,Func<string,string> link,IReadOnlyDictionary<string,string> images)
+ {
+  if(container is null)yield break;
+  for(var node=container.FirstChild;node is not null;node=node.NextSibling){
+   switch(node){
+    case LiteralInline text:yield return new XText(text.Content.ToString());break;
+    case CodeInline code:yield return new XElement(Xhtml+"code",code.Content);break;
+    case LineBreakInline:yield return new XElement(Xhtml+"br");break;
+    case LinkInline image when image.IsImage:
+     if(images.TryGetValue(image.Url??"",out var imagePath))yield return new XElement(Xhtml+"img",new XAttribute("src",imagePath),new XAttribute("alt",MarkdownFrontend.Plain(image)));
+     else yield return new XText(MarkdownFrontend.Plain(image));
+     break;
+    case LinkInline anchor:yield return new XElement(Xhtml+"a",new XAttribute("href",link(anchor.Url??"")),Nodes(anchor,link,images));break;
+    case EmphasisInline emphasis:yield return new XElement(Xhtml+(emphasis.DelimiterCount>=2?"strong":"em"),Nodes(emphasis,link,images));break;
+    case HtmlInline raw:yield return new XText(raw.Tag);break;
+    case ContainerInline nested:foreach(var child in Nodes(nested,link,images))yield return child;break;
+   }
+  }
+ }
  private static string Chapter(ResolvedBuild build,DocPage page,IReadOnlyDictionary<string,string> pageUrls,IReadOnlyDictionary<string,string> images)
  {
   var body=new XElement(Xhtml+"body");
   foreach(var block in MarkdownFrontend.Blocks(page.Ast).OfType<Markdig.Syntax.LeafBlock>()) {
    if(block is Markdig.Syntax.CodeBlock code)body.Add(new XElement(Xhtml+"pre",new XElement(Xhtml+"code",code.Lines.ToString())));
    else if(block is Markdig.Syntax.HeadingBlock heading) {
-    string? id=page.Headings.FirstOrDefault(h=>h.Source.Line==heading.Line+1)?.Id;
-    var element=new XElement(Xhtml+("h"+heading.Level),MarkdownFrontend.Plain(heading.Inline)); if(id is not null)element.SetAttributeValue("id",id); body.Add(element);
+    string? id=heading.GetAttributes().Id;
+    var element=new XElement(Xhtml+("h"+heading.Level),Nodes(heading.Inline,Link,images)); if(id is not null)element.SetAttributeValue("id",id); body.Add(element);
    }
    else if(block is Markdig.Syntax.HtmlBlock html)body.Add(new XElement(Xhtml+"pre",html.Lines.ToString()));
-   else if(block.Inline is not null)body.Add(new XElement(Xhtml+"p",MarkdownFrontend.Plain(block.Inline)));
+   else if(block.Inline is not null)body.Add(new XElement(Xhtml+"p",Nodes(block.Inline,Link,images)));
   }
   string Link(string value) { string[] parts=value.Split('#',2); return pageUrls.TryGetValue(parts[0],out var file)?file+(parts.Length==2?"#"+parts[1]:""):value; }
-  foreach(var image in page.Links.Where(l=>l.Node.IsImage && images.ContainsKey(l.Node.Url??"")))body.Add(new XElement(Xhtml+"figure",new XElement(Xhtml+"img",new XAttribute("src",images[image.Node.Url!]),new XAttribute("alt",MarkdownFrontend.Plain(image.Node)))));
+  var ids=body.Descendants().Attributes("id").Select(a=>a.Value).ToHashSet(StringComparer.Ordinal);
+  foreach(var symbol in page.LocalSymbols.Where(s=>s.Anchor.Length>0))if(ids.Add(symbol.Anchor))body.Add(new XElement(Xhtml+"span",new XAttribute("id",symbol.Anchor)));
   if(page.Links.Count>0)body.Add(new XElement(Xhtml+"section",new XElement(Xhtml+"h2","References"),new XElement(Xhtml+"ul",page.Links.Select(l=>new XElement(Xhtml+"li",new XElement(Xhtml+"a",new XAttribute("href",Link(l.Node.Url??"")),MarkdownFrontend.Plain(l.Node)))))));
 
-  return new XDocument(new XElement(Xhtml+"html",new XAttribute(XNamespace.Xml+"lang",build.Config.Locale),new XElement(Xhtml+"head",new XElement(Xhtml+"title",page.Title)),body)).ToString();
+  return new XDocument(new XElement(Xhtml+"html",new XAttribute(XNamespace.Xml+"lang",page.Scope?.Locale??build.Config.Locale),new XElement(Xhtml+"head",new XElement(Xhtml+"title",page.Title)),body)).ToString();
  }
 }
