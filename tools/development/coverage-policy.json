@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "run": "coverage-20261018",
+  "iterations": 150,
+  "commitEvery": 10,
+  "testsAt": [
+    50,
+    100,
+    150
+  ],
+  "baseline": "8dc088dcabbd1b34dc6c0ef3d7952f56d5d18954",
+  "preservePreviousRun": true,
+  "pushAfterPassingFinal": true
+}

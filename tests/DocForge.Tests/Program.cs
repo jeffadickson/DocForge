@@ -20,6 +20,28 @@ public static class Suite
   using var last = JsonDocument.Parse(File.ReadLines(Path.Combine(Root, "iterations", "journal.jsonl")).Last());
   if (last.RootElement.GetProperty("pass").GetInt32() != Checkpoint) throw new InvalidOperationException("Run tests only at the current scheduled checkpoint.");
   Directory.CreateDirectory(Artifacts);
+  Prepare(Root,Checkpoint);
+  var results = new List<object>(); int failed = 0, skipped = 0;
+  foreach (var test in Cases)
+  {
+   var elapsed = Stopwatch.StartNew(); string outcome = "passed"; string? message = null;
+   try { await test.Run(); }
+   catch (SkipCaseException error) { outcome = "skipped"; message = error.Message; skipped++; }
+   catch (Exception error) { outcome = "failed"; message = error.ToString(); failed++; }
+   results.Add(new { test.Name, test.Requirements, outcome, message, durationMs = elapsed.ElapsedMilliseconds });
+   Console.WriteLine($"{outcome.ToUpperInvariant()}: {test.Name}" + (message is null ? "" : "\n" + message));
+  }
+  var report = new { sourceCommit = Value("--commit"), checkpoint = Checkpoint, outcome = failed == 0 ? "passed" : "failed", passed = Cases.Count - failed - skipped, failed, skipped, platform = RuntimeInformation.RuntimeIdentifier, framework = RuntimeInformation.FrameworkDescription, utc = DateTimeOffset.UtcNow, scope = "Local acceptance cases; requirement IDs are associations, not blanket or cross-platform verification.", cases = results };
+  string target = Path.GetFullPath(Value("--report")); Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+  await File.WriteAllTextAsync(target, JsonSerializer.Serialize(report, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, WriteIndented = true }) + "\n");
+  Console.WriteLine($"Checkpoint {Checkpoint}: {Cases.Count - failed - skipped} passed, {failed} failed, {skipped} skipped.");
+  return failed == 0 ? 0 : 1;
+ }
+ public static void Prepare(string root,int checkpoint)
+ {
+  Root=Path.GetFullPath(root);Checkpoint=checkpoint;
+  if(Cases.Count>0)return;
+  Directory.CreateDirectory(Artifacts);
   ConfigurationCases.Register();
   ModelCases.Register();
   SiteCases.Register();
@@ -47,21 +69,6 @@ public static class Suite
   AdvancedConfigurationCases.Register();
   FinalCases.Register();
   if(Cases.Select(c=>c.Name).Distinct(StringComparer.Ordinal).Count()!=Cases.Count)throw new InvalidOperationException("Acceptance case names must be unique.");
-  var results = new List<object>(); int failed = 0, skipped = 0;
-  foreach (var test in Cases)
-  {
-   var elapsed = Stopwatch.StartNew(); string outcome = "passed"; string? message = null;
-   try { await test.Run(); }
-   catch (SkipCaseException error) { outcome = "skipped"; message = error.Message; skipped++; }
-   catch (Exception error) { outcome = "failed"; message = error.ToString(); failed++; }
-   results.Add(new { test.Name, test.Requirements, outcome, message, durationMs = elapsed.ElapsedMilliseconds });
-   Console.WriteLine($"{outcome.ToUpperInvariant()}: {test.Name}" + (message is null ? "" : "\n" + message));
-  }
-  var report = new { sourceCommit = Value("--commit"), checkpoint = Checkpoint, outcome = failed == 0 ? "passed" : "failed", passed = Cases.Count - failed - skipped, failed, skipped, platform = RuntimeInformation.RuntimeIdentifier, framework = RuntimeInformation.FrameworkDescription, utc = DateTimeOffset.UtcNow, scope = "Local acceptance cases; requirement IDs are associations, not blanket or cross-platform verification.", cases = results };
-  string target = Path.GetFullPath(Value("--report")); Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-  await File.WriteAllTextAsync(target, JsonSerializer.Serialize(report, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, WriteIndented = true }) + "\n");
-  Console.WriteLine($"Checkpoint {Checkpoint}: {Cases.Count - failed - skipped} passed, {failed} failed, {skipped} skipped.");
-  return failed == 0 ? 0 : 1;
  }
 }
 public static class Expect

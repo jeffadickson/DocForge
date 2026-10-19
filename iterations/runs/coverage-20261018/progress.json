@@ -1,0 +1,12 @@
+{
+  "run": "coverage-20261018",
+  "completed": 10,
+  "target": 150,
+  "commitEvery": 10,
+  "testsAt": [
+    50,
+    100,
+    150
+  ],
+  "pushAfter": 150
+}

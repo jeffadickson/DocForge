@@ -1,1 +1,1 @@
-<Solution><Project Path="src/DocForge.Core/DocForge.Core.csproj" /><Project Path="src/DocForge.Cli/DocForge.Cli.csproj" /><Project Path="tests/DocForge.Tests/DocForge.Tests.csproj" /></Solution>
+<Solution><Project Path="src/DocForge.Core/DocForge.Core.csproj" /><Project Path="src/DocForge.Cli/DocForge.Cli.csproj" /><Project Path="tests/DocForge.Tests/DocForge.Tests.csproj" /><Project Path="tests/DocForge.NUnit/DocForge.NUnit.csproj" /></Solution>

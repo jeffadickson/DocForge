@@ -1,0 +1,10 @@
+<RunSettings>
+ <RunConfiguration><MaxCpuCount>1</MaxCpuCount><TestSessionTimeout>1200000</TestSessionTimeout></RunConfiguration>
+ <NUnit><NumberOfTestWorkers>0</NumberOfTestWorkers></NUnit>
+ <DataCollectionRunSettings><DataCollectors><DataCollector friendlyName="XPlat Code Coverage"><Configuration>
+ <Format>cobertura,opencover</Format><Include>[DocForge.Core]*,[DocForge.Cli]*</Include>
+ <Exclude>[DocForge.Tests]*,[DocForge.NUnit]*</Exclude>
+ <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute</ExcludeByAttribute>
+ <SingleHit>false</SingleHit><UseSourceLink>false</UseSourceLink>
+ </Configuration></DataCollector></DataCollectors></DataCollectionRunSettings>
+</RunSettings>
