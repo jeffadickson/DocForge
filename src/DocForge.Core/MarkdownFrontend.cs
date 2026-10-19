@@ -15,6 +15,7 @@ public static class MarkdownFrontend
   var headings = Blocks(ast).OfType<HeadingBlock>().ToArray();
   string title = headings.Length > 0 ? Plain(headings[0].Inline) : Path.GetFileNameWithoutExtension(relativePath);
   var page = new DocPage { RelativePath = PathRules.Portable(relativePath), FullPath = fullPath, Text = text, Ast = ast, Title = title };
+  string[] sourceLines = text.Replace("\r\n", "\n").Split('\n');
   var anchors = new HashSet<string>(StringComparer.Ordinal);
   foreach (var heading in headings)
   {
@@ -22,7 +23,7 @@ public static class MarkdownFrontend
    var attributes = heading.GetAttributes();
    // Markdig may make duplicate HTML IDs unique. Validate the author's label
    // before accepting that rewrite, and own generated IDs independently.
-   string authoredLine = text.Replace("\r\n", "\n").Split('\n')[Math.Clamp(heading.Line, 0, text.Split('\n').Length - 1)];
+   string authoredLine = sourceLines[Math.Clamp(heading.Line, 0, sourceLines.Length - 1)];
    var label = Regex.Match(authoredLine, @"(?<!\\)\{#([^\s{}]+)\}\s*#*\s*$");
    bool explicitId = label.Success;
    string id = (explicitId ? label.Groups[1].Value : Slug(headingTitle)).Normalize(NormalizationForm.FormC);
