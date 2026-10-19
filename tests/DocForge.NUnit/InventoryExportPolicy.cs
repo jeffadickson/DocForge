@@ -3,7 +3,7 @@ using DocForge.Tests;
 namespace DocForge.NUnitTests;
 public sealed class InventoryExportPolicy
 {
- [TestCase("name with spaces","std","label","x.html")]
+ [TestCase("name\nwith-newline","std","label","x.html")]
  [TestCase("name","","label","x.html")]
  [TestCase("name","std","label","")]
  public void InvalidObjectsFail(string name,string domain,string kind,string url)

@@ -14,7 +14,7 @@ public static class ReStructuredTextFrontend
   if (depth > 32) throw new DocForgeException("DOC_RST_DEPTH", "Directive nesting exceeds 32 levels.");
   source = RstPreparation.Prepare(source, diagnostics);
   var state = new RstState(config ?? new(), depth, document);
-  var output = new List<MappedLine>(); var levels = new Dictionary<char,int>();
+  var output = new List<MappedLine>(); var levels = new Dictionary<(char,bool),int>();
   string? pendingLabel = null;
   int fenceLength = 0;
   void Emit(string value, int line, int shift = 0) { var original = source.Origin(line); output.Add(original with { Text = value, ColumnOffset = original.ColumnOffset + shift }); }
@@ -45,10 +45,11 @@ public static class ReStructuredTextFrontend
      Emit(fence, i); output.AddRange(literal.Select(l => l with { Text = l.Text.Length >= dedent ? l.Text[dedent..] : "", ColumnOffset = l.ColumnOffset + dedent })); Emit(fence, i); Emit("", i); i = next - 1; continue;
     }
    }
-   if (i + 2 < source.Lines.Count && IsUnderline(text, source.Lines[i + 1].Text.Trim().Length) && source.Lines[i + 2].Text.Trim() == text.Trim()) { i++; text = source.Lines[i].Text; }
+   bool overlined=false;
+   if (i + 2 < source.Lines.Count && IsUnderline(text, source.Lines[i + 1].Text.Trim().Length) && source.Lines[i + 2].Text.Trim() == text.Trim()) { overlined=true;i++; text = source.Lines[i].Text; }
    if (i + 1 < source.Lines.Count && text.Trim().Length > 0 && IsUnderline(source.Lines[i + 1].Text, text.Trim().Length))
    {
-    char style = source.Lines[i + 1].Text.Trim()[0]; if (!levels.TryGetValue(style, out int level)) levels[style] = level = levels.Count + 1;
+    char style = source.Lines[i + 1].Text.Trim()[0]; if (!levels.TryGetValue((style,overlined), out int level)) levels[(style,overlined)] = level = levels.Count + 1;
     string prefix = new string('#', Math.Min(6, level)) + " "; Emit(prefix + text.Trim() + (pendingLabel is null ? "" : " {#" + pendingLabel + "}"), i, -prefix.Length); pendingLabel = null; i++; continue;
    }
    if (Regex.IsMatch(text.TrimStart(), @"^\.\.\s+[\w:-]+::")) diagnostics.Add(new("DOC_RST_UNSUPPORTED", $"Unsupported reStructuredText directive: {text.Trim()}", Source: source.Position(i, 0)));

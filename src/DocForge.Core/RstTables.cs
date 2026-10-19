@@ -17,7 +17,7 @@ public static class RstTables
   if (!closed || header.Count != 1) { diagnostics.Add(new("DOC_RST_TABLE_UNSUPPORTED", "Native simple tables require one header row, a divider, and a closing border.", Source: source.Position(index, 0))); return false; }
   var result = new List<MappedLine>();
   string Row(MappedLine line) {
-   string[] cells = columns.Select(c => line.Text.Length <= c.Start ? "" : line.Text.Substring(c.Start, Math.Min(c.Length, line.Text.Length - c.Start)).Trim()).ToArray();
+   string[] cells = columns.Select(c => line.Text.Length <= c.Start ? "" : line.Text.Substring(c.Start, c==columns[^1] ? line.Text.Length-c.Start : Math.Min(c.Length, line.Text.Length - c.Start)).Trim()).ToArray();
    return "| " + string.Join(" | ", cells.Select(cell => RstInline.Convert(cell, new(line.Path, line.Line, 1), diagnostics, source.Substitutions).Replace("|", "\\|"))) + " |";
   }
   result.Add(header[0] with { Text = Row(header[0]) }); result.Add(source.Lines[index] with { Text = "| " + string.Join(" | ", columns.Select(_ => "---")) + " |" });
