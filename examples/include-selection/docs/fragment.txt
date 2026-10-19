@@ -1,0 +1,6 @@
+Excluded introduction.
+Selected narrative.
+
+BEGIN
+    code sample
+END
