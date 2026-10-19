@@ -10,7 +10,7 @@ public static class NavigationBuilder
   {
    if (entry is null || string.IsNullOrWhiteSpace(entry.Page)) { diagnostics.Add(new("DOC_NAV_ENTRY", "Navigation entries require a page.", Source: new(Path.GetFileName(build.Document.FilePath), 1, 1))); continue; }
    var page = targets.Find(entry.Page);
-   if (page is null) { diagnostics.Add(new("DOC_NAV_MISSING", $"Navigation page not found: {entry.Page}", Source: new(build.Document.FilePath, 1, 1))); continue; }
+   if (page is null) { diagnostics.Add(new("DOC_NAV_MISSING", $"Navigation page not found: {entry.Page}", Source: new(Path.GetFileName(build.Document.FilePath), 1, 1))); continue; }
    if (!visited.Add(page.RelativePath)) { diagnostics.Add(new("DOC_NAV_DUPLICATE", $"Duplicate navigation page: {entry.Page}")); continue; }
    result.Add(new(page, entry.Title ?? page.Title));
   }
