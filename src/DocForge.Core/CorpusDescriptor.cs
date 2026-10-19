@@ -20,6 +20,7 @@ public static class CorpusProvenance
   catch(JsonException error) { throw new DocForgeException("DOC_CORPUS_SCHEMA",error.Message); }
   if(corpus.SchemaVersion!=1 || string.IsNullOrWhiteSpace(corpus.SourceRevision) || corpus.FileHashes is null || corpus.ExtensionSources is null || corpus.IncludedSources is null || corpus.FileHashes.Count==0)throw new DocForgeException("DOC_CORPUS_SCHEMA","Corpus needs schema 1, a pinned revision and source hashes.");
   if(string.IsNullOrWhiteSpace(corpus.LicenseFile) || !corpus.FileHashes.ContainsKey(corpus.LicenseFile) || !corpus.FileHashes.ContainsKey("conf.py"))throw new DocForgeException("DOC_CORPUS_SCOPE","License and executable configuration must be pinned in the corpus hashes.");
+  if(corpus.Kind is not ("real-manual" or "synthetic"))throw new DocForgeException("DOC_CORPUS_SCHEMA","Corpus kind must explicitly be real-manual or synthetic.");
   if(requireReal && corpus.Kind!="real-manual")throw new DocForgeException("DOC_CORPUS_SYNTHETIC","A synthetic fixture cannot satisfy the real-manual acceptance gate.");
   if(!File.Exists(PathRules.Confined(build.SourceRoot,corpus.LicenseFile)))throw new DocForgeException("DOC_CORPUS_LICENSE","Corpus license provenance file is missing.");
   foreach(var file in corpus.FileHashes) {

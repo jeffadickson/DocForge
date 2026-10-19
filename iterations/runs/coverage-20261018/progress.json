@@ -1,6 +1,6 @@
 {
   "run": "coverage-20261018",
-  "completed": 80,
+  "completed": 90,
   "target": 150,
   "commitEvery": 10,
   "testsAt": [

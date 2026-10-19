@@ -13,6 +13,7 @@ public sealed class ThemePackage(string template, byte[] stylesheet, IReadOnlyDi
   try { manifest = JsonSerializer.Deserialize<ThemeManifest>(snapshot.ReadText(Path.Combine(root, "docforge-theme.json")), ConfigurationJson.Options) ?? throw new DocForgeException("DOC_THEME_MANIFEST", "Theme manifest is empty."); }
   catch (JsonException error) { throw new DocForgeException("DOC_THEME_MANIFEST", error.Message); }
   if (manifest.SchemaVersion != 1 || manifest.EngineContract != 1) throw new DocForgeException("DOC_THEME_VERSION", "Theme requires an unsupported schema or engine contract.");
+  if(string.IsNullOrWhiteSpace(manifest.Template) || string.IsNullOrWhiteSpace(manifest.Stylesheet))throw new DocForgeException("DOC_THEME_MANIFEST","Theme template and stylesheet paths must be nonempty strings.");
   string template = snapshot.ReadText(PathRules.Confined(root, manifest.Template));
   if (Regex.Matches(template, @"\{\{content\}\}").Count != 1) throw new DocForgeException("DOC_THEME_CONTENT", "Theme template must contain exactly one {{content}} token.");
   byte[] style = snapshot.ReadBytes(PathRules.Confined(root, manifest.Stylesheet));

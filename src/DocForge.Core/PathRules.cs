@@ -40,6 +40,7 @@ public static class PathRules
   if(Contains(build.OutputRoot,build.Document.FilePath) || Contains(build.CacheRoot,build.Document.FilePath))throw new DocForgeException("DOC_CONFIG_OVERLAP","Configuration must be outside generated output and cache.");
   string prefix = build.Config.BasePath;
   string decoded=prefix is null?"":Uri.UnescapeDataString(prefix);
+  if(prefix?.IndexOfAny(['"','<','>',(char)39,(char)96])>=0)throw new DocForgeException("DOC_CONFIG_BASEPATH","basePath must URL-encode attribute delimiters.");
   if(decoded.Any(c=>c<=32 || c==127) || decoded.Contains('\\') || decoded.Split('/').Any(s=>s is "." or "..") || System.Text.RegularExpressions.Regex.IsMatch(prefix??"",@"%(?![a-fA-F0-9]{2})"))throw new DocForgeException("DOC_CONFIG_BASEPATH","basePath contains invalid encoded path characters.");
   if (prefix is null || !prefix.StartsWith('/') || !prefix.EndsWith('/') || prefix.Contains('?') || prefix.Contains('#') || prefix.Contains('\\') || prefix.Split('/').Any(s => s is "." or "..") || prefix.Contains("//", StringComparison.Ordinal))
    throw new DocForgeException("DOC_CONFIG_BASEPATH", "basePath must be a URL path beginning and ending with /, without traversal or query components.");
