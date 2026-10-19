@@ -4,7 +4,9 @@ from pathlib import Path
 def main():
  p=argparse.ArgumentParser();p.add_argument("root",type=Path);p.add_argument("number",type=int);p.add_argument("artifacts",type=Path);p.add_argument("revision");p.add_argument("test_exit",type=int);a=p.parse_args()
  trx=list(a.artifacts.rglob("*.trx"));cov=list(a.artifacts.rglob("coverage.cobertura.xml"))
- if len(trx)!=1 or len(cov)!=1:raise SystemExit("Expected one real TRX and one Coverlet report")
+ if len(trx)!=1 or not cov:raise SystemExit("Expected one real TRX and Coverlet report")
+ if len({hashlib.sha256(c.read_bytes()).hexdigest() for c in cov})!=1:raise SystemExit("Conflicting Coverlet reports in one checkpoint attempt")
+ cov=[cov[0]]
  document=E.parse(trx[0]);ns={"t":"http://microsoft.com/schemas/VisualStudio/TeamTest/2010"}
  results=[{"name":r.attrib["testName"],"outcome":r.attrib["outcome"],"duration":r.attrib.get("duration")} for r in document.findall(".//t:UnitTestResult",ns)]
  counts={k:sum(r["outcome"]==k for r in results) for k in ("Passed","Failed","NotExecuted")}

@@ -15,7 +15,7 @@ try {
  $testExit=$LASTEXITCODE
  $coverage=Get-ChildItem -LiteralPath $artifact -Recurse -Filter coverage.cobertura.xml | Select-Object -First 1
  if(!$coverage){throw 'Coverlet did not produce coverage.'}
- dotnet tool run reportgenerator --tool-manifest tools/reporting/dotnet-tools.json "-reports:$($coverage.FullName)" "-targetdir:$artifact/html" '-reporttypes:Html;JsonSummary;TextSummary'
+ dotnet tool run reportgenerator "-reports:$($coverage.FullName)" "-targetdir:$artifact/html" '-reporttypes:Html;JsonSummary;TextSummary'
  if($LASTEXITCODE -ne 0){throw 'ReportGenerator failed.'}
  python tools/development/coverage_evidence.py $repo $Number $artifact $revision $testExit
  if($LASTEXITCODE -ne 0 -or $testExit -ne 0){throw 'Checkpoint failed; repair it before continuing.'}
