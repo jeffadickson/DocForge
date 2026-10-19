@@ -11,7 +11,12 @@ def main():
  results=[{"name":r.attrib["testName"],"outcome":r.attrib["outcome"],"duration":r.attrib.get("duration")} for r in document.findall(".//t:UnitTestResult",ns)]
  counts={k:sum(r["outcome"]==k for r in results) for k in ("Passed","Failed","NotExecuted")}
  coverage=E.parse(cov[0]).getroot()
- out=a.root/f"iterations/runs/coverage-20261018/checkpoints/{a.number:03}";out.mkdir(parents=True,exist_ok=True)
+ out=a.root/f"iterations/runs/coverage-20261018/checkpoints/{a.number:03}"
+ if out.exists() and (out.parent/f"{a.number:03}.json").exists():
+  attempt=1
+  while (out.parent/f"{a.number:03}-attempt{attempt:03}.json").exists():attempt+=1
+  shutil.copytree(out,out.parent/f"{a.number:03}-attempt{attempt:03}",dirs_exist_ok=True)
+ out.mkdir(parents=True,exist_ok=True)
  shutil.copy2(trx[0],out/"results.trx");shutil.copy2(cov[0],out/"coverage.cobertura.xml")
  normalized=json.loads((a.artifacts/"html/Summary.json").read_text(encoding="utf-8-sig"))
  shutil.copy2(a.artifacts/"html/Summary.json",out/"reportgenerator-summary.json")
