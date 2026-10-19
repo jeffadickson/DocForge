@@ -14,7 +14,7 @@ public sealed class BuildEngine
   var diagnostics = new DiagnosticBag();
   if (build.Config.Mode == "sphinx") return await new SphinxBridge().BuildAsync(build, Log, token);
   if (!Directory.Exists(build.SourceRoot)) throw new DocForgeException("DOC_SOURCE_MISSING", $"Source directory does not exist: {build.SourceRoot}");
-  var snapshot = InputSnapshot.Capture(build);
+  var snapshot = InputSnapshot.Capture(build,token);
   using var plugins = ManagedPlugins.Load(build,snapshot);
   var external = ExternalSymbols.Load(build,snapshot);
   var theme = ThemePackage.Load(build, snapshot);
@@ -75,7 +75,7 @@ public sealed class BuildEngine
   await BuildReceipt.WriteAsync(build,snapshot,destination,token);
   await ArtifactManifest.WriteAsync(destination, token);
   await cache.SaveAsync(token);
-  snapshot.Verify(build);
+  snapshot.Verify(build,token);
   publication.Publish(token);
   return new(true, diagnostics.Items, pages.Count, cacheHits);
  }

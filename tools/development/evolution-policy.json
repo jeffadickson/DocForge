@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "run": "evolution-20261019",
+  "target": 300,
+  "buildEvery": 25,
+  "commitEvery": 25,
+  "testEvery": 50,
+  "baseline": "b866c617350890fc084666583e1d090f3bc22379",
+  "plannedImplementationCommits": 12,
+  "pushAfterPassingFinal": true
+}

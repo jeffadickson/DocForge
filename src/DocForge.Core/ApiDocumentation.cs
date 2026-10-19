@@ -12,6 +12,8 @@ public static class ApiDocumentation
    foreach (var node in root.Elements()) {
     if (node.Name.LocalName=="summary") result.AppendLine("<p>"+Inline(node)+"</p>");
     else if (node.Name.LocalName is "remarks" or "returns" or "value" or "example" or "param" or "typeparam" or "exception") result.AppendLine("<section><strong>"+HtmlRenderer.Escape(node.Name.LocalName+" "+(string?)node.Attribute("name"))+"</strong><p>"+Inline(node)+"</p></section>");
+    else if(node.Name.LocalName=="seealso")result.AppendLine("<p>See also: "+Inline(new XElement("span",new XElement(node)))+"</p>");
+    else if(node.Name.LocalName=="include")diagnostics.Add(new("DOC_API_INCLUDE_UNSUPPORTED","Expand XML include files before extraction; external files are never opened implicitly.",Severity.Warning,member.Source));
     else if (node.Name.LocalName=="inheritdoc") diagnostics.Add(new("DOC_API_INHERITDOC_UNSUPPORTED",$"Explicit inherited comments require expansion before extraction: {member.Id}",Severity.Warning,member.Source));
    }
    return result.ToString();
@@ -21,12 +23,12 @@ public static class ApiDocumentation
  {
   if(string.IsNullOrWhiteSpace(xml))return [];
   try { using var reader=XmlReader.Create(new StringReader(xml),new XmlReaderSettings {DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=1024*1024});
-   return XElement.Load(reader).Descendants("see").Select(e=>(string?)e.Attribute("cref")).Where(v=>!string.IsNullOrWhiteSpace(v)).Cast<string>().Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
+   return XElement.Load(reader).Descendants().Where(e=>e.Name.LocalName is "see" or "seealso").Select(e=>(string?)e.Attribute("cref")).Where(v=>!string.IsNullOrWhiteSpace(v)).Cast<string>().Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
   } catch(XmlException) { return []; }
  }
  private static string Inline(XContainer element) => string.Concat(element.Nodes().Select(n=>n switch {
   XText text=>HtmlRenderer.Escape(text.Value),
-  XElement e when e.Name.LocalName=="see" && e.Attribute("cref") is { } cref => "<code>"+HtmlRenderer.Escape(e.Value.Length>0?e.Value:cref.Value)+"</code>",
+  XElement e when e.Name.LocalName is "see" or "seealso" && e.Attribute("cref") is { } cref => "<code>"+HtmlRenderer.Escape(e.Value.Length>0?e.Value:cref.Value)+"</code>",
   XElement e when e.Name.LocalName is "c" or "code" => "<code>"+HtmlRenderer.Escape(e.Value)+"</code>",
   XElement e=>Inline(e), _=>""
  }));

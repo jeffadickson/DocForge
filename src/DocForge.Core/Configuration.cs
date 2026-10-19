@@ -10,7 +10,12 @@ public sealed record PythonOptions
  public int TimeoutSeconds { get; init; }
 }
 public sealed record InventoryInput(string Name, string Path, string Sha256, string BaseUrl, string Project, string Version, string Locale);
-public sealed record ApiOptions(IReadOnlyList<string> Sources, IReadOnlyList<string> References, string Output = "api/reference.md");
+public sealed record ApiOptions(IReadOnlyList<string> Sources, IReadOnlyList<string> References, string Output = "api/reference.md")
+{
+ public bool ExpandInheritdoc {get;init;}
+ public IReadOnlyList<string> DefineConstants {get;init;}=[];
+ public IReadOnlyList<string> Namespaces {get;init;}=[];
+}
 public sealed record PublicationVariant(string Version,string Locale,string Url,string Title);
 public sealed record PublishingOptions(string SiteUrl,IReadOnlyList<PublicationVariant> Variants);
 public sealed record BookOptions(string Title,IReadOnlyList<string> Chapters,bool PrintHtml = true,bool Epub = false);

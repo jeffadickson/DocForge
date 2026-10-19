@@ -11,17 +11,19 @@ public sealed class InputSnapshot
   try { return new UTF8Encoding(false,true).GetString(ReadBytes(path)).TrimStart('\uFEFF'); }
   catch(DecoderFallbackException) { throw new DocForgeException("DOC_INPUT_ENCODING",$"Expected valid UTF-8 input: {PathRules.Portable(Path.GetRelativePath(directory,path))}"); }
  }
- public static InputSnapshot Capture(ResolvedBuild build)
+ public static InputSnapshot Capture(ResolvedBuild build,CancellationToken token=default)
  {
+  token.ThrowIfCancellationRequested();
   var captured=new Dictionary<string,byte[]>(PathRules.Comparison==StringComparison.OrdinalIgnoreCase?StringComparer.OrdinalIgnoreCase:StringComparer.Ordinal);
   long totalBytes=0;
   byte[] CaptureFile(string path) {
+   token.ThrowIfCancellationRequested();
    if(captured.TryGetValue(path,out var existing))return existing;
    if(captured.Count>=10000)throw new DocForgeException("DOC_INPUT_LIMIT","Native snapshot exceeds 10,000 files.");
    long length=new FileInfo(path).Length;
    if(length>64L*1024*1024 || totalBytes+length>256L*1024*1024)throw new DocForgeException("DOC_INPUT_LIMIT","Native snapshot exceeds the 64 MiB file or 256 MiB generation budget.");
    using var input=File.OpenRead(path);using var output=new MemoryStream();byte[] chunk=new byte[8192];int read;
-   while((read=input.Read(chunk))>0){if(output.Length+read>64L*1024*1024 || totalBytes+output.Length+read>256L*1024*1024)throw new DocForgeException("DOC_INPUT_LIMIT","Input grew past the snapshot byte budget.");output.Write(chunk,0,read);}
+   while((read=input.Read(chunk))>0){token.ThrowIfCancellationRequested();if(output.Length+read>64L*1024*1024 || totalBytes+output.Length+read>256L*1024*1024)throw new DocForgeException("DOC_INPUT_LIMIT","Input grew past the snapshot byte budget.");output.Write(chunk,0,read);}
    byte[] bytes=output.ToArray();totalBytes+=bytes.LongLength;captured[path]=bytes;return bytes;
   }
   var files = new Dictionary<string, byte[]>(PathRules.Comparison == StringComparison.OrdinalIgnoreCase ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
@@ -36,6 +38,7 @@ public sealed class InputSnapshot
   foreach (string allowed in build.Config.IncludeRoots) {
    string root = PathRules.Canonical(Path.GetFullPath(allowed, build.Directory));
    if (PathRules.Contains(root, build.OutputRoot) || PathRules.Contains(build.OutputRoot, root) || PathRules.Contains(root, build.CacheRoot) || PathRules.Contains(build.CacheRoot, root)) throw new DocForgeException("DOC_INCLUDE_OVERLAP", "Include roots must not overlap output or cache.");
+   if(!Directory.Exists(root))throw new DocForgeException("DOC_INCLUDE_ROOT_MISSING",$"Declared include root does not exist: {allowed}");
    foreach (string file in PathRules.SourceFiles(root)) files[file] = CaptureFile(file);
   }
   foreach(var component in build.Config.Components) {
@@ -72,9 +75,9 @@ public sealed class InputSnapshot
   return snapshot;
  }
  public string Digest() => RenderCache.HashText(string.Join("\n", files.OrderBy(f=>f.Key,StringComparer.Ordinal).Select(f=>PathRules.Portable(Path.GetRelativePath(directory,f.Key))+":"+RenderCache.Hash(f.Value))));
- public void Verify(ResolvedBuild build)
+ public void Verify(ResolvedBuild build,CancellationToken token=default)
  {
-  var current = Capture(build);
+  var current = Capture(build,token);
   if (files.Count != current.files.Count || files.Any(f => !current.files.TryGetValue(f.Key, out var bytes) || !f.Value.AsSpan().SequenceEqual(bytes)))
    throw new DocForgeException("DOC_INPUT_CHANGED", "Inputs changed during the build. The previous published site is preserved; retry the build.");
  }

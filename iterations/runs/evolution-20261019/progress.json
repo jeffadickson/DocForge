@@ -1,0 +1,9 @@
+{
+  "run": "evolution-20261019",
+  "completed": 25,
+  "target": 300,
+  "buildEvery": 25,
+  "commitEvery": 25,
+  "testEvery": 50,
+  "pushAfter": 300
+}
