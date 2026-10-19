@@ -25,9 +25,14 @@ public static class BuildSemantics
    navigation.Select(n=>n.Page.Route).ToArray(), assets.Values.Select(a=>a.Route).Order(StringComparer.Ordinal).ToArray(), diagnostics.Select(d=>d.Code).Order(StringComparer.Ordinal).ToArray());
   await File.WriteAllTextAsync(Path.Combine(output,"_docforge","build.json"),JsonSerializer.Serialize(actual,ConfigurationJson.Options),token);
  }
- public static ManualComparison Compare(ExpectedManual expected, PublishedSemantics actual)
+ public static void ValidateExpected(ExpectedManual expected)
  {
   if (new[] { expected.Pages,expected.Targets,expected.References,expected.Navigation,expected.Assets,expected.Diagnostics }.Any(a=>a is null || a.Any(string.IsNullOrWhiteSpace)) || expected.Omissions is null) throw new DocForgeException("DOC_MANIFEST_SCHEMA","Expected categories require nonnull arrays of nonempty strings and an omissions object.");
+  if(expected.SchemaVersion!=1 || expected.Builder is not ("native" or "sphinx"))throw new DocForgeException("DOC_MANIFEST_SCHEMA","Expected manifest requires schemaVersion 1 and a native/sphinx builder.");
+ }
+ public static ManualComparison Compare(ExpectedManual expected, PublishedSemantics actual)
+ {
+  ValidateExpected(expected);
   var differences = new List<string>();
   if (expected.SchemaVersion != 1) differences.Add("Expected manifest schemaVersion must be 1.");
   if (expected.Builder != actual.Builder) differences.Add($"Builder mismatch: expected {expected.Builder}, observed {actual.Builder}. Bridge success cannot establish native coverage.");
@@ -46,6 +51,7 @@ public static class BuildSemantics
   ExpectedManual expected;
   try { expected=JsonSerializer.Deserialize<ExpectedManual>(await File.ReadAllTextAsync(expectation,token),ConfigurationJson.Options) ?? throw new System.Text.Json.JsonException("Empty expected manifest."); }
   catch(JsonException e) { throw new DocForgeException("DOC_MANIFEST_SCHEMA",e.Message); }
+  ValidateExpected(expected);
   var result=await new BuildEngine().BuildAsync(build,token);
   if (!result.Success) return new(false,build.Config.Mode,["Build failed; previous published output is not acceptance evidence for this attempt."]);
   var actual=JsonSerializer.Deserialize<PublishedSemantics>(await File.ReadAllTextAsync(Path.Combine(build.OutputRoot,"_docforge","build.json"),token),ConfigurationJson.Options) ?? throw new DocForgeException("DOC_MANIFEST_EMPTY","Published semantics are missing.");

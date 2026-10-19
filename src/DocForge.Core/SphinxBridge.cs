@@ -6,6 +6,7 @@ public sealed class SphinxBridge
  {
   var elapsed=Stopwatch.StartNew(); TimeSpan total=TimeSpan.FromSeconds(build.Config.Python.TimeoutSeconds);
   var verified=await PythonEnvironment.VerifyAsync(build,total,token);
+  var snapshot=InputSnapshot.Capture(build);
   using var publication=new OutputTransaction(build.OutputRoot);
   string doctrees=Path.Combine(build.CacheRoot,"sphinx-doctrees"); Directory.CreateDirectory(doctrees);
   var arguments=new List<string> { "-I","-m","sphinx","-b","html","-N","-d",doctrees };
@@ -18,8 +19,8 @@ public sealed class SphinxBridge
   if(result.TimedOut)return new(false,[new("DOC_BRIDGE_TIMEOUT","Sphinx exceeded the configured build timeout.")],0,Outcome:"operational-failure",RawExitCode:result.ExitCode);
   if(result.ExitCode!=0)return new(false,[new("DOC_SPHINX_FAILED","Sphinx failed under the requested warning policy. See stderr for its original diagnostics.")],0,Outcome:result.ExitCode is 1 or 2 ? "content-failure" : "operational-failure",RawExitCode:result.ExitCode);
   await SiteAssets.WriteAsync(publication.StageRoot,token);
-  await BridgeEvidence.WriteAsync(build,publication.StageRoot,verified.Lock,verified.Fingerprint,result,token);
-  await ArtifactManifest.WriteAsync(publication.StageRoot,token); publication.Publish(token);
+  await BridgeEvidence.WriteAsync(build,publication.StageRoot,verified.Lock,verified.Fingerprint,result,snapshot,token);
+  await ArtifactManifest.WriteAsync(publication.StageRoot,token); snapshot.Verify(build); publication.Publish(token);
   int pages=Directory.EnumerateFiles(build.OutputRoot,"*.html",SearchOption.AllDirectories).Count();
   return new(true,[],pages,Outcome:"success",RawExitCode:result.ExitCode);
  }
