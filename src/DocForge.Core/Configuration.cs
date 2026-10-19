@@ -12,6 +12,10 @@ public sealed record PythonOptions
 public sealed record InventoryInput(string Name, string Path, string Sha256, string BaseUrl, string Project, string Version, string Locale);
 public sealed record ApiOptions(IReadOnlyList<string> Sources, IReadOnlyList<string> References, string Output = "api/reference.md")
 {
+ public IReadOnlyDictionary<string,string> ReferenceLinks {get;init;}=new Dictionary<string,string>();
+ public IReadOnlyList<string> ExcludeAttributes {get;init;}=[];
+ public int MaxSourceBytes {get;init;}=4*1024*1024;
+ public string LanguageVersion {get;init;}="default";
  public bool ExpandInheritdoc {get;init;}
  public IReadOnlyList<string> DefineConstants {get;init;}=[];
  public IReadOnlyList<string> Namespaces {get;init;}=[];

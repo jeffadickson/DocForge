@@ -30,6 +30,10 @@ public static class ApiInheritance
       var names=baseMethod.Parameters.Zip(derivedMethod.Parameters).Where(p=>p.First.Name!=p.Second.Name).ToDictionary(p=>p.First.Name,p=>p.Second.Name,StringComparer.Ordinal);
       foreach(var attribute in parentRoot.Descendants().Where(e=>e.Name.LocalName is "param" or "paramref").Attributes("name"))if(names.TryGetValue(attribute.Value,out string? replacement))attribute.Value=replacement;
      }
+     if(parent is IMethodSymbol baseGeneric && current is IMethodSymbol derivedGeneric){
+      var typeNames=baseGeneric.TypeParameters.Zip(derivedGeneric.TypeParameters).Where(p=>p.First.Name!=p.Second.Name).ToDictionary(p=>p.First.Name,p=>p.Second.Name,StringComparer.Ordinal);
+      foreach(var attribute in parentRoot.Descendants().Where(e=>e.Name.LocalName is "typeparam" or "typeparamref").Attributes("name"))if(typeNames.TryGetValue(attribute.Value,out string? replacement))attribute.Value=replacement;
+     }
      if(inherit.Parent==root){
       inherit.ReplaceWith(parentRoot.Elements().Where(e=>e.Name.LocalName!="inheritdoc" && !root.Elements().Any(own=>own!=inherit && own.Name==e.Name && (string?)own.Attribute("name")==(string?)e.Attribute("name"))).Select(e=>new XElement(e)));
      }else{

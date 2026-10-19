@@ -1,7 +1,9 @@
 # Native API and managed plugins
 
-Configure api with explicit sources, references, and output (default api/reference.md). Paths are relative to the selected configuration. Roslyn 5.9.0 reads captured inputs without executing project assemblies, MSBuild or source generators. Public/protected declarations use XML documentation IDs in xref:dotnet:member: destinations. A missing XML comment yields DOC_API_COMMENT_MISSING, promoted by strict mode. Inheritdoc expansion remains unsupported and diagnosed.
+Configure api with explicit sources, references and output. Optional namespaces restrict namespace roots; defineConstants and languageVersion select the compiler input profile. maxSourceBytes defaults to 4 MiB per source. Reference assembly metadata is inspected without executing assemblies. excludeAttributes reads metadata names without constructing attributes.
 
-Managed plugins implement IDocForgePlugin contract 1 in an explicitly configured assembly/type. They execute as trusted caller code. Collectible assembly contexts support lifecycle isolation, not a security boundary. Inputs must be declared in configuration and read through PluginContext.ReadDependency. CompleteDependencies=false disables render cache reuse. Transitive plugin assembly dependencies currently need packaging into the configured assembly; arbitrary assembly probing is not performed.
+ExpandInheritdoc is opt in. Overrides, explicit cref targets and unambiguous interface contracts can supply source documentation. Authored sections take precedence, method parameter names are remapped by position, cycles and unavailable contracts are diagnosed. XPath/path selection, automatic MSBuild evaluation, external XML include files and source generators remain unsupported.
 
-Run capabilities --diagnostics json for machine readable implementation limits. Bridge and native evidence remain separate.
+ReferenceLinks maps canonical XML documentation IDs to explicit HTTP(S) targets when no local declaration exists. Safe see/seealso hrefs are retained. Structured API metadata is published under _docforge/api.json.
+
+Managed plugins use IDocForgePlugin contract 1 as trusted caller code. Inputs must be explicitly configured and read through PluginContext.ReadDependency; incomplete dependency declarations disable reuse. Collectible contexts isolate lifecycle, not permissions.

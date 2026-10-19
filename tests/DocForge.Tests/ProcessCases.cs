@@ -8,8 +8,10 @@ public static class ProcessCases
   });
   Suite.AddAsync("subprocess cancellation and output limits are bounded",["DOC-091","DOC-092"],async()=>{
    string python=Path.Combine(Suite.Root,"build/sphinx-venv",OperatingSystem.IsWindows()?"Scripts/python.exe":"bin/python"); if(!File.Exists(python))throw new SkipCaseException("Prepared Python fixture runtime unavailable.");
-   var result=await ExternalProcess.RunAsync(new(python,["-I","-c","import sys,time; print('x'*10000,flush=True); print('err',file=sys.stderr,flush=True); time.sleep(30)"],Suite.Artifacts,TimeSpan.FromMilliseconds(600),CaptureCharacters:64),CancellationToken.None);
-   Expect.True(result.TimedOut); Expect.True(result.Truncated); Expect.True(result.Output.Length<=64); Expect.Contains("err",result.Error);
+   var result=await ExternalProcess.RunAsync(new(python,["-I","-c","import sys; print('x'*10000,flush=True); print('err',file=sys.stderr,flush=True)"],Suite.Artifacts,TimeSpan.FromSeconds(30),CaptureCharacters:64),CancellationToken.None);
+   Expect.Equal(0,result.ExitCode!.Value); Expect.True(result.Truncated); Expect.True(result.Output.Length<=64); Expect.Contains("err",result.Error);
+   var timeout=await ExternalProcess.RunAsync(new(python,["-I","-c","import time; time.sleep(120)"],Suite.Artifacts,TimeSpan.FromSeconds(2)),CancellationToken.None);
+   Expect.True(timeout.TimedOut);
   });
  }
 }

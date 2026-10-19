@@ -1,0 +1,1508 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": 50,
+  "sourceParent": "1cd5cfaef0055649e94d4e7fb37c40ccc0254c2e",
+  "sourceSnapshot": "050-inputs.json",
+  "sourceDigest": "4c92b9262ad1e7309b03f8b26028f18684cfc53a7cf5594f33685224359a9c9a",
+  "buildSucceeded": true,
+  "outcome": "passed",
+  "tests": {
+    "Passed": 290,
+    "Failed": 0,
+    "NotExecuted": 1
+  },
+  "total": 291,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "coverage": {
+    "lineRate": 0.9523999999999999,
+    "branchRate": 0.7589,
+    "linesCovered": 1462,
+    "linesValid": 1535,
+    "branchesCovered": 1785,
+    "branchesValid": 2352
+  },
+  "artifacts": {
+    "results.trx": "1ef8e629bd9d5670374e0df9dd4c221dc7bd48136cb197f385ab56f02a1ad4e7",
+    "coverage.cobertura.xml": "abd161a1478acffb3bff56d506ac476138d3af7e8c3ebbec1d41cd1542f5f0f3"
+  },
+  "reportGenerator": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-18\\can-we-port-sphinx-to-cshsrp\\build\\evolution\\050\\54137afdb1b246fc95f3e5a596adfb0d\\html\\index.html",
+  "reportGeneratorSummary": {
+    "generatedon": "2026-10-19T23:47:40Z",
+    "parser": "Cobertura",
+    "assemblies": 2,
+    "classes": 81,
+    "files": 76,
+    "coveredlines": 1462,
+    "uncoveredlines": 73,
+    "coverablelines": 1535,
+    "totallines": 2766,
+    "linecoverage": 95.2,
+    "coveredbranches": 1782,
+    "totalbranches": 2348,
+    "branchcoverage": 75.8,
+    "coveredmethods": 212,
+    "fullcoveredmethods": 185,
+    "totalmethods": 213,
+    "methodcoverage": 99.5,
+    "fullmethodcoverage": 86.8
+  },
+  "reportGeneratorSummarySha256": "413ae1620173796971829623943a20ab73ba2c3672dc51fec802c2da215a8ea3",
+  "scope": "Coverlet in-process managed application assemblies; subprocess CLI/Python and OS behavior require their separate assertions. No blanket requirement acceptance inferred.",
+  "cases": [
+    {
+      "name": "Acceptance: CLI resolves explicit config from a separate working directory",
+      "outcome": "Passed",
+      "duration": "00:00:00.5513209"
+    },
+    {
+      "name": "GeneratedCacheCannotBeAnIncludeRoot",
+      "outcome": "Passed",
+      "duration": "00:00:00.0879370"
+    },
+    {
+      "name": "FileDirectoryConflictsAreContentErrors(\"assets/image.png\",\"assets\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0040200"
+    },
+    {
+      "name": "AuthoredSummaryWinsOverInheritedSummary",
+      "outcome": "Passed",
+      "duration": "00:00:01.6523699"
+    },
+    {
+      "name": "RootedSuffixesFail(\"/manual//etc/passwd\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0108890"
+    },
+    {
+      "name": "Acceptance: render failures dispose staged output and preserve publication",
+      "outcome": "Passed",
+      "duration": "00:00:00.3800300"
+    },
+    {
+      "name": "CancelledNativeBuildDoesNotPublish",
+      "outcome": "Passed",
+      "duration": "00:00:00.2428160"
+    },
+    {
+      "name": "Acceptance: source coordinates count Unicode scalars",
+      "outcome": "Passed",
+      "duration": "00:00:00.0015800"
+    },
+    {
+      "name": "Acceptance: bridge rejects advanced native settings before execution",
+      "outcome": "Passed",
+      "duration": "00:00:00.1991810"
+    },
+    {
+      "name": "Acceptance: inventory expanded limit rejects compressed expansion",
+      "outcome": "Passed",
+      "duration": "00:00:00.0016230"
+    },
+    {
+      "name": "Acceptance: advanced authored example builds with print EPUB and no executable integration",
+      "outcome": "Passed",
+      "duration": "00:00:01.8813390"
+    },
+    {
+      "name": "Acceptance: source-relative images are copied and missing navigation fails",
+      "outcome": "Passed",
+      "duration": "00:00:00.4465590"
+    },
+    {
+      "name": "UnsupportedPathsStayExplicit",
+      "outcome": "Passed",
+      "duration": "00:00:01.0486730"
+    },
+    {
+      "name": "NativeConfigCannotProbePython",
+      "outcome": "Passed",
+      "duration": "00:00:00.2408800"
+    },
+    {
+      "name": "Acceptance: excluded conditional labels never satisfy visible references",
+      "outcome": "Passed",
+      "duration": "00:00:00.0673650"
+    },
+    {
+      "name": "SimilarPrefixesRemainDistinct",
+      "outcome": "Passed",
+      "duration": "00:00:00.0014040"
+    },
+    {
+      "name": "BuildsExposePageCountsAndCacheHits",
+      "outcome": "Passed",
+      "duration": "00:00:01.8840090"
+    },
+    {
+      "name": "Acceptance: mode combinations and applicability",
+      "outcome": "Passed",
+      "duration": "00:00:00.1149730"
+    },
+    {
+      "name": "Acceptance: preview serves prefix assets and recovers after a failed rebuild",
+      "outcome": "Passed",
+      "duration": "00:00:01.1407250"
+    },
+    {
+      "name": "CanonicallyEquivalentPrefixesCannotCompose",
+      "outcome": "Passed",
+      "duration": "00:00:00.0227150"
+    },
+    {
+      "name": "UnknownTokenIsDiagnosed",
+      "outcome": "Passed",
+      "duration": "00:00:00.0774990"
+    },
+    {
+      "name": "InventoryBaseMustBeADirectory(\"https://example.test/manual\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0098370"
+    },
+    {
+      "name": "Acceptance: preview port conflicts fail before announcing readiness",
+      "outcome": "Passed",
+      "duration": "00:00:00.0316370"
+    },
+    {
+      "name": "DirectiveClaimsHaveBoundaries(\"py:function\",True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0255640"
+    },
+    {
+      "name": "Acceptance: tabs and diagrams remain static accessible content",
+      "outcome": "Passed",
+      "duration": "00:00:00.0198740"
+    },
+    {
+      "name": "Acceptance: packed tool contains runtime assets and notices and installs outside checkout",
+      "outcome": "Passed",
+      "duration": "00:00:17.4754340"
+    },
+    {
+      "name": "EveryBranchIsParsed(\"html ; code\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003869"
+    },
+    {
+      "name": "RefreshNeedsCompleteArguments",
+      "outcome": "Passed",
+      "duration": "00:00:00.0040870"
+    },
+    {
+      "name": "InventoryBaseMustBeADirectory(\"https://example.test/manual/?q=1\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0021679"
+    },
+    {
+      "name": "Acceptance: changed staging marker rejects publication",
+      "outcome": "Passed",
+      "duration": "00:00:00.3267430"
+    },
+    {
+      "name": "RawMarkupCannotEnterAttributes(\"/bad`/\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.5500640"
+    },
+    {
+      "name": "Acceptance: damaged cached HTML is regenerated",
+      "outcome": "Passed",
+      "duration": "00:00:00.3696670"
+    },
+    {
+      "name": "PythonSourcesAreCapturedAsInputs",
+      "outcome": "Passed",
+      "duration": "00:00:00.1066860"
+    },
+    {
+      "name": "ThemeReadmeIsNotADocument",
+      "outcome": "Passed",
+      "duration": "00:00:00.3597050"
+    },
+    {
+      "name": "ReservedSegmentsFail(\"lpt\u00b2.png\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005340"
+    },
+    {
+      "name": "HttpErrorIsOperational",
+      "outcome": "Passed",
+      "duration": "00:00:00.0894930"
+    },
+    {
+      "name": "VerifyRequiresManifest",
+      "outcome": "Passed",
+      "duration": "00:00:00.0328330"
+    },
+    {
+      "name": "InvalidDepthFails",
+      "outcome": "Passed",
+      "duration": "00:00:00.0153580"
+    },
+    {
+      "name": "InvalidVariantFails(\"https://example.test/v1\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004790"
+    },
+    {
+      "name": "Acceptance: book outputs retain configured chapter order and deterministic EPUB bytes",
+      "outcome": "Passed",
+      "duration": "00:00:02.4177570"
+    },
+    {
+      "name": "Acceptance: initialization never overwrites existing content",
+      "outcome": "Passed",
+      "duration": "00:00:00.0102209"
+    },
+    {
+      "name": "ExternalBuiltinReferenceCanResolve",
+      "outcome": "Passed",
+      "duration": "00:00:04.6376260"
+    },
+    {
+      "name": "LiteralParagraphNeverParsesMarkup",
+      "outcome": "Passed",
+      "duration": "00:00:00.0127620"
+    },
+    {
+      "name": "FinalCellIsNotTruncated",
+      "outcome": "Passed",
+      "duration": "00:00:00.0397380"
+    },
+    {
+      "name": "UnknownContractFails(2,\"native\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0015790"
+    },
+    {
+      "name": "Acceptance: publication preserves canonical prefix and version locale scope",
+      "outcome": "Passed",
+      "duration": "00:00:03.7770380"
+    },
+    {
+      "name": "MissingClosingBorderIsExplicit",
+      "outcome": "Passed",
+      "duration": "00:00:00.0026860"
+    },
+    {
+      "name": "InvalidBudgetFails(0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0014020"
+    },
+    {
+      "name": "NonPluginTypeFailsContract",
+      "outcome": "Passed",
+      "duration": "00:00:01.0136770"
+    },
+    {
+      "name": "Acceptance: unrelated pages retain cache hits",
+      "outcome": "Passed",
+      "duration": "00:00:00.6270780"
+    },
+    {
+      "name": "Acceptance: missing chapter never replaces an existing publication",
+      "outcome": "Passed",
+      "duration": "00:00:00.9908310"
+    },
+    {
+      "name": "Acceptance: two-page site resolves semantic links under a URL prefix",
+      "outcome": "Passed",
+      "duration": "00:00:00.4233440"
+    },
+    {
+      "name": "RelativeOutputHasAbsoluteStagingAndCleansUp",
+      "outcome": "Passed",
+      "duration": "00:00:00.0652810"
+    },
+    {
+      "name": "ImageCannotUseHtmlPageAsPayload",
+      "outcome": "Passed",
+      "duration": "00:00:00.4790440"
+    },
+    {
+      "name": "CapturedPythonSourceChangesAreDetected",
+      "outcome": "Passed",
+      "duration": "00:00:00.4627510"
+    },
+    {
+      "name": "Acceptance: filesystem links cannot escape source roots",
+      "outcome": "NotExecuted",
+      "duration": "00:00:00.1256840"
+    },
+    {
+      "name": "InvalidDefineIsConfigurationFailure",
+      "outcome": "Passed",
+      "duration": "00:00:00.1743650"
+    },
+    {
+      "name": "LockRequiresWheelhouse",
+      "outcome": "Passed",
+      "duration": "00:00:00.2141750"
+    },
+    {
+      "name": "IgnoredFlagsFail(\"init\",\"--config\",\"x.json\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0011810"
+    },
+    {
+      "name": "ConfigurationCannotBeReplacedByItsOwnBuild",
+      "outcome": "Passed",
+      "duration": "00:00:00.4255880"
+    },
+    {
+      "name": "Acceptance: preview event JSON has ordered envelopes and separate logs",
+      "outcome": "Passed",
+      "duration": "00:00:00.0317110"
+    },
+    {
+      "name": "CliFailuresAreStructured([\"nonesuch\"],\"DOC_CLI_COMMAND\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0129030"
+    },
+    {
+      "name": "MalformedXmlCannotInventReferences",
+      "outcome": "Passed",
+      "duration": "00:00:00.0257550"
+    },
+    {
+      "name": "Acceptance: native defaults and CLI precedence",
+      "outcome": "Passed",
+      "duration": "00:00:00.0531570"
+    },
+    {
+      "name": "ExcludePatternsHavePortableScope(\"guide.md\",\"**/*.md\",True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0192970"
+    },
+    {
+      "name": "CaseCollisionsFailDeterministically",
+      "outcome": "Passed",
+      "duration": "00:00:00.1510790"
+    },
+    {
+      "name": "Acceptance: route registry rejects portability collisions",
+      "outcome": "Passed",
+      "duration": "00:00:00.0015130"
+    },
+    {
+      "name": "CancelledExternalCommandNeverLaunches",
+      "outcome": "Passed",
+      "duration": "00:00:00.0625500"
+    },
+    {
+      "name": "RoleClaimsAreExplicit(\"unknown\",False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0014200"
+    },
+    {
+      "name": "DirectiveClaimsHaveBoundaries(\"js:class\",True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003150"
+    },
+    {
+      "name": "UnpinnedLicenseCannotSatisfyGate",
+      "outcome": "Passed",
+      "duration": "00:00:00.1567480"
+    },
+    {
+      "name": "CallerCancellationRemainsCancellation",
+      "outcome": "Passed",
+      "duration": "00:00:00.0710880"
+    },
+    {
+      "name": "CrLfUnicodeLabelsRetainCoordinates",
+      "outcome": "Passed",
+      "duration": "00:00:00.0879410"
+    },
+    {
+      "name": "DirectiveClaimsHaveBoundaries(\"autofunction\",False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004240"
+    },
+    {
+      "name": "Acceptance: missing and duplicate targets fail a strict build",
+      "outcome": "Passed",
+      "duration": "00:00:00.1966150"
+    },
+    {
+      "name": "Acceptance: published symbol inventory has stable source-independent URLs",
+      "outcome": "Passed",
+      "duration": "00:00:00.1654330"
+    },
+    {
+      "name": "RoleClaimsAreExplicit(\"ref\",True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0271700"
+    },
+    {
+      "name": "DirectiveClaimsHaveBoundaries(\"tab-item\",True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0210310"
+    },
+    {
+      "name": "MetadataCommandsEmitOneEnvelope(\"--version\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0016970"
+    },
+    {
+      "name": "ReversedNavigationCannotPass",
+      "outcome": "Passed",
+      "duration": "00:00:00.0053320"
+    },
+    {
+      "name": "UnsupportedVersionFails",
+      "outcome": "Passed",
+      "duration": "00:00:00.0015570"
+    },
+    {
+      "name": "UriDollarExpandsCanonicalName",
+      "outcome": "Passed",
+      "duration": "00:00:00.0013970"
+    },
+    {
+      "name": "ByteOffsetsCountCompleteScalars(6,4)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003060"
+    },
+    {
+      "name": "UnsafeHrefCannotRenderAnExecutableLink",
+      "outcome": "Passed",
+      "duration": "00:00:00.0035610"
+    },
+    {
+      "name": "PublicGenericContractsRetainConstraints",
+      "outcome": "Passed",
+      "duration": "00:00:00.2351430"
+    },
+    {
+      "name": "UnreadableScopesStayUnknown",
+      "outcome": "Passed",
+      "duration": "00:00:00.2151550"
+    },
+    {
+      "name": "Acceptance: pinned Sphinx builds separately and strict failure preserves publication",
+      "outcome": "Passed",
+      "duration": "00:07:06.2079100"
+    },
+    {
+      "name": "ByteOffsetsCountCompleteScalars(0,1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0029489"
+    },
+    {
+      "name": "RepeatedRootsCaptureOnePayload",
+      "outcome": "Passed",
+      "duration": "00:00:14.8950250"
+    },
+    {
+      "name": "EveryBranchIsParsed(\"missing and )\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0046510"
+    },
+    {
+      "name": "SafeExternalHrefRetainsItsTitle",
+      "outcome": "Passed",
+      "duration": "00:00:00.0146570"
+    },
+    {
+      "name": "CommentMarkupIsEscapedAndSupportedSectionsRemainReadable",
+      "outcome": "Passed",
+      "duration": "00:00:00.1338949"
+    },
+    {
+      "name": "HttpRefreshIsRejectedBeforeDownload",
+      "outcome": "Passed",
+      "duration": "00:00:00.0447900"
+    },
+    {
+      "name": "DeletedSourceCannotBePublishedAsCurrent",
+      "outcome": "Passed",
+      "duration": "00:00:00.1351340"
+    },
+    {
+      "name": "NamesWithSpacesRoundTrip",
+      "outcome": "Passed",
+      "duration": "00:00:00.0047690"
+    },
+    {
+      "name": "ReservedSegmentsFail(\"COM\u00b9.txt\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0152900"
+    },
+    {
+      "name": "Acceptance: duplicate explicit and generated anchors are diagnosed",
+      "outcome": "Passed",
+      "duration": "00:00:00.0065710"
+    },
+    {
+      "name": "InvalidVariantFails(\"https://example.test/v1/?secret=yes\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0220440"
+    },
+    {
+      "name": "InvalidSourcePreservesPublishedSite",
+      "outcome": "Passed",
+      "duration": "00:00:10.6239870"
+    },
+    {
+      "name": "ReservedSegmentsFail(\"NUL\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000200"
+    },
+    {
+      "name": "CompressedBombIsBounded",
+      "outcome": "Passed",
+      "duration": "00:00:00.0203800"
+    },
+    {
+      "name": "MissingParentDocumentationIsNotInvented",
+      "outcome": "Passed",
+      "duration": "00:00:01.1436300"
+    },
+    {
+      "name": "InvalidHeaderUtf8Fails",
+      "outcome": "Passed",
+      "duration": "00:00:00.0121710"
+    },
+    {
+      "name": "AmbiguousMarkersFail(\"{\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0503370"
+    },
+    {
+      "name": "Acceptance: content failure preserves the last successful generation",
+      "outcome": "Passed",
+      "duration": "00:00:00.1966080"
+    },
+    {
+      "name": "Acceptance: schema and unknown fields fail closed",
+      "outcome": "Passed",
+      "duration": "00:00:00.1408260"
+    },
+    {
+      "name": "Acceptance: ordinary native builds never modify pinned input receipts",
+      "outcome": "Passed",
+      "duration": "00:00:04.6087220"
+    },
+    {
+      "name": "BadRangesAreContentFailures(\"1-99\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.3719940"
+    },
+    {
+      "name": "ReservedSegmentsFail(\"foo.\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000050"
+    },
+    {
+      "name": "MalformedManifestIsStructured",
+      "outcome": "Passed",
+      "duration": "00:00:00.1292720"
+    },
+    {
+      "name": "InvalidObjectsFail(\"name\\nwith-newline\",\"std\",\"label\",\"x.html\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0018990"
+    },
+    {
+      "name": "BadRangesAreContentFailures(\"2-1\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.4321620"
+    },
+    {
+      "name": "InvalidAssemblyIsContentFailure",
+      "outcome": "Passed",
+      "duration": "00:00:01.7313300"
+    },
+    {
+      "name": "Acceptance: managed plugin symbols participate in resolution and disable cache",
+      "outcome": "Passed",
+      "duration": "00:00:01.4695520"
+    },
+    {
+      "name": "BadRangesAreContentFailures(\"0\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.3149190"
+    },
+    {
+      "name": "Acceptance: nonempty unmanaged output is preserved",
+      "outcome": "Passed",
+      "duration": "00:00:00.1299230"
+    },
+    {
+      "name": "Acceptance: configuration discovery never searches ancestors",
+      "outcome": "Passed",
+      "duration": "00:00:00.0383050"
+    },
+    {
+      "name": "ApiMetadataKeepsCanonicalGenericIds",
+      "outcome": "Passed",
+      "duration": "00:00:01.3931050"
+    },
+    {
+      "name": "CapabilitiesRetainBridgeNativeSeparation",
+      "outcome": "Passed",
+      "duration": "00:00:00.0788330"
+    },
+    {
+      "name": "ToctreeKeepsExplicitReadingOrder",
+      "outcome": "Passed",
+      "duration": "00:00:00.0589610"
+    },
+    {
+      "name": "IgnoredFlagsFail(\"assess\",\"--port\",\"8080\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0016290"
+    },
+    {
+      "name": "OversizedSecretsSuppressOutput",
+      "outcome": "Passed",
+      "duration": "00:00:00.0401150"
+    },
+    {
+      "name": "MissingExecutableIsOperational",
+      "outcome": "Passed",
+      "duration": "00:00:00.0860680"
+    },
+    {
+      "name": "OlderLanguageVersionRejectsNewerCollectionSyntax",
+      "outcome": "Passed",
+      "duration": "00:00:00.3572640"
+    },
+    {
+      "name": "Acceptance: offline pinned inventory resolves and detects tampering",
+      "outcome": "Passed",
+      "duration": "00:00:00.4418330"
+    },
+    {
+      "name": "OmissionNeedsAReasonAndDoesNotHideMissingExpectedPage",
+      "outcome": "Passed",
+      "duration": "00:00:00.0297570"
+    },
+    {
+      "name": "BrokenManifestIsContentFailure(\"{\\\"schemaVersion\\\":1,\\\"engineContract\\\":1,\\\"template\\\":null}\",\"DOC_THEME_MANIFEST\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.2359110"
+    },
+    {
+      "name": "LongestOverlappingSecretWins",
+      "outcome": "Passed",
+      "duration": "00:00:00.0131120"
+    },
+    {
+      "name": "MystDirectiveFenceStaysUnknown",
+      "outcome": "Passed",
+      "duration": "00:00:00.2981840"
+    },
+    {
+      "name": "DuplicateSubstitutionsAreDiagnosed",
+      "outcome": "Passed",
+      "duration": "00:00:00.0130119"
+    },
+    {
+      "name": "IgnoredFlagsFail(\"serve\",\"--wheelhouse\",\"x\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001990"
+    },
+    {
+      "name": "RootInventoryExcludesOtherProjects",
+      "outcome": "Passed",
+      "duration": "00:00:00.3687160"
+    },
+    {
+      "name": "ExplicitExcludedAttributeHidesOnlyMarkedMembers",
+      "outcome": "Passed",
+      "duration": "00:00:04.8651330"
+    },
+    {
+      "name": "Acceptance: nested reST figures share one document counter",
+      "outcome": "Passed",
+      "duration": "00:00:00.0257530"
+    },
+    {
+      "name": "InventoryBaseMustBeADirectory(\"https://example.test/manual/#x\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002770"
+    },
+    {
+      "name": "MissingRemoteHasOneError",
+      "outcome": "Passed",
+      "duration": "00:00:00.2575070"
+    },
+    {
+      "name": "ScopedFrenchChapterKeepsLanguage",
+      "outcome": "Passed",
+      "duration": "00:00:00.1919210"
+    },
+    {
+      "name": "OverrideParameterNamesReplaceBaseNames",
+      "outcome": "Passed",
+      "duration": "00:00:00.2563320"
+    },
+    {
+      "name": "BadRangesAreContentFailures(\"1-9999999999999999999\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.2898839"
+    },
+    {
+      "name": "AmbiguousMarkersFail(\"{\\\"schemaVersion\\\":\\\"1\\\",\\\"engine\\\":\\\"DocForge\\\"}\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0982600"
+    },
+    {
+      "name": "NamespaceRootsDoNotMatchSimilarPrefixes",
+      "outcome": "Passed",
+      "duration": "00:00:00.3926170"
+    },
+    {
+      "name": "RootedSuffixesFail(\"/manual/%2fsecret\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0208000"
+    },
+    {
+      "name": "Acceptance: build receipt records pinned semantic generation without machine paths",
+      "outcome": "Passed",
+      "duration": "00:00:00.6900530"
+    },
+    {
+      "name": "ByteOffsetsCountCompleteScalars(1,2)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0061420"
+    },
+    {
+      "name": "RawMarkupCannotEnterAttributes(\"/bad>/\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.2973440"
+    },
+    {
+      "name": "CyclesProduceBoundedDiagnostics",
+      "outcome": "Passed",
+      "duration": "00:00:01.6344760"
+    },
+    {
+      "name": "Acceptance: reST nested includes preserve missing target provenance",
+      "outcome": "Passed",
+      "duration": "00:00:00.1138730"
+    },
+    {
+      "name": "Acceptance: configuration rejects invalid UTF8",
+      "outcome": "Passed",
+      "duration": "00:00:00.2137000"
+    },
+    {
+      "name": "Acceptance: unlisted pages build and search without reading-order links",
+      "outcome": "Passed",
+      "duration": "00:00:00.3024210"
+    },
+    {
+      "name": "Acceptance: extension registration order and version rejection",
+      "outcome": "Passed",
+      "duration": "00:00:00.0060570"
+    },
+    {
+      "name": "Acceptance: pinned component export resolves local links without identity leakage",
+      "outcome": "Passed",
+      "duration": "00:00:03.4705330"
+    },
+    {
+      "name": "ByteOffsetsCountCompleteScalars(4,2)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006759"
+    },
+    {
+      "name": "FigureAliasesDoNotDuplicateIds",
+      "outcome": "Passed",
+      "duration": "00:00:00.1959500"
+    },
+    {
+      "name": "AmbiguousMarkersFail(\"{\\\"schemaVersion\\\":true,\\\"engine\\\":\\\"DocForge\\\"}\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0625470"
+    },
+    {
+      "name": "Acceptance: bridge output cannot satisfy native expected manifest",
+      "outcome": "Passed",
+      "duration": "00:00:00.0498610"
+    },
+    {
+      "name": "DirectiveClaimsHaveBoundaries(\"cpp:class\",True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005700"
+    },
+    {
+      "name": "Acceptance: stream redaction masks secrets across all split boundaries",
+      "outcome": "Passed",
+      "duration": "00:00:00.0985780"
+    },
+    {
+      "name": "Acceptance: source rejects invalid UTF8 before publication",
+      "outcome": "Passed",
+      "duration": "00:00:01.2292180"
+    },
+    {
+      "name": "Acceptance: static assessment never executes executable configuration",
+      "outcome": "Passed",
+      "duration": "00:00:00.2886300"
+    },
+    {
+      "name": "MissingNavigationReportsRelativeConfig",
+      "outcome": "Passed",
+      "duration": "00:00:00.4707750"
+    },
+    {
+      "name": "CanonicalUnicodeInventoryNamesResolve",
+      "outcome": "Passed",
+      "duration": "00:00:00.5130060"
+    },
+    {
+      "name": "IgnoredFlagsFail(\"build\",\"--host\",\"0.0.0.0\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0047479"
+    },
+    {
+      "name": "LocalImagesEnterEpubManifestWithAltText",
+      "outcome": "Passed",
+      "duration": "00:00:01.4387610"
+    },
+    {
+      "name": "CorruptMetadataHasItsOwnSourceDiagnostic",
+      "outcome": "Passed",
+      "duration": "00:00:00.4652730"
+    },
+    {
+      "name": "SubstitutionsAndFootnotesBecomeSharedMarkup",
+      "outcome": "Passed",
+      "duration": "00:00:00.0988120"
+    },
+    {
+      "name": "EmptyCorpusSchemaIsRejected",
+      "outcome": "Passed",
+      "duration": "00:00:00.0806200"
+    },
+    {
+      "name": "OverlineAndUnderlineHaveDistinctRanks",
+      "outcome": "Passed",
+      "duration": "00:00:00.0106970"
+    },
+    {
+      "name": "NormalNestedDirectoryRemainsReachable",
+      "outcome": "Passed",
+      "duration": "00:00:00.0069990"
+    },
+    {
+      "name": "CancelledSnapshotNeverReadsSourcePayloads",
+      "outcome": "Passed",
+      "duration": "00:00:00.0310770"
+    },
+    {
+      "name": "MetadataCommandsEmitOneEnvelope(\"--help\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0039660"
+    },
+    {
+      "name": "AmbiguousRemoteHasOneError",
+      "outcome": "Passed",
+      "duration": "00:00:00.2712180"
+    },
+    {
+      "name": "InvalidLocksFailBeforeProbe(\"{\\\"schemaVersion\\\":1,\\\"pythonVersion\\\":\\\"3.12\\\",\\\"implementation\\\":\\\"cpython\\\",\\\"distributions\\\":null}\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1945700"
+    },
+    {
+      "name": "ExpandedApiContractPublishesDeterministically",
+      "outcome": "Passed",
+      "duration": "00:00:02.6267430"
+    },
+    {
+      "name": "MissingWorkingDirectoryIsOperational",
+      "outcome": "Passed",
+      "duration": "00:00:00.0298090"
+    },
+    {
+      "name": "OperatorsHaveDefinedPrecedence(\"not missing and html\",True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0014210"
+    },
+    {
+      "name": "RawMarkupCannotEnterAttributes(\"/bad'/\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.2708980"
+    },
+    {
+      "name": "AuthorMetadataIsEscaped",
+      "outcome": "Passed",
+      "duration": "00:00:00.0409040"
+    },
+    {
+      "name": "Acceptance: API source edits invalidate generated pages and narrative consumers",
+      "outcome": "Passed",
+      "duration": "00:00:34.4835350"
+    },
+    {
+      "name": "RootedSuffixesFail(\"/manual/a//b.html\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0008550"
+    },
+    {
+      "name": "UnknownLanguageVersionIsConfigurationFailure",
+      "outcome": "Passed",
+      "duration": "00:00:00.0486720"
+    },
+    {
+      "name": "NewlineIdentityFails",
+      "outcome": "Passed",
+      "duration": "00:00:00.0027680"
+    },
+    {
+      "name": "Acceptance: literal code does not expand an include directive",
+      "outcome": "Passed",
+      "duration": "00:00:00.2454000"
+    },
+    {
+      "name": "AmbiguousMarkersFail(\"{\\\"schemaVersion\\\":1,\\\"engine\\\":null}\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0516400"
+    },
+    {
+      "name": "DisabledBranchCannotRegisterGlossaryObjects",
+      "outcome": "Passed",
+      "duration": "00:00:00.0299730"
+    },
+    {
+      "name": "EncodedPunctuationRemainsSafe",
+      "outcome": "Passed",
+      "duration": "00:00:00.2127300"
+    },
+    {
+      "name": "Acceptance: unknown extension dependencies disable render reuse",
+      "outcome": "Passed",
+      "duration": "00:00:00.3897129"
+    },
+    {
+      "name": "DirectiveClaimsHaveBoundaries(\"py:autodoc\",False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004320"
+    },
+    {
+      "name": "MissingDeclaredRootIsContentFailure",
+      "outcome": "Passed",
+      "duration": "00:00:00.0731380"
+    },
+    {
+      "name": "ExcludePatternsHavePortableScope(\"a/b.md\",\"*.md\",False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0027490"
+    },
+    {
+      "name": "Acceptance: publication refuses duplicate identity variants and credential URLs",
+      "outcome": "Passed",
+      "duration": "00:00:00.0186560"
+    },
+    {
+      "name": "ExplicitRefreshRecordsExactBytesAndOrigin",
+      "outcome": "Passed",
+      "duration": "00:00:00.3734270"
+    },
+    {
+      "name": "RawScriptsRemainReadableSource",
+      "outcome": "Passed",
+      "duration": "00:00:00.3108320"
+    },
+    {
+      "name": "HeadHasLengthAndNoBody",
+      "outcome": "Passed",
+      "duration": "00:00:05.4804760"
+    },
+    {
+      "name": "RoleClaimsAreExplicit(\"numref\",True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0028840"
+    },
+    {
+      "name": "Acceptance: CLI emits a single finite result and native build needs no Python PATH",
+      "outcome": "Passed",
+      "duration": "00:00:00.9282480"
+    },
+    {
+      "name": "RawMarkupCannotEnterAttributes(\"/bad\\\"/\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.3008310"
+    },
+    {
+      "name": "EveryBranchIsParsed(\"\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006860"
+    },
+    {
+      "name": "ArgumentsRemainLiteral",
+      "outcome": "Passed",
+      "duration": "00:00:00.0016740"
+    },
+    {
+      "name": "BrokenManifestIsContentFailure(\"{\\\"schemaVersion\\\":1,\\\"engineContract\\\":2}\",\"DOC_THEME_VERSION\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.3326680"
+    },
+    {
+      "name": "Acceptance: generic XML IDs and see links resolve in generated API pages",
+      "outcome": "Passed",
+      "duration": "00:00:03.9251330"
+    },
+    {
+      "name": "Acceptance: XML documentation refuses external entities",
+      "outcome": "Passed",
+      "duration": "00:00:00.0166020"
+    },
+    {
+      "name": "OperatorsHaveDefinedPrecedence(\"html or missing and other\",True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0427220"
+    },
+    {
+      "name": "ModulesQualifyFunctionsAndOverloadsStayAmbiguous",
+      "outcome": "Passed",
+      "duration": "00:00:00.0097340"
+    },
+    {
+      "name": "NullCategoriesNeverBuild",
+      "outcome": "Passed",
+      "duration": "00:00:00.0635450"
+    },
+    {
+      "name": "Acceptance: preview rejects traversal malformed escapes and private markers",
+      "outcome": "Passed",
+      "duration": "00:00:00.0116240"
+    },
+    {
+      "name": "CliFailuresAreStructured([\"build\", \"--bad\"],\"DOC_CLI_OPTION\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0024370"
+    },
+    {
+      "name": "Acceptance: CLI preserves structured errors and reports nonoverwriting init",
+      "outcome": "Passed",
+      "duration": "00:00:00.4315960"
+    },
+    {
+      "name": "UnsafeReferenceMappingIsRejected",
+      "outcome": "Passed",
+      "duration": "00:00:00.1244250"
+    },
+    {
+      "name": "RichObjectsEnterSharedSymbols",
+      "outcome": "Passed",
+      "duration": "00:00:00.0214450"
+    },
+    {
+      "name": "ReservedSegmentsFail(\"con.md\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000820"
+    },
+    {
+      "name": "OversizeResponsePreservesPreviousInput",
+      "outcome": "Passed",
+      "duration": "00:00:00.3657990"
+    },
+    {
+      "name": "CancelledPublishLeavesNoOutput",
+      "outcome": "Passed",
+      "duration": "00:00:00.1333230"
+    },
+    {
+      "name": "InvalidBudgetFails(67108865)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000890"
+    },
+    {
+      "name": "EntitiesRemainPartOfSemanticTitles",
+      "outcome": "Passed",
+      "duration": "00:00:00.5516529"
+    },
+    {
+      "name": "MimetypeIsFirstAndUncompressed",
+      "outcome": "Passed",
+      "duration": "00:00:00.5483260"
+    },
+    {
+      "name": "ByteOffsetsCountCompleteScalars(5,3)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0015659"
+    },
+    {
+      "name": "MultipleContractsNeedCref",
+      "outcome": "Passed",
+      "duration": "00:00:00.9121970"
+    },
+    {
+      "name": "SnapshotDetectsNewInputs",
+      "outcome": "Passed",
+      "duration": "00:00:00.3334860"
+    },
+    {
+      "name": "MalformedRequestIsBadRequest",
+      "outcome": "Passed",
+      "duration": "00:00:01.7332440"
+    },
+    {
+      "name": "FormattingAndLinksBecomeXhtml",
+      "outcome": "Passed",
+      "duration": "00:00:00.2468400"
+    },
+    {
+      "name": "Acceptance: subprocess cancellation and output limits are bounded",
+      "outcome": "Passed",
+      "duration": "00:00:04.0941280"
+    },
+    {
+      "name": "AutolinksContributePlainText",
+      "outcome": "Passed",
+      "duration": "00:00:00.0356310"
+    },
+    {
+      "name": "OneInterfaceSuppliesItsContract",
+      "outcome": "Passed",
+      "duration": "00:00:00.1317680"
+    },
+    {
+      "name": "ExcludePatternsHavePortableScope(\"a/b.md\",\"a/?.md\",True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005730"
+    },
+    {
+      "name": "GenericOverrideDocsUseDerivedParameterNames",
+      "outcome": "Passed",
+      "duration": "00:00:01.5602730"
+    },
+    {
+      "name": "InlineInheritdocCopiesOnlyTheMatchingSection",
+      "outcome": "Passed",
+      "duration": "00:00:02.5002060"
+    },
+    {
+      "name": "Acceptance: warm builds reuse render outputs and match clean publication",
+      "outcome": "Passed",
+      "duration": "00:00:00.4599830"
+    },
+    {
+      "name": "ContentBetweenColumnsNeverDisappearsSilently",
+      "outcome": "Passed",
+      "duration": "00:00:00.0036680"
+    },
+    {
+      "name": "Acceptance: equivalent Markdown and reST section labels share semantic identity",
+      "outcome": "Passed",
+      "duration": "00:00:00.0218950"
+    },
+    {
+      "name": "DevelopmentCoverageToolsDoNotShipInNativePackage",
+      "outcome": "Passed",
+      "duration": "00:00:25.8341570"
+    },
+    {
+      "name": "OptInCopiesTheBaseContract",
+      "outcome": "Passed",
+      "duration": "00:00:01.1967140"
+    },
+    {
+      "name": "CodeExamplesDoNotBecomeExtensionFindings",
+      "outcome": "Passed",
+      "duration": "00:00:00.3527719"
+    },
+    {
+      "name": "AutomaticTitleUsesInventoryDisplayName",
+      "outcome": "Passed",
+      "duration": "00:00:00.3033030"
+    },
+    {
+      "name": "MissingIncludeIsActionable",
+      "outcome": "Passed",
+      "duration": "00:00:00.0305990"
+    },
+    {
+      "name": "SeeAlsoIsNarrativeResolvable",
+      "outcome": "Passed",
+      "duration": "00:00:00.0098010"
+    },
+    {
+      "name": "OversizedInputFailsBeforePublication",
+      "outcome": "Passed",
+      "duration": "00:00:00.1338300"
+    },
+    {
+      "name": "RawMarkupCannotEnterAttributes(\"/bad</\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.3014380"
+    },
+    {
+      "name": "MissingReferencesReturnContentExit",
+      "outcome": "Passed",
+      "duration": "00:00:00.3944110"
+    },
+    {
+      "name": "InvalidVariantFails(\"https://example.test/v1/#anchor\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0047300"
+    },
+    {
+      "name": "AmbiguousMarkersFail(\"{\\\"schemaVersion\\\":1,\\\"engine\\\":\\\"Other\\\",\\\"engine\\\":\\\"DocForge\\\"}\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1586270"
+    },
+    {
+      "name": "NfcDuplicateVariantsFail",
+      "outcome": "Passed",
+      "duration": "00:00:00.0306330"
+    },
+    {
+      "name": "Acceptance: inventory v2 roundtrip keeps colons and Unicode",
+      "outcome": "Passed",
+      "duration": "00:00:00.0071470"
+    },
+    {
+      "name": "RoleClaimsAreExplicit(\"py:func\",True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0127800"
+    },
+    {
+      "name": "OperatorsHaveDefinedPrecedence(\"(html or missing) and other\",False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0034430"
+    },
+    {
+      "name": "ThemeTemplateChangeInvalidatesEveryRenderedPage",
+      "outcome": "Passed",
+      "duration": "00:00:06.4534170"
+    },
+    {
+      "name": "Acceptance: changed captured inputs reject publication",
+      "outcome": "Passed",
+      "duration": "00:00:00.4820560"
+    },
+    {
+      "name": "FileDirectoryConflictsAreContentErrors(\"ASSETS\",\"assets/x.html\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001410"
+    },
+    {
+      "name": "Acceptance: base path rejects encoded traversal and controls",
+      "outcome": "Passed",
+      "duration": "00:00:01.2174720"
+    },
+    {
+      "name": "IncludedHeadingsKeepTheirAnchor",
+      "outcome": "Passed",
+      "duration": "00:00:00.2501800"
+    },
+    {
+      "name": "EveryBranchIsParsed(\"html or (\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0036840"
+    },
+    {
+      "name": "Acceptance: future plugin contract fails before transform",
+      "outcome": "Passed",
+      "duration": "00:00:00.0599810"
+    },
+    {
+      "name": "Acceptance: symbols normalize NFC and preserve identity namespaces",
+      "outcome": "Passed",
+      "duration": "00:00:00.0065270"
+    },
+    {
+      "name": "ExplicitCrefSelectsTheRequestedContract",
+      "outcome": "Passed",
+      "duration": "00:00:01.2236430"
+    },
+    {
+      "name": "DeclaredPluginInputChangesInvalidatePages",
+      "outcome": "Passed",
+      "duration": "00:00:09.8869640"
+    },
+    {
+      "name": "IncludeDoesNotReadArbitraryFiles",
+      "outcome": "Passed",
+      "duration": "00:00:00.0014060"
+    },
+    {
+      "name": "InvalidObjectsFail(\"name\",\"\",\"label\",\"x.html\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0015780"
+    },
+    {
+      "name": "InvalidBudgetDoesNotLaunch",
+      "outcome": "Passed",
+      "duration": "00:00:00.1487140"
+    },
+    {
+      "name": "CancelledVerificationStopsBeforeRecapture",
+      "outcome": "Passed",
+      "duration": "00:00:00.0535800"
+    },
+    {
+      "name": "Acceptance: command line rejects repeated and malformed options",
+      "outcome": "Passed",
+      "duration": "00:00:00.0021870"
+    },
+    {
+      "name": "FileDirectoryConflictsAreContentErrors(\"assets\",\"assets/image.png\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0056650"
+    },
+    {
+      "name": "UnknownContractFails(1,\"other\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007820"
+    },
+    {
+      "name": "BadMethodsAdvertiseAllowedMethods",
+      "outcome": "Passed",
+      "duration": "00:00:03.2770530"
+    },
+    {
+      "name": "EmptyInventoryRoundTrips",
+      "outcome": "Passed",
+      "duration": "00:00:00.0017200"
+    },
+    {
+      "name": "DisabledExpansionRetainsTheExplicitMarker",
+      "outcome": "Passed",
+      "duration": "00:00:01.6447430"
+    },
+    {
+      "name": "Acceptance: Roslyn distinguishes overloads and reports missing comments",
+      "outcome": "Passed",
+      "duration": "00:00:03.9619700"
+    },
+    {
+      "name": "InvalidObjectsFail(\"name\",\"std\",\"label\",\"\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004730"
+    },
+    {
+      "name": "AmbiguousMarkersFail(\"[]\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0506739"
+    },
+    {
+      "name": "InvalidLocksFailBeforeProbe(\"{}\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.2667810"
+    },
+    {
+      "name": "Acceptance: diagnostic envelopes sort and omit invented locations",
+      "outcome": "Passed",
+      "duration": "00:00:00.0096450"
+    },
+    {
+      "name": "Acceptance: overlapping roots and source traversal are rejected",
+      "outcome": "Passed",
+      "duration": "00:00:00.0472200"
+    },
+    {
+      "name": "InvalidBudgetFails(-1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0014679"
+    },
+    {
+      "name": "InvalidParameterDocumentationIsVisible",
+      "outcome": "Passed",
+      "duration": "00:00:00.6768850"
+    },
+    {
+      "name": "DirectiveClaimsHaveBoundaries(\"c:type\",True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0016070"
+    },
+    {
+      "name": "DefinesSelectOnlyTheChosenApi",
+      "outcome": "Passed",
+      "duration": "00:00:02.0856210"
+    },
+    {
+      "name": "Acceptance: deleted unlisted pages and assets leave no stale output",
+      "outcome": "Passed",
+      "duration": "00:00:00.4923580"
+    },
+    {
+      "name": "AssessmentWritesStaticFindings",
+      "outcome": "Passed",
+      "duration": "00:00:01.7266720"
+    },
+    {
+      "name": "SyntheticMetadataNeverBecomesRealManualEvidence",
+      "outcome": "Passed",
+      "duration": "00:00:01.3633590"
+    },
+    {
+      "name": "Acceptance: fake ownership marker never authorizes site replacement",
+      "outcome": "Passed",
+      "duration": "00:00:00.5362600"
+    },
+    {
+      "name": "BadRangesAreContentFailures(\"9999999999999999999\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.3771180"
+    },
+    {
+      "name": "ComponentLocaleControlsDocumentLanguage",
+      "outcome": "Passed",
+      "duration": "00:00:00.0384690"
+    },
+    {
+      "name": "WritingMetadataOverDirectoryIsOperational",
+      "outcome": "Passed",
+      "duration": "00:00:00.0218460"
+    },
+    {
+      "name": "OversizedSourceIsDiagnosedBeforeParsing",
+      "outcome": "Passed",
+      "duration": "00:00:00.7215960"
+    },
+    {
+      "name": "StatusIsJsonAndOutsidePrefixIsNotServed",
+      "outcome": "Passed",
+      "duration": "00:00:01.6119070"
+    },
+    {
+      "name": "ExplicitContractIsIncludedButPrivateHelpersAreNot",
+      "outcome": "Passed",
+      "duration": "00:00:01.7575230"
+    },
+    {
+      "name": "FinalFlushRetainsNonSecrets",
+      "outcome": "Passed",
+      "duration": "00:00:00.0073470"
+    },
+    {
+      "name": "CycleIncludesTheWholeDependencyChain",
+      "outcome": "Passed",
+      "duration": "00:00:00.2042590"
+    },
+    {
+      "name": "DeepExpressionsFail",
+      "outcome": "Passed",
+      "duration": "00:00:00.0576870"
+    },
+    {
+      "name": "InvalidBudgetIsConfigurationFailure",
+      "outcome": "Passed",
+      "duration": "00:00:00.0629180"
+    },
+    {
+      "name": "Acceptance: writer leases reject concurrent ownership and recover after disposal",
+      "outcome": "Passed",
+      "duration": "00:00:00.0202260"
+    },
+    {
+      "name": "ByteOffsetsCountCompleteScalars(2,2)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001730"
+    },
+    {
+      "name": "Acceptance: advanced configuration rejects null contracts before parsing",
+      "outcome": "Passed",
+      "duration": "00:00:00.4328730"
+    }
+  ]
+}

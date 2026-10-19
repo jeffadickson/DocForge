@@ -26,6 +26,20 @@ public static class ApiDocumentation
    return XElement.Load(reader).Descendants().Where(e=>e.Name.LocalName is "see" or "seealso").Select(e=>(string?)e.Attribute("cref")).Where(v=>!string.IsNullOrWhiteSpace(v)).Cast<string>().Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
   } catch(XmlException) { return []; }
  }
+ public static IReadOnlyList<(string Url,string Title)> ExternalReferences(string xml,DiagnosticBag diagnostics,SourcePosition source)
+ {
+  if(string.IsNullOrWhiteSpace(xml))return [];
+  try{
+   using var reader=XmlReader.Create(new StringReader(xml),new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=1024*1024});
+   var result=new List<(string,string)>();var root=XElement.Load(reader);
+   foreach(var node in root.Descendants().Where(e=>e.Name.LocalName is "see" or "seealso").Where(e=>e.Attribute("href") is not null)){
+    string value=node.Attribute("href")!.Value;
+    if(!Uri.TryCreate(value,UriKind.Absolute,out var uri) || uri.Scheme is not ("http" or "https") || !string.IsNullOrEmpty(uri.UserInfo)){diagnostics.Add(new("DOC_LINK_SCHEME","API documentation href must be an HTTP(S) URL without credentials.",Source:source));continue;}
+    result.Add((uri.AbsoluteUri,string.IsNullOrWhiteSpace(node.Value)?uri.AbsoluteUri:node.Value));
+   }
+   return result.Distinct().ToArray();
+  }catch(XmlException){return [];}
+ }
  private static string Inline(XContainer element) => string.Concat(element.Nodes().Select(n=>n switch {
   XText text=>HtmlRenderer.Escape(text.Value),
   XElement e when e.Name.LocalName is "see" or "seealso" && e.Attribute("cref") is { } cref => "<code>"+HtmlRenderer.Escape(e.Value.Length>0?e.Value:cref.Value)+"</code>",

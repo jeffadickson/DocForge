@@ -10,7 +10,7 @@ def main(number):
  assert not any(s.startswith(prefix) for s in subjects.splitlines()),"Checkpoint batch already committed"
  records=[json.loads(x) for x in (RUN/"journal.jsonl").read_text().splitlines()]
  paths={path for record in records[-25:] for path in record["files"]}
- paths.update(["tools/development/evolution_passes.py",RUN.relative_to(ROOT).as_posix()])
+ paths.update(["tools/development/evolution_passes.py","tools/development/evolution_commit.py","tests/DocForge.Tests/ProcessCases.cs","tests/DocForge.Tests/BridgeCases.cs",RUN.relative_to(ROOT).as_posix()])
  subprocess.run(["git","add","--",*sorted(paths)],cwd=ROOT,check=True)
  subprocess.run(["git","commit","-m",prefix+" "+records[-1]["summary"]],cwd=ROOT,check=True)
 if __name__=="__main__":main(int(sys.argv[1]))

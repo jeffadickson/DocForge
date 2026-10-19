@@ -11,9 +11,10 @@ public static class ApiPages
   foreach(var m in members) {
    string anchor="api-"+RenderCache.HashText(m.Id)[..24];
    text.AppendLine("## "+Escape(m.Name)+" {#"+anchor+"}").AppendLine().AppendLine("~~~csharp").AppendLine(m.Signature).AppendLine("~~~").AppendLine().AppendLine(ApiDocumentation.Render(m,diagnostics)).AppendLine();
-   foreach(string reference in ApiDocumentation.References(m.Xml))text.AppendLine("[Related symbol](xref:dotnet:member:"+Uri.EscapeDataString(reference)+")").AppendLine();
+   foreach(var link in ApiDocumentation.ExternalReferences(m.Xml,diagnostics,m.Source))text.AppendLine("["+Escape(link.Title)+"]("+link.Url+")").AppendLine();
+   foreach(string reference in ApiDocumentation.References(m.Xml)){string target=options.ReferenceLinks.TryGetValue(reference,out var remote) && !members.Any(member=>member.Id==reference)?remote:"xref:dotnet:member:"+Uri.EscapeDataString(reference);text.AppendLine("[Related symbol]("+target+")").AppendLine();}
   }
-  var page=MarkdownFrontend.Parse(relative,Path.Combine(build.SourceRoot,relative),text.ToString(),diagnostics); page.Route=UrlPaths.RouteFor(relative); page.Dependencies.Clear();
+  var page=MarkdownFrontend.Parse(relative,Path.Combine(build.SourceRoot,relative),text.ToString(),diagnostics); page.Route=UrlPaths.RouteFor(relative);page.ApiMembers=members; page.Dependencies.Clear();
   foreach(string input in options.Sources.Concat(options.References)) page.Dependencies.Add(PathRules.Canonical(Path.GetFullPath(input,build.Directory)));
   foreach(var m in members) {
    string anchor="api-"+RenderCache.HashText(m.Id)[..24]; page.LocalSymbols.Add(new("dotnet","member",m.Id,anchor,m.Name,m.Source));
