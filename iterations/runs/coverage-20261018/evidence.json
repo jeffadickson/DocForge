@@ -1,0 +1,2097 @@
+{
+  "schemaVersion": 1,
+  "scope": "Scoped implementation and acceptance-fixture assignments only; canonical requirement statuses remain unchanged. Overall coverage is not requirement verification.",
+  "requirements": {
+    "DOC-001": [],
+    "DOC-002": [
+      {
+        "iteration": 11,
+        "summary": "Avoid repeated full source splitting for every Markdown heading",
+        "files": [
+          "src/DocForge.Core/MarkdownFrontend.cs"
+        ]
+      },
+      {
+        "iteration": 111,
+        "summary": "Keep decoded HTML entities and autolinks in semantic plain text",
+        "files": [
+          "src/DocForge.Core/MarkdownFrontend.cs",
+          "src/DocForge.Core/EpubBook.cs"
+        ]
+      }
+    ],
+    "DOC-003": [],
+    "DOC-004": [],
+    "DOC-005": [],
+    "DOC-006": [
+      {
+        "iteration": 115,
+        "summary": "Differentiate malformed HTTP request lines from unsupported methods",
+        "files": [
+          "src/DocForge.Core/PreviewServer.cs"
+        ]
+      },
+      {
+        "iteration": 116,
+        "summary": "Exercise actual preview malformed request and method responses",
+        "files": [
+          "tests/DocForge.NUnit/PreviewRequestPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 121,
+        "summary": "Emit the HTTP Allow header with real line delimiters",
+        "files": [
+          "src/DocForge.Core/PreviewServer.cs"
+        ]
+      }
+    ],
+    "DOC-007": [],
+    "DOC-008": [
+      {
+        "iteration": 115,
+        "summary": "Differentiate malformed HTTP request lines from unsupported methods",
+        "files": [
+          "src/DocForge.Core/PreviewServer.cs"
+        ]
+      },
+      {
+        "iteration": 116,
+        "summary": "Exercise actual preview malformed request and method responses",
+        "files": [
+          "tests/DocForge.NUnit/PreviewRequestPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 121,
+        "summary": "Emit the HTTP Allow header with real line delimiters",
+        "files": [
+          "src/DocForge.Core/PreviewServer.cs"
+        ]
+      },
+      {
+        "iteration": 143,
+        "summary": "Generate second-run requirement associations without asserting blanket acceptance",
+        "files": [
+          "tools/development/coverage_requirements.py"
+        ]
+      }
+    ],
+    "DOC-009": [
+      {
+        "iteration": 29,
+        "summary": "Exclude theme package sources from documentation page discovery",
+        "files": [
+          "src/DocForge.Core/SourceDiscovery.cs"
+        ]
+      },
+      {
+        "iteration": 30,
+        "summary": "Exercise theme README isolation and source glob behavior",
+        "files": [
+          "tests/DocForge.NUnit/DiscoveryPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 84,
+        "summary": "Reject null and empty theme manifest input paths explicitly",
+        "files": [
+          "src/DocForge.Core/ThemePackage.cs"
+        ]
+      },
+      {
+        "iteration": 85,
+        "summary": "Exercise malformed and incompatible theme manifests",
+        "files": [
+          "tests/DocForge.NUnit/ThemeSchemaPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 86,
+        "summary": "Exercise custom theme rendering escaping and unknown tokens",
+        "files": [
+          "tests/DocForge.NUnit/ThemeRenderingPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 98,
+        "summary": "Exercise theme edits across warm and clean builds",
+        "files": [
+          "tests/DocForge.NUnit/ThemeCachePolicy.cs"
+        ]
+      }
+    ],
+    "DOC-010": [
+      {
+        "iteration": 140,
+        "summary": "Exercise EPUB local images and deterministic media packaging",
+        "files": [
+          "tests/DocForge.NUnit/EpubImagePolicy.cs"
+        ]
+      }
+    ],
+    "DOC-011": [],
+    "DOC-012": [
+      {
+        "iteration": 65,
+        "summary": "Preserve long final cells in supported reST simple tables",
+        "files": [
+          "src/DocForge.Core/RstTables.cs"
+        ]
+      },
+      {
+        "iteration": 66,
+        "summary": "Exercise reST table long cells inline markup and unsupported closures",
+        "files": [
+          "tests/DocForge.NUnit/SimpleTables.cs"
+        ]
+      },
+      {
+        "iteration": 67,
+        "summary": "Distinguish overlined and underline-only reST heading styles",
+        "files": [
+          "src/DocForge.Core/ReStructuredTextFrontend.cs"
+        ]
+      },
+      {
+        "iteration": 68,
+        "summary": "Exercise overline section hierarchy and literal paragraph fences",
+        "files": [
+          "tests/DocForge.NUnit/RstSectionHierarchy.cs"
+        ]
+      },
+      {
+        "iteration": 92,
+        "summary": "Exercise substitutions and footnotes while protecting literal code",
+        "files": [
+          "tests/DocForge.NUnit/RstTextFeatures.cs"
+        ]
+      },
+      {
+        "iteration": 129,
+        "summary": "Diagnose reST simple table cell overflow instead of truncating between columns",
+        "files": [
+          "src/DocForge.Core/RstTables.cs"
+        ]
+      },
+      {
+        "iteration": 130,
+        "summary": "Exercise table overflow and EPUB mimetype container conformance",
+        "files": [
+          "tests/DocForge.NUnit/TableOverflowPolicy.cs",
+          "tests/DocForge.NUnit/EpubContainerPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-013": [
+      {
+        "iteration": 21,
+        "summary": "Translate overflowing literalinclude line numbers into content diagnostics",
+        "files": [
+          "src/DocForge.Core/LiteralIncludes.cs"
+        ]
+      },
+      {
+        "iteration": 22,
+        "summary": "Exercise literalinclude overflow and reversed line ranges",
+        "files": [
+          "tests/DocForge.NUnit/LiteralRangePolicy.cs"
+        ]
+      },
+      {
+        "iteration": 35,
+        "summary": "Report missing include targets directly at resolution",
+        "files": [
+          "src/DocForge.Core/NativeSourceReader.cs"
+        ]
+      },
+      {
+        "iteration": 90,
+        "summary": "Exercise static Python module symbols and overload aliases",
+        "files": [
+          "tests/DocForge.NUnit/StaticDomainPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 91,
+        "summary": "Exercise figure math glossary and index semantic registration",
+        "files": [
+          "tests/DocForge.NUnit/RstSemanticObjects.cs"
+        ]
+      },
+      {
+        "iteration": 94,
+        "summary": "Exercise toctree order caption title override and depth diagnostics",
+        "files": [
+          "tests/DocForge.NUnit/RstNavigationPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-014": [
+      {
+        "iteration": 13,
+        "summary": "Reject unrepresentable inventory exports instead of silently dropping targets",
+        "files": [
+          "src/DocForge.Core/SphinxInventory.cs"
+        ]
+      },
+      {
+        "iteration": 14,
+        "summary": "Verify malformed inventory exports cannot lose objects silently",
+        "files": [
+          "tests/DocForge.NUnit/InventoryExportPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 15,
+        "summary": "Decode inventory headers strictly as UTF8",
+        "files": [
+          "src/DocForge.Core/SphinxInventory.cs"
+        ]
+      },
+      {
+        "iteration": 16,
+        "summary": "Exercise invalid UTF8 and incorrect inventory header versions",
+        "files": [
+          "tests/DocForge.NUnit/InventoryHeaderPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 18,
+        "summary": "Exercise compressed inventory expansion and invalid budgets",
+        "files": [
+          "tests/DocForge.NUnit/InventoryBudget.cs"
+        ]
+      },
+      {
+        "iteration": 38,
+        "summary": "Exercise remote ambiguity without duplicate missing-target errors",
+        "files": [
+          "tests/DocForge.NUnit/RemoteResolution.cs"
+        ]
+      },
+      {
+        "iteration": 39,
+        "summary": "Use published inventory titles for automatic external reference display",
+        "files": [
+          "src/DocForge.Core/SemanticResolver.cs"
+        ]
+      },
+      {
+        "iteration": 40,
+        "summary": "Exercise automatic external titles and source dependency tracking",
+        "files": [
+          "tests/DocForge.NUnit/RemoteTitles.cs"
+        ]
+      },
+      {
+        "iteration": 41,
+        "summary": "Normalize external inventory domain and kind identities consistently",
+        "files": [
+          "src/DocForge.Core/ExternalSymbols.cs"
+        ]
+      },
+      {
+        "iteration": 42,
+        "summary": "Exercise composed and decomposed external identifiers",
+        "files": [
+          "tests/DocForge.NUnit/RemoteUnicode.cs"
+        ]
+      },
+      {
+        "iteration": 59,
+        "summary": "Require inventory base URLs to denote stable directories",
+        "files": [
+          "src/DocForge.Core/ConfigurationValidator.cs"
+        ]
+      },
+      {
+        "iteration": 60,
+        "summary": "Exercise inventory URL base query fragment and relative URL resolution",
+        "files": [
+          "tests/DocForge.NUnit/InventoryOriginPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 61,
+        "summary": "Match pinned Sphinx support for inventory object names containing spaces",
+        "files": [
+          "src/DocForge.Core/SphinxInventory.cs",
+          "tests/DocForge.NUnit/InventoryExportPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 62,
+        "summary": "Exercise Sphinx compatible inventory names and URI dollar expansion",
+        "files": [
+          "tests/DocForge.NUnit/InventorySpaces.cs"
+        ]
+      },
+      {
+        "iteration": 63,
+        "summary": "Export one Sphinx inventory per identity namespace instead of flattening components",
+        "files": [
+          "src/DocForge.Core/NativeInventory.cs"
+        ]
+      },
+      {
+        "iteration": 64,
+        "summary": "Exercise composed inventory exports without cross project label leakage",
+        "files": [
+          "tests/DocForge.NUnit/InventoryNamespaces.cs"
+        ]
+      }
+    ],
+    "DOC-015": [],
+    "DOC-016": [],
+    "DOC-017": [],
+    "DOC-018": [],
+    "DOC-019": [],
+    "DOC-020": [],
+    "DOC-021": [
+      {
+        "iteration": 19,
+        "summary": "Validate publication variant directory URLs consistently with canonical origins",
+        "files": [
+          "src/DocForge.Core/ConfigurationValidator.cs"
+        ]
+      },
+      {
+        "iteration": 20,
+        "summary": "Exercise unsafe publication variants and NFC identity collisions",
+        "files": [
+          "tests/DocForge.NUnit/VariantPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 45,
+        "summary": "Render component document language from its scoped locale",
+        "files": [
+          "src/DocForge.Core/HtmlRenderer.cs",
+          "src/DocForge.Core/ThemePackage.cs"
+        ]
+      },
+      {
+        "iteration": 46,
+        "summary": "Exercise language metadata for composed documents",
+        "files": [
+          "tests/DocForge.NUnit/ScopedLanguage.cs"
+        ]
+      },
+      {
+        "iteration": 107,
+        "summary": "Use scoped component locale on EPUB chapter language metadata",
+        "files": [
+          "src/DocForge.Core/EpubBook.cs"
+        ]
+      },
+      {
+        "iteration": 108,
+        "summary": "Exercise multilingual EPUB chapter metadata independently from primary book locale",
+        "files": [
+          "tests/DocForge.NUnit/EpubLocalePolicy.cs"
+        ]
+      }
+    ],
+    "DOC-022": [],
+    "DOC-023": [
+      {
+        "iteration": 101,
+        "summary": "Use semantic heading IDs in EPUB chapters despite transformed source positions",
+        "files": [
+          "src/DocForge.Core/EpubBook.cs"
+        ]
+      },
+      {
+        "iteration": 102,
+        "summary": "Exercise EPUB anchors from source-mapped included headings",
+        "files": [
+          "tests/DocForge.NUnit/EpubFixture.cs",
+          "tests/DocForge.NUnit/EpubProvenance.cs"
+        ]
+      },
+      {
+        "iteration": 103,
+        "summary": "Preserve EPUB inline emphasis code links and images in reading order",
+        "files": [
+          "src/DocForge.Core/EpubBook.cs"
+        ]
+      },
+      {
+        "iteration": 104,
+        "summary": "Exercise inline EPUB formatting and nonexecuting raw HTML fallback",
+        "files": [
+          "tests/DocForge.NUnit/EpubInlinePolicy.cs"
+        ]
+      },
+      {
+        "iteration": 105,
+        "summary": "Preserve nonheading semantic anchors in EPUB static fallback chapters",
+        "files": [
+          "src/DocForge.Core/EpubBook.cs"
+        ]
+      },
+      {
+        "iteration": 106,
+        "summary": "Exercise EPUB figure targets and valid uncompressed mimetype headers",
+        "files": [
+          "tests/DocForge.NUnit/EpubSemanticTargets.cs"
+        ]
+      },
+      {
+        "iteration": 107,
+        "summary": "Use scoped component locale on EPUB chapter language metadata",
+        "files": [
+          "src/DocForge.Core/EpubBook.cs"
+        ]
+      },
+      {
+        "iteration": 108,
+        "summary": "Exercise multilingual EPUB chapter metadata independently from primary book locale",
+        "files": [
+          "tests/DocForge.NUnit/EpubLocalePolicy.cs"
+        ]
+      },
+      {
+        "iteration": 112,
+        "summary": "Exercise entity-bearing titles search text and EPUB readable text",
+        "files": [
+          "tests/DocForge.NUnit/EntityTextPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 130,
+        "summary": "Exercise table overflow and EPUB mimetype container conformance",
+        "files": [
+          "tests/DocForge.NUnit/TableOverflowPolicy.cs",
+          "tests/DocForge.NUnit/EpubContainerPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 139,
+        "summary": "Serve EPUB and XML publication artifacts with their declared media types",
+        "files": [
+          "src/DocForge.Core/StaticPaths.cs"
+        ]
+      },
+      {
+        "iteration": 140,
+        "summary": "Exercise EPUB local images and deterministic media packaging",
+        "files": [
+          "tests/DocForge.NUnit/EpubImagePolicy.cs"
+        ]
+      }
+    ],
+    "DOC-024": [
+      {
+        "iteration": 91,
+        "summary": "Exercise figure math glossary and index semantic registration",
+        "files": [
+          "tests/DocForge.NUnit/RstSemanticObjects.cs"
+        ]
+      },
+      {
+        "iteration": 105,
+        "summary": "Preserve nonheading semantic anchors in EPUB static fallback chapters",
+        "files": [
+          "src/DocForge.Core/EpubBook.cs"
+        ]
+      },
+      {
+        "iteration": 106,
+        "summary": "Exercise EPUB figure targets and valid uncompressed mimetype headers",
+        "files": [
+          "tests/DocForge.NUnit/EpubSemanticTargets.cs"
+        ]
+      }
+    ],
+    "DOC-025": [
+      {
+        "iteration": 45,
+        "summary": "Render component document language from its scoped locale",
+        "files": [
+          "src/DocForge.Core/HtmlRenderer.cs",
+          "src/DocForge.Core/ThemePackage.cs"
+        ]
+      },
+      {
+        "iteration": 46,
+        "summary": "Exercise language metadata for composed documents",
+        "files": [
+          "tests/DocForge.NUnit/ScopedLanguage.cs"
+        ]
+      },
+      {
+        "iteration": 86,
+        "summary": "Exercise custom theme rendering escaping and unknown tokens",
+        "files": [
+          "tests/DocForge.NUnit/ThemeRenderingPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 87,
+        "summary": "Reject raw HTML attribute delimiters in configured hosting prefixes",
+        "files": [
+          "src/DocForge.Core/PathRules.cs"
+        ]
+      },
+      {
+        "iteration": 88,
+        "summary": "Exercise URL prefix attribute delimiters and encoded path characters",
+        "files": [
+          "tests/DocForge.NUnit/BasePathMarkupPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-026": [
+      {
+        "iteration": 2,
+        "summary": "Add pinned NUnit VSTest project without executing acceptance cases",
+        "files": [
+          "tests/DocForge.NUnit/DocForge.NUnit.csproj"
+        ]
+      },
+      {
+        "iteration": 9,
+        "summary": "Supply the scheduled NUnit Coverlet ReportGenerator checkpoint command",
+        "files": [
+          "tools/development/coverage-checkpoint.ps1"
+        ]
+      },
+      {
+        "iteration": 10,
+        "summary": "Wire NUnit into solution and preserve tooling license provenance",
+        "files": [
+          "DocForge.slnx",
+          "tools/reporting/NOTICE.txt"
+        ]
+      },
+      {
+        "iteration": 148,
+        "summary": "Prepare source-linked package receipt generation for the final candidate",
+        "files": [
+          "tools/development/coverage_package_receipt.py"
+        ]
+      },
+      {
+        "iteration": 149,
+        "summary": "Document reproducible NUnit coverage workflow and its measurement limits",
+        "files": [
+          "docs/nunit-coverage.md",
+          "tools/reporting/README.md"
+        ]
+      }
+    ],
+    "DOC-027": [
+      {
+        "iteration": 55,
+        "summary": "Canonicalize transaction staging and backup paths for relative output callers",
+        "files": [
+          "src/DocForge.Core/OutputTransaction.cs"
+        ]
+      }
+    ],
+    "DOC-028": [],
+    "DOC-029": [
+      {
+        "iteration": 7,
+        "summary": "Guard the NUnit assembly against unscheduled test runs",
+        "files": [
+          "tests/DocForge.NUnit/CheckpointGuard.cs"
+        ]
+      },
+      {
+        "iteration": 99,
+        "summary": "Refuse dirty application inputs before recording checkpoint source revisions",
+        "files": [
+          "tools/development/coverage-checkpoint.ps1",
+          "tools/development/coverage_evidence.py"
+        ]
+      },
+      {
+        "iteration": 141,
+        "summary": "Audit all new iterations commit groups checkpoints and immutable previous-run history",
+        "files": [
+          "tools/development/coverage_audit.py"
+        ]
+      }
+    ],
+    "DOC-030": [
+      {
+        "iteration": 27,
+        "summary": "Reject configuration stored in generated output or cache roots",
+        "files": [
+          "src/DocForge.Core/PathRules.cs"
+        ]
+      },
+      {
+        "iteration": 28,
+        "summary": "Exercise generated-root configuration rejection before publication",
+        "files": [
+          "tests/DocForge.NUnit/ConfigurationPlacement.cs"
+        ]
+      },
+      {
+        "iteration": 33,
+        "summary": "Read snapshot files through a bounded stream even when a file grows",
+        "files": [
+          "src/DocForge.Core/InputSnapshot.cs"
+        ]
+      },
+      {
+        "iteration": 34,
+        "summary": "Exercise snapshot limits without allocating oversized source buffers",
+        "files": [
+          "tests/DocForge.NUnit/SnapshotBudget.cs"
+        ]
+      },
+      {
+        "iteration": 43,
+        "summary": "Count unique captured files once across overlapping declared input scopes",
+        "files": [
+          "src/DocForge.Core/InputSnapshot.cs"
+        ]
+      },
+      {
+        "iteration": 44,
+        "summary": "Exercise overlapping input roots without double-charging memory budgets",
+        "files": [
+          "tests/DocForge.NUnit/OverlappingInputs.cs"
+        ]
+      },
+      {
+        "iteration": 87,
+        "summary": "Reject raw HTML attribute delimiters in configured hosting prefixes",
+        "files": [
+          "src/DocForge.Core/PathRules.cs"
+        ]
+      },
+      {
+        "iteration": 88,
+        "summary": "Exercise URL prefix attribute delimiters and encoded path characters",
+        "files": [
+          "tests/DocForge.NUnit/BasePathMarkupPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-031": [],
+    "DOC-032": [],
+    "DOC-033": [
+      {
+        "iteration": 20,
+        "summary": "Exercise unsafe publication variants and NFC identity collisions",
+        "files": [
+          "tests/DocForge.NUnit/VariantPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-034": [],
+    "DOC-035": [],
+    "DOC-036": [],
+    "DOC-037": [
+      {
+        "iteration": 31,
+        "summary": "Reject command-specific options that the selected CLI action would ignore",
+        "files": [
+          "src/DocForge.Core/CommandLine.cs"
+        ]
+      },
+      {
+        "iteration": 32,
+        "summary": "Exercise CLI option applicability and literal metacharacter arguments",
+        "files": [
+          "tests/DocForge.NUnit/CliApplicability.cs"
+        ]
+      },
+      {
+        "iteration": 71,
+        "summary": "Exercise finite help and version envelopes through the managed CLI",
+        "files": [
+          "tests/DocForge.NUnit/CliCapture.cs",
+          "tests/DocForge.NUnit/CliHelpEnvelopes.cs"
+        ]
+      }
+    ],
+    "DOC-038": [],
+    "DOC-039": [],
+    "DOC-040": [
+      {
+        "iteration": 49,
+        "summary": "Reject rooted preview suffixes before filesystem lookup",
+        "files": [
+          "src/DocForge.Core/StaticPaths.cs"
+        ]
+      },
+      {
+        "iteration": 50,
+        "summary": "Exercise preview rooted and duplicate-separator request boundaries",
+        "files": [
+          "tests/DocForge.NUnit/PreviewSeparators.cs"
+        ]
+      },
+      {
+        "iteration": 113,
+        "summary": "Make preview responses explicitly uncacheable during rebuilds",
+        "files": [
+          "src/DocForge.Core/PreviewServer.cs"
+        ]
+      },
+      {
+        "iteration": 114,
+        "summary": "Exercise real preview HEAD headers and publication freshness policy",
+        "files": [
+          "tests/DocForge.NUnit/PreviewFixture.cs",
+          "tests/DocForge.NUnit/PreviewHttpHeaders.cs"
+        ]
+      },
+      {
+        "iteration": 122,
+        "summary": "Exercise preview status JSON and prefix isolation over real HTTP",
+        "files": [
+          "tests/DocForge.NUnit/PreviewStatusPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 139,
+        "summary": "Serve EPUB and XML publication artifacts with their declared media types",
+        "files": [
+          "src/DocForge.Core/StaticPaths.cs"
+        ]
+      }
+    ],
+    "DOC-041": [
+      {
+        "iteration": 31,
+        "summary": "Reject command-specific options that the selected CLI action would ignore",
+        "files": [
+          "src/DocForge.Core/CommandLine.cs"
+        ]
+      },
+      {
+        "iteration": 51,
+        "summary": "Validate expected manual schemas before launching a build",
+        "files": [
+          "src/DocForge.Core/BuildSemantics.cs"
+        ]
+      },
+      {
+        "iteration": 52,
+        "summary": "Exercise malformed expectations before any output generation",
+        "files": [
+          "tests/DocForge.NUnit/ExpectedManifestPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 77,
+        "summary": "Exercise CLI manual verification schema failures before building",
+        "files": [
+          "tests/DocForge.NUnit/CliManualPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 84,
+        "summary": "Reject null and empty theme manifest input paths explicitly",
+        "files": [
+          "src/DocForge.Core/ThemePackage.cs"
+        ]
+      },
+      {
+        "iteration": 137,
+        "summary": "Exercise malformed Python environment locks before any interpreter launch",
+        "files": [
+          "tests/DocForge.NUnit/PythonLockSchemaPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-042": [],
+    "DOC-043": [
+      {
+        "iteration": 12,
+        "summary": "Exercise many CRLF Unicode headings while preserving authored labels",
+        "files": [
+          "tests/DocForge.NUnit/HeadingVolume.cs"
+        ]
+      }
+    ],
+    "DOC-044": [],
+    "DOC-045": [
+      {
+        "iteration": 47,
+        "summary": "Reject image links targeting documentation pages",
+        "files": [
+          "src/DocForge.Core/ContentLinks.cs"
+        ]
+      },
+      {
+        "iteration": 48,
+        "summary": "Exercise image-to-document type errors without replacing prior output",
+        "files": [
+          "tests/DocForge.NUnit/ImageTargetPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-046": [],
+    "DOC-047": [],
+    "DOC-048": [],
+    "DOC-049": [],
+    "DOC-050": [
+      {
+        "iteration": 66,
+        "summary": "Exercise reST table long cells inline markup and unsupported closures",
+        "files": [
+          "tests/DocForge.NUnit/SimpleTables.cs"
+        ]
+      },
+      {
+        "iteration": 67,
+        "summary": "Distinguish overlined and underline-only reST heading styles",
+        "files": [
+          "src/DocForge.Core/ReStructuredTextFrontend.cs"
+        ]
+      },
+      {
+        "iteration": 68,
+        "summary": "Exercise overline section hierarchy and literal paragraph fences",
+        "files": [
+          "tests/DocForge.NUnit/RstSectionHierarchy.cs"
+        ]
+      }
+    ],
+    "DOC-051": [
+      {
+        "iteration": 63,
+        "summary": "Export one Sphinx inventory per identity namespace instead of flattening components",
+        "files": [
+          "src/DocForge.Core/NativeInventory.cs"
+        ]
+      },
+      {
+        "iteration": 64,
+        "summary": "Exercise composed inventory exports without cross project label leakage",
+        "files": [
+          "tests/DocForge.NUnit/InventoryNamespaces.cs"
+        ]
+      }
+    ],
+    "DOC-052": [
+      {
+        "iteration": 37,
+        "summary": "Emit one precise diagnostic for missing or ambiguous external references",
+        "files": [
+          "src/DocForge.Core/ExternalSymbols.cs",
+          "src/DocForge.Core/SemanticResolver.cs"
+        ]
+      },
+      {
+        "iteration": 38,
+        "summary": "Exercise remote ambiguity without duplicate missing-target errors",
+        "files": [
+          "tests/DocForge.NUnit/RemoteResolution.cs"
+        ]
+      },
+      {
+        "iteration": 90,
+        "summary": "Exercise static Python module symbols and overload aliases",
+        "files": [
+          "tests/DocForge.NUnit/StaticDomainPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-053": [
+      {
+        "iteration": 37,
+        "summary": "Emit one precise diagnostic for missing or ambiguous external references",
+        "files": [
+          "src/DocForge.Core/ExternalSymbols.cs",
+          "src/DocForge.Core/SemanticResolver.cs"
+        ]
+      }
+    ],
+    "DOC-054": [
+      {
+        "iteration": 94,
+        "summary": "Exercise toctree order caption title override and depth diagnostics",
+        "files": [
+          "tests/DocForge.NUnit/RstNavigationPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-055": [
+      {
+        "iteration": 39,
+        "summary": "Use published inventory titles for automatic external reference display",
+        "files": [
+          "src/DocForge.Core/SemanticResolver.cs"
+        ]
+      },
+      {
+        "iteration": 40,
+        "summary": "Exercise automatic external titles and source dependency tracking",
+        "files": [
+          "tests/DocForge.NUnit/RemoteTitles.cs"
+        ]
+      },
+      {
+        "iteration": 111,
+        "summary": "Keep decoded HTML entities and autolinks in semantic plain text",
+        "files": [
+          "src/DocForge.Core/MarkdownFrontend.cs",
+          "src/DocForge.Core/EpubBook.cs"
+        ]
+      },
+      {
+        "iteration": 112,
+        "summary": "Exercise entity-bearing titles search text and EPUB readable text",
+        "files": [
+          "tests/DocForge.NUnit/EntityTextPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-056": [],
+    "DOC-057": [
+      {
+        "iteration": 117,
+        "summary": "Report navigation configuration locations without absolute machine paths",
+        "files": [
+          "src/DocForge.Core/Navigation.cs"
+        ]
+      },
+      {
+        "iteration": 118,
+        "summary": "Exercise portable configuration source locations for missing navigation",
+        "files": [
+          "tests/DocForge.NUnit/NavigationProvenance.cs"
+        ]
+      }
+    ],
+    "DOC-058": [],
+    "DOC-059": [],
+    "DOC-060": [
+      {
+        "iteration": 113,
+        "summary": "Make preview responses explicitly uncacheable during rebuilds",
+        "files": [
+          "src/DocForge.Core/PreviewServer.cs"
+        ]
+      },
+      {
+        "iteration": 114,
+        "summary": "Exercise real preview HEAD headers and publication freshness policy",
+        "files": [
+          "tests/DocForge.NUnit/PreviewFixture.cs",
+          "tests/DocForge.NUnit/PreviewHttpHeaders.cs"
+        ]
+      },
+      {
+        "iteration": 122,
+        "summary": "Exercise preview status JSON and prefix isolation over real HTTP",
+        "files": [
+          "tests/DocForge.NUnit/PreviewStatusPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-061": [
+      {
+        "iteration": 29,
+        "summary": "Exclude theme package sources from documentation page discovery",
+        "files": [
+          "src/DocForge.Core/SourceDiscovery.cs"
+        ]
+      },
+      {
+        "iteration": 43,
+        "summary": "Count unique captured files once across overlapping declared input scopes",
+        "files": [
+          "src/DocForge.Core/InputSnapshot.cs"
+        ]
+      },
+      {
+        "iteration": 44,
+        "summary": "Exercise overlapping input roots without double-charging memory budgets",
+        "files": [
+          "tests/DocForge.NUnit/OverlappingInputs.cs"
+        ]
+      },
+      {
+        "iteration": 97,
+        "summary": "Exercise plugin input reads and cache invalidation for declared dependencies",
+        "files": [
+          "tests/DocForge.NUnit/PluginDependencyPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-062": [],
+    "DOC-063": [],
+    "DOC-064": [
+      {
+        "iteration": 5,
+        "summary": "Expose preserved acceptance registrations to NUnit without running them",
+        "files": [
+          "tests/DocForge.Tests/Program.cs"
+        ]
+      },
+      {
+        "iteration": 72,
+        "summary": "Exercise successful managed CLI builds and actual cache hits",
+        "files": [
+          "tests/DocForge.NUnit/CliBuildCoverage.cs"
+        ]
+      },
+      {
+        "iteration": 98,
+        "summary": "Exercise theme edits across warm and clean builds",
+        "files": [
+          "tests/DocForge.NUnit/ThemeCachePolicy.cs"
+        ]
+      },
+      {
+        "iteration": 150,
+        "summary": "Finalize only after the scheduled last checkpoint and complete evidence audit",
+        "files": [
+          "tools/development/finalize-coverage.ps1"
+        ]
+      }
+    ],
+    "DOC-065": [
+      {
+        "iteration": 70,
+        "summary": "Exercise in-process CLI structured failures under managed coverage",
+        "files": [
+          "tests/DocForge.NUnit/CliFailureCoverage.cs"
+        ]
+      },
+      {
+        "iteration": 73,
+        "summary": "Exercise strict managed CLI failures and JSON stream separation",
+        "files": [
+          "tests/DocForge.NUnit/CliStrictCoverage.cs"
+        ]
+      },
+      {
+        "iteration": 79,
+        "summary": "Exercise operational file failures through CLI result envelopes",
+        "files": [
+          "tests/DocForge.NUnit/CliIoCoverage.cs"
+        ]
+      },
+      {
+        "iteration": 135,
+        "summary": "Exercise process launch and output budget failures before child execution",
+        "files": [
+          "tests/DocForge.NUnit/ProcessContractPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-066": [],
+    "DOC-067": [
+      {
+        "iteration": 70,
+        "summary": "Exercise in-process CLI structured failures under managed coverage",
+        "files": [
+          "tests/DocForge.NUnit/CliFailureCoverage.cs"
+        ]
+      },
+      {
+        "iteration": 71,
+        "summary": "Exercise finite help and version envelopes through the managed CLI",
+        "files": [
+          "tests/DocForge.NUnit/CliCapture.cs",
+          "tests/DocForge.NUnit/CliHelpEnvelopes.cs"
+        ]
+      },
+      {
+        "iteration": 72,
+        "summary": "Exercise successful managed CLI builds and actual cache hits",
+        "files": [
+          "tests/DocForge.NUnit/CliBuildCoverage.cs"
+        ]
+      },
+      {
+        "iteration": 79,
+        "summary": "Exercise operational file failures through CLI result envelopes",
+        "files": [
+          "tests/DocForge.NUnit/CliIoCoverage.cs"
+        ]
+      }
+    ],
+    "DOC-068": [],
+    "DOC-069": [
+      {
+        "iteration": 12,
+        "summary": "Exercise many CRLF Unicode headings while preserving authored labels",
+        "files": [
+          "tests/DocForge.NUnit/HeadingVolume.cs"
+        ]
+      },
+      {
+        "iteration": 15,
+        "summary": "Decode inventory headers strictly as UTF8",
+        "files": [
+          "src/DocForge.Core/SphinxInventory.cs"
+        ]
+      },
+      {
+        "iteration": 117,
+        "summary": "Report navigation configuration locations without absolute machine paths",
+        "files": [
+          "src/DocForge.Core/Navigation.cs"
+        ]
+      },
+      {
+        "iteration": 118,
+        "summary": "Exercise portable configuration source locations for missing navigation",
+        "files": [
+          "tests/DocForge.NUnit/NavigationProvenance.cs"
+        ]
+      },
+      {
+        "iteration": 119,
+        "summary": "Avoid counting replacement glyphs when UTF8 coordinates split a scalar",
+        "files": [
+          "src/DocForge.Core/DocumentModel.cs"
+        ]
+      },
+      {
+        "iteration": 120,
+        "summary": "Exercise UTF8 scalar boundaries including partial and complete emoji offsets",
+        "files": [
+          "tests/DocForge.NUnit/Utf8CoordinatePolicy.cs"
+        ]
+      }
+    ],
+    "DOC-070": [
+      {
+        "iteration": 14,
+        "summary": "Verify malformed inventory exports cannot lose objects silently",
+        "files": [
+          "tests/DocForge.NUnit/InventoryExportPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 21,
+        "summary": "Translate overflowing literalinclude line numbers into content diagnostics",
+        "files": [
+          "src/DocForge.Core/LiteralIncludes.cs"
+        ]
+      },
+      {
+        "iteration": 24,
+        "summary": "Exercise conditional precedence full syntax validation and nesting budgets",
+        "files": [
+          "tests/DocForge.NUnit/ConditionPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 47,
+        "summary": "Reject image links targeting documentation pages",
+        "files": [
+          "src/DocForge.Core/ContentLinks.cs"
+        ]
+      },
+      {
+        "iteration": 73,
+        "summary": "Exercise strict managed CLI failures and JSON stream separation",
+        "files": [
+          "tests/DocForge.NUnit/CliStrictCoverage.cs"
+        ]
+      },
+      {
+        "iteration": 129,
+        "summary": "Diagnose reST simple table cell overflow instead of truncating between columns",
+        "files": [
+          "src/DocForge.Core/RstTables.cs"
+        ]
+      }
+    ],
+    "DOC-071": [],
+    "DOC-072": [
+      {
+        "iteration": 56,
+        "summary": "Exercise relative staging disposal and cancellation preservation",
+        "files": [
+          "tests/DocForge.NUnit/TransactionPaths.cs"
+        ]
+      },
+      {
+        "iteration": 80,
+        "summary": "Exercise pre-cancelled native build and process launch boundaries",
+        "files": [
+          "tests/DocForge.NUnit/CancellationBoundaries.cs"
+        ]
+      },
+      {
+        "iteration": 133,
+        "summary": "Stage refresh receipts before replacing refreshed payloads",
+        "files": [
+          "src/DocForge.Core/InputRefresh.cs"
+        ]
+      }
+    ],
+    "DOC-073": [
+      {
+        "iteration": 59,
+        "summary": "Require inventory base URLs to denote stable directories",
+        "files": [
+          "src/DocForge.Core/ConfigurationValidator.cs"
+        ]
+      },
+      {
+        "iteration": 60,
+        "summary": "Exercise inventory URL base query fragment and relative URL resolution",
+        "files": [
+          "tests/DocForge.NUnit/InventoryOriginPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 83,
+        "summary": "Exercise full hash verification while keeping synthetic provenance explicit",
+        "files": [
+          "tests/DocForge.NUnit/CorpusHashPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 132,
+        "summary": "Exercise actual refresh byte receipts with an isolated HTTPS transport fixture",
+        "files": [
+          "tests/DocForge.NUnit/RefreshTransport.cs",
+          "tests/DocForge.NUnit/RefreshReceiptPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-074": [
+      {
+        "iteration": 78,
+        "summary": "Exercise explicit refresh policy without network access or file mutation",
+        "files": [
+          "tests/DocForge.NUnit/CliRefreshPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 132,
+        "summary": "Exercise actual refresh byte receipts with an isolated HTTPS transport fixture",
+        "files": [
+          "tests/DocForge.NUnit/RefreshTransport.cs",
+          "tests/DocForge.NUnit/RefreshReceiptPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 133,
+        "summary": "Stage refresh receipts before replacing refreshed payloads",
+        "files": [
+          "src/DocForge.Core/InputRefresh.cs"
+        ]
+      },
+      {
+        "iteration": 134,
+        "summary": "Exercise refresh oversize HTTP failure and cancellation without losing prior bytes",
+        "files": [
+          "tests/DocForge.NUnit/RefreshFailurePolicy.cs"
+        ]
+      }
+    ],
+    "DOC-075": [],
+    "DOC-076": [
+      {
+        "iteration": 17,
+        "summary": "Validate inventory expansion budgets before decompression",
+        "files": [
+          "src/DocForge.Core/SphinxInventory.cs"
+        ]
+      },
+      {
+        "iteration": 18,
+        "summary": "Exercise compressed inventory expansion and invalid budgets",
+        "files": [
+          "tests/DocForge.NUnit/InventoryBudget.cs"
+        ]
+      },
+      {
+        "iteration": 78,
+        "summary": "Exercise explicit refresh policy without network access or file mutation",
+        "files": [
+          "tests/DocForge.NUnit/CliRefreshPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 131,
+        "summary": "Expose an internal HTTP transport seam for bounded refresh acceptance",
+        "files": [
+          "src/DocForge.Core/InputRefresh.cs",
+          "src/DocForge.Core/NUnitInternals.cs"
+        ]
+      },
+      {
+        "iteration": 134,
+        "summary": "Exercise refresh oversize HTTP failure and cancellation without losing prior bytes",
+        "files": [
+          "tests/DocForge.NUnit/RefreshFailurePolicy.cs"
+        ]
+      }
+    ],
+    "DOC-077": [
+      {
+        "iteration": 74,
+        "summary": "Exercise machine readable capability boundaries and file output",
+        "files": [
+          "tests/DocForge.NUnit/CliCapabilitiesCoverage.cs"
+        ]
+      },
+      {
+        "iteration": 89,
+        "summary": "Exercise native syntax declaration boundaries used by static assessment",
+        "files": [
+          "tests/DocForge.NUnit/NativeSyntaxPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 126,
+        "summary": "Exercise static assessment code scopes and MyST uncertainty",
+        "files": [
+          "tests/DocForge.NUnit/AssessmentLiteralScopes.cs"
+        ]
+      }
+    ],
+    "DOC-078": [
+      {
+        "iteration": 74,
+        "summary": "Exercise machine readable capability boundaries and file output",
+        "files": [
+          "tests/DocForge.NUnit/CliCapabilitiesCoverage.cs"
+        ]
+      },
+      {
+        "iteration": 82,
+        "summary": "Exercise synthetic corpus rejection and required pinned source fields",
+        "files": [
+          "tests/DocForge.NUnit/CorpusSchemaPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-079": [
+      {
+        "iteration": 35,
+        "summary": "Report missing include targets directly at resolution",
+        "files": [
+          "src/DocForge.Core/NativeSourceReader.cs"
+        ]
+      },
+      {
+        "iteration": 36,
+        "summary": "Exercise missing includes and explicit cycle chains",
+        "files": [
+          "tests/DocForge.NUnit/IncludeFailures.cs"
+        ]
+      },
+      {
+        "iteration": 92,
+        "summary": "Exercise substitutions and footnotes while protecting literal code",
+        "files": [
+          "tests/DocForge.NUnit/RstTextFeatures.cs"
+        ]
+      },
+      {
+        "iteration": 101,
+        "summary": "Use semantic heading IDs in EPUB chapters despite transformed source positions",
+        "files": [
+          "src/DocForge.Core/EpubBook.cs"
+        ]
+      },
+      {
+        "iteration": 102,
+        "summary": "Exercise EPUB anchors from source-mapped included headings",
+        "files": [
+          "tests/DocForge.NUnit/EpubFixture.cs",
+          "tests/DocForge.NUnit/EpubProvenance.cs"
+        ]
+      }
+    ],
+    "DOC-080": [
+      {
+        "iteration": 36,
+        "summary": "Exercise missing includes and explicit cycle chains",
+        "files": [
+          "tests/DocForge.NUnit/IncludeFailures.cs"
+        ]
+      }
+    ],
+    "DOC-081": [
+      {
+        "iteration": 23,
+        "summary": "Bound conditional expression length before tokenization",
+        "files": [
+          "src/DocForge.Core/TagExpression.cs"
+        ]
+      },
+      {
+        "iteration": 24,
+        "summary": "Exercise conditional precedence full syntax validation and nesting budgets",
+        "files": [
+          "tests/DocForge.NUnit/ConditionPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 93,
+        "summary": "Exercise conditional content before shared symbol registration",
+        "files": [
+          "tests/DocForge.NUnit/RstConditionSymbols.cs"
+        ]
+      }
+    ],
+    "DOC-082": [],
+    "DOC-083": [
+      {
+        "iteration": 137,
+        "summary": "Exercise malformed Python environment locks before any interpreter launch",
+        "files": [
+          "tests/DocForge.NUnit/PythonLockSchemaPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-084": [
+      {
+        "iteration": 76,
+        "summary": "Exercise explicit Python opt in and missing wheelhouse CLI failures",
+        "files": [
+          "tests/DocForge.NUnit/CliLockPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-085": [],
+    "DOC-086": [
+      {
+        "iteration": 76,
+        "summary": "Exercise explicit Python opt in and missing wheelhouse CLI failures",
+        "files": [
+          "tests/DocForge.NUnit/CliLockPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-087": [],
+    "DOC-088": [],
+    "DOC-089": [],
+    "DOC-090": [],
+    "DOC-091": [
+      {
+        "iteration": 80,
+        "summary": "Exercise pre-cancelled native build and process launch boundaries",
+        "files": [
+          "tests/DocForge.NUnit/CancellationBoundaries.cs"
+        ]
+      },
+      {
+        "iteration": 135,
+        "summary": "Exercise process launch and output budget failures before child execution",
+        "files": [
+          "tests/DocForge.NUnit/ProcessContractPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-092": [],
+    "DOC-093": [
+      {
+        "iteration": 136,
+        "summary": "Exercise secret redaction overlaps final flush and oversized suppression",
+        "files": [
+          "tests/DocForge.NUnit/RedactionPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-094": [
+      {
+        "iteration": 75,
+        "summary": "Exercise managed CLI assessment without importing executable project code",
+        "files": [
+          "tests/DocForge.NUnit/CliAssessmentCoverage.cs"
+        ]
+      },
+      {
+        "iteration": 123,
+        "summary": "Classify invalid UTF8 source assessment as unknown instead of guessing",
+        "files": [
+          "src/DocForge.Core/MigrationAssessor.cs"
+        ]
+      },
+      {
+        "iteration": 125,
+        "summary": "Ignore literal Markdown code fences during static directive assessment",
+        "files": [
+          "src/DocForge.Core/MigrationAssessor.cs"
+        ]
+      }
+    ],
+    "DOC-095": [
+      {
+        "iteration": 75,
+        "summary": "Exercise managed CLI assessment without importing executable project code",
+        "files": [
+          "tests/DocForge.NUnit/CliAssessmentCoverage.cs"
+        ]
+      },
+      {
+        "iteration": 81,
+        "summary": "Validate corpus provenance kind before accepting source evidence",
+        "files": [
+          "src/DocForge.Core/CorpusDescriptor.cs"
+        ]
+      },
+      {
+        "iteration": 89,
+        "summary": "Exercise native syntax declaration boundaries used by static assessment",
+        "files": [
+          "tests/DocForge.NUnit/NativeSyntaxPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 123,
+        "summary": "Classify invalid UTF8 source assessment as unknown instead of guessing",
+        "files": [
+          "src/DocForge.Core/MigrationAssessor.cs"
+        ]
+      },
+      {
+        "iteration": 124,
+        "summary": "Exercise assessment encoding size and unresolved include uncertainty",
+        "files": [
+          "tests/DocForge.NUnit/AssessmentUnknowns.cs"
+        ]
+      },
+      {
+        "iteration": 125,
+        "summary": "Ignore literal Markdown code fences during static directive assessment",
+        "files": [
+          "src/DocForge.Core/MigrationAssessor.cs"
+        ]
+      },
+      {
+        "iteration": 126,
+        "summary": "Exercise static assessment code scopes and MyST uncertainty",
+        "files": [
+          "tests/DocForge.NUnit/AssessmentLiteralScopes.cs"
+        ]
+      }
+    ],
+    "DOC-096": [
+      {
+        "iteration": 81,
+        "summary": "Validate corpus provenance kind before accepting source evidence",
+        "files": [
+          "src/DocForge.Core/CorpusDescriptor.cs"
+        ]
+      },
+      {
+        "iteration": 82,
+        "summary": "Exercise synthetic corpus rejection and required pinned source fields",
+        "files": [
+          "tests/DocForge.NUnit/CorpusSchemaPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 83,
+        "summary": "Exercise full hash verification while keeping synthetic provenance explicit",
+        "files": [
+          "tests/DocForge.NUnit/CorpusHashPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-097": [
+      {
+        "iteration": 51,
+        "summary": "Validate expected manual schemas before launching a build",
+        "files": [
+          "src/DocForge.Core/BuildSemantics.cs"
+        ]
+      },
+      {
+        "iteration": 52,
+        "summary": "Exercise malformed expectations before any output generation",
+        "files": [
+          "tests/DocForge.NUnit/ExpectedManifestPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 77,
+        "summary": "Exercise CLI manual verification schema failures before building",
+        "files": [
+          "tests/DocForge.NUnit/CliManualPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 138,
+        "summary": "Exercise manual expected navigation and explicit omission semantics",
+        "files": [
+          "tests/DocForge.NUnit/ManualComparisonPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-098": [
+      {
+        "iteration": 95,
+        "summary": "Exercise Roslyn compilation failures and source diagnostic provenance",
+        "files": [
+          "tests/DocForge.NUnit/ApiCompilationPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 147,
+        "summary": "Exercise API comment rendering malformed XML and explicit inheritdoc limits",
+        "files": [
+          "tests/DocForge.NUnit/ApiCommentPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-099": [],
+    "DOC-100": [],
+    "DOC-101": [
+      {
+        "iteration": 95,
+        "summary": "Exercise Roslyn compilation failures and source diagnostic provenance",
+        "files": [
+          "tests/DocForge.NUnit/ApiCompilationPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 147,
+        "summary": "Exercise API comment rendering malformed XML and explicit inheritdoc limits",
+        "files": [
+          "tests/DocForge.NUnit/ApiCommentPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-102": [],
+    "DOC-103": [
+      {
+        "iteration": 96,
+        "summary": "Exercise invalid managed plugin types and assembly payloads",
+        "files": [
+          "tests/DocForge.NUnit/PluginLoadPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-104": [
+      {
+        "iteration": 97,
+        "summary": "Exercise plugin input reads and cache invalidation for declared dependencies",
+        "files": [
+          "tests/DocForge.NUnit/PluginDependencyPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-105": [
+      {
+        "iteration": 103,
+        "summary": "Preserve EPUB inline emphasis code links and images in reading order",
+        "files": [
+          "src/DocForge.Core/EpubBook.cs"
+        ]
+      },
+      {
+        "iteration": 104,
+        "summary": "Exercise inline EPUB formatting and nonexecuting raw HTML fallback",
+        "files": [
+          "tests/DocForge.NUnit/EpubInlinePolicy.cs"
+        ]
+      }
+    ],
+    "DOC-106": [
+      {
+        "iteration": 142,
+        "summary": "Run NUnit Coverlet and ReportGenerator in the Windows Linux CI matrix",
+        "files": [
+          ".github/workflows/acceptance.yml",
+          "tools/development/coverage_passes.py"
+        ]
+      }
+    ],
+    "DOC-107": [
+      {
+        "iteration": 5,
+        "summary": "Expose preserved acceptance registrations to NUnit without running them",
+        "files": [
+          "tests/DocForge.Tests/Program.cs"
+        ]
+      },
+      {
+        "iteration": 6,
+        "summary": "Adapt every existing acceptance behavior to individual NUnit test cases",
+        "files": [
+          "tests/DocForge.NUnit/LegacyAcceptance.cs"
+        ]
+      },
+      {
+        "iteration": 145,
+        "summary": "Exercise native package dependency boundaries against actual nupkg contents",
+        "files": [
+          "tests/DocForge.NUnit/PackageBoundaryPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-108": [],
+    "DOC-109": [
+      {
+        "iteration": 1,
+        "summary": "Establish an isolated second run with ten-iteration commit policy",
+        "files": [
+          "tools/development/coverage-policy.json"
+        ]
+      },
+      {
+        "iteration": 3,
+        "summary": "Integrate Coverlet collector for application assembly coverage",
+        "files": [
+          "tests/DocForge.NUnit/DocForge.NUnit.csproj",
+          "tools/development/coverage.runsettings"
+        ]
+      },
+      {
+        "iteration": 4,
+        "summary": "Pin ReportGenerator as a repository local dotnet tool",
+        "files": [
+          "tools/reporting/dotnet-tools.json"
+        ]
+      },
+      {
+        "iteration": 8,
+        "summary": "Archive real NUnit TRX and Coverlet measurements with source provenance",
+        "files": [
+          "tools/development/coverage_evidence.py"
+        ]
+      },
+      {
+        "iteration": 9,
+        "summary": "Supply the scheduled NUnit Coverlet ReportGenerator checkpoint command",
+        "files": [
+          "tools/development/coverage-checkpoint.ps1"
+        ]
+      },
+      {
+        "iteration": 10,
+        "summary": "Wire NUnit into solution and preserve tooling license provenance",
+        "files": [
+          "DocForge.slnx",
+          "tools/reporting/NOTICE.txt"
+        ]
+      },
+      {
+        "iteration": 69,
+        "summary": "Preserve ReportGenerator normalized coverage summary alongside raw Coverlet totals",
+        "files": [
+          "tools/development/coverage_evidence.py"
+        ]
+      },
+      {
+        "iteration": 99,
+        "summary": "Refuse dirty application inputs before recording checkpoint source revisions",
+        "files": [
+          "tools/development/coverage-checkpoint.ps1",
+          "tools/development/coverage_evidence.py"
+        ]
+      },
+      {
+        "iteration": 100,
+        "summary": "Retain checkpoint retry evidence without overwriting previous attempts",
+        "files": [
+          "tools/development/coverage_evidence.py"
+        ]
+      },
+      {
+        "iteration": 141,
+        "summary": "Audit all new iterations commit groups checkpoints and immutable previous-run history",
+        "files": [
+          "tools/development/coverage_audit.py"
+        ]
+      },
+      {
+        "iteration": 142,
+        "summary": "Run NUnit Coverlet and ReportGenerator in the Windows Linux CI matrix",
+        "files": [
+          ".github/workflows/acceptance.yml",
+          "tools/development/coverage_passes.py"
+        ]
+      },
+      {
+        "iteration": 143,
+        "summary": "Generate second-run requirement associations without asserting blanket acceptance",
+        "files": [
+          "tools/development/coverage_requirements.py"
+        ]
+      },
+      {
+        "iteration": 144,
+        "summary": "Distill measured checkpoint coverage trends into a readable report",
+        "files": [
+          "tools/development/coverage_summary.py"
+        ]
+      },
+      {
+        "iteration": 145,
+        "summary": "Exercise native package dependency boundaries against actual nupkg contents",
+        "files": [
+          "tests/DocForge.NUnit/PackageBoundaryPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 146,
+        "summary": "Preserve raw coverage evidence bytes and reject all-skipped checkpoint success",
+        "files": [
+          ".gitattributes",
+          "tools/development/coverage_evidence.py"
+        ]
+      },
+      {
+        "iteration": 148,
+        "summary": "Prepare source-linked package receipt generation for the final candidate",
+        "files": [
+          "tools/development/coverage_package_receipt.py"
+        ]
+      },
+      {
+        "iteration": 149,
+        "summary": "Document reproducible NUnit coverage workflow and its measurement limits",
+        "files": [
+          "docs/nunit-coverage.md",
+          "tools/reporting/README.md"
+        ]
+      },
+      {
+        "iteration": 150,
+        "summary": "Finalize only after the scheduled last checkpoint and complete evidence audit",
+        "files": [
+          "tools/development/finalize-coverage.ps1"
+        ]
+      }
+    ],
+    "DOC-110": [
+      {
+        "iteration": 57,
+        "summary": "Verify bridge source fingerprints across the Sphinx subprocess",
+        "files": [
+          "src/DocForge.Core/SphinxBridge.cs",
+          "src/DocForge.Core/BridgeEvidence.cs"
+        ]
+      },
+      {
+        "iteration": 58,
+        "summary": "Exercise changed executable bridge sources in generation snapshots",
+        "files": [
+          "tests/DocForge.NUnit/BridgeGeneration.cs"
+        ]
+      }
+    ],
+    "DOC-111": [
+      {
+        "iteration": 28,
+        "summary": "Exercise generated-root configuration rejection before publication",
+        "files": [
+          "tests/DocForge.NUnit/ConfigurationPlacement.cs"
+        ]
+      },
+      {
+        "iteration": 96,
+        "summary": "Exercise invalid managed plugin types and assembly payloads",
+        "files": [
+          "tests/DocForge.NUnit/PluginLoadPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-112": [],
+    "DOC-113": [],
+    "DOC-114": [
+      {
+        "iteration": 25,
+        "summary": "Reject Windows device aliases with superscript COM and LPT digits",
+        "files": [
+          "src/DocForge.Core/RouteRegistry.cs"
+        ]
+      },
+      {
+        "iteration": 26,
+        "summary": "Exercise device route aliases and file versus folder route collisions",
+        "files": [
+          "tests/DocForge.NUnit/PortableRoutes.cs"
+        ]
+      },
+      {
+        "iteration": 109,
+        "summary": "Diagnose file versus directory output route collisions before rendering",
+        "files": [
+          "src/DocForge.Core/RouteRegistry.cs"
+        ]
+      },
+      {
+        "iteration": 110,
+        "summary": "Exercise prefix route collisions in both discovery orders",
+        "files": [
+          "tests/DocForge.NUnit/RoutePrefixPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 127,
+        "summary": "Reject Unicode-equivalent component prefixes during configuration validation",
+        "files": [
+          "src/DocForge.Core/ConfigurationValidator.cs"
+        ]
+      },
+      {
+        "iteration": 128,
+        "summary": "Exercise NFC component prefix conflicts before reading repositories",
+        "files": [
+          "tests/DocForge.NUnit/ComponentPrefixPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-115": [],
+    "DOC-116": [
+      {
+        "iteration": 41,
+        "summary": "Normalize external inventory domain and kind identities consistently",
+        "files": [
+          "src/DocForge.Core/ExternalSymbols.cs"
+        ]
+      },
+      {
+        "iteration": 42,
+        "summary": "Exercise composed and decomposed external identifiers",
+        "files": [
+          "tests/DocForge.NUnit/RemoteUnicode.cs"
+        ]
+      },
+      {
+        "iteration": 127,
+        "summary": "Reject Unicode-equivalent component prefixes during configuration validation",
+        "files": [
+          "src/DocForge.Core/ConfigurationValidator.cs"
+        ]
+      },
+      {
+        "iteration": 128,
+        "summary": "Exercise NFC component prefix conflicts before reading repositories",
+        "files": [
+          "tests/DocForge.NUnit/ComponentPrefixPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-117": [],
+    "DOC-118": [],
+    "DOC-119": [],
+    "DOC-120": [
+      {
+        "iteration": 27,
+        "summary": "Reject configuration stored in generated output or cache roots",
+        "files": [
+          "src/DocForge.Core/PathRules.cs"
+        ]
+      },
+      {
+        "iteration": 33,
+        "summary": "Read snapshot files through a bounded stream even when a file grows",
+        "files": [
+          "src/DocForge.Core/InputSnapshot.cs"
+        ]
+      },
+      {
+        "iteration": 57,
+        "summary": "Verify bridge source fingerprints across the Sphinx subprocess",
+        "files": [
+          "src/DocForge.Core/SphinxBridge.cs",
+          "src/DocForge.Core/BridgeEvidence.cs"
+        ]
+      },
+      {
+        "iteration": 58,
+        "summary": "Exercise changed executable bridge sources in generation snapshots",
+        "files": [
+          "tests/DocForge.NUnit/BridgeGeneration.cs"
+        ]
+      }
+    ],
+    "DOC-121": [],
+    "DOC-122": [],
+    "DOC-123": [],
+    "DOC-124": [
+      {
+        "iteration": 25,
+        "summary": "Reject Windows device aliases with superscript COM and LPT digits",
+        "files": [
+          "src/DocForge.Core/RouteRegistry.cs"
+        ]
+      },
+      {
+        "iteration": 49,
+        "summary": "Reject rooted preview suffixes before filesystem lookup",
+        "files": [
+          "src/DocForge.Core/StaticPaths.cs"
+        ]
+      },
+      {
+        "iteration": 50,
+        "summary": "Exercise preview rooted and duplicate-separator request boundaries",
+        "files": [
+          "tests/DocForge.NUnit/PreviewSeparators.cs"
+        ]
+      },
+      {
+        "iteration": 53,
+        "summary": "Require an unambiguous engine ownership marker contract",
+        "files": [
+          "src/DocForge.Core/OutputTransaction.cs"
+        ]
+      },
+      {
+        "iteration": 54,
+        "summary": "Exercise spoofed and malformed output ownership markers",
+        "files": [
+          "tests/DocForge.NUnit/OwnershipMarkerPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 109,
+        "summary": "Diagnose file versus directory output route collisions before rendering",
+        "files": [
+          "src/DocForge.Core/RouteRegistry.cs"
+        ]
+      },
+      {
+        "iteration": 110,
+        "summary": "Exercise prefix route collisions in both discovery orders",
+        "files": [
+          "tests/DocForge.NUnit/RoutePrefixPolicy.cs"
+        ]
+      }
+    ],
+    "DOC-125": [
+      {
+        "iteration": 53,
+        "summary": "Require an unambiguous engine ownership marker contract",
+        "files": [
+          "src/DocForge.Core/OutputTransaction.cs"
+        ]
+      },
+      {
+        "iteration": 54,
+        "summary": "Exercise spoofed and malformed output ownership markers",
+        "files": [
+          "tests/DocForge.NUnit/OwnershipMarkerPolicy.cs"
+        ]
+      },
+      {
+        "iteration": 55,
+        "summary": "Canonicalize transaction staging and backup paths for relative output callers",
+        "files": [
+          "src/DocForge.Core/OutputTransaction.cs"
+        ]
+      },
+      {
+        "iteration": 56,
+        "summary": "Exercise relative staging disposal and cancellation preservation",
+        "files": [
+          "tests/DocForge.NUnit/TransactionPaths.cs"
+        ]
+      }
+    ]
+  },
+  "checkpoints": [
+    "checkpoints/050.json",
+    "checkpoints/100.json",
+    "checkpoints/150.json"
+  ]
+}

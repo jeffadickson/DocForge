@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<coverage line-rate="0.9520000000000001" branch-rate="0.7517" version="1.9" timestamp="1792392514" lines-covered="1430" lines-valid="1502" branches-covered="1714" branches-valid="2280">
+<coverage line-rate="0.9520000000000001" branch-rate="0.7517" version="1.9" timestamp="1792392713" lines-covered="1430" lines-valid="1502" branches-covered="1714" branches-valid="2280">
   <sources>
     <source>C:/Users/jeffd/Documents/Codex/2026-10-18/can-we-port-sphinx-to-cshsrp/src/</source>
   </sources>
@@ -5104,7 +5104,7 @@
                 <line number="9" hits="420" branch="True" condition-coverage="75% (3/4)">
                   <conditions>
                     <condition number="29" type="jump" coverage="50%" />
-                    <condition number="282" type="jump" coverage="100%" />
+                    <condition number="287" type="jump" coverage="100%" />
                   </conditions>
                 </line>
                 <line number="11" hits="138" branch="True" condition-coverage="50% (2/4)">
@@ -5121,12 +5121,12 @@
                 </line>
                 <line number="14" hits="136" branch="True" condition-coverage="50% (1/2)">
                   <conditions>
-                    <condition number="207" type="jump" coverage="50%" />
+                    <condition number="212" type="jump" coverage="50%" />
                   </conditions>
                 </line>
                 <line number="15" hits="136" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="256" type="jump" coverage="100%" />
+                    <condition number="261" type="jump" coverage="100%" />
                   </conditions>
                 </line>
                 <line number="17" hits="72" branch="False" />
@@ -5175,7 +5175,7 @@
             <line number="9" hits="420" branch="True" condition-coverage="75% (3/4)">
               <conditions>
                 <condition number="29" type="jump" coverage="50%" />
-                <condition number="282" type="jump" coverage="100%" />
+                <condition number="287" type="jump" coverage="100%" />
               </conditions>
             </line>
             <line number="11" hits="138" branch="True" condition-coverage="50% (2/4)">
@@ -5192,12 +5192,12 @@
             </line>
             <line number="14" hits="136" branch="True" condition-coverage="50% (1/2)">
               <conditions>
-                <condition number="207" type="jump" coverage="50%" />
+                <condition number="212" type="jump" coverage="50%" />
               </conditions>
             </line>
             <line number="15" hits="136" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="256" type="jump" coverage="100%" />
+                <condition number="261" type="jump" coverage="100%" />
               </conditions>
             </line>
             <line number="17" hits="72" branch="False" />
@@ -9960,18 +9960,18 @@
           <methods>
             <method name="Transform" signature="(System.String,System.Boolean)" line-rate="1" branch-rate="0.9166" complexity="12">
               <lines>
-                <line number="19" hits="171" branch="True" condition-coverage="75% (3/4)">
+                <line number="19" hits="176" branch="True" condition-coverage="75% (3/4)">
                   <conditions>
                     <condition number="19" type="jump" coverage="100%" />
                     <condition number="34" type="jump" coverage="50%" />
                   </conditions>
                 </line>
-                <line number="20" hits="664" branch="True" condition-coverage="100% (2/2)">
+                <line number="20" hits="684" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="74" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="21" hits="25912" branch="True" condition-coverage="100% (2/2)">
+                <line number="21" hits="25917" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="262" type="jump" coverage="100%" />
                   </conditions>
@@ -9987,7 +9987,7 @@
                   </conditions>
                 </line>
                 <line number="24" hits="25718" branch="False" />
-                <line number="26" hits="332" branch="False" />
+                <line number="26" hits="342" branch="False" />
               </lines>
             </method>
             <method name="EnvironmentSecrets" signature="()" line-rate="1" branch-rate="1" complexity="1">
@@ -10008,18 +10008,18 @@
             </method>
           </methods>
           <lines>
-            <line number="19" hits="171" branch="True" condition-coverage="75% (3/4)">
+            <line number="19" hits="176" branch="True" condition-coverage="75% (3/4)">
               <conditions>
                 <condition number="19" type="jump" coverage="100%" />
                 <condition number="34" type="jump" coverage="50%" />
               </conditions>
             </line>
-            <line number="20" hits="664" branch="True" condition-coverage="100% (2/2)">
+            <line number="20" hits="684" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="74" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="21" hits="25912" branch="True" condition-coverage="100% (2/2)">
+            <line number="21" hits="25917" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="262" type="jump" coverage="100%" />
               </conditions>
@@ -10035,7 +10035,7 @@
               </conditions>
             </line>
             <line number="24" hits="25718" branch="False" />
-            <line number="26" hits="332" branch="False" />
+            <line number="26" hits="342" branch="False" />
             <line number="28" hits="2" branch="False" />
             <line number="29" hits="2" branch="False" />
             <line number="30" hits="2" branch="False" />

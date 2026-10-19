@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a1db3fa5ab2c7bd75edd65adef4010aa3cb5b0db",
+  "sourceTree": "1b53a9e1029f4492d499441b83546d1a5c450498",
+  "package": "DocForge.Cli.0.1.0-dev.nupkg",
+  "path": "build/checkpoint-data/150/1152e94b89a646af8c5dfe13e3daa0f9/packages/DocForge.Cli.0.1.0-dev.nupkg",
+  "sha256": "2aa8acd4fde47ce7c314a57e5ff8dd8ab4b2c3b76fccd159e04605ceffd78dc3",
+  "bytes": 6064593,
+  "scope": "Actual local candidate package and its checkpoint source; no multi-release rollback or cross-platform acceptance claim."
+}
