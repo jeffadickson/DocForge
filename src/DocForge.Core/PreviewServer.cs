@@ -81,7 +81,7 @@ public sealed class PreviewServer
  private static async Task Respond(NetworkStream stream, int statusCode, string contentType, byte[] body, bool head, CancellationToken token)
  {
   string reason = statusCode switch { 200 => "OK", 404 => "Not Found", 405 => "Method Not Allowed", 400 => "Bad Request", 413 => "Content Too Large", _ => "Error" };
-  byte[] headers = Encoding.ASCII.GetBytes($"HTTP/1.1 {statusCode} {reason}\r\n{(statusCode==405?"Allow: GET, HEAD\\r\\n":"")}Content-Type: {contentType}\r\nContent-Length: {body.Length}\r\nConnection: close\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n\r\n");
+  byte[] headers = Encoding.ASCII.GetBytes($"HTTP/1.1 {statusCode} {reason}\r\n{(statusCode==405?"Allow: GET, HEAD\r\n":"")}Content-Type: {contentType}\r\nContent-Length: {body.Length}\r\nConnection: close\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n\r\n");
   await stream.WriteAsync(headers, token); if (!head) await stream.WriteAsync(body, token);
  }
 }

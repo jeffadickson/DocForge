@@ -15,6 +15,10 @@ public static class RstTables
    (divided ? body : header).Add(line);
   }
   if (!closed || header.Count != 1) { diagnostics.Add(new("DOC_RST_TABLE_UNSUPPORTED", "Native simple tables require one header row, a divider, and a closing border.", Source: source.Position(index, 0))); return false; }
+  foreach(var row in header.Concat(body))for(int column=0;column<columns.Length-1;column++){
+   int start=columns[column].Start+columns[column].Length,end=Math.Min(row.Text.Length,columns[column+1].Start);
+   if(start<end && row.Text[start..end].Any(c=>!char.IsWhiteSpace(c))){diagnostics.Add(new("DOC_RST_TABLE_UNSUPPORTED","Table cell text overflows its declared column; wrap or widen the column.",Source:new(row.Path,row.Line,start+1)));return false;}
+  }
   var result = new List<MappedLine>();
   string Row(MappedLine line) {
    string[] cells = columns.Select(c => line.Text.Length <= c.Start ? "" : line.Text.Substring(c.Start, c==columns[^1] ? line.Text.Length-c.Start : Math.Min(c.Length, line.Text.Length - c.Start)).Trim()).ToArray();

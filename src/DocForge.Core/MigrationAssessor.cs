@@ -14,13 +14,24 @@ public static class MigrationAssessor
    string relative = PathRules.Portable(Path.GetRelativePath(root, file));
    if (Path.GetExtension(file).ToLowerInvariant() is not (".rst" or ".md" or ".py")) continue;
    if (new FileInfo(file).Length > 4 * 1024 * 1024) { findings.Add(new("unknown","file","size","File exceeds static assessment budget.",relative)); continue; }
-   string text = File.ReadAllText(file); inspected.Add(relative);
+   string text;
+   try{text=File.ReadAllText(file,new System.Text.UTF8Encoding(false,true));}
+   catch(System.Text.DecoderFallbackException){findings.Add(new("unknown","file","encoding","Invalid UTF-8; source constructs were not inspected.",relative));continue;}
+   inspected.Add(relative);
    if (Path.GetExtension(file).Equals(".py", StringComparison.OrdinalIgnoreCase)) { findings.Add(new("unknown","executable","python","Python source was read as text and not imported.",relative));
     if (Path.GetFileName(file) == "conf.py") findings.AddRange(PythonConfigurationScan.Scan(text, relative)); continue; }
    var source = SourceText.From(relative, file, text);
+   char fenceMarker='\0';int fenceLength=0;
    for (int i = 0; i < source.Lines.Count; i++)
    {
     string line = source.Lines[i].Text;
+    string trimmed=line.TrimStart();int run=trimmed.Length==0?0:trimmed.TakeWhile(c=>c==trimmed[0]).Count();
+    if(run>=3 && trimmed[0] is '`' or '~'){
+     if(fenceLength==0){fenceMarker=trimmed[0];fenceLength=run;if(trimmed[run..].StartsWith('{'))findings.Add(new("unknown","syntax","myst","MyST directive behavior depends on an external parser/extension.",relative,i+1));}
+     else if(trimmed[0]==fenceMarker && run>=fenceLength)fenceLength=0;
+     continue;
+    }
+    if(fenceLength>0)continue;
     if (RstDirectiveEngine.Read(source, i, out var directive))
     {
      string classification = NativeSyntax.Directive(directive.Name) ? "supported" : "unknown";
