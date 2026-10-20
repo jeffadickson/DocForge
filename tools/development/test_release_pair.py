@@ -25,5 +25,7 @@ class ReleasePairTests(unittest.TestCase):
   relative='assets/'+('x'*180)+'.bin'
   with zipfile.ZipFile(self.package,'a') as z:
    z.writestr('tools/net10.0/any/DocForge.Cli.dll',b'cli');z.writestr('tools/net10.0/any/'+relative,b'long-payload')
-  installed=self.root/'.store/docforge.cli/0.1.0-a/tool/tools/net10.0/any';installed.mkdir(parents=True);(installed/'DocForge.Cli.dll').write_bytes(b'cli');pair.filesystem_path(installed/'assets').mkdir();pair.filesystem_path(installed/relative).write_bytes(b'long-payload');pair.verify_installed_payload(self.root,{'version':'0.1.0-a','path':str(self.package)})
+  installed=self.root/'.store/docforge.cli/0.1.0-a/tool/tools/net10.0/any';installed.mkdir(parents=True);(installed/'DocForge.Cli.dll').write_bytes(b'cli');pair.filesystem_path(installed/'assets').mkdir();pair.filesystem_path(installed/relative).write_bytes(b'long-payload')
+  try:pair.verify_installed_payload(self.root,{'version':'0.1.0-a','path':str(self.package)})
+  finally:pair.filesystem_path(installed/relative).unlink(missing_ok=True)
 if __name__=='__main__':unittest.main()

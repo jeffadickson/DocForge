@@ -54,13 +54,17 @@ def exercise(directory,baseline):
         if run(['git','status','--porcelain']):raise ValueError('Candidate source must be a clean committed worktree')
         candidate=run(['git','rev-parse','HEAD']);baseline=run(['git','rev-parse','--verify','--end-of-options',baseline+'^{commit}'])
         if candidate==baseline:raise ValueError('Baseline and candidate source revisions must differ')
-        feed=directory/'feed';feed.mkdir();source=directory/'baseline-source';source.mkdir()
-        archived=subprocess.check_output(['git','archive','--format=zip',baseline],cwd=ROOT)
-        with zipfile.ZipFile(io.BytesIO(archived)) as archive:
-            for item in archive.infolist():
-                if '\\' in item.filename or not (source/item.filename).resolve().is_relative_to(source) or stat.S_ISLNK(item.external_attr>>16):raise ValueError('Unsafe archived source path')
-            archive.extractall(source)
-        for root,revision in ((source,baseline),(ROOT,candidate)):
+        feed=directory/'feed';feed.mkdir();sources=[]
+        # Compile both candidates from committed archives, never mutable live source files.
+        for name,revision in (('baseline-source',baseline),('candidate-source',candidate)):
+            source=directory/name;source.mkdir()
+            archived=subprocess.check_output(['git','archive','--format=zip',revision],cwd=ROOT)
+            with zipfile.ZipFile(io.BytesIO(archived)) as archive:
+                for item in archive.infolist():
+                    if '\\' in item.filename or not (source/item.filename).resolve().is_relative_to(source) or stat.S_ISLNK(item.external_attr>>16):raise ValueError('Unsafe archived source path')
+                archive.extractall(source)
+            sources.append((source,revision))
+        for root,revision in sources:
             run(['dotnet','pack','src/DocForge.Cli/DocForge.Cli.csproj','-c','Release','--disable-build-servers','-m:1','-o',feed,'-p:RepositoryCommit='+revision,'-p:SourceRevisionId='+revision],cwd=root)
         packages=[]
         for path in sorted(feed.glob('*.nupkg')):
