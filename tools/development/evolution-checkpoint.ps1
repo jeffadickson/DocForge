@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateRange(25,300)][int]$Number)
+param([Parameter(Mandatory=$true)][ValidateRange(25,300)][int]$Number,[switch]$SkipCommit)
 $ErrorActionPreference='Stop'
 $env:DOTNET_PROCESSOR_COUNT='2'
 $env:DOTNET_gcServer='0'
@@ -35,6 +35,14 @@ try {
  }
  python tools/development/evolution_source.py $Number --check
  if($LASTEXITCODE -ne 0){throw 'Source changed after verification; repeat this checkpoint.'}
- python tools/development/evolution_commit.py $Number
- if($LASTEXITCODE -ne 0){throw 'Checkpoint commit failed.'}
+ if(!$SkipCommit){
+  python tools/development/evolution_commit.py $Number
+  if($LASTEXITCODE -ne 0){throw 'Checkpoint commit failed.'}
+ }
+ if($Number -eq 300){
+  python tools/development/evolution_audit.py
+  if($LASTEXITCODE -ne 0){throw 'Final audit failed; do not push.'}
+  python tools/development/evolution_release.py
+  if($LASTEXITCODE -ne 0){throw 'Final evidence distillation failed.'}
+ }
 }finally{Pop-Location}

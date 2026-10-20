@@ -57,7 +57,7 @@ public static class ReStructuredTextFrontend
    if (i + 1 < source.Lines.Count && text.Trim().Length > 0 && IsUnderline(source.Lines[i + 1].Text, text.Trim().Length))
    {
     char style = source.Lines[i + 1].Text.Trim()[0]; if (!levels.TryGetValue((style,overlined), out int level)) levels[(style,overlined)] = level = levels.Count + 1;
-    string prefix = new string('#', Math.Min(6, level)) + " "; Emit(prefix + text.Trim() + (pendingLabel is null ? "" : " {#" + pendingLabel + "}"), i, -prefix.Length); pendingLabel = null; i++; continue;
+    string prefix = new string('#', Math.Min(6, level)) + " "; Emit(prefix + RstInline.Convert(text.Trim(),source.Position(i,0),diagnostics,source.Substitutions,source.NamedLinks) + (pendingLabel is null ? "" : " {#" + pendingLabel + "}"), i, -prefix.Length); pendingLabel = null; i++; continue;
    }
    if (Regex.IsMatch(text.TrimStart(), @"^\.\.\s+[\w:-]+::")) diagnostics.Add(new("DOC_RST_UNSUPPORTED", $"Unsupported reStructuredText directive: {text.Trim()}", Source: source.Position(i, 0)));
    Emit(RstInline.Convert(text, source.Position(i, 0), diagnostics, source.Substitutions,source.NamedLinks), i);

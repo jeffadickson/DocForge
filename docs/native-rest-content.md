@@ -13,3 +13,5 @@ See the copyable `examples/include-selection` project. Native reST remains a sub
 Named hyperlink definitions support simple and phrase references, case and whitespace normalization, and explicit aliases with cycle diagnostics. Missing names are content diagnostics. HTTP(S) image substitutions support alt text and optional HTTP(S) link targets. Local image substitutions remain outside this native subset.
 
 `tabs`/`tab` aliases render as static readable alternatives. Authored `confval` directives and roles publish standard-domain symbols; executable `conf.py` object registrations are still not imported.
+
+Index entries support explicit single entries, comma shorthand, pair reversal and triple rotation. The native general index displays flattened term labels; grouped Sphinx index layout and runtime-generated entries remain outside this subset. Relative named hyperlink definitions retain their definition directory when expanded from includes.

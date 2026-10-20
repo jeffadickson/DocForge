@@ -15,7 +15,7 @@ public static class ApiExtractor
   var references=new List<MetadataReference>();
   foreach(string input in options.References){
    string path=PathRules.Canonical(Path.GetFullPath(input,build.Directory));
-   try{var reference=MetadataReference.CreateFromImage(snapshot.ReadBytes(path));_=reference.GetMetadata();references.Add(reference);}
+   try{var bytes=snapshot.ReadBytes(path);using var stream=new MemoryStream(bytes);using var pe=new System.Reflection.PortableExecutable.PEReader(stream);if(!pe.HasMetadata)throw new BadImageFormatException("Reference does not contain managed metadata.");_=System.Reflection.Metadata.PEReaderExtensions.GetMetadataReader(pe);var reference=MetadataReference.CreateFromImage(bytes);references.Add(reference);}
    catch(BadImageFormatException e){diagnostics.Add(new("DOC_API_REFERENCE",e.Message,Source:new(PathRules.Portable(Path.GetRelativePath(build.Directory,path)),1,1)));}
   }
   var compilation = CSharpCompilation.Create("DocForge.Api",trees,references,new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));

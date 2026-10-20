@@ -30,12 +30,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Bridge preparation failed.' }
       - name: Scheduled NUnit and coverage checkpoint
         shell: pwsh
-        run: ./tools/development/coverage-checkpoint.ps1 -Number 150
+        run: ./tools/development/evolution-checkpoint.ps1 -Number 300 -SkipCommit
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: coverage-${{ matrix.os }}
           path: |
-            iterations/runs/coverage-20261018/checkpoints/150*
-            build/coverage-run/150
-            build/checkpoint-data/150/package-*/packages/*.nupkg
+            iterations/runs/evolution-20261019/checkpoints/300*
+            build/evolution/300
+            build/checkpoint-data/300/package-*/packages/*.nupkg

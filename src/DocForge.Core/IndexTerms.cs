@@ -15,6 +15,6 @@ public static class IndexTerms
    if(parts.Length!=3||parts.Any(string.IsNullOrWhiteSpace))throw new DocForgeException("DOC_INDEX_ENTRY","triple index entries need three semicolon-separated terms.");
    return [parts[0]+"; "+parts[1]+" "+parts[2],parts[1]+"; "+parts[2]+", "+parts[0],parts[2]+"; "+parts[0]+" "+parts[1]];
   }
-  return [value];
+  return value.Split(',').Select(x=>x.Trim()).Where(x=>x.Length>0).ToArray();
  }
 }

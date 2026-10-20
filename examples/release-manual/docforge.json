@@ -1,0 +1,1 @@
+{"schemaVersion":1,"project":"DocForge release example","entry":"index.rst","strict":true,"replacements":{"product":"DocForge"},"navigation":[{"page":"index.rst"},{"page":"guide.rst"}],"book":{"title":"DocForge release manual","chapters":["index.rst","guide.rst"],"printHtml":true,"epub":true}}

@@ -15,3 +15,11 @@ DocForge is a native C# documentation engine with an optional, explicitly locked
 The tracker contains 125 requirements: 30 capability parents and 95 manual-derived refinements. UIDs remain stable. Requirement assignments in the development journal do not by themselves establish acceptance.
 
 The implementation run completed 150 passes with two requirement assignments per pass and tests at checkpoints 50, 100 and 150. See [implementation scope and remaining gates](docs/implementation-status.md), [checkpoint evidence](iterations/checkpoints/150.json), and [the iteration journal](iterations/journal.jsonl). Fixture evidence does not imply full Sphinx compatibility or verification of every requirement.
+
+## Native evolution examples
+
+The release manual in `examples/release-manual` demonstrates native reST substitutions, version notices, static tab alternatives, configuration values, code labels, index pairs, print output and EPUB. Build with an explicit `--config` pointing to that directory's docforge.json.
+
+See docs/native-rest-content.md, docs/native-books.md and docs/real-manual-migration.md for supported behavior and limits. The pinned real-manual subset has explicit adaptations; full Sphinx parity and cross-platform acceptance are separate gates.
+
+Development builds and local batch commits use checkpoints every 25 authored changes. NUnit, Coverlet and ReportGenerator run every 50; the final audit checks all 300 records, twelve batch commits, six passing test checkpoints and exact committed evidence.
