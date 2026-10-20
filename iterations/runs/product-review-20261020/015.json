@@ -1,0 +1,29 @@
+{
+  "iteration": 15,
+  "title": "Structured duplicate content ID diagnostics",
+  "issues": [
+    13,
+    14
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    8.4,
+    7.1,
+    6.8,
+    6.5,
+    6.7
+  ],
+  "score": 7.1,
+  "feedback": [
+    "Validate duplicate rendered IDs before staging.",
+    "Preserve prior site for raw HTML and glossary collisions.",
+    "Diagnostic source is page line1; precise conflicting locations remain follow-up."
+  ],
+  "verification": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "build/verification/015/86aa2949ce2f41f9b7febbc03ec926ce/verification.json"
+  }
+}

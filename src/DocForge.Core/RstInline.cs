@@ -2,11 +2,11 @@ using System.Text.RegularExpressions;
 namespace DocForge;
 public static class RstInline
 {
- public static string Convert(string text, SourcePosition source, DiagnosticBag diagnostics, IReadOnlyDictionary<string,string>? substitutions = null,IReadOnlyDictionary<string,string>? namedLinks=null)
+ public static string Convert(string text, SourcePosition source, DiagnosticBag diagnostics, IReadOnlyDictionary<string,string>? substitutions = null,IReadOnlyDictionary<string,string>? namedLinks=null,string? documentPath=null,string docsetPrefix="")
  {
-  return string.Concat(Regex.Split(text,@"(\x60\x60.*?\x60\x60)").Select((part,index)=>index%2==1?part:ConvertMarkup(part,source,diagnostics,substitutions,namedLinks)));
+  return string.Concat(Regex.Split(text,@"(\x60\x60.*?\x60\x60)").Select((part,index)=>index%2==1?part:ConvertMarkup(part,source,diagnostics,substitutions,namedLinks,documentPath??source.Path,docsetPrefix)));
  }
- private static string ConvertMarkup(string text,SourcePosition source,DiagnosticBag diagnostics,IReadOnlyDictionary<string,string>? substitutions,IReadOnlyDictionary<string,string>? namedLinks)
+ private static string ConvertMarkup(string text,SourcePosition source,DiagnosticBag diagnostics,IReadOnlyDictionary<string,string>? substitutions,IReadOnlyDictionary<string,string>? namedLinks,string documentPath,string docsetPrefix)
  {
   if(substitutions is not null)foreach(Match replacement in Regex.Matches(text,@"\|([^|]+)\|"))if(!substitutions.ContainsKey(replacement.Groups[1].Value))diagnostics.Add(new("DOC_RST_SUBSTITUTION_MISSING",$"Substitution is missing: {replacement.Groups[1].Value}",Source:source));
   if (substitutions is not null) text = RstPreparation.Substitute(text, substitutions);
@@ -26,6 +26,8 @@ public static class RstInline
    }
    string? kind = role switch { "ref" => "label", "doc" => "doc", "term" => "term", "numref" => "figure-title", "confval" => "confval", _ => null };
    if (role == "doc" && !explicitTitle.Success) kind = "doc-title";
+   if(role=="ref" && !explicitTitle.Success)kind="label-title";
+   if(role=="doc")try{target=RstDocTargets.Normalize(target,documentPath,docsetPrefix);}catch(DocForgeException e){diagnostics.Add(e.Diagnostic with{Source=source});return m.Value;}
    if (kind is null && RstDomains.Roles.TryGetValue(role, out var domainRole)) {
     string[] domain = domainRole.Split(':', 2); return "[" + RstDirectiveEngine.Label(title) + "](xref:" + domain[0] + ":" + domain[1] + ":" + Uri.EscapeDataString(target) + ")";
    }

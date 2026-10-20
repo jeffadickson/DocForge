@@ -31,3 +31,7 @@ The catalogue establishes traceability and test criteria. The implementation jou
 ## StrictDoc reference
 
 The catalogue uses custom fields and Parent relations described in the [official StrictDoc user guide](https://strictdoc.readthedocs.io/en/stable/stable/docs/strictdoc_01_user_guide.html). Tool version 0.30.2 is pinned in requirements/strictdoc.txt. Transitive dependency versions are not locked by that single package pin.
+
+## Evidence across development runs
+
+Run `python tools/development/evidence_index.py` to refresh the additive `iterations/evidence-index.json`. It preserves the original journals/checkpoints and scopes iteration numbers by run. Explicit requirement-to-case associations are retained where recorded; NUnit aggregate totals and product reviewer scores appear separately and do not imply requirement acceptance. Source report paths and hashes let readers verify which historical records were indexed. Indexed checkpoints are final saved reports; failed attempts and current-worktree verification artifacts remain separate under their original run/output directories. The canonical StrictDoc catalogue remains authoritative, including each requirement's status.

@@ -16,7 +16,7 @@ public static class ReStructuredTextFrontend
   if(depth==0 && config is not null)source=source with{Substitutions=new Dictionary<string,string>(config.Replacements.Concat(source.Substitutions).GroupBy(p=>p.Key,StringComparer.Ordinal).ToDictionary(g=>g.Key,g=>g.Last().Value),StringComparer.Ordinal)};
   source = RstPreparation.Prepare(source, diagnostics);
   var state = new RstState(config ?? new(), depth, document);
-  var output = new List<MappedLine>(); var levels = new Dictionary<(char,bool),int>();
+  var output = new List<MappedLine>(); var levels = state.Document.SectionLevels;
   string? pendingLabel = null;
   int fenceLength = 0;
   void Emit(string value, int line, int shift = 0) { var original = source.Origin(line); output.Add(original with { Text = value, ColumnOffset = original.ColumnOffset + shift }); }
@@ -57,10 +57,10 @@ public static class ReStructuredTextFrontend
    if (i + 1 < source.Lines.Count && text.Trim().Length > 0 && IsUnderline(source.Lines[i + 1].Text, text.Trim().Length))
    {
     char style = source.Lines[i + 1].Text.Trim()[0]; if (!levels.TryGetValue((style,overlined), out int level)) levels[(style,overlined)] = level = levels.Count + 1;
-    string prefix = new string('#', Math.Min(6, level)) + " "; Emit(prefix + RstInline.Convert(text.Trim(),source.Position(i,0),diagnostics,source.Substitutions,source.NamedLinks) + (pendingLabel is null ? "" : " {#" + pendingLabel + "}"), i, -prefix.Length); pendingLabel = null; i++; continue;
+    string prefix = new string('#', Math.Min(6, level)) + " "; Emit(prefix + RstInline.Convert(text.Trim(),source.Position(i,0),diagnostics,source.Substitutions,source.NamedLinks,source.RelativePath,source.DocsetPrefix) + (pendingLabel is null ? "" : " {#" + pendingLabel + "}"), i, -prefix.Length); pendingLabel = null; i++; continue;
    }
    if (Regex.IsMatch(text.TrimStart(), @"^\.\.\s+[\w:-]+::")) diagnostics.Add(new("DOC_RST_UNSUPPORTED", $"Unsupported reStructuredText directive: {text.Trim()}", Source: source.Position(i, 0)));
-   Emit(RstInline.Convert(text, source.Position(i, 0), diagnostics, source.Substitutions,source.NamedLinks), i);
+   Emit(RstInline.Convert(text, source.Position(i, 0), diagnostics, source.Substitutions,source.NamedLinks,source.RelativePath,source.DocsetPrefix), i);
   }
   if (pendingLabel is not null) diagnostics.Add(new("DOC_RST_LABEL_UNSUPPORTED", "A section label must precede a supported heading.", Source: source.Position(Math.Max(0, source.Lines.Count - 1), 0)));
   return source with { Lines = output, Navigation = state.Navigation, NavigationDepth = state.NavigationDepth, Symbols = state.Symbols };

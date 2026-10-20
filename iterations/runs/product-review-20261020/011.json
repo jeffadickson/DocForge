@@ -1,0 +1,28 @@
+{
+  "iteration": 11,
+  "title": "Collision-safe page controls",
+  "issues": [
+    13
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    8.4,
+    7.1,
+    5.8,
+    6.5,
+    6.7
+  ],
+  "score": 6.9,
+  "feedback": [
+    "Preserve authored anchors and control associations in default/custom themes.",
+    "Shield markup placeholders during DOM parsing.",
+    "CSS and arbitrary JavaScript references are not rewritten; documented limitation."
+  ],
+  "verification": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "build/verification/011/9b688b4204664faf80ba58c8d72e1be5/verification.json"
+  }
+}

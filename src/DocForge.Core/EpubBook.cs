@@ -94,8 +94,9 @@ public static class EpubBook
     else if(block is Markdig.Syntax.LeafBlock leaf && leaf.Inline is not null)yield return new XElement(Xhtml+"p",Nodes(leaf.Inline,Link,images));
    }
   }
-  body.Add(Blocks(page.Ast));
-  string Link(string value) { string[] parts=value.Split('#',2); return pageUrls.TryGetValue(parts[0],out var file)?file+(parts.Length==2?"#"+parts[1]:""):value; }
+  if(page.RelativePath.EndsWith(".rst",StringComparison.OrdinalIgnoreCase))body.Add(EpubHtml.Convert(MarkdownFrontend.Render(page),Link,images));
+  else body.Add(Blocks(page.Ast));
+  string Link(string value) { if(images.TryGetValue(value,out var image))return image;int split=value.IndexOfAny(['?','#']);string path=split<0?value:value[..split];return pageUrls.TryGetValue(path,out var file)?file+(split<0?"":value[split..]):value; }
   var ids=body.Descendants().Attributes("id").Select(a=>a.Value).ToHashSet(StringComparer.Ordinal);
   foreach(var symbol in page.LocalSymbols.Where(s=>s.Anchor.Length>0))if(ids.Add(symbol.Anchor))body.Add(new XElement(Xhtml+"span",new XAttribute("id",symbol.Anchor)));
   if(page.Links.Count>0)body.Add(new XElement(Xhtml+"section",new XElement(Xhtml+"h2","References"),new XElement(Xhtml+"ul",page.Links.Select(l=>new XElement(Xhtml+"li",new XElement(Xhtml+"a",new XAttribute("href",Link(l.Node.Url??"")),MarkdownFrontend.Plain(l.Node)))))));

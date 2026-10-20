@@ -11,6 +11,7 @@ public sealed class BuildEngine
   ConfigurationValidator.Validate(build.Document);
   PathRules.ValidateRoots(build);
   using var lease = BuildLease.Acquire(build);
+  PublicationRecovery.Recover(build.OutputRoot);
   var diagnostics = new DiagnosticBag();
   if (build.Config.Mode == "sphinx") return await new SphinxBridge().BuildAsync(build, Log, token);
   if (!Directory.Exists(build.SourceRoot)) throw new DocForgeException("DOC_SOURCE_MISSING", $"Source directory does not exist: {build.SourceRoot}");
@@ -39,6 +40,7 @@ public sealed class BuildEngine
   {
    SemanticResolver.Resolve(page, symbols, build.Config, diagnostics, external);
    ContentLinks.Resolve(page, targets, build, assets, diagnostics);
+   HtmlIds.Validate(page,diagnostics);
   }
   foreach (var asset in assets.Values) routes.Add(asset.Route, asset.FullPath);
   if (!build.Document.DeclaredKeys.Contains("navigation") && targets.Find(build.Config.Entry) is { SuggestedNavigation.Count: > 0 } entry) {

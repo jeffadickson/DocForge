@@ -1,0 +1,30 @@
+{
+  "iteration": 18,
+  "title": "Additive multi-run evidence index",
+  "issues": [
+    16
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    8.4,
+    7.1,
+    6.8,
+    7.2,
+    6.9
+  ],
+  "score": 7.28,
+  "feedback": [
+    "Scope iteration numbers by run.",
+    "Keep assignments, explicit case associations, suite totals and scores separate.",
+    "Indexed checkpoints are final reports; failed attempts and independent artifacts remain separate."
+  ],
+  "verification": {
+    "kind": "Python unit tests and real-source regeneration",
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "command": "python -m unittest discover -s tools/development -p test_evidence_index.py",
+    "generated": "iterations/evidence-index.json"
+  }
+}

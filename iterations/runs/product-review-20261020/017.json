@@ -1,0 +1,28 @@
+{
+  "iteration": 17,
+  "title": "Verified first-manual onboarding",
+  "issues": [],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    8.4,
+    7.1,
+    6.8,
+    7.2,
+    6.7
+  ],
+  "score": 7.24,
+  "feedback": [
+    "Lead with product value and a complete first-success path.",
+    "Separate historical schedules from current verification.",
+    "Installed-package and non-PowerShell walkthroughs remain follow-up."
+  ],
+  "verification": {
+    "kind": "fresh-directory CLI smoke",
+    "exitCode": 0,
+    "pages": 2,
+    "diagnostics": [],
+    "directory": "build/verification/017/quickstart",
+    "previewInteractionTested": false
+  }
+}

@@ -28,7 +28,9 @@ public sealed class PreviewServer
    while (true)
    {
     token.ThrowIfCancellationRequested();
-    var client = await listener.AcceptTcpClientAsync(token);
+    var accept=listener.AcceptTcpClientAsync(token).AsTask();
+    if(await Task.WhenAny(accept,watchTask)==watchTask){await watchTask;throw new DocForgeException("DOC_WATCH_STOPPED","Preview watcher stopped unexpectedly.",operational:true);}
+    var client = await accept;
     requests.RemoveAll(t => t.IsCompleted);
     if (!connections.Wait(0)) { client.Dispose(); continue; }
     requests.Add(HandleAsync(client, build, callbacks, token));

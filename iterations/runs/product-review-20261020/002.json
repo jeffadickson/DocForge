@@ -1,0 +1,28 @@
+{
+  "iteration": 2,
+  "title": "Preview watcher recovery",
+  "issues": [
+    8
+  ],
+  "reviewer": "AI-assisted product/code reviewer",
+  "decision": "accept",
+  "vector": [
+    7.5,
+    6.8,
+    5.5,
+    6.5,
+    6.7
+  ],
+  "score": 6.6,
+  "feedback": [
+    "Build replacement watchers transactionally.",
+    "Filter ancestor events lexically and narrow subscriptions on recovery.",
+    "Handle missing, deleted and rapidly replaced input roots; cross-platform acceptance remains open."
+  ],
+  "verification": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "build/verification/002/6a79ae0d1135415c9f6e67a1aa0bdbaf/verification.json"
+  }
+}

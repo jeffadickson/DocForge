@@ -19,7 +19,7 @@ public static class ApiPages
   foreach(string input in options.Sources.Concat(options.References)) page.Dependencies.Add(PathRules.Canonical(Path.GetFullPath(input,build.Directory)));
   foreach(var m in members) {
    string anchor="api-"+RenderCache.HashText(m.Id)[..24]; page.LocalSymbols.Add(new("dotnet","member",m.Id,anchor,m.Name,m.Source));
-   if(m.Id.StartsWith("M:") && m.Id.Contains('(')) page.LocalSymbols.Add(new("dotnet","member",m.Id[..m.Id.IndexOf('(')],anchor,m.Name,m.Source,true));
+   if(m.Id.StartsWith("M:")){int parameters=m.Id.IndexOf('(');page.LocalSymbols.Add(new("dotnet","overload",parameters<0?m.Id:m.Id[..parameters],anchor,m.Name,m.Source,true));}
   }
   return page;
  }

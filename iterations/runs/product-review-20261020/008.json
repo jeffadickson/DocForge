@@ -1,0 +1,28 @@
+{
+  "iteration": 8,
+  "title": "Shared reST heading hierarchy",
+  "issues": [
+    4
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    8.2,
+    7.1,
+    5.5,
+    6.5,
+    6.7
+  ],
+  "score": 6.8,
+  "feedback": [
+    "Share adornment hierarchy through visible recursive content.",
+    "Keep disabled branch styles out of visible hierarchy.",
+    "Full Docutils section validation remains outside this fix."
+  ],
+  "verification": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "build/verification/008/d6c421c78bfa4ed68f1eda477bdbb848/verification.json"
+  }
+}

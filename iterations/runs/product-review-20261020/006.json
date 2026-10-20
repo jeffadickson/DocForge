@@ -1,0 +1,28 @@
+{
+  "iteration": 6,
+  "title": "Implicit reST reference captions",
+  "issues": [
+    2
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    8,
+    7.1,
+    5.5,
+    6.5,
+    6.7
+  ],
+  "score": 6.76,
+  "feedback": [
+    "Use target title only for implicit captions.",
+    "Keep explicit captions intact and invalidate consumers after title changes.",
+    "External inventory caption coverage remains for integration."
+  ],
+  "verification": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "build/verification/006/e8e1012ac49649c688e34e26a3fea439/verification.json"
+  }
+}

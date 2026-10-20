@@ -1,0 +1,36 @@
+{
+  "iteration": 1,
+  "title": "Independent verification and CI evidence",
+  "issues": [
+    15
+  ],
+  "reviewer": "AI-assisted product/code reviewer",
+  "decision": "accept",
+  "vector": [
+    7.5,
+    6.5,
+    5.5,
+    6.5,
+    6.7
+  ],
+  "score": 6.54,
+  "feedback": [
+    "Separate fresh verification from immutable historical audit.",
+    "Persist terminal failure markers and reject aborted/error outcomes.",
+    "Follow-up: add aborted run-summary case; no remote CI result claimed."
+  ],
+  "verification": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "build/verification/001/e6d8e04c22054ce78716caea55fbe047/verification.json",
+    "expectedFailureEvidence": "build/verification/001/937f41322f10489ca0a9ee915c788821/failure.json"
+  },
+  "files": [
+    "tools/development/verify.ps1",
+    "tools/development/verification.py",
+    "tests/DocForge.NUnit/CheckpointGuard.cs",
+    "tests/DocForge.NUnit/ReviewVerification.cs",
+    ".github/workflows/acceptance.yml"
+  ]
+}

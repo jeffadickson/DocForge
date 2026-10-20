@@ -1,0 +1,31 @@
+{
+  "iteration": 16,
+  "title": "Current bridge and theme documentation",
+  "issues": [
+    18
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    8.4,
+    7.1,
+    6.8,
+    6.7,
+    6.7
+  ],
+  "score": 7.14,
+  "feedback": [
+    "Document implemented lock-python workflow and pinned Sphinx.",
+    "Distinguish configuration-relative paths from wheelhouse working directory.",
+    "External CSS is not templated; full bridge preparation tutorial remains follow-up."
+  ],
+  "verification": {
+    "kind": "documentation crosscheck",
+    "sources": [
+      "src/DocForge.Cli/Program.cs",
+      "src/DocForge.Core/PythonEnvironment.cs",
+      "docs/python-bridge.md"
+    ],
+    "testsRun": false
+  }
+}

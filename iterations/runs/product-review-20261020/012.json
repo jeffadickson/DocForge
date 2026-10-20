@@ -1,0 +1,28 @@
+{
+  "iteration": 12,
+  "title": "Print chapter HTML reference preservation",
+  "issues": [
+    14
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    8.4,
+    7.1,
+    6.1,
+    6.5,
+    6.7
+  ],
+  "score": 6.96,
+  "feedback": [
+    "Use DOM transformations for HTML IDREF associations.",
+    "Retain unrelated data attributes.",
+    "Duplicate authored IDs need structured diagnostics; CSS/SVG paint references remain separate."
+  ],
+  "verification": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "build/verification/012/6025fe163ed4474e817bf7b2fdcdb3e9/verification.json"
+  }
+}

@@ -4,6 +4,7 @@ public sealed record RstDirective(string Name, string Argument, MappedLine Heade
 public sealed record RstRendered(SourceText Source, int Next);
 public sealed class RstDocumentContext
 {
+ public Dictionary<(char,bool),int> SectionLevels {get;}=[];
  public Dictionary<string,string> Modules { get; } = new(StringComparer.Ordinal);
  public int FigureNumber { get; set; }
 }
@@ -131,18 +132,25 @@ public static class RstDirectiveEngine
   }
   else if (d.Name == "glossary")
   {
-   CheckOptions(d, ["sorted"]); var terms = new List<(MappedLine Term, List<MappedLine> Definition)>();
+   CheckOptions(d, ["sorted"]); var groups = new List<(List<MappedLine> Terms, List<MappedLine> Definition)>();
    foreach (var line in d.Body) {
-    if (line.Text.Trim().Length > 0 && !char.IsWhiteSpace(line.Text[0])) terms.Add((line, []));
-    else if (terms.Count > 0) terms[^1].Definition.Add(line);
+    if (line.Text.Trim().Length > 0 && !char.IsWhiteSpace(line.Text[0])) {
+     if(groups.Count==0||groups[^1].Definition.Any(l=>!string.IsNullOrWhiteSpace(l.Text)))groups.Add(([line],[]));
+     else groups[^1].Terms.Add(line);
+    }else if (groups.Count > 0) groups[^1].Definition.Add(line);
    }
+   var registered=new Dictionary<string,SourcePosition>(StringComparer.Ordinal);
    Emit("<dl class=\"glossary\">");
-   foreach (var term in (d.Options.ContainsKey("sorted") ? terms.OrderBy(t => t.Term.Text, StringComparer.Ordinal) : terms.AsEnumerable())) {
-    string name = term.Term.Text.Trim(), id = "term-" + MarkdownFrontend.Slug(name);
-    state.Symbols.Add(new("std", "term", name, id, name, new(term.Term.Path, term.Term.Line, 1)));
-    Emit("<dt id=\"" + HtmlRenderer.Escape(id) + "\">" + HtmlRenderer.Escape(name) + "</dt><dd>"); Emit("");
-    int indent = term.Definition.Where(l => l.Text.Trim().Length > 0).Select(l => l.Text.Length - l.Text.TrimStart().Length).DefaultIfEmpty(0).Min();
-    var body = term.Definition.Select(l => l with { Text = l.Text.Length >= indent ? l.Text[indent..] : "", ColumnOffset = l.ColumnOffset + indent }).ToArray();
+   foreach (var group in (d.Options.ContainsKey("sorted") ? groups.OrderBy(g => g.Terms[0].Text, StringComparer.Ordinal) : groups.AsEnumerable())) {
+    foreach(var term in group.Terms){
+     string name=term.Text.Trim().Normalize(),id="term-"+MarkdownFrontend.Slug(name);var position=new SourcePosition(term.Path,term.Line,1);
+     if(registered.TryGetValue(name,out var previous)){diagnostics.Add(new("DOC_GLOSSARY_DUPLICATE",$"Duplicate glossary alias: {name}",Source:position,Related:[previous]));continue;}
+     registered[name]=position;state.Symbols.Add(new("std","term",name,id,name,position));
+     Emit("<dt id=\""+HtmlRenderer.Escape(id)+"\">"+HtmlRenderer.Escape(name)+"</dt>");
+    }
+    Emit("<dd>");Emit("");
+    int indent = group.Definition.Where(l => l.Text.Trim().Length > 0).Select(l => l.Text.Length - l.Text.TrimStart().Length).DefaultIfEmpty(0).Min();
+    var body = group.Definition.Select(l => l with { Text = l.Text.Length >= indent ? l.Text[indent..] : "", ColumnOffset = l.ColumnOffset + indent }).ToArray();
     var converted = ReStructuredTextFrontend.Convert(source with { Lines = body }, diagnostics, state.Config, state.Depth + 1, state.Document); lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</dd>");
    }
    Emit("</dl>"); Emit("");

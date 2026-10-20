@@ -28,14 +28,13 @@ jobs:
           & $python -m pip freeze --all | Out-File -Encoding ascii build/sphinx-runtime.txt
           & $python -m pip download --only-binary=:all: -r build/sphinx-runtime.txt -d build/sphinx-wheels
           if ($LASTEXITCODE -ne 0) { throw 'Bridge preparation failed.' }
-      - name: Scheduled NUnit and coverage checkpoint
+      - name: Independent NUnit and coverage verification
         shell: pwsh
-        run: ./tools/development/evolution-checkpoint.ps1 -Number 300 -SkipCommit
+        run: ./tools/development/verify.ps1 -Coverage
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: coverage-${{ matrix.os }}
           path: |
-            iterations/runs/evolution-20261019/checkpoints/300*
-            build/evolution/300
-            build/checkpoint-data/300/package-*/packages/*.nupkg
+            build/verification
+            build/checkpoint-data/000/package-*/packages/*.nupkg

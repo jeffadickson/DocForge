@@ -1,5 +1,7 @@
 using System.Reflection;
 using System.Runtime.Loader;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 namespace DocForge;
 public sealed class ManagedPlugins : IDisposable
 {
@@ -14,7 +16,21 @@ public sealed class ManagedPlugins : IDisposable
    foreach(var item in build.Config.Plugins) {
     string path=PathRules.Canonical(Path.GetFullPath(item.Assembly,build.Directory));
     var context=new AssemblyLoadContext("DocForge-"+Guid.NewGuid(),true); result.contexts.Add(context);
-    context.Resolving+=(_,name)=>name.Name==typeof(IDocForgePlugin).Assembly.GetName().Name?typeof(IDocForgePlugin).Assembly:null;
+    var dependencies=new Dictionary<string,(AssemblyName Identity,byte[] Bytes)>(StringComparer.OrdinalIgnoreCase);
+    foreach(string input in item.Inputs.Where(p=>p.EndsWith(".dll",StringComparison.OrdinalIgnoreCase))){
+     byte[] bytes=snapshot.ReadBytes(PathRules.Canonical(Path.GetFullPath(input,build.Directory)));
+     using var reader=new PEReader(new MemoryStream(bytes));var metadata=reader.GetMetadataReader();var definition=metadata.GetAssemblyDefinition();
+     var identity=new AssemblyName{ Name=metadata.GetString(definition.Name),Version=definition.Version,CultureName=definition.Culture.IsNil?null:metadata.GetString(definition.Culture)};
+     if(!definition.PublicKey.IsNil)identity.SetPublicKey(metadata.GetBlobBytes(definition.PublicKey));
+     if(!dependencies.TryAdd(identity.Name!,(identity,bytes)))throw new DocForgeException("DOC_PLUGIN_DEPENDENCY","Duplicate declared assembly name: "+identity.Name);
+    }
+    context.Resolving+=(_,name)=>{
+     if(name.FullName==typeof(IDocForgePlugin).Assembly.GetName().FullName)return typeof(IDocForgePlugin).Assembly;
+     if(!dependencies.TryGetValue(name.Name??"",out var dependency))return null;
+     var declared=dependency.Identity;
+     if(name.Version!=declared.Version || !string.Equals(name.CultureName??"",declared.CultureName??"",StringComparison.OrdinalIgnoreCase) || !(name.GetPublicKeyToken()??[]).SequenceEqual(declared.GetPublicKeyToken()??[]))throw new DocForgeException("DOC_PLUGIN_DEPENDENCY","Declared assembly identity does not match requested dependency: "+name.FullName);
+     using var dependencyStream=new MemoryStream(dependency.Bytes);return context.LoadFromStream(dependencyStream);
+    };
     using var stream=new MemoryStream(snapshot.ReadBytes(path)); var assembly=context.LoadFromStream(stream);
     var type=assembly.GetType(item.Type,true)!;
     if(!typeof(IDocForgePlugin).IsAssignableFrom(type) || type.IsAbstract) throw new DocForgeException("DOC_PLUGIN_TYPE","Configured type must implement IDocForgePlugin.");
@@ -25,7 +41,7 @@ public sealed class ManagedPlugins : IDisposable
    }
    return result;
   } catch(DocForgeException) { result.Dispose(); throw; }
-  catch(Exception e) when(e is ReflectionTypeLoadException or TypeLoadException or TargetInvocationException or MissingMethodException or BadImageFormatException or FileLoadException) { result.Dispose(); throw new DocForgeException("DOC_PLUGIN_LOAD",e.GetBaseException().Message); }
+  catch(Exception e) when(e is ReflectionTypeLoadException or TypeLoadException or TargetInvocationException or MissingMethodException or BadImageFormatException or FileLoadException or FileNotFoundException) { result.Dispose(); throw new DocForgeException("DOC_PLUGIN_LOAD",e.GetBaseException().Message); }
  }
  public void Apply(DocPage page,ResolvedBuild build,InputSnapshot snapshot)
  {

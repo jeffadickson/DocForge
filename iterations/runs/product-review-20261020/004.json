@@ -1,0 +1,28 @@
+{
+  "iteration": 4,
+  "title": "Canonical API overload identities",
+  "issues": [
+    5
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    7.7,
+    7.1,
+    5.5,
+    6.5,
+    6.7
+  ],
+  "score": 6.7,
+  "feedback": [
+    "Separate exact canonical IDs from explicitly selected overload groups.",
+    "Keep shorthand fallback only when no canonical declaration exists.",
+    "Broader constructor/operator and legacy API coverage remains for integration."
+  ],
+  "verification": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "build/verification/004/5aac50b5c8d149fca4ad854c4ebb9a5e/verification.json"
+  }
+}

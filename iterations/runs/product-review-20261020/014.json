@@ -1,0 +1,28 @@
+{
+  "iteration": 14,
+  "title": "Readable native reST EPUB semantics",
+  "issues": [
+    11
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    8.4,
+    7.1,
+    6.7,
+    6.5,
+    6.7
+  ],
+  "score": 7.08,
+  "feedback": [
+    "Keep glossary definitions and figures at actual anchors.",
+    "Show all tab/detail alternatives; reject executable links.",
+    "Native reST semantics only; Markdown raw HTML remains literal fallback and external EPUB conformance open."
+  ],
+  "verification": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "build/verification/014/54ff6e14c99e4af888fa7177e0ebbd0c/verification.json"
+  }
+}

@@ -10,7 +10,7 @@ public static class ComponentSources
    var context=build with { SourceRoot=root, Document=build.Document with { Config=build.Config with {Project=component.Project,Version=component.Version,Locale=component.Locale} } };
    foreach(string file in snapshot.Files.Keys.Where(p=>PathRules.Contains(root,p) && (p.EndsWith(".md",StringComparison.OrdinalIgnoreCase) || p.EndsWith(".rst",StringComparison.OrdinalIgnoreCase))).Order(StringComparer.Ordinal)) {
     string relative=component.Prefix+"/"+PathRules.Portable(Path.GetRelativePath(root,file));
-    var page=file.EndsWith(".rst",StringComparison.OrdinalIgnoreCase)?ReStructuredTextFrontend.Parse(NativeSourceReader.Read(context,snapshot,file) with { RelativePath=relative },diagnostics,context.Config):MarkdownFrontend.Parse(relative,file,snapshot.ReadText(file),diagnostics);
+    var page=file.EndsWith(".rst",StringComparison.OrdinalIgnoreCase)?ReStructuredTextFrontend.Parse(NativeSourceReader.Read(context,snapshot,file) with { RelativePath=relative,DocsetPrefix=component.Prefix },diagnostics,context.Config):MarkdownFrontend.Parse(relative,file,snapshot.ReadText(file),diagnostics);
     page.Scope=new(component.Project,component.Version,component.Locale,root,component.Prefix); page.Route=UrlPaths.RouteFor(relative); result.Add(page);
    }
   }

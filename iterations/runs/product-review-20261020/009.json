@@ -1,0 +1,28 @@
+{
+  "iteration": 9,
+  "title": "Constructed generic inheritance",
+  "issues": [
+    6
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    8.3,
+    7.1,
+    5.5,
+    6.5,
+    6.7
+  ],
+  "score": 6.82,
+  "feedback": [
+    "Use actual constructed arguments instead of positional Zip.",
+    "Expand original declarations before mapping each inheritance edge.",
+    "Nested containing-generic substitutions remain broader follow-up."
+  ],
+  "verification": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "build/verification/009/b81b015116214b4c812cf052409d1d4c/verification.json"
+  }
+}

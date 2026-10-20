@@ -1,0 +1,28 @@
+{
+  "iteration": 10,
+  "title": "Exception inheritance section identity",
+  "issues": [
+    7
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    8.4,
+    7.1,
+    5.5,
+    6.5,
+    6.7
+  ],
+  "score": 6.84,
+  "feedback": [
+    "Merge exception contracts by canonical cref, parameters by name.",
+    "Inline inheritance must select matching section identity.",
+    "Permission/seealso paths need direct integration cases."
+  ],
+  "verification": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "build/verification/010/2445fe78d5814dfeb3b6a91ff264ff1a/verification.json"
+  }
+}

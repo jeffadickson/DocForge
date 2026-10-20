@@ -26,13 +26,14 @@ public sealed class ThemePackage(string template, byte[] stylesheet, IReadOnlyDi
  }
  public string Render(DocPage page, ResolvedBuild build, string content, NavigationContext? navigation)
  {
+  string shell=HtmlIds.AvoidContentCollisions(template,content);var controls=HtmlIds.Allocate(content,shell);
   var tokens = new Dictionary<string, string>(StringComparer.Ordinal) {
    ["publicationHead"]=PublicationMetadata.Head(page,build), ["variants"]=PublicationMetadata.Switcher(build),
    ["title"]=HtmlRenderer.Escape(page.Title), ["content"]=content, ["locale"]=HtmlRenderer.Escape(page.Scope?.Locale ?? build.Config.Locale), ["project"]=HtmlRenderer.Escape(build.Config.Project),
-   ["navigation"]=NavigationBuilder.Render(page, build, navigation), ["search"]=SearchIndex.Form(build), ["readingOrder"]=NavigationBuilder.ReadingOrder(build, navigation),
+   ["mainId"]=controls.Main,["navigation"]=NavigationBuilder.Render(page, build, navigation), ["search"]=SearchIndex.Form(build,controls), ["readingOrder"]=NavigationBuilder.ReadingOrder(build, navigation),
    ["basePath"]=HtmlRenderer.Escape(build.Config.BasePath), ["stylesheet"]=UrlPaths.Site(build.Config.BasePath, "_docforge/style.css"), ["themeBasePath"]=UrlPaths.Site(build.Config.BasePath, "_docforge/theme") + "/"
   };
-  return Regex.Replace(template, @"\{\{([a-zA-Z]+)\}\}", m => tokens.TryGetValue(m.Groups[1].Value, out var value) ? value : throw new DocForgeException("DOC_THEME_TOKEN", $"Unknown theme token: {m.Value}"));
+  return Regex.Replace(shell, @"\{\{([a-zA-Z]+)\}\}", m => tokens.TryGetValue(m.Groups[1].Value, out var value) ? value : throw new DocForgeException("DOC_THEME_TOKEN", $"Unknown theme token: {m.Value}"));
  }
  public async Task WriteAsync(string destination, CancellationToken token)
  {

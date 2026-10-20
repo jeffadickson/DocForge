@@ -1,0 +1,28 @@
+{
+  "iteration": 19,
+  "title": "Declared plugin-private managed dependencies",
+  "issues": [
+    10
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    8.4,
+    7.2,
+    6.8,
+    7.2,
+    6.9
+  ],
+  "score": 7.3,
+  "feedback": [
+    "Resolve declared helpers from captured bytes and invalidate cache on change.",
+    "Reject missing, duplicate and mismatched identities.",
+    "Default/framework binding follows .NET; plugins trusted, native/NuGet resolution unsupported."
+  ],
+  "verification": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "build/verification/019/ab9e2bc5b6674c12a439cd43690d2c9e/verification.json"
+  }
+}

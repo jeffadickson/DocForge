@@ -1,6 +1,6 @@
 # Building DocForge
 
-The native CLI targets .NET 10 and uses Markdig 1.4.1. From the repository root, compile with:
+The native CLI targets .NET 10 and uses pinned Markdig 1.4.1 and AngleSharp 1.7.0 parsers. From the repository root, compile with:
 
 ~~~text
 dotnet build DocForge.slnx -c Release
@@ -18,4 +18,4 @@ dotnet tool install --tool-path build/tools --add-source build/packages DocForge
 
 Native mode does not launch Python or Node. The optional Sphinx 9.1.0 bridge uses an explicitly supplied interpreter and artifact-backed environment lock. Local scheduled checkpoints 50, 100 and 150 have passed; exact outcomes and platform limits are recorded in iterations/checkpoints/.
 
-The active development run commits each pass locally, executes tests at passes 50, 100 and 150, and pushes only after the final checkpoint. See iterations/journal.jsonl for the two requirement IDs assigned to each completed pass.
+The original 150-pass run and its commit schedule are historical evidence in `iterations/journal.jsonl`. For current changes, run `./tools/development/verify.ps1 -Coverage` from PowerShell. It builds the current worktree, runs NUnit with Coverlet and ReportGenerator, records source hashes and restores its environment variables. It does not rewrite historical checkpoints.

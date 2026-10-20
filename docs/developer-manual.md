@@ -85,7 +85,7 @@ Paths are relative to the configuration file. The output directory must not over
 
 Validate after CLI overrides. Invalid mode/enabled combinations fail before Python launches. Native defaults are not injected into the bridge configuration. Bridge builds use Sphinx's deployment settings; html_baseurl is a canonical site URL and is not a substitute for rewriting every path under native basePath.
 
-Proposed Windows bridge configuration:
+Windows bridge configuration (Sphinx 9.1.0):
 
 ~~~json
 {
@@ -103,9 +103,18 @@ Proposed Windows bridge configuration:
   }
 }
 ~~~
-On Linux, use .venv/bin/python. The lock is a proposed engine environment manifest recording interpreter version and every installed distribution's normalized name, exact version, source artifact hash and provenance, plus supported builder version. Its schema and creation command must be finalized before bridge implementation; this configuration example specifies the proposed interface rather than claiming an existing runnable package.
+On Linux, use `.venv/bin/python`. The implemented environment lock records interpreter identity and the complete installed distribution set, including normalized names, exact versions, original wheel SHA-256 values and installed payload fingerprints. The bridge currently supports Sphinx 9.1.0. Prepare the virtual environment separately and obtain matching wheels for every installed distribution, including installer packages reported by `pip freeze --all`.
 
-The adapter invokes the supplied interpreter directly with argument-list equivalents of python -m sphinx -b html, adding the pinned version's documented strict reference/warning options (including nitpicky reference checks), a separate doctree directory, the configured source, and a generated staging directory. Staging is an engine-owned sibling on the output filesystem and is never a user-selected arbitrary deletion target. All bridge fields are resolved relative to docforge.json, including the executable when it is a relative path. A non-root hosting fixture must verify Sphinx-generated page links and theme assets under /manual/; the engine does not rewrite Sphinx HTML.
+Save the configuration as `bridge.json`, then explicitly create or refresh its lock:
+
+~~~text
+docforge lock-python --config bridge.json --wheelhouse build/sphinx-wheels
+docforge build --config bridge.json --diagnostics json
+~~~
+
+`lock-python` is the refresh action and requires the prepared wheelhouse. A normal build verifies the existing lock and installed RECORD payload hashes before importing project configuration; it does not install dependencies, create a missing lock, or refresh changed inputs. Executable and lock paths resolve relative to `bridge.json`; the wheelhouse argument resolves relative to the command's working directory. Keep the prepared environment and wheelhouse available for an intentional refresh. See [Python bridge](python-bridge.md) for execution permissions, timeouts, provenance, offline preparation and log redaction limits.
+
+The adapter invokes the supplied interpreter directly with argument-list equivalents of python -m sphinx -b html, adding the pinned version's documented strict reference/warning options (including nitpicky reference checks), a separate doctree directory, the configured source, and a generated staging directory. Staging is an engine-owned sibling on the output filesystem and is never a user-selected arbitrary deletion target. All bridge path fields are resolved relative to the selected configuration file, including the executable when it is a relative path. A non-root hosting fixture must verify Sphinx-generated page links and theme assets under /manual/; the engine does not rewrite Sphinx HTML.
 
 ## Author content
 
@@ -175,7 +184,7 @@ M1 establishes an internal versioned extension seam with deterministic registrat
 
 HTML output supplies navigation, local search, stable anchors, and a theme with accessible defaults. Hosting below a path such as /manual/ must preserve links, assets, and search. Print and EPUB adapters must define fallback behavior for interactive content.
 
-Proposed exit codes are 0 for success, 1 for content/configuration failure, 2 for operational failure, and 130 for cancellation. JSON diagnostics carry code, severity, message, optional source span, and related locations. Human messages must point to a corrective action where one is known. With --diagnostics json, finite commands emit exactly one JSON result envelope on stdout; progress and subprocess logs go to stderr. The envelope carries schemaVersion=1, outcome, diagnostics, and optional bridge rawExitCode. Diagnostics sort by normalized relative source path, line, column, code, then message; source positions are one-based Unicode scalar coordinates, paths use /, and unavailable positions are omitted. strict promotes warnings to failure; errors always fail.
+Exit codes are 0 for success, 1 for content/configuration failure, 2 for operational failure, and 130 for cancellation. JSON diagnostics carry code, severity, message, optional source span, and related locations. Human messages must point to a corrective action where one is known. With --diagnostics json, finite commands emit exactly one JSON result envelope on stdout; progress and subprocess logs go to stderr. The envelope carries schemaVersion=1, outcome, diagnostics, and optional bridge rawExitCode. Diagnostics sort by normalized relative source path, line, column, code, then message; source positions are one-based Unicode scalar coordinates, paths use /, and unavailable positions are omitted. strict promotes warnings to failure; errors always fail.
 
 ~~~json
 {"schemaVersion":1,"outcome":"content-failure","diagnostics":[{"code":"DOC_REF_MISSING","severity":"error","message":"Unknown target: scheduler","source":{"path":"guide.md","line":12,"column":3}}]}
@@ -196,3 +205,7 @@ The canonical [StrictDoc tracker](../requirements/docforge.sdoc) contains DOC-00
 
 Maintain parser fixtures, symbol-resolution tests, clean-versus-incremental comparisons, bridge integration tests, and end-to-end manual builds. Pin reference-engine versions and fixture revisions. Test Windows and Linux, path prefixes, Unicode paths, output cleanup, and strict diagnostics.
 A release needs an explicit supported-feature matrix, dependency notices, install and rollback instructions, and recorded acceptance evidence. Performance targets will be set after measuring an agreed corpus on documented hardware; no speed claim is made before measurement.
+
+### Theme IDs and authored anchors
+
+Authored anchor IDs remain stable. Generated search and main controls choose unused IDs. Custom theme shell IDs that collide with content are renamed together with their HTML ID references (including skip links and ARIA relationships). CSS selectors and arbitrary JavaScript strings are not rewritten: use `{{mainId}}` for a new theme's main ID and template HTML references, and style through classes or element selectors (external CSS is not templated), and avoid hardcoded content IDs in theme scripts. Keep `{{publicationHead}}` inside `<head>` and markup tokens in element content.

@@ -1,0 +1,28 @@
+{
+  "iteration": 3,
+  "title": "Interrupted publication recovery",
+  "issues": [
+    9
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    7.5,
+    7.1,
+    5.5,
+    6.5,
+    6.7
+  ],
+  "score": 6.66,
+  "feedback": [
+    "Persist and validate publication intent before renames.",
+    "Recover under writer lease before source parsing and reject replaced output links.",
+    "Process interruption states tested; power-loss durability and skipped symlink runtime proof remain open."
+  ],
+  "verification": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 1,
+    "evidence": "build/verification/003/ad07642f836349d292516b45524df14f/verification.json"
+  }
+}

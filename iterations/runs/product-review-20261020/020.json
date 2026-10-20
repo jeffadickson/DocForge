@@ -1,0 +1,54 @@
+{
+  "iteration": 20,
+  "title": "Integrated verification and acceptance evidence",
+  "issues": [
+    15,
+    16
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    8.4,
+    7.2,
+    6.8,
+    7.2,
+    7.1
+  ],
+  "score": 7.34,
+  "feedback": [
+    "Reject abnormal run summaries even when individual cases passed.",
+    "Capture dependency notices and preserve actual coverage/source evidence.",
+    "Full local integration passed; remote CI/Linux, browser accessibility, external EPUB conformance, full-manual and skipped link behaviors remain open."
+  ],
+  "verification": {
+    "passed": 444,
+    "failed": 0,
+    "skipped": 4,
+    "total": 448,
+    "pythonUnitTestsPassed": 2,
+    "lineCoverage": 0.966,
+    "branchCoverage": 0.798,
+    "evidence": "build/verification/020/e82d0d4df7604c43ad9f7f3187e07547/verification.json",
+    "sourceDigest": "0146a3d8d97303214c1ce0f8b9b70cf880648e30066db03ad3a07e5bab1f3286",
+    "earlierAttempt": "build/verification/020/97c3101a48d545dfa6189609a21bf7a5",
+    "earlierAttemptCorrection": "Updated title-identity fixture to include its linked chapter; fixed PowerShell Coverage switch/coverage variable collision; added explicit-scheme EPUB closure regression.",
+    "skippedCases": [
+      {
+        "name": "CurrentRunHasContiguousRealArtifactRecords",
+        "reason": "Evolution run only."
+      },
+      {
+        "name": "CurrentSnapshotMatchesActualSources",
+        "reason": "Evolution capture applies only to its own scheduled run."
+      },
+      {
+        "name": "Acceptance: filesystem links cannot escape source roots",
+        "reason": "Windows filesystem link privilege unavailable."
+      },
+      {
+        "name": "ReplacedOutputLinkCannotDiscardBackup",
+        "reason": "Windows filesystem link privilege unavailable."
+      }
+    ]
+  }
+}

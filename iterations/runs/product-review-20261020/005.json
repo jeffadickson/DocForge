@@ -1,0 +1,28 @@
+{
+  "iteration": 5,
+  "title": "Relative reST document roles",
+  "issues": [
+    1
+  ],
+  "decision": "accept",
+  "reviewer": "AI-assisted product/code reviewer",
+  "vector": [
+    7.9,
+    7.1,
+    5.5,
+    6.5,
+    6.7
+  ],
+  "score": 6.74,
+  "feedback": [
+    "Resolve against logical containing document, including included text.",
+    "Confine main/component references; preserve explicit captions.",
+    "Full composed-build reference integration remains for final regression."
+  ],
+  "verification": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "build/verification/005/204df52c738345029f036cc0bd6bca57/verification.json"
+  }
+}

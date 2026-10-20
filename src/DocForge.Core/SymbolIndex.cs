@@ -30,7 +30,8 @@ public sealed class SymbolIndex
  public void RegisterLocalSymbols(DocPage page) { foreach (var symbol in page.LocalSymbols) Add(Key(symbol.Domain, symbol.Kind, symbol.Name, page), new(page, symbol.Anchor, symbol.Title, symbol.Source), symbol.Alias); }
  public SymbolTarget? Resolve(string domain, string kind, string name, SourcePosition source, DocPage? page = null)
  {
-  if (!symbols.TryGetValue(Key(domain, kind, name, page), out var values)) { diagnostics.Add(new("DOC_REF_MISSING", $"Unknown target: {domain}:{kind}:{name}", Source: source)); return null; }
+  // Canonical XML IDs, including parameterless method IDs, always win over shorthand groups.
+  if (!symbols.TryGetValue(Key(domain, kind, name, page), out var values) && !(domain=="dotnet" && kind=="member" && symbols.TryGetValue(Key(domain,"overload",name,page),out values))) { diagnostics.Add(new("DOC_REF_MISSING", $"Unknown target: {domain}:{kind}:{name}", Source: source)); return null; }
   if (values.Count != 1) { diagnostics.Add(new("DOC_REF_AMBIGUOUS", $"Qualify ambiguous target: {domain}:{kind}:{name}", Source: source, Related: values.Select(v => v.Source).ToArray())); return null; }
   return values[0];
  }

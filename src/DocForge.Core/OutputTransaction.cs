@@ -10,6 +10,7 @@ public sealed class OutputTransaction : IDisposable
  public OutputTransaction(string output)
  {
   this.output = Path.GetFullPath(output);
+  PublicationRecovery.Recover(this.output);
   if (Directory.Exists(output) && Directory.EnumerateFileSystemEntries(output).Any() && !IsOwned(output))
    throw new DocForgeException("DOC_OUTPUT_UNMANAGED", "Refusing to replace a nonempty directory without a DocForge ownership marker.");
   StageRoot = this.output + ".docforge-stage-" + Guid.NewGuid().ToString("N");
@@ -33,10 +34,13 @@ public sealed class OutputTransaction : IDisposable
   if(!IsOwned(StageRoot) || !string.Equals(PathRules.Canonical(StageRoot),Path.GetFullPath(StageRoot),PathRules.Comparison))throw new DocForgeException("DOC_STAGE_OWNERSHIP","Staging ownership changed before publication.");
   bool hadOutput = Directory.Exists(output);
   if(hadOutput && Directory.EnumerateFileSystemEntries(output).Any() && !IsOwned(output))throw new DocForgeException("DOC_OUTPUT_UNMANAGED","Output ownership changed before publication.");
+  if(hadOutput && !Directory.EnumerateFileSystemEntries(output).Any()){Directory.Delete(output);hadOutput=false;}
+  PublicationRecovery.Prepare(new(1,output,StageRoot,backup,hadOutput));
   if (hadOutput) Directory.Move(output, backup);
   try { Directory.Move(StageRoot, output); published = true; }
   catch { if (hadOutput && !Directory.Exists(output)) Directory.Move(backup, output); throw; }
   if (hadOutput) { try { DeleteOwned(backup, ".docforge-backup-"); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+  if(!Directory.Exists(backup))File.Delete(PublicationRecovery.Journal(output));
  }
  private void DeleteOwned(string path, string suffix)
  {
