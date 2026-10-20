@@ -11,6 +11,7 @@ public static class ApiPages
   foreach(var m in members) {
    string anchor="api-"+RenderCache.HashText(m.Id)[..24];
    text.AppendLine("## "+Escape(m.Name)+" {#"+anchor+"}").AppendLine().AppendLine("~~~csharp").AppendLine(m.Signature).AppendLine("~~~").AppendLine().AppendLine(ApiDocumentation.Render(m,diagnostics)).AppendLine();
+   if(m.Deprecation is { } deprecated)text.AppendLine("> **Deprecated:** "+Escape(deprecated.Message)+(deprecated.IsError?" (compile-time error)":"")).AppendLine();
    foreach(var link in ApiDocumentation.ExternalReferences(m.Xml,diagnostics,m.Source))text.AppendLine("["+Escape(link.Title)+"]("+link.Url+")").AppendLine();
    foreach(string reference in ApiDocumentation.References(m.Xml)){string target=options.ReferenceLinks.TryGetValue(reference,out var remote) && !members.Any(member=>member.Id==reference)?remote:"xref:dotnet:member:"+Uri.EscapeDataString(reference);text.AppendLine("[Related symbol]("+target+")").AppendLine();}
   }

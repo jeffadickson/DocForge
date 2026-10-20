@@ -1,0 +1,8 @@
+using NUnit.Framework;
+namespace DocForge.NUnitTests;
+public sealed class EvoApiInheritanceFidelity
+{
+ [Test]public void DerivedTypeParametersReplaceBaseNames(){var(members,d)=EvoApiFixture.Extract("/// <summary>Base.</summary><typeparam name=\"T\">A type.</typeparam>\npublic class B<T>{}\n/// <inheritdoc/>\npublic class D<U>:B<U>{}",o=>o with{ExpandInheritdoc=true});string xml=members.Single(x=>x.Id=="T:D`1").Xml;Assert.That(xml,Does.Contain("name=\"U\""));Assert.That(xml,Does.Not.Contain("name=\"T\""));Assert.That(d.Items.Any(x=>x.Severity==Severity.Error),Is.False);}
+ [Test]public void InlineParameterSelectsItsOwnContract(){var(members,_)=EvoApiFixture.Extract("public class B{/// <summary>Run.</summary><param name=\"a\">First.</param><param name=\"b\">Second.</param>\npublic virtual void M(int a,int b){}}public class D:B{/// <summary>Run.</summary><param name=\"a\">Local.</param><param name=\"b\"><inheritdoc/></param>\npublic override void M(int a,int b){}}",o=>o with{ExpandInheritdoc=true});string xml=members.Single(x=>x.Id=="M:D.M(System.Int32,System.Int32)").Xml;Assert.That(xml,Does.Contain("Second."));Assert.That(xml,Does.Not.Contain("First."));}
+ [Test]public void IndexerParameterNamesFollowDerivedSignature(){var(members,_)=EvoApiFixture.Extract("public class B{/// <summary>Lookup.</summary><param name=\"position\">Index.</param>\npublic virtual int this[int position]=>0;}public class D:B{/// <inheritdoc/>\npublic override int this[int index]=>0;}",o=>o with{ExpandInheritdoc=true});string xml=members.Single(x=>x.Id=="P:D.Item(System.Int32)").Xml;Assert.That(xml,Does.Contain("name=\"index\""));Assert.That(xml,Does.Not.Contain("name=\"position\""));}
+}

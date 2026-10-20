@@ -10,8 +10,8 @@ public static class ApiDocumentation
    using var reader=XmlReader.Create(new StringReader(member.Xml),new XmlReaderSettings { DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=1024*1024 });
    var root=XElement.Load(reader); var result=new System.Text.StringBuilder();
    foreach (var node in root.Elements()) {
-    if (node.Name.LocalName=="summary") result.AppendLine("<p>"+Inline(node)+"</p>");
-    else if (node.Name.LocalName is "remarks" or "returns" or "value" or "example" or "param" or "typeparam" or "exception") result.AppendLine("<section><strong>"+HtmlRenderer.Escape(node.Name.LocalName+" "+(string?)node.Attribute("name"))+"</strong><p>"+Inline(node)+"</p></section>");
+    if (node.Name.LocalName=="summary") result.AppendLine("<div class=\"api-summary\">"+Inline(node)+"</div>");
+    else if (node.Name.LocalName is "remarks" or "returns" or "value" or "example" or "param" or "typeparam" or "exception") result.AppendLine("<section><strong>"+HtmlRenderer.Escape(node.Name.LocalName+" "+(string?)node.Attribute("name"))+"</strong><div>"+Inline(node)+"</div></section>");
     else if(node.Name.LocalName=="seealso")result.AppendLine("<p>See also: "+Inline(new XElement("span",new XElement(node)))+"</p>");
     else if(node.Name.LocalName=="include")diagnostics.Add(new("DOC_API_INCLUDE_UNSUPPORTED","Expand XML include files before extraction; external files are never opened implicitly.",Severity.Warning,member.Source));
     else if (node.Name.LocalName=="inheritdoc") diagnostics.Add(new("DOC_API_INHERITDOC_UNSUPPORTED",$"Explicit inherited comments require expansion before extraction: {member.Id}",Severity.Warning,member.Source));
@@ -43,7 +43,10 @@ public static class ApiDocumentation
  private static string Inline(XContainer element) => string.Concat(element.Nodes().Select(n=>n switch {
   XText text=>HtmlRenderer.Escape(text.Value),
   XElement e when e.Name.LocalName is "see" or "seealso" && e.Attribute("cref") is { } cref => "<code>"+HtmlRenderer.Escape(e.Value.Length>0?e.Value:cref.Value)+"</code>",
-  XElement e when e.Name.LocalName is "c" or "code" => "<code>"+HtmlRenderer.Escape(e.Value)+"</code>",
+  XElement e when e.Name.LocalName is "paramref" or "typeparamref" => "<code>"+HtmlRenderer.Escape((string?)e.Attribute("name")??"")+"</code>",
+  XElement e when e.Name.LocalName=="para" => "<p>"+Inline(e)+"</p>",
+  XElement e when e.Name.LocalName=="code" => "<pre><code>"+HtmlRenderer.Escape(e.Value)+"</code></pre>",
+  XElement e when e.Name.LocalName=="c" => "<code>"+HtmlRenderer.Escape(e.Value)+"</code>",
   XElement e=>Inline(e), _=>""
  }));
 }

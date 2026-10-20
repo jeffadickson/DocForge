@@ -1,0 +1,9 @@
+{
+  "tests": null,
+  "schemaVersion": 1,
+  "outcome": "passed",
+  "sourceParent": "9fdef407f88adb7671be44e2314e5cedad89b830",
+  "sourceDigest": "6e4da04d14149df257b159303a52c1fd0b4c76962e8fb6eb53211abfed5f2fa0",
+  "checkpoint": 275,
+  "buildSucceeded": true
+}

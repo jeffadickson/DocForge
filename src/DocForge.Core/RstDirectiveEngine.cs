@@ -52,9 +52,10 @@ public static class RstDirectiveEngine
   }
   else if (Admonitions.Contains(d.Name))
   {
-   CheckOptions(d, []);
+   CheckOptions(d, ["class"]);
+   string extra=RstCssClasses.Read(d.Options.GetValueOrDefault("class"));
    string title = d.Name == "admonition" ? d.Argument : char.ToUpperInvariant(d.Name[0]) + d.Name[1..];
-   Emit("<aside class=\"admonition " + d.Name + "\" role=\"note\"><p class=\"admonition-title\">" + HtmlRenderer.Escape(title) + "</p>"); Emit("");
+   Emit("<aside class=\"admonition " + d.Name + extra + "\" role=\"note\"><p class=\"admonition-title\">" + HtmlRenderer.Escape(title) + "</p>"); Emit("");
    var body = d.Body.ToList(); if (d.Name != "admonition" && d.Argument.Length > 0) body.Insert(0, d.Header with { Text = d.Argument });
    var converted = ReStructuredTextFrontend.Convert(source with { Lines = body }, diagnostics, state.Config, state.Depth + 1, state.Document);
    lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</aside>"); Emit("");
@@ -149,10 +150,10 @@ public static class RstDirectiveEngine
   else if (d.Name == "index")
   {
    CheckOptions(d, []); foreach (var entry in new[] { d.Header with { Text = d.Argument } }.Concat(d.Body).Where(l => l.Text.Trim().Length > 0)) {
-    string name = entry.Text.Trim(); if (name.StartsWith("single:", StringComparison.Ordinal)) name = name[7..].Trim();
-    if (name.StartsWith("pair:", StringComparison.Ordinal) || name.StartsWith("triple:", StringComparison.Ordinal)) throw new DocForgeException("DOC_INDEX_UNSUPPORTED", "Native index currently supports single entries.");
-    string id = "index-" + RenderCache.HashText(entry.Path + ":" + entry.Line + ":" + name)[..16];
-    state.Symbols.Add(new("std", "index", name, id, name, new(entry.Path, entry.Line, 1))); Emit("<span id=\"" + id + "\"></span>");
+    foreach(string name in IndexTerms.Expand(entry.Text)){
+     string id="index-"+RenderCache.HashText(entry.Path+":"+entry.Line+":"+name)[..16];
+     state.Symbols.Add(new("std","index",name,id,name,new(entry.Path,entry.Line,1)));Emit("<span id=\""+id+"\"></span>");
+    }
    }
    Emit("");
   }

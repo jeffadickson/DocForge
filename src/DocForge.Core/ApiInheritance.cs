@@ -34,10 +34,18 @@ public static class ApiInheritance
       var typeNames=baseGeneric.TypeParameters.Zip(derivedGeneric.TypeParameters).Where(p=>p.First.Name!=p.Second.Name).ToDictionary(p=>p.First.Name,p=>p.Second.Name,StringComparer.Ordinal);
       foreach(var attribute in parentRoot.Descendants().Where(e=>e.Name.LocalName is "typeparam" or "typeparamref").Attributes("name"))if(typeNames.TryGetValue(attribute.Value,out string? replacement))attribute.Value=replacement;
      }
+     if(parent is INamedTypeSymbol baseType && current is INamedTypeSymbol derivedType){
+      var typeNames=baseType.TypeParameters.Zip(derivedType.TypeParameters).Where(p=>p.First.Name!=p.Second.Name).ToDictionary(p=>p.First.Name,p=>p.Second.Name,StringComparer.Ordinal);
+      foreach(var attribute in parentRoot.Descendants().Where(e=>e.Name.LocalName is "typeparam" or "typeparamref").Attributes("name"))if(typeNames.TryGetValue(attribute.Value,out string? replacement))attribute.Value=replacement;
+     }
+     if(parent is IPropertySymbol baseProperty && current is IPropertySymbol derivedProperty){
+      var names=baseProperty.Parameters.Zip(derivedProperty.Parameters).Where(p=>p.First.Name!=p.Second.Name).ToDictionary(p=>p.First.Name,p=>p.Second.Name,StringComparer.Ordinal);
+      foreach(var attribute in parentRoot.Descendants().Where(e=>e.Name.LocalName is "param" or "paramref").Attributes("name"))if(names.TryGetValue(attribute.Value,out string? replacement))attribute.Value=replacement;
+     }
      if(inherit.Parent==root){
       inherit.ReplaceWith(parentRoot.Elements().Where(e=>e.Name.LocalName!="inheritdoc" && !root.Elements().Any(own=>own!=inherit && own.Name==e.Name && (string?)own.Attribute("name")==(string?)e.Attribute("name"))).Select(e=>new XElement(e)));
      }else{
-      var section=parentRoot.Element(inherit.Parent!.Name);inherit.ReplaceWith(section?.Nodes().Select(n=>n is XElement element?(XNode)new XElement(element):new XText(n is XText text?text.Value:n.ToString()))??[]);
+      var section=parentRoot.Elements(inherit.Parent!.Name).FirstOrDefault(e=>(string?)e.Attribute("name")==(string?)inherit.Parent.Attribute("name"));inherit.ReplaceWith(section?.Nodes().Select(n=>n is XElement element?(XNode)new XElement(element):new XText(n is XText text?text.Value:n.ToString()))??[]);
      }
     }
     return root.ToString(SaveOptions.DisableFormatting);
