@@ -127,15 +127,13 @@
       "sourcePath": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-17\\is-ther\\outputs\\ScientificPlot",
       "origin": "https://github.com/jeffadickson/PlotForge.git",
       "branch": "main",
-      "recordedHead": "35dea734d69598ec21b0f18730670d3cbf8e8dca",
-      "bundle": "bundles/11-PlotForge.bundle",
-      "sha256": "b81e84e439547fd5c380df9523a8a1d89b2ead64b935bf0ddc84e2e077cdb2e4",
-      "remainingChanges": [
-        " M docs/evidence/checkpoint-900-execution.json",
-        " M docs/evidence/checkpoint-900-inputs-before.json"
-      ],
-      "bundledCommitCount": 7,
-      "restoreOrigin": "https://github.com/jeffadickson/PlotForge.git"
+      "recordedHead": "449f8f3fbc74d8b84af7adb2b6b7fda94a7da551",
+      "bundle": "bundles/11-PlotForge-final.bundle",
+      "sha256": "18118d9f83e0c0a4924ca38dbf98511d4d12481f6ed29268b9d6e2d0eb9c2766",
+      "remainingChanges": [],
+      "bundledCommitCount": 8,
+      "restoreOrigin": "https://github.com/jeffadickson/PlotForge.git",
+      "note": "Final checkpoint of the actively edited PlotForge checkout. Subsequent task writes are outside this immutable snapshot."
     },
     {
       "id": 12,
