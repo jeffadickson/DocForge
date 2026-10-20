@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "sourceParent": "c5b32830011b9151d0a2a149d8f36134c553bad2",
+  "sourceDigest": "f18054748aa9a971bcf653730f47d4e0b8e70638c624008359b836def7317578",
+  "platform": "Microsoft Windows 10.0.26300",
+  "tests": {
+    "Passed": 30,
+    "Failed": 0,
+    "NotExecuted": 0
+  },
+  "unexpectedOutcomes": [],
+  "resultSummaryOutcome": "Completed",
+  "outcome": "passed",
+  "scope": "Independent current-worktree verification; historical evidence is unchanged.",
+  "artifacts": {
+    "056fd884-7ddb-401b-9dff-411a35499be1/coverage.cobertura.xml": "d0f0dfe344e6588536c775fc4ba57f13aa3760c854f382b9eae90fb5e79ab8d2",
+    "056fd884-7ddb-401b-9dff-411a35499be1/coverage.opencover.xml": "447b16800ac5539315eec64d10f2648770dbd1765f8328c55e96f663e6cb71db",
+    "audit-finished.txt": "91bbdaa946fa059130d7a88679a8928fff02d7496e836991c38b6ed749369ef1",
+    "audit-started.txt": "ed6ea4767f2ad68515f18697cb1a4009dee8e6d8f9520b039cd7fd2de7c7830c",
+    "compile.binlog": "2c3da857968f2e1d25afdfa61715ff0505c44a608e138217f86ec7ad07df980f",
+    "documentation-finished.txt": "1dbaeef8487485afbd8bdaf67dbadbb9a40b9ff231b4612651cd65b5ffedbb8a",
+    "documentation-started.txt": "21293717395d2d78ad4a5cc6a6a59c753386473fc1293e00091ce376e0822fae",
+    "evidence-index-finished.txt": "9f280e21f9ae5e788f4cc8ad4529d2a4b4b5593119aaa50d368eab47d5560ec5",
+    "evidence-index-started.txt": "613d1ed3ace6adfc3e3b64e88eb1f2701a53a26acf0a6a28c84559de514a1cd8",
+    "evidence-index.json": "a2a6db77463aa04d3dc8482a2a1df5be4321fc51bb25ccecea1be66799d48ac9",
+    "inputs.json": "f18054748aa9a971bcf653730f47d4e0b8e70638c624008359b836def7317578",
+    "jeffd_DELL15_2026-10-20_12_37_31/In/DELL15/coverage.cobertura.xml": "d0f0dfe344e6588536c775fc4ba57f13aa3760c854f382b9eae90fb5e79ab8d2",
+    "jeffd_DELL15_2026-10-20_12_37_31/In/DELL15/coverage.opencover.xml": "447b16800ac5539315eec64d10f2648770dbd1765f8328c55e96f663e6cb71db",
+    "requirements-finished.txt": "c295904ec3970cb54e733de1908a94819e728bb012a1ca216f40bf920a09b3c6",
+    "requirements-started.txt": "eae0762566744609eaad2fd6a801b31730dbe5e288c3ff7842094fbaec6d2cf6",
+    "results.trx": "0b904d0eaa36a7c9a7913d78f599dc4188d9736cfd1fa7b9c16b23712849270e",
+    "tests-finished.txt": "40d80c192b780476cd21742c0005ef6212b4fb4aaa43fdc30c51bc216e5a46b9",
+    "tests-started.txt": "f11d5b929cf15a774ba25529bcea26b721c494f6a3ce92cd6039fa07a74f8bc5"
+  }
+}

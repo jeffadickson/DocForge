@@ -1,0 +1,77 @@
+{
+  "timings": [
+    {
+      "finishedUtc": "2026-10-20T19:30:40.8612648Z",
+      "run": "full",
+      "startedUtc": "2026-10-20T19:30:39.3554752Z",
+      "job": "requirements",
+      "durationSeconds": 1.5057896
+    },
+    {
+      "finishedUtc": "2026-10-20T19:30:41.6698033Z",
+      "run": "full",
+      "startedUtc": "2026-10-20T19:30:40.0585159Z",
+      "job": "documentation",
+      "durationSeconds": 1.6112874
+    },
+    {
+      "finishedUtc": "2026-10-20T19:30:42.4392786Z",
+      "run": "full",
+      "startedUtc": "2026-10-20T19:30:40.0592258Z",
+      "job": "evidence-index",
+      "durationSeconds": 2.3800528
+    },
+    {
+      "finishedUtc": "2026-10-20T19:32:24.7348763Z",
+      "run": "full",
+      "startedUtc": "2026-10-20T19:30:40.0240513Z",
+      "job": "audit",
+      "durationSeconds": 104.710825
+    },
+    {
+      "finishedUtc": "2026-10-20T19:34:56.8347140Z",
+      "run": "full",
+      "startedUtc": "2026-10-20T19:30:40.1743630Z",
+      "job": "tests",
+      "durationSeconds": 256.660351
+    },
+    {
+      "finishedUtc": "2026-10-20T19:37:07.2796732Z",
+      "run": "focused",
+      "startedUtc": "2026-10-20T19:37:05.9941613Z",
+      "job": "requirements",
+      "durationSeconds": 1.2855119
+    },
+    {
+      "finishedUtc": "2026-10-20T19:37:07.4104085Z",
+      "run": "focused",
+      "startedUtc": "2026-10-20T19:37:06.2556904Z",
+      "job": "documentation",
+      "durationSeconds": 1.1547181
+    },
+    {
+      "finishedUtc": "2026-10-20T19:37:08.1017760Z",
+      "run": "focused",
+      "startedUtc": "2026-10-20T19:37:06.2963911Z",
+      "job": "evidence-index",
+      "durationSeconds": 1.8053849
+    },
+    {
+      "finishedUtc": "2026-10-20T19:37:13.1439132Z",
+      "run": "focused",
+      "startedUtc": "2026-10-20T19:37:06.3191487Z",
+      "job": "audit",
+      "durationSeconds": 6.8247645
+    },
+    {
+      "finishedUtc": "2026-10-20T19:38:05.2714935Z",
+      "run": "focused",
+      "startedUtc": "2026-10-20T19:37:06.3901643Z",
+      "job": "tests",
+      "durationSeconds": 58.8813292
+    }
+  ],
+  "jobs": 12,
+  "schemaVersion": 1,
+  "nativeAndTestInputsUnchanged": true
+}
