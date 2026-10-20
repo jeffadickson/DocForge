@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "verification.json": "c53a6d4c5fbb926a3dec3e03fcdb01d727cdf92dd7fc78f290cd4de72682be20",
+    "inputs.json": "70565f237e34af2ef4aa95ff081c31c4dc46d107b895af8256398fc870b04656",
+    "results.trx": "3a0a12fd3e7e35917e43e8b5d948b86a224509be7a1da84d2eb1606695db0daf",
+    "Summary.json": "7329cd1b5d5c91fcb0d1135dfdf4207c8a095bffcef9aaef6e574a11f548fb8d",
+    "skips.json": "1f805b0ea2f40cc2a418e4a5410235d1d3f00e7cb97d5712667c291592e6b872",
+    "binlog-targets.json": "e21d0491d74888ef7ad7161335fc9ee3f6b5c1b699fec15595426be349542c3c"
+  }
+}

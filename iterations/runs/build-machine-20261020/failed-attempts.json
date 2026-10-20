@@ -1,0 +1,40 @@
+[
+  {
+    "logSha256": "74045e57dbf32b6beee1fa20474a0f8a7cad0c3c45bce24955e73aa0dfa990b9",
+    "log": "../windows-baseline-ready.log",
+    "run": "Windows original baseline",
+    "reason": "Requirements canonical digest differed after CRLF checkout conversion; evidence-index golden test also compared earlier capture hashes against actual bytes.",
+    "tests": {
+      "passed": 490,
+      "skipped": 6,
+      "failed": 1
+    },
+    "outcome": "failed"
+  },
+  {
+    "outcome": "failed",
+    "run": "Linux original baseline",
+    "reason": "Evidence-index golden test compared earlier capture hashes against actual bytes; relative ArtifactDir split outputs under tools/.",
+    "log": "/home/jeffd/docforge-build-20261020/baseline.log (Ubuntu-24.04)",
+    "tests": {
+      "passed": 492,
+      "skipped": 4,
+      "failed": 1
+    },
+    "logSha256": "149b313b8218168968f0252cfb91dcfc6e4de9970e3f4ac792fa9bf5c401b5ab"
+  },
+  {
+    "outcome": "aborted",
+    "run": "Linux first changed full graph",
+    "reason": "MSB4166: child node 4 exited prematurely. No failure diagnostic file was produced. Cause is unproven; final retry with node reuse disabled passed.",
+    "log": "/home/jeffd/docforge-build-20261020/full.log (Ubuntu-24.04)",
+    "logSha256": "ad66ce799296bea511c6e094ce523affb3cba8afe0b4eed0a3214dbcec707299"
+  },
+  {
+    "outcome": "failed",
+    "run": "Windows first changed full graph",
+    "reason": "New test-artifact override used mixed separators. Configuration, link, recovery and dependency assertions exposed it. Normalizing Suite.Artifacts fixed the final full graph.",
+    "log": "../windows-full.log",
+    "logSha256": "b62492fe2c4ac1bfa2cf41fcf065dc777b54bd7963960fb127c5c3c00ad0cf56"
+  }
+]

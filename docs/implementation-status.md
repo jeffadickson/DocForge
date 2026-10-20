@@ -10,4 +10,6 @@ Windows and Ubuntu installed-package acceptance and the controlled `0.1.0-dev` -
 
 Other open gates include arbitrary released-version compatibility, full Sphinx compatibility, MSBuild/source-generator API evaluation, inheritdoc XPath, visual diagram/math rendering, browser/reading-system validation, broad EPUB layout fidelity and optional author example execution. Plugins and bridge code use caller permissions.
 
+The newer C#/MSBuild graph now also has [local build-machine evidence](../iterations/runs/build-machine-20261020/README.md) on Windows and Ubuntu 24.04 under WSL2 at implementation `4827d8e`: 493/495 passed respectively, zero failures, and six/four explicit skips. Both platforms passed the controlled immutable development-package pair. This is local WSL Linux validation, separate from the earlier GitHub Ubuntu acceptance; no remote workflow was dispatched. Current full-run coverage scopes, source captures, failed attempts and focused timing limits are retained with that evidence.
+
 Read iterations/runs/evolution-20261019/checkpoints/300.json for the final local outcome, earlier checkpoint reports for historical attempts, and docs/development-checkpoints.md for evidence limitations. Canonical StrictDoc statuses remain Proposed pending each requirement's full specified verification.

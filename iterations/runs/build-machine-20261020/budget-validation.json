@@ -1,0 +1,22 @@
+[
+  {
+    "jobs": "0",
+    "exit": 1,
+    "diagnostic": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build.proj(12,3): error : Jobs must be an integer from 1 to 1024."
+  },
+  {
+    "jobs": "-1",
+    "exit": 1,
+    "diagnostic": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build.proj(12,3): error : Jobs must be an integer from 1 to 1024."
+  },
+  {
+    "jobs": "abc",
+    "exit": 1,
+    "diagnostic": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build.proj(12,3): error : Jobs must be an integer from 1 to 1024."
+  },
+  {
+    "jobs": "1025",
+    "exit": 1,
+    "diagnostic": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build.proj(13,3): error : Jobs must be an integer from 1 to 1024."
+  }
+]

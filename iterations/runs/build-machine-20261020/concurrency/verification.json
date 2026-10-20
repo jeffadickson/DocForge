@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "sourceParent": "7fa36666d092592b9483a0b0a1a1773e7f6c9e05",
+  "sourceDigest": "178c8782b1d003a5fc8c13f53d70c8ce506903556fca1bac604e2fccfd92f909",
+  "platform": "Microsoft Windows 10.0.26200",
+  "tests": {
+    "Passed": 32,
+    "Failed": 0,
+    "NotExecuted": 0
+  },
+  "unexpectedOutcomes": [],
+  "resultSummaryOutcome": "Completed",
+  "outcome": "passed",
+  "scope": "Independent current-worktree verification; historical evidence is unchanged.",
+  "artifacts": {
+    "audit-finished.txt": "66900404a08d78f9b7b275d1479bca2f9735887078f90ced1ab38221abd82cbd",
+    "audit-started.txt": "683e292b81476df0eb8b1f8cbcb4eff4bf719cf43ddd3c1050c255c522d2d845",
+    "compile.binlog": "824ebae07a73f2d6e73dabd0c38a7f5da99d88c24c78161303d69a5f5a11a0a1",
+    "documentation-finished.txt": "a79a185e77bd1f58b8d53884ec3d1258a27a7f702ac1209623bc3b6cc9a1c39a",
+    "documentation-started.txt": "2f955b36b0e00112899e669bdeeb66fc1e1592b8c78eaa81c90b5b7aeddb2372",
+    "evidence-index-finished.txt": "1beabc140b1ac555a78f7a7a0b15b4551bd71050f6dabd1ab42efa4879057efb",
+    "evidence-index-started.txt": "4ae402b1123a1dbba7ea4884951e3b98ac756de38d7c5d649a74586c350c8147",
+    "evidence-index.json": "5429ff4958894bc729c9d6c7eaa70317532a2433f512ec23f9bb218e8e10b27c",
+    "inputs.json": "178c8782b1d003a5fc8c13f53d70c8ce506903556fca1bac604e2fccfd92f909",
+    "requirements-finished.txt": "a5b13a49ac28723cbe5687223bcef2acb035cb325ce52ff289c2ce9d8c3cbcbc",
+    "requirements-started.txt": "e0cca367bc83f0c25051a5c2adb6a84fddbc30422f1ba4c3561a984c61b235b4",
+    "results.trx": "a5a14e6263808135ef8ed88d0381ba6b07922d34a6351fe5faf4ee968c1fa4f6",
+    "tests-finished.txt": "ed15a37ec84f33e75c61d3b9bb1bc68a84858777f6481491949331c5b5c99cba",
+    "tests-started.txt": "699e353759967c6bb6ae74d1b6026272027259912596b48dcdfb3082bcc028da"
+  }
+}

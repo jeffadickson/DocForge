@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "sourceParent": "4827d8e72b2fc5ce19c4dffa1efc81237351a141",
+  "sourceDigest": "8efc7f7097ed2820c36284d9d456eab6c896bcd4317fd93e738b4aa57f4ffd13",
+  "platform": "Ubuntu 24.04.5 LTS",
+  "tests": {
+    "Passed": 32,
+    "Failed": 0,
+    "NotExecuted": 0
+  },
+  "unexpectedOutcomes": [],
+  "resultSummaryOutcome": "Completed",
+  "outcome": "passed",
+  "scope": "Independent current-worktree verification; historical evidence is unchanged.",
+  "artifacts": {
+    "audit-finished.txt": "f796044ac9ee3faed3395e93d827ecab4ea6676e121e5ed53273e7f46b8c47ce",
+    "audit-started.txt": "242ebad0b16f958959d1b40c9355b1dea8af413cbc58961ce05e16f94bb34b85",
+    "compile.binlog": "32483d6520e0491ecf3d4ef618117dc07212ea8c8ebdf2d2656acca030ecc268",
+    "console.log": "34ed1747d81f273fe5f24ef04c249166b4b11cb86145d217e472e82c801a1fe4",
+    "documentation-finished.txt": "e2a7026287be79680659f97794b929d5bcdec628d44d2aa9d37f19db02c14aa8",
+    "documentation-started.txt": "5b7bb513bf2d22a26ab56ccf9051ff554ff9e6951ea2b05a5ef5c5f44bf45368",
+    "evidence-index-finished.txt": "9327eebda09c925624110164d46b0dfe39f757dad44ac8080e63100042237a01",
+    "evidence-index-started.txt": "541ea2fc944fe0e85c9495b377ccad85a2e367b983d9285e0c36322e0edda5c1",
+    "evidence-index.json": "2e3af149840f5c467e63f2d0f2accb98ab946b80e23906e68317e50c383d3daa",
+    "inputs.json": "8efc7f7097ed2820c36284d9d456eab6c896bcd4317fd93e738b4aa57f4ffd13",
+    "requirements-finished.txt": "902ae862273df83fdd43480be83d0c25a9fb80e762e48e51d46093aac1e07253",
+    "requirements-started.txt": "5434318f02327096d434f7f773e313cf3ec32c90069fb0f2d4a5909c8f2fa20c",
+    "results.trx": "27136899b4e02483d01e46d2334c3dde31fa2fb24082da1ae24aaa0018771790",
+    "tests-finished.txt": "a6ba3c46c9ba0a41b38e0ede8c75bcd559514165303bce064a8fa01de4170763",
+    "tests-started.txt": "8ac7bfc2d0c860f6fd0e22ea5bb1f5d49bdc5e144f2438dfb4a1b9b194752f1d",
+    "wall-end.txt": "0df4fdb0a61dce9f0dd6829e80c1c73d84712375ed0d13f1d0b8418a808d6acf",
+    "wall-start.txt": "ce903c5b02bd53b646498e2ebc08ee4ef5adb99bd441b4f09f1e801dd25b2d04"
+  }
+}

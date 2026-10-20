@@ -1,0 +1,82 @@
+[
+  {
+    "target": "Validate",
+    "project": "/home/jeffd/docforge-build-20261020/repo/build.proj",
+    "start": "2026-10-20T14:20:16.5653918-07:00",
+    "end": "2026-10-20T14:20:16.6048392-07:00",
+    "seconds": 0.0394474,
+    "success": true
+  },
+  {
+    "target": "Compile",
+    "project": "/home/jeffd/docforge-build-20261020/repo/build.proj",
+    "start": "2026-10-20T14:20:16.6065338-07:00",
+    "end": "2026-10-20T14:20:52.608885-07:00",
+    "seconds": 36.0023512,
+    "success": true
+  },
+  {
+    "target": "Capture",
+    "project": "/home/jeffd/docforge-build-20261020/repo/build.proj",
+    "start": "2026-10-20T14:20:52.6089742-07:00",
+    "end": "2026-10-20T14:20:52.7874191-07:00",
+    "seconds": 0.1784449,
+    "success": true
+  },
+  {
+    "target": "Check",
+    "project": "/home/jeffd/docforge-build-20261020/repo/tools/build-job.proj",
+    "start": "2026-10-20T14:20:52.8142819-07:00",
+    "end": "2026-10-20T14:20:52.9373415-07:00",
+    "seconds": 0.1230596,
+    "success": true
+  },
+  {
+    "target": "Check",
+    "project": "/home/jeffd/docforge-build-20261020/repo/tools/build-job.proj",
+    "start": "2026-10-20T14:20:52.9464435-07:00",
+    "end": "2026-10-20T14:20:53.0370162-07:00",
+    "seconds": 0.0905727,
+    "success": true
+  },
+  {
+    "target": "Check",
+    "project": "/home/jeffd/docforge-build-20261020/repo/tools/build-job.proj",
+    "start": "2026-10-20T14:20:53.0387414-07:00",
+    "end": "2026-10-20T14:20:53.2632113-07:00",
+    "seconds": 0.2244699,
+    "success": true
+  },
+  {
+    "target": "Check",
+    "project": "/home/jeffd/docforge-build-20261020/repo/tools/build-job.proj",
+    "start": "2026-10-20T14:20:53.2648526-07:00",
+    "end": "2026-10-20T14:20:53.8915596-07:00",
+    "seconds": 0.626707,
+    "success": true
+  },
+  {
+    "target": "Check",
+    "project": "/home/jeffd/docforge-build-20261020/repo/tools/build-job.proj",
+    "start": "2026-10-20T14:20:53.8944379-07:00",
+    "end": "2026-10-20T14:20:57.7202503-07:00",
+    "seconds": 3.8258124,
+    "success": true
+  },
+  {
+    "target": "Checks",
+    "project": "/home/jeffd/docforge-build-20261020/repo/build.proj",
+    "start": "2026-10-20T14:20:52.7874774-07:00",
+    "end": "2026-10-20T14:20:57.7329181-07:00",
+    "seconds": 4.9454407,
+    "success": true
+  },
+  {
+    "target": "Verify",
+    "project": "/home/jeffd/docforge-build-20261020/repo/build.proj",
+    "start": "2026-10-20T14:20:57.7333703-07:00",
+    "end": "2026-10-20T14:20:58.1117502-07:00",
+    "seconds": 0.3783799,
+    "success": true
+  }
+]

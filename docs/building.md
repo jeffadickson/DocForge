@@ -47,7 +47,11 @@ Each graph invocation now compiles under its unique evidence directory (`compile
 
 For an explicitly bounded direct invocation, match both scheduler budgets, for example `dotnet msbuild build.proj -t:Verify -m:4 -p:Jobs=4 -p:Coverage=true`. `Jobs` accepts integers 1 through 1024; it controls nested compilation and package workers, while `-m` controls the outer MSBuild check scheduler. Native document worker settings are independent; NUnit remains serialized. Without `Coverage=true`, tests use serialized settings without enabling Coverlet. With coverage enabled, the existing collector scope and ReportGenerator remain unchanged.
 
+The wrapper disables MSBuild node reuse; direct callers can pass `-nr:false` as well. Nested compilation disables build servers, and test subprocesses disable node reuse. On a machine with .NET installed outside the standard runtime location, set `DOTNET_ROOT` to that installation when probing installed tool apphosts (on this machine's Ubuntu WSL environment: `/usr/local/share/dotnet`). Finding `dotnet` on `PATH` alone does not establish that an installed apphost can find the runtime.
+
 Unique graph directories deliberately do not reuse compiler intermediates across runs. Use `dotnet build DocForge.slnx -c Release` for ordinary incremental development with the default `build/bin` and `build/obj` locations. Do not run overlapping direct builds against those shared locations. `Directory.Build.props` accepts an absolute `BuildRoot` for callers needing a separate compiler workspace. Source capture still follows compilation, and source comparison/reporting still require every check to succeed.
+
+[Build-machine validation](../iterations/runs/build-machine-20261020/README.md) records current Windows and Ubuntu WSL full graphs, controlled immutable package acceptance, failed attempts, timing comparisons and their limits. The focused measurements do not demonstrate a consistent parallel speedup.
 
 ## Native document build parallelism
 

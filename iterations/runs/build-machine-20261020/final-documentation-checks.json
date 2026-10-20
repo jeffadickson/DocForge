@@ -1,0 +1,22 @@
+[
+  {
+    "check": "requirements",
+    "exitCode": 0,
+    "output": "125 requirements (30 baseline + 95 refinements), IDs, parents, source anchors and views valid.\nPASS: requirements"
+  },
+  {
+    "check": "documentation",
+    "exitCode": 0,
+    "output": "41 local documentation links checked (no network or interpreter).\nPASS: documentation"
+  },
+  {
+    "check": "audit",
+    "exitCode": 0,
+    "output": "300 records, 12 checkpoint commits/builds, 6 NUnit/Coverlet checkpoints and exact frozen source/artifacts verified.\nPASS: audit"
+  },
+  {
+    "check": "evidence-index",
+    "exitCode": 0,
+    "output": "PASS: evidence-index"
+  }
+]

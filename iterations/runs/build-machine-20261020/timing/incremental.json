@@ -1,0 +1,8 @@
+{
+  "additionalWarmOutputCheck": "before/after SHA-256 lists are identical",
+  "warmCommandSeconds": 4.21,
+  "coldCscTasks": 5,
+  "scope": "Same persistent compiler workspace, unchanged source and configuration. Warm output check ran separately from timing.",
+  "coldCommandSeconds": 32.72,
+  "warmCscTasks": 0
+}

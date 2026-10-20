@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "outcome": "failed",
+  "platform": "Ubuntu 24.04.5 LTS",
+  "steps": [
+    {
+      "command": [
+        "dotnet",
+        "pack",
+        "src/DocForge.Cli/DocForge.Cli.csproj",
+        "-c",
+        "Release",
+        "--disable-build-servers",
+        "-m:2",
+        "-o",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/feed",
+        "-p:RepositoryCommit=4827d8e72b2fc5ce19c4dffa1efc81237351a141",
+        "-p:SourceRevisionId=4827d8e72b2fc5ce19c4dffa1efc81237351a141"
+      ],
+      "exitCode": 0,
+      "stdout": "  Determining projects to restore...\n  Restored /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/candidate-source/src/DocForge.Core/DocForge.Core.csproj (in 1.48 sec).\n  Restored /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/candidate-source/src/DocForge.Cli/DocForge.Cli.csproj (in 1.48 sec).\n  DocForge.Core -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/candidate-source/build/bin/DocForge.Core/Release/net10.0/DocForge.Core.dll\n  DocForge.Cli -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/candidate-source/build/bin/DocForge.Cli/Release/net10.0/DocForge.Cli.dll\n  DocForge.Cli -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/candidate-source/build/bin/DocForge.Cli/Release/net10.0/DocForge.Cli.dll\n  DocForge.Cli -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/candidate-source/build/bin/DocForge.Cli/Release/net10.0/publish/\n  Successfully created package '/home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/feed/DocForge.Cli.0.1.0-dev.1.nupkg'.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "dotnet",
+        "pack",
+        "src/DocForge.Cli/DocForge.Cli.csproj",
+        "-c",
+        "Release",
+        "--disable-build-servers",
+        "-m:2",
+        "-o",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/feed",
+        "-p:RepositoryCommit=2c98fc8f7709c742e9401b557fc78af9687fad6a",
+        "-p:SourceRevisionId=2c98fc8f7709c742e9401b557fc78af9687fad6a"
+      ],
+      "exitCode": 0,
+      "stdout": "  Determining projects to restore...\n  Restored /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/baseline-source/src/DocForge.Core/DocForge.Core.csproj (in 1.31 sec).\n  Restored /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/baseline-source/src/DocForge.Cli/DocForge.Cli.csproj (in 1.32 sec).\n  DocForge.Core -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/baseline-source/build/bin/DocForge.Core/Release/net10.0/DocForge.Core.dll\n  DocForge.Cli -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/baseline-source/build/bin/DocForge.Cli/Release/net10.0/DocForge.Cli.dll\n  DocForge.Cli -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/baseline-source/build/bin/DocForge.Cli/Release/net10.0/DocForge.Cli.dll\n  DocForge.Cli -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/baseline-source/build/bin/DocForge.Cli/Release/net10.0/publish/\n  Successfully created package '/home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/feed/DocForge.Cli.0.1.0-dev.nupkg'.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "dotnet",
+        "tool",
+        "install",
+        "DocForge.Cli",
+        "--tool-path",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/installed-tool",
+        "--configfile",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/nuget.config",
+        "--add-source",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/feed",
+        "--no-http-cache",
+        "--version",
+        "0.1.0-dev"
+      ],
+      "exitCode": 0,
+      "stdout": "You can invoke the tool using the following command: docforge\nTool 'docforge.cli' (version '0.1.0-dev') was successfully installed.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/installed-tool/docforge",
+        "--version"
+      ],
+      "failure": "/home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/installed-tool/docforge exited 131: \nYou must install .NET to run this application.\n\nApp: /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/installed-tool/docforge\nArchitecture: x64\nApp host version: 10.0.13\n.NET location: Not found\n\nThe following locations were searched:\n  Application directory:\n    /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/installed-tool/.store/docforge.cli/0.1.0-dev/docforge.cli/0.1.0-dev/tools/net10.0/any/\n  Environment variable:\n    DOTNET_ROOT_X64 = <not set>\n    DOTNET_ROOT = <not set>\n  Registered location:\n    /etc/dotnet/install_location_x64 = <not set>\n  Default location:\n    /usr/share/dotnet\n\nLearn more:\nhttps://aka.ms/dotnet/app-launch-failed\n\nDownload the .NET runtime:\nhttps://aka.ms/dotnet-core-applaunch?missing_runtime=true&arch=x64&rid=linux-x64&os=ubuntu.24.04&apphost_version=10.0.13\n"
+    }
+  ],
+  "packages": [
+    {
+      "version": "0.1.0-dev",
+      "sourceRevision": "2c98fc8f7709c742e9401b557fc78af9687fad6a",
+      "sha256": "eb547f7804cfa4832f2a0418763cb67ac187061169248b93bdd15310693b9dca",
+      "path": "/home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/feed/DocForge.Cli.0.1.0-dev.nupkg"
+    },
+    {
+      "version": "0.1.0-dev.1",
+      "sourceRevision": "4827d8e72b2fc5ce19c4dffa1efc81237351a141",
+      "sha256": "4cb39579639a53e8cebd22ee3b2162bd5f4f6dbe346a8b7dff5b3e33526011c2",
+      "path": "/home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/feed/DocForge.Cli.0.1.0-dev.1.nupkg"
+    }
+  ],
+  "stages": [],
+  "error": "System.InvalidOperationException: /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/installed-tool/docforge exited 131: \nYou must install .NET to run this application.\n\nApp: /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/installed-tool/docforge\nArchitecture: x64\nApp host version: 10.0.13\n.NET location: Not found\n\nThe following locations were searched:\n  Application directory:\n    /home/jeffd/docforge-build-20261020/repo/build/release-pair/e3069e4b24ea4a0a96d1853fde5c63ae/installed-tool/.store/docforge.cli/0.1.0-dev/docforge.cli/0.1.0-dev/tools/net10.0/any/\n  Environment variable:\n    DOTNET_ROOT_X64 = <not set>\n    DOTNET_ROOT = <not set>\n  Registered location:\n    /etc/dotnet/install_location_x64 = <not set>\n  Default location:\n    /usr/share/dotnet\n\nLearn more:\nhttps://aka.ms/dotnet/app-launch-failed\n\nDownload the .NET runtime:\nhttps://aka.ms/dotnet-core-applaunch?missing_runtime=true&arch=x64&rid=linux-x64&os=ubuntu.24.04&apphost_version=10.0.13\n\n   at DocForge.Build.Commands.Run(String root, String executable, IEnumerable`1 args, CancellationToken token, Int32 timeoutSeconds, IReadOnlyDictionary`2 environment) in /home/jeffd/docforge-build-20261020/repo/tools/DocForge.Build/Program.cs:line 37\n   at DocForge.Build.ReleasePair.<>c__DisplayClass6_0.<<Execute>g__Run|0>d.MoveNext() in /home/jeffd/docforge-build-20261020/repo/tools/DocForge.Build/ReleasePair.cs:line 35\n--- End of stack trace from previous location ---\n   at DocForge.Build.ReleasePair.Execute(String root, String directory, String baseline, Int32 jobs) in /home/jeffd/docforge-build-20261020/repo/tools/DocForge.Build/ReleasePair.cs:line 52",
+  "scope": "Controlled native schema-1 development-candidate compatibility; no claim for arbitrary or released version pairs."
+}

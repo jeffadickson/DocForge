@@ -1,0 +1,12 @@
+using Microsoft.Build.Logging;
+using Microsoft.Build.Framework;
+using System.Text.Json;
+var replay = new BinaryLogReplayEventSource();
+var starts = new Dictionary<string,DateTime>();
+var rows = new List<object>();
+string Key(BuildEventContext c) => $"{c.NodeId}:{c.ProjectContextId}:{c.TargetId}";
+replay.TargetStarted += (_,e) => starts[Key(e.BuildEventContext)] = e.Timestamp;
+replay.TargetFinished += (_,e) => { if(starts.TryGetValue(Key(e.BuildEventContext),out var t)) rows.Add(new {target=e.TargetName,project=e.ProjectFile,start=t,end=e.Timestamp,seconds=(e.Timestamp-t).TotalSeconds,success=e.Succeeded}); };
+replay.TaskStarted += (_,e) => { if(e.TaskName == "Csc") rows.Add(new {task=e.TaskName,project=e.ProjectFile,start=e.Timestamp}); };
+replay.Replay(args[0]);
+Console.WriteLine(JsonSerializer.Serialize(rows,new JsonSerializerOptions{WriteIndented=true}));

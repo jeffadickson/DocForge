@@ -1,0 +1,26 @@
+[
+  {
+    "name": "ReplacedOutputLinkCannotDiscardBackup",
+    "reason": "Filesystem link privilege unavailable: A required privilege is not held by the client. : 'C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build\\verification\\000\\7ae26f517f7c49cf9229500d12cc693c\\test-work\\bd664c75a48144b4991df4c2f5d75b3c\\_site'."
+  },
+  {
+    "name": "Acceptance: pinned Sphinx builds separately and strict failure preserves publication",
+    "reason": "Optional Python/Sphinx integration requires DOCFORGE_BRIDGE_TESTS=1."
+  },
+  {
+    "name": "Acceptance: filesystem links cannot escape source roots",
+    "reason": "Filesystem link creation unavailable: A required privilege is not held by the client. : 'C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build\\verification\\000\\7ae26f517f7c49cf9229500d12cc693c\\test-work\\e736593fcfa34329b936b788f4191ead\\docs/link'."
+  },
+  {
+    "name": "ProbeDetectsTamperedPayload",
+    "reason": "Optional Python bridge integration is disabled."
+  },
+  {
+    "name": "CurrentSnapshotMatchesActualSources",
+    "reason": "Evolution capture applies only to its own scheduled run."
+  },
+  {
+    "name": "CurrentRunHasContiguousRealArtifactRecords",
+    "reason": "Evolution run only."
+  }
+]
