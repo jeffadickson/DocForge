@@ -3,7 +3,7 @@ public sealed record FeatureBoundary(string Feature,string Status,string Contrac
 public static class FeatureCoverage
 {
  public static IReadOnlyList<FeatureBoundary> Current { get; } = [
-  new("native-markdown","implemented","Markdig 1.4.1 + DocForge labels/xref","Acceptance is fixture scoped."),
+  new("native-markdown","implemented","Markdig 1.4.1 + DocForge labels/xref","Acceptance is fixture scoped; original-page migration assertions have explicit adaptations."),
   new("native-rest","subset","DocForge reST subset revision 2; bounded selected includes, named links, remote badges, static tabs and configuration values","Grid tables, runtime autodoc and arbitrary Sphinx extensions require bridge."),
   new("bridge","implemented","Sphinx 9.1.0 whole-build","Explicit interpreter/artifact lock; arbitrary project code runs with caller permissions."),
   new("api","subset","Roslyn 5.9.0; explicit CSharp sources and metadata references","Opt-in override/interface/cref inheritdoc, namespace/attribute filters and explicit CSharp versions. No MSBuild evaluation, source generators or inheritdoc XPath selection."),

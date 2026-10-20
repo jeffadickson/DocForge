@@ -2,6 +2,7 @@ namespace DocForge;
 public sealed record MappedLine(string Text, string Path, string FullPath, int Line, string OriginalText, int ColumnOffset = 0);
 public sealed record SourceText(string RelativePath, string FullPath, IReadOnlyList<MappedLine> Lines, IReadOnlySet<string> Dependencies)
 {
+ public bool IsOrphan {get;init;}
  public IReadOnlyDictionary<string,string> NamedLinks {get;init;}=new Dictionary<string,string>(StringComparer.Ordinal);
  public IReadOnlyDictionary<string,string> Substitutions { get; init; } = new Dictionary<string,string>(StringComparer.Ordinal);
  public IReadOnlyList<LocalSymbolDefinition> Symbols { get; init; } = [];

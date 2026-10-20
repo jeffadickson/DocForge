@@ -8,8 +8,9 @@ public static class RstInline
  }
  private static string ConvertMarkup(string text,SourcePosition source,DiagnosticBag diagnostics,IReadOnlyDictionary<string,string>? substitutions,IReadOnlyDictionary<string,string>? namedLinks)
  {
+  if(substitutions is not null)foreach(Match replacement in Regex.Matches(text,@"\|([^|]+)\|"))if(!substitutions.ContainsKey(replacement.Groups[1].Value))diagnostics.Add(new("DOC_RST_SUBSTITUTION_MISSING",$"Substitution is missing: {replacement.Groups[1].Value}",Source:source));
   if (substitutions is not null) text = RstPreparation.Substitute(text, substitutions);
-  text = Regex.Replace(text, @"\x60([^\x60<>]+)\s+<([^<>]+)>\x60_", m => "[" + m.Groups[1].Value.Trim() + "](" + m.Groups[2].Value + ")");
+  text = Regex.Replace(text, @"\x60([^\x60<>]+)\s+<([^<>]+)>\x60_{1,2}", m => "[" + m.Groups[1].Value.Trim() + "](" + m.Groups[2].Value + ")");
   if(namedLinks is not null)text=NamedReferences.Inline(text,namedLinks,source,diagnostics);
   return Regex.Replace(text, @":([\w:+-]+):\x60([^\x60]+)\x60", m => {
    string role = m.Groups[1].Value, target = m.Groups[2].Value, title = target;

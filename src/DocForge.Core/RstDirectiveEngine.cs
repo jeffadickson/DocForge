@@ -178,9 +178,9 @@ public static class RstDirectiveEngine
   }
   else if (d.Name == "figure")
   {
-   CheckOptions(d, ["alt"]); string id = label ?? "figure-" + RenderCache.HashText(d.Header.Path + ":" + d.Header.Line)[..16]; int number = ++state.FigureNumber;
+   CheckOptions(d, ["alt","align"]); string id = label ?? "figure-" + RenderCache.HashText(d.Header.Path + ":" + d.Header.Line)[..16]; int number = ++state.FigureNumber;
    Emit("<figure id=\"" + HtmlRenderer.Escape(id) + "\">"); Emit("");
-   Emit("![" + Label(d.Options.GetValueOrDefault("alt") ?? "") + "](" + d.Argument.Replace(" ", "%20") + ")"); Emit("");
+   Emit("![" + Label(d.Options.GetValueOrDefault("alt") ?? "") + "](" + d.Argument.Replace(" ", "%20") + ")"+RstImageAlignment.Attributes(d.Options)); Emit("");
    Emit("<figcaption>Figure " + number + "</figcaption>"); Emit("");
    var converted = ReStructuredTextFrontend.Convert(source with { Lines = d.Body }, diagnostics, state.Config, state.Depth + 1, state.Document); lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit("</figure>"); Emit("");
    state.Symbols.Add(new("std", "figure", id, id, "Figure " + number, new(d.Header.Path, d.Header.Line, 1)));
@@ -195,8 +195,8 @@ public static class RstDirectiveEngine
   }
   else if (d.Name == "image")
   {
-   CheckOptions(d, ["alt"]); string alt = d.Options.GetValueOrDefault("alt") ?? "";
-   Emit("![" + Label(alt) + "](" + d.Argument.Replace(" ", "%20") + ")"); Emit("");
+   CheckOptions(d, ["alt","align"]); string alt = d.Options.GetValueOrDefault("alt") ?? "";
+   Emit("![" + Label(alt) + "](" + d.Argument.Replace(" ", "%20") + ")"+RstImageAlignment.Attributes(d.Options)); Emit("");
   }
   else if (RstDomains.Render(source, d, state, diagnostics, out var domain)) lines.AddRange(domain.Lines);
   else return false;

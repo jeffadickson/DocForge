@@ -1,0 +1,8 @@
+{
+ "sourceRevision":"97515fa3a23ed287889eb172721e9504063d4309",
+ "sourceOrigin":"https://github.com/readthedocs/sphinx-notfound-page",
+ "sourceFixture":"tests/fixtures/real-manual/sphinx-notfound-page-1.1.0",
+ "configuration":{"schemaVersion":1,"source":"docs","entry":"installation.rst","exclude":["index.rst","404.rst","get-involved.rst","who-is-using-it.rst"],"replacements":{":cry:":"😢"},"strict":true},
+ "expectedPages":["configuration.html","faq.html","how-it-works.html","installation.html"],
+ "scope":"Selected original pages with explicit native configuration. This does not satisfy the full real-manual gate."
+}

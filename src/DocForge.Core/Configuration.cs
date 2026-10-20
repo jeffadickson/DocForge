@@ -48,6 +48,7 @@ public sealed record BuildConfig
  public IReadOnlyList<ComponentInput> Components { get; init; } = [];
  public ApiOptions? Api { get; init; }
  public ThemeOptions? Theme { get; init; }
+ public IReadOnlyDictionary<string,string> Replacements {get;init;}=new Dictionary<string,string>();
  public IReadOnlyList<string> Tags { get; init; } = [];
  public IReadOnlyList<string> Exclude { get; init; } = [];
  public IReadOnlyList<string> IncludeRoots { get; init; } = [];

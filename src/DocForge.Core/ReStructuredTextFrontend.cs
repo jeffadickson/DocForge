@@ -6,12 +6,14 @@ public static class ReStructuredTextFrontend
  {
   var converted = Convert(source, diagnostics, config);
   var page = MarkdownFrontend.Parse(source.RelativePath, source.FullPath, converted.Text, diagnostics, converted);
+  page.IsOrphan=converted.IsOrphan;
   page.LocalSymbols.AddRange(converted.Symbols);
   page.SuggestedNavigation.AddRange(converted.Navigation); page.SuggestedNavigationDepth = converted.NavigationDepth; return page;
  }
  public static SourceText Convert(SourceText source, DiagnosticBag diagnostics, BuildConfig? config = null, int depth = 0, RstDocumentContext? document = null)
  {
   if (depth > 32) throw new DocForgeException("DOC_RST_DEPTH", "Directive nesting exceeds 32 levels.");
+  if(depth==0 && config is not null)source=source with{Substitutions=new Dictionary<string,string>(config.Replacements.Concat(source.Substitutions).GroupBy(p=>p.Key,StringComparer.Ordinal).ToDictionary(g=>g.Key,g=>g.Last().Value),StringComparer.Ordinal)};
   source = RstPreparation.Prepare(source, diagnostics);
   var state = new RstState(config ?? new(), depth, document);
   var output = new List<MappedLine>(); var levels = new Dictionary<(char,bool),int>();

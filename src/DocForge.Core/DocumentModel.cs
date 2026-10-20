@@ -14,6 +14,7 @@ public sealed class DocPage
  public required string Text { get; init; }
  public required MarkdownDocument Ast { get; init; }
  public required string Title { get; init; }
+ public bool IsOrphan {get;set;}
  public IReadOnlyList<ApiMember> ApiMembers {get;set;}=[];
  public DocumentScope? Scope { get; set; }
  public string Route { get; set; } = "";

@@ -31,3 +31,11 @@ Roslyn Microsoft.CodeAnalysis.CSharp and Microsoft.CodeAnalysis.Common 5.9.0
 Copyright .NET Foundation and contributors; MIT license.
 Source: https://github.com/dotnet/roslyn (MIT LICENSE in repository).
 System.Collections.Immutable and System.Reflection.Metadata runtime dependencies are Microsoft .NET components under MIT.
+
+Test corpus: sphinx-notfound-page 1.1.0
+Copyright (c) 2019 Manuel Kaufmann. MIT License.
+Origin: https://github.com/readthedocs/sphinx-notfound-page
+Revision: 97515fa3a23ed287889eb172721e9504063d4309
+Exact upstream bytes, including LICENSE, are retained as base64 under
+tests/fixtures/real-manual/sphinx-notfound-page-1.1.0.
+These are development fixtures and are not application runtime dependencies.

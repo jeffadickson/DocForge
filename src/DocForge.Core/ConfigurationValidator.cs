@@ -5,6 +5,7 @@ public static class ConfigurationValidator
  {
   var c = document.Config;
   if(c.SchemaVersion!=1 || new[]{c.Source,c.Output,c.Cache,c.Entry,c.Project,c.Version,c.Locale,c.Mode}.Any(string.IsNullOrWhiteSpace) || c.Python is null)throw new DocForgeException("DOC_CONFIG_VALUE","Schema 1, nonempty paths/identity and a Python options object are required.");
+  if(c.Replacements is null||c.Replacements.Any(p=>string.IsNullOrWhiteSpace(p.Key)||p.Key.Contains('|')||p.Key.Any(char.IsControl)||p.Value is null||p.Value.Contains('\n')||p.Value.Contains('\r')))throw new DocForgeException("DOC_CONFIG_REPLACEMENTS","Replacements require visible names without pipes and single-line values.");
   if(c.Navigation?.Any(n=>n is null || string.IsNullOrWhiteSpace(n.Page))==true)throw new DocForgeException("DOC_NAV_ENTRY","Navigation entries require a page.");
   if (c.IncludeRoots is null || c.Tags is null || c.Exclude is null || c.IncludeRoots.Any(string.IsNullOrWhiteSpace) || c.Tags.Any(string.IsNullOrWhiteSpace) || c.Exclude.Any(string.IsNullOrWhiteSpace)) throw new DocForgeException("DOC_CONFIG_COLLECTION", "Include roots, tags, and exclude patterns must be nonnull arrays of nonempty strings.");
   if(c.Components is null || c.Components.Any(p=>p is null || new[]{p.Root,p.Prefix,p.Origin,p.Revision,p.Sha256,p.Project,p.Version,p.Locale}.Any(string.IsNullOrWhiteSpace) || p.Prefix.Split('/').Any(RouteRegistry.InvalidSegment) || p.Sha256.Length!=64 || !p.Sha256.All(Uri.IsHexDigit)))throw new DocForgeException("DOC_COMPONENT_CONFIG","Components require root, portable prefix, origin, pinned revision/hash and complete identity.");
@@ -38,7 +39,7 @@ public static class ConfigurationValidator
   else
   {
    if (!c.Python.Enabled || string.IsNullOrWhiteSpace(c.Python.Executable) || string.IsNullOrWhiteSpace(c.Python.EnvironmentLock) || c.Python.TimeoutSeconds <= 0) throw new DocForgeException("DOC_CONFIG_BRIDGE", "Sphinx mode requires enabled Python, executable, environmentLock and a positive timeoutSeconds.");
-   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "includeRoots", "inventories", "api", "plugins", "publishing", "book", "components"];
+   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "includeRoots", "inventories", "api", "plugins", "publishing", "book", "components", "replacements"];
    string? supplied = native.FirstOrDefault(document.DeclaredKeys.Contains);
    if (supplied is not null) throw new DocForgeException("DOC_CONFIG_APPLICABILITY", $"{supplied} is owned by Sphinx configuration in bridge mode.");
   }
