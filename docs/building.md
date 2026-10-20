@@ -13,7 +13,7 @@ To create a local tool package after compiling:
 
 ~~~text
 dotnet pack src/DocForge.Cli/DocForge.Cli.csproj -c Release -o build/packages
-dotnet tool install --tool-path build/tools --add-source build/packages DocForge.Cli --version 0.1.0-dev
+dotnet tool install --tool-path build/tools --add-source build/packages DocForge.Cli --version 0.1.0-dev.1
 ~~~
 
 Native mode does not launch Python or Node. The optional Sphinx 9.1.0 bridge uses an explicitly supplied interpreter and artifact-backed environment lock. Local scheduled checkpoints 50, 100 and 150 have passed; exact outcomes and platform limits are recorded in iterations/checkpoints/.
