@@ -12,7 +12,7 @@ Candidate runtime targets and evidence requirements are in tools/development/pla
 
 ## Controlled two-version candidate acceptance
 
-The next development candidate is `0.1.0-dev.1`. Run `python tools/development/release_pair.py` from a clean committed checkout. The harness builds pinned `2c98fc8` as candidate A (`0.1.0-dev`) and current source as candidate B. It records package SHA-256 values, versions and source revisions, then verifies A install/build/preview, B tool upgrade/build/preview, and `--allow-downgrade` rollback to A.
+The next development candidate is `0.1.0-dev.1`. Run `dotnet msbuild build.proj -t:PackagePair -m` from a clean committed checkout. The C# harness builds pinned `2c98fc8` as candidate A (`0.1.0-dev`) and current source as candidate B. It records package SHA-256 values, versions and source revisions, then verifies A install/build/preview, B tool upgrade/build/preview, and `--allow-downgrade` rollback to A.
 
 Installations use an isolated NuGet cache and verify installed payload bytes against each captured package. Every stage checks authored file hashes, runtime/receipt versions, cold cache rebuilding across versions and warm reuse within a version. Preview is probed over HTTP and then terminated; this does not claim graceful-shutdown acceptance.
 

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
  <PropertyGroup><IsPackable>false</IsPackable><IsTestProject>true</IsTestProject><EnableNUnitRunner>false</EnableNUnitRunner></PropertyGroup>
- <ItemGroup><ProjectReference Include="../DocForge.Tests/DocForge.Tests.csproj" /></ItemGroup>
+ <ItemGroup><ProjectReference Include="../DocForge.Tests/DocForge.Tests.csproj" /><ProjectReference Include="../../tools/DocForge.Build/DocForge.Build.csproj" /></ItemGroup>
  <ItemGroup>
   <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.0" />
   <PackageReference Include="NUnit" Version="4.6.1" />

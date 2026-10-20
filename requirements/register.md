@@ -1,6 +1,6 @@
 # DocForge requirements register
 
-Generated from [docforge.sdoc](docforge.sdoc). Edit the StrictDoc source, then run tools/requirements.py generate.
+Generated from [docforge.sdoc](docforge.sdoc). Edit the StrictDoc source, then run dotnet run --project tools/DocForge.Build -- requirements --generate.
 
 125 proposed requirements: 30 preserved capability parents and 95 manual-derived refinements.
 Requirements remain Proposed pending their full acceptance gates. Scoped implementation/checkpoint associations are linked through EVIDENCE; these do not establish blanket verification. Metadata checks and StrictDoc export do not verify product behavior.

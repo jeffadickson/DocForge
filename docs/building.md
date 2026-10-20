@@ -18,4 +18,33 @@ dotnet tool install --tool-path build/tools --add-source build/packages DocForge
 
 Native mode does not launch Python or Node. The optional Sphinx 9.1.0 bridge uses an explicitly supplied interpreter and artifact-backed environment lock. Local scheduled checkpoints 50, 100 and 150 have passed; exact outcomes and platform limits are recorded in iterations/checkpoints/.
 
-The original 150-pass run and its commit schedule are historical evidence in `iterations/journal.jsonl`. For current changes, run `./tools/development/verify.ps1 -Coverage` from PowerShell. It builds the current worktree, runs NUnit with Coverlet and ReportGenerator, records source hashes and restores its environment variables. It does not rewrite historical checkpoints.
+The original 150-pass run and its commit schedule are historical evidence in `iterations/journal.jsonl`. Current build automation and checks are C# on the pinned .NET SDK. No Python, Node, Make or Ninja installation is needed. GitHub acceptance is manual-only (`workflow_dispatch`); commits and pull requests do not trigger it.
+
+## Local parallel verification
+
+~~~powershell
+dotnet tool restore
+./tools/development/verify.ps1 -Coverage
+# Choose a smaller worker budget when sharing the machine:
+./tools/development/verify.ps1 -Coverage -Jobs 4
+~~~
+
+The wrapper only supplies arguments and a unique evidence directory. MSBuild owns the dependency graph in `build.proj`: compile projects with `-m`, capture source inputs, then schedule requirements, documentation links, evidence indexing, the frozen historical audit and NUnit as independent jobs. After all succeed, compare source hashes and write the verification report. Coverlet and ReportGenerator remain in the NUnit branch. Native builds and helper checks use C#; Python bridge integration tests are explicitly skipped unless `DOCFORGE_BRIDGE_TESTS=1` and a prepared bridge environment is present.
+
+The default worker count is the processors available to .NET (12 on the current workstation). `-Jobs 1` provides a serial fallback. NUnit tests that share process-global console/environment state remain serialized; increasing the MSBuild budget does not make those tests safe to run concurrently. No `DOTNET_PROCESSOR_COUNT` override is injected. Source snapshots, per-run outputs and output writer leases protect concurrent work. Binary logs `graph.binlog` and `compile.binlog` under `build/verification` expose the actual scheduling and timings; worker capacity alone is not a speedup measurement.
+
+Cross-platform alternative without PowerShell:
+
+~~~text
+dotnet msbuild build.proj -t:Verify -m -p:Coverage=true
+dotnet msbuild build.proj -t:Compile -m
+dotnet msbuild build.proj -t:PackagePair -m
+~~~
+
+`PackagePair` requires a clean committed checkout. Its two isolated source archives compile concurrently within the worker budget, then install/upgrade/rollback remain ordered. All active helpers are available through `dotnet run --project tools/DocForge.Build -- help`. Retired iteration generators remain in Git history, not in the active toolchain. Historical evidence is never rewritten.
+
+## Native document build parallelism
+
+`BuildEngine` parses independent documents and renders separate HTML pages with a bounded .NET worker pool, defaulting to available processors. It merges parsed pages and cache records in source order; plugin callbacks, shared symbol/link resolution, book generation and final atomic publication remain ordered. Embedders can set `MaxDegreeOfParallelism`, including 1 for a serial comparison. Diagnostics retain their stable sort order. Tests compare serial/parallel cold and warm output bytes, diagnostics and preservation of the previous publication on failure.
+
+MSBuild is the maintained .NET compiler/project scheduler, with incremental compilation and binary logs. Make/Ninja are capable schedulers but do not replace the .NET project graph or the need to identify safe independent work. There is no objective single most capable build system for every workload; this uses the SDK's native graph rather than introducing another scheduler or a dependency on a build framework.

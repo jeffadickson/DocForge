@@ -4,10 +4,12 @@ public sealed class BuildEngine
 {
  private readonly ExtensionPipeline extensions;
  public Action<string>? Log { get; init; }
+ public int MaxDegreeOfParallelism { get; init; } = Environment.ProcessorCount;
  public BuildEngine() : this(new ExtensionPipeline()) { }
  internal BuildEngine(ExtensionPipeline extensions) => this.extensions = extensions;
  public async Task<BuildResult> BuildAsync(ResolvedBuild build, CancellationToken token = default)
  {
+  if(MaxDegreeOfParallelism<1)throw new ArgumentOutOfRangeException(nameof(MaxDegreeOfParallelism));
   ConfigurationValidator.Validate(build.Document);
   PathRules.ValidateRoots(build);
   using var lease = BuildLease.Acquire(build);
@@ -20,13 +22,18 @@ public sealed class BuildEngine
   var external = ExternalSymbols.Load(build,snapshot);
   var theme = ThemePackage.Load(build, snapshot);
   var pages = new List<DocPage>();
-  foreach (string file in snapshot.Files.Keys.Where(f => SourceDiscovery.IsDocument(f, build)).Order(StringComparer.Ordinal))
+  string[] sourceFiles=snapshot.Files.Keys.Where(f => SourceDiscovery.IsDocument(f, build)).Order(StringComparer.Ordinal).ToArray();
+  var parsed=new DocPage[sourceFiles.Length];
+  await Parallel.ForEachAsync(Enumerable.Range(0,sourceFiles.Length),new ParallelOptions{MaxDegreeOfParallelism=MaxDegreeOfParallelism,CancellationToken=token},(index,pageToken)=>
   {
+   string file=sourceFiles[index];
    token.ThrowIfCancellationRequested();
    string text = snapshot.ReadText(file);
    var page = file.EndsWith(".rst", StringComparison.OrdinalIgnoreCase) ? ReStructuredTextFrontend.Parse(NativeSourceReader.Read(build, snapshot, file), diagnostics, build.Config) : MarkdownFrontend.Parse(Path.GetRelativePath(build.SourceRoot, file), file, text, diagnostics);
-   page.Route = UrlPaths.RouteFor(page.RelativePath); pages.Add(page);
-  }
+   page.Route = UrlPaths.RouteFor(page.RelativePath); parsed[index]=page;
+   return ValueTask.CompletedTask;
+  });
+  pages.AddRange(parsed);
   pages.AddRange(ComponentSources.Parse(build,snapshot,diagnostics));
   if (ApiPages.Create(build,snapshot,diagnostics,token) is { } apiPage) pages.Add(apiPage);
   foreach (var page in pages) { extensions.Apply(page, build.Config); plugins.Apply(page,build,snapshot); foreach(var plugin in build.Config.Plugins) foreach(string input in plugin.Inputs.Prepend(plugin.Assembly)) page.Dependencies.Add(PathRules.Canonical(Path.GetFullPath(input,build.Directory))); }
@@ -52,14 +59,16 @@ public sealed class BuildEngine
   if (diagnostics.Failed(build.Config.Strict)) return new(false, diagnostics.Items, pages.Count);
   using var publication = new OutputTransaction(build.OutputRoot);
   string destination = publication.StageRoot;
-  foreach (var page in pages)
+  var rendered=new System.Collections.Concurrent.ConcurrentDictionary<string,(DocPage Page,string Fingerprint,string Output)>(StringComparer.Ordinal);
+  await Parallel.ForEachAsync(pages,new ParallelOptions{MaxDegreeOfParallelism=MaxDegreeOfParallelism,CancellationToken=token},async(page,pageToken)=>
   {
    string output = PathRules.Confined(destination, page.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
    string fingerprint = cache.Fingerprint(page, navigation, extra: theme?.Fingerprint ?? "", snapshot: snapshot);
-   if (!extensions.RequiresFullRebuild && !plugins.RequiresFullRebuild && cache.Reuse(page, fingerprint, output)) cacheHits++;
-   else await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build, NavigationBuilder.ForPage(page, navigation), theme), token);
-   cache.Record(page, fingerprint, output);
-  }
+   if (!extensions.RequiresFullRebuild && !plugins.RequiresFullRebuild && cache.Reuse(page, fingerprint, output)) Interlocked.Increment(ref cacheHits);
+   else await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build, NavigationBuilder.ForPage(page, navigation), theme), pageToken);
+   rendered[page.Route]=(page,fingerprint,output);
+  });
+  foreach(var page in pages){var item=rendered[page.Route];cache.Record(item.Page,item.Fingerprint,item.Output);}
   foreach (var asset in assets.Values)
   {
    string output = PathRules.Confined(destination, asset.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);

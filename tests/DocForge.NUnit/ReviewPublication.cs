@@ -28,8 +28,7 @@ public sealed class ReviewPublication
   using var transaction=new OutputTransaction(p.Output);
   string backup=p.Output+".docforge-backup-"+Guid.NewGuid().ToString("N");
   var intent=new PublicationIntent(1,p.Output,transaction.StageRoot,backup,true);
-  string code="import os,json,sys\nintent=json.loads(sys.argv[1])\nwith open(sys.argv[2],'w') as f:\n json.dump(intent,f); f.flush(); os.fsync(f.fileno())\nos.rename(intent['output'],intent['backup'])\nos._exit(17)";
-  var child=await ProcessRunner.Run("python",p.Root,["-c",code,JsonSerializer.Serialize(intent,ConfigurationJson.Options),PublicationRecovery.Journal(p.Output)]);
+  var child=await ProcessRunner.Dotnet(p.Root,typeof(Suite).Assembly.Location,"--process-fixture","publication-crash",JsonSerializer.Serialize(intent,ConfigurationJson.Options),PublicationRecovery.Journal(p.Output));
   Assert.That(child.ExitCode,Is.EqualTo(17));Assert.That(Directory.Exists(p.Output),Is.False);
   p.Write("docs/index.md","# Home\n\n[missing](xref:std:label:missing)");
   Assert.That((await p.Build()).Success,Is.False);Assert.That(p.OutputHashes(),Is.EqualTo(original));

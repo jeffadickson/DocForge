@@ -4,7 +4,7 @@ The second development run lives in iterations/runs/coverage-20261018. The first
 
 Restore development dependencies with dotnet restore DocForge.slnx and dotnet tool restore. The NUnit adapter uses VSTest; Coverlet's collector is not enabled through Microsoft Testing Platform. Versions are pinned in tests/DocForge.NUnit/DocForge.NUnit.csproj and .config/dotnet-tools.json. These tools do not ship in the native CLI package.
 
-Run tools/development/coverage-checkpoint.ps1 -Number 150 when that checkpoint is current. The script requires a committed source batch, builds Release, executes NUnit, collects Cobertura/OpenCover, generates ReportGenerator HTML/JSON/text, and records the exact source commit and tree. Test runs are not part of ordinary compilation.
+For current work run `./tools/development/verify.ps1 -Coverage`. The C#/MSBuild graph builds Release, executes NUnit, collects Cobertura/OpenCover, generates ReportGenerator HTML/JSON/text and records source hashes. The historical checkpoint scripts are retired; saved reports remain unchanged. Compilation alone does not run tests. Independent checks execute in parallel; NUnit tests sharing process-global state remain serialized.
 
 All existing acceptance cases remain exposed individually through NUnit. New fixtures cover real behavior and failure boundaries. Reports preserve skips and failed attempts. Overall managed coverage is not proof of every requirement, Python subprocess coverage, a real Sphinx manual migration, or Linux acceptance. Read the generated SUMMARY.md and raw evidence for actual measurements.
 

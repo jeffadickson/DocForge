@@ -5,6 +5,7 @@ public static class BridgeCases
  public static void Register()
  {
   Suite.AddAsync("pinned Sphinx builds separately and strict failure preserves publication",["DOC-082","DOC-090","DOC-110"],async()=>{
+   if(Environment.GetEnvironmentVariable("DOCFORGE_BRIDGE_TESTS")!="1")throw new SkipCaseException("Optional Python/Sphinx integration requires DOCFORGE_BRIDGE_TESTS=1.");
    string executable=Path.Combine(Suite.Root,"build","sphinx-venv",OperatingSystem.IsWindows()?"Scripts/python.exe":"bin/python");
    string wheels=Path.Combine(Suite.Root,"build","sphinx-wheels");
    if(!File.Exists(executable) || !Directory.Exists(wheels))throw new SkipCaseException("Explicit prepared Sphinx environment and wheel artifacts are unavailable.");

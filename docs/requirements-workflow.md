@@ -8,19 +8,16 @@ Edit the .sdoc file directly or through StrictDoc. Preserve UIDs when changing w
 
 From the repository root on Windows:
 
-~~~powershell
-python -m venv build/strictdoc-venv
-./build/strictdoc-venv/Scripts/python.exe -m pip install -r requirements/strictdoc.txt
-./build/strictdoc-venv/Scripts/python.exe tools/requirements.py generate
-./build/strictdoc-venv/Scripts/python.exe tools/requirements.py check
-./build/strictdoc-venv/Scripts/strictdoc.exe export requirements/docforge.sdoc --formats html --output-dir build/requirements-html
+~~~text
+dotnet run --project tools/DocForge.Build -- requirements --generate
+dotnet run --project tools/DocForge.Build -- requirements
 ~~~
 
-On Linux, use build/strictdoc-venv/bin/python and build/strictdoc-venv/bin/strictdoc. The generator uses only the Python standard library. StrictDoc is documentation tooling; native DocForge remains specified to run without Python.
+These C# commands run on Windows and Linux with the pinned .NET SDK. The local build graph runs the check without regenerating files. No Python is needed for validation or generated views.
 
 The check command verifies unique UIDs, preserved baseline identities and behavior, existing parent requirements, valid manual section sources, normative statements, verification fields and current generated views. It intentionally supports this catalogue's field vocabulary. The official StrictDoc export independently validates SDoc syntax and resolves requirement relations.
 
-For local editing, run the installed strictdoc executable with server requirements/docforge.sdoc. The static HTML export and virtual environment live under ignored build/. No generated build directory belongs in source control.
+Edit the canonical SDoc as text. An upstream StrictDoc export/editor remains an optional external integration, separate from the Python-free local build. The C# validator checks this project vocabulary and relationships; it does not claim to implement the full upstream StrictDoc grammar. No generated build directory belongs in source control.
 
 ## Status and evidence
 
@@ -34,6 +31,6 @@ The catalogue uses custom fields and Parent relations described in the [official
 
 ## Evidence across development runs
 
-Run `python tools/development/evidence_index.py` to refresh the additive `iterations/evidence-index.json`. It preserves the original journals/checkpoints and scopes iteration numbers by run. Explicit requirement-to-case associations are retained where recorded; NUnit aggregate totals and product reviewer scores appear separately and do not imply requirement acceptance. Source report paths and hashes let readers verify which historical records were indexed. Indexed checkpoints are final saved reports; failed attempts and current-worktree verification artifacts remain separate under their original run/output directories. The canonical StrictDoc catalogue remains authoritative, including each requirement's status.
+Run `dotnet run --project tools/DocForge.Build -- evidence-index` to refresh the additive `iterations/evidence-index.json`. It preserves the original journals/checkpoints and scopes iteration numbers by run. Explicit requirement-to-case associations are retained where recorded; NUnit aggregate totals and product reviewer scores appear separately and do not imply requirement acceptance. Source report paths and hashes let readers verify which historical records were indexed. Indexed checkpoints are final saved reports; failed attempts and current-worktree verification artifacts remain separate under their original run/output directories. The canonical StrictDoc catalogue remains authoritative, including each requirement's status.
 
 The index now exposes unmapped case names and each requirement's remaining acceptance text. Missing/invalid checkpoint provenance and mismatched checkpoint identities fail generation. Historical abbreviated source SHAs are preserved with explicit warnings rather than silently expanded or treated as full source identities. Independent verification also runs the evidence-index unit tests.

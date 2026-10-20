@@ -1,13 +1,13 @@
 # Acceptance checkpoints
 
-The active 150-pass run executes acceptance tests only at passes 50, 100 and 150. Compile checks may run between checkpoints; compilation does not execute the test runner.
+The 150-pass schedule and its test runs at 50, 100 and 150 are historical evidence, retained in iterations/checkpoints/. The later coverage and evolution runs are likewise frozen. Their iteration writers and checkpoint mutation scripts have been retired; Git history at `c5b3283` preserves their original implementations.
 
-Run the scheduled checkpoint from PowerShell:
+For current changes use:
 
 ~~~powershell
-./tools/development/checkpoint.ps1 -Number 50
+./tools/development/verify.ps1 -Coverage
 ~~~
 
-Use 100 or 150 only when that pass is current. The runner records the tested source commit, local platform, case outcomes and requirement associations in iterations/checkpoints/. Temporary projects, child-process logs and packaged artifacts stay under build/.
+The C#/MSBuild graph compiles, runs independent checks and NUnit/Coverlet, records current source hashes and generates ReportGenerator output under a unique build/verification directory. It does not rewrite historical checkpoints. See [building](building.md) for worker budgets, the dependency graph and manual CI.
 
-A failed checkpoint must be repaired and rerun before the next implementation pass. Corrections belong to the same checkpoint and do not inflate the 150-pass count. A passing case is scoped to the behavior and platform it exercised; it does not automatically verify every acceptance clause of an associated requirement.
+A passing case is scoped to the behavior and platform exercised; it does not automatically verify every acceptance clause of an associated requirement. Historical failures, repairs, skips and checkpoint identities are preserved.

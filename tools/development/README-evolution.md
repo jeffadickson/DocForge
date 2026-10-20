@@ -1,5 +1,7 @@
-# Evolution workflow
+# Historical development workflows
 
-Apply authored changes with evolution_passes.py. Run evolution-checkpoint.ps1 only at the current multiple-of-25 boundary. It compiles once per checkpoint attempt; tests and coverage run at multiples of 50. Repairs remain at the same boundary. Commit only after verification passes.
+The 150-pass and 300-pass iteration writers, checkpoint mutators and release-receipt scripts are retired. They exist in Git history at `c5b3283`; they are not commands for current development. Their journals, source captures and checkpoint artifacts remain unchanged.
 
-CI uses -Number 300 -SkipCommit and retains its actual artifacts for Windows/Linux review. A configured CI matrix is not proof of a platform result. The final audit runs after the final local commit and before the normal push. Development evidence and fixture inputs are not native runtime dependencies.
+Current verification is `./tools/development/verify.ps1 -Coverage`, or `dotnet msbuild build.proj -t:Verify -m -p:Coverage=true`. Its C# helper validates the frozen historical evidence against `c69ad6d532defccb58d4486ceb955e002897a57d`, separately from the current source/test results.
+
+No Python implementation is needed for current build automation. The explicit upstream Sphinx bridge is a separate optional compatibility integration.

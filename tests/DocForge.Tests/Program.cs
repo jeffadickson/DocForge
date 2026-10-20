@@ -14,6 +14,16 @@ public static class Suite
  public static void AddAsync(string name, string[] requirements, Func<Task> body) => Cases.Add(new(name, requirements, body));
  public static async Task<int> Main(string[] args)
  {
+  if(args.FirstOrDefault()=="--process-fixture"){
+   if(args[1]=="flood"){Console.WriteLine(new string('x',10000));Console.Error.WriteLine("err");return 0;}
+   if(args[1]=="sleep"){await Task.Delay(TimeSpan.FromMinutes(2));return 0;}
+   if(args[1]=="publication-crash"){
+    var intent=JsonSerializer.Deserialize<PublicationIntent>(args[2],ConfigurationJson.Options)!;
+    using(var stream=new FileStream(args[3],FileMode.Create,FileAccess.Write)){byte[] bytes=System.Text.Encoding.UTF8.GetBytes(args[2]);stream.Write(bytes);stream.Flush(true);}
+    Directory.Move(intent.Output,intent.Backup);Environment.Exit(17);
+   }
+   return 2;
+  }
   string Value(string key) { int i = Array.IndexOf(args, key); return i >= 0 && i + 1 < args.Length ? args[i + 1] : throw new ArgumentException($"Missing {key}"); }
   Root = Path.GetFullPath(Value("--root")); Checkpoint = int.Parse(Value("--checkpoint"), System.Globalization.CultureInfo.InvariantCulture);
   if (Checkpoint is not (50 or 100 or 150)) throw new ArgumentException("Only scheduled checkpoints 50, 100 and 150 are permitted.");

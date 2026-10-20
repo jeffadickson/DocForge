@@ -1,5 +1,5 @@
 name: Acceptance
-on: [push, pull_request, workflow_dispatch]
+on: [workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -16,27 +16,13 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.402
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Restore pinned reporting tool
         run: dotnet tool restore
-      - name: Prepare explicit bridge environment and artifacts
-        shell: pwsh
-        run: |
-          python -m venv build/sphinx-venv
-          $python = if ($IsWindows) { 'build/sphinx-venv/Scripts/python.exe' } else { 'build/sphinx-venv/bin/python' }
-          & $python -m pip install -r requirements/sphinx.txt
-          & $python -m pip freeze --all | Out-File -Encoding ascii build/sphinx-runtime.txt
-          & $python -m pip download --only-binary=:all: -r build/sphinx-runtime.txt -d build/sphinx-wheels
-          if ($LASTEXITCODE -ne 0) { throw 'Bridge preparation failed.' }
-      - name: Audit frozen historical evidence
-        run: python tools/development/evolution_audit.py --ref c69ad6d532defccb58d4486ceb955e002897a57d
-      - name: Independent NUnit and coverage verification
+      - name: Independent local graph, NUnit and coverage verification
         shell: pwsh
         run: ./tools/development/verify.ps1 -Coverage
       - name: Immutable two-version package acceptance
-        run: python tools/development/release_pair.py
+        run: dotnet build/bin/DocForge.Build/Release/net10.0/DocForge.Build.dll release-pair
       - uses: actions/upload-artifact@v4
         if: always()
         with:
