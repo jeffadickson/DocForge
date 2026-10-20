@@ -50,6 +50,8 @@ public static class EpubBook
   if(container is null)yield break;
   for(var node=container.FirstChild;node is not null;node=node.NextSibling){
    switch(node){
+    case Markdig.Extensions.Footnotes.FootnoteLink footnote:
+     if(!footnote.IsBackLink)yield return new XElement(Xhtml+"sup",new XElement(Xhtml+"a",new XAttribute("href","#footnote-"+footnote.Footnote.Order),footnote.Footnote.Order));break;
     case LiteralInline text:yield return new XText(text.Content.ToString());break;
     case HtmlEntityInline entity:yield return new XText(entity.Transcoded.ToString());break;
     case AutolinkInline auto:yield return new XElement(Xhtml+"a",new XAttribute("href",auto.IsEmail?"mailto:"+auto.Url:auto.Url),auto.Url);break;
@@ -69,15 +71,24 @@ public static class EpubBook
  private static string Chapter(ResolvedBuild build,DocPage page,IReadOnlyDictionary<string,string> pageUrls,IReadOnlyDictionary<string,string> images)
  {
   var body=new XElement(Xhtml+"body");
-  foreach(var block in MarkdownFrontend.Blocks(page.Ast).OfType<Markdig.Syntax.LeafBlock>()) {
-   if(block is Markdig.Syntax.CodeBlock code)body.Add(new XElement(Xhtml+"pre",new XElement(Xhtml+"code",code.Lines.ToString())));
-   else if(block is Markdig.Syntax.HeadingBlock heading) {
-    string? id=heading.GetAttributes().Id;
-    var element=new XElement(Xhtml+("h"+heading.Level),Nodes(heading.Inline,Link,images)); if(id is not null)element.SetAttributeValue("id",id); body.Add(element);
+  IEnumerable<XNode> Blocks(Markdig.Syntax.ContainerBlock container){
+   foreach(var block in container){
+    if(block is Markdig.Syntax.CodeBlock code)yield return new XElement(Xhtml+"pre",new XElement(Xhtml+"code",code.Lines.ToString()));
+    else if(block is Markdig.Syntax.HeadingBlock heading){var element=new XElement(Xhtml+("h"+heading.Level),Nodes(heading.Inline,Link,images));if(heading.GetAttributes().Id is string id)element.SetAttributeValue("id",id);yield return element;}
+    else if(block is Markdig.Syntax.HtmlBlock html)yield return new XElement(Xhtml+"pre",html.Lines.ToString());
+    else if(block is Markdig.Syntax.ListBlock list)yield return new XElement(Xhtml+(list.IsOrdered?"ol":"ul"),list.IsOrdered?new XAttribute("start",list.OrderedStart??"1"):null,Blocks(list));
+    else if(block is Markdig.Syntax.ListItemBlock item)yield return new XElement(Xhtml+"li",Blocks(item));
+    else if(block is Markdig.Syntax.QuoteBlock quote)yield return new XElement(Xhtml+"blockquote",Blocks(quote));
+    else if(block is Markdig.Syntax.ThematicBreakBlock)yield return new XElement(Xhtml+"hr");
+    else if(block is Markdig.Extensions.Tables.Table table)yield return new XElement(Xhtml+"table",Blocks(table));
+    else if(block is Markdig.Extensions.Tables.TableRow row)yield return new XElement(Xhtml+"tr",row.SelectMany(cell=>cell is Markdig.Extensions.Tables.TableCell tableCell?new[]{new XElement(Xhtml+(row.IsHeader?"th":"td"),Blocks(tableCell))}:Array.Empty<XElement>()));
+    else if(block is Markdig.Extensions.Footnotes.FootnoteGroup group)yield return new XElement(Xhtml+"section",new XAttribute("aria-label","Footnotes"),Blocks(group));
+    else if(block is Markdig.Extensions.Footnotes.Footnote note)yield return new XElement(Xhtml+"aside",new XAttribute("id","footnote-"+note.Order),Blocks(note));
+    else if(block is Markdig.Syntax.ContainerBlock nested){foreach(var child in Blocks(nested))yield return child;}
+    else if(block is Markdig.Syntax.LeafBlock leaf && leaf.Inline is not null)yield return new XElement(Xhtml+"p",Nodes(leaf.Inline,Link,images));
    }
-   else if(block is Markdig.Syntax.HtmlBlock html)body.Add(new XElement(Xhtml+"pre",html.Lines.ToString()));
-   else if(block.Inline is not null)body.Add(new XElement(Xhtml+"p",Nodes(block.Inline,Link,images)));
   }
+  body.Add(Blocks(page.Ast));
   string Link(string value) { string[] parts=value.Split('#',2); return pageUrls.TryGetValue(parts[0],out var file)?file+(parts.Length==2?"#"+parts[1]:""):value; }
   var ids=body.Descendants().Attributes("id").Select(a=>a.Value).ToHashSet(StringComparer.Ordinal);
   foreach(var symbol in page.LocalSymbols.Where(s=>s.Anchor.Length>0))if(ids.Add(symbol.Anchor))body.Add(new XElement(Xhtml+"span",new XAttribute("id",symbol.Anchor)));

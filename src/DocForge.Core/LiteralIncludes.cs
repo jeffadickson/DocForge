@@ -26,11 +26,12 @@ public static class LiteralIncludes
    }
   }
   else foreach (int i in Enumerable.Range(0, content.Lines.Count)) selected.Add(i);
-  string fence = new((char)96, Math.Max(3, content.Lines.Select(l => LongestRun(l.Text, (char)96) + 1).DefaultIfEmpty(3).Max()));
+  var rendered=IncludedText.Affix(IncludedText.Dedent(selected.Select(i => content.Lines[i]).ToArray(),options),options,directive);
+  string fence = new((char)96, Math.Max(3, rendered.Select(l => LongestRun(l.Text, (char)96) + 1).DefaultIfEmpty(3).Max()));
   var output = new List<MappedLine>();
-  if (options.TryGetValue("caption", out var caption)) output.Add(directive with { Text = "**" + caption.Replace("*", "\\*") + "**" });
+  if (options.TryGetValue("caption", out var caption)) output.Add(directive with { Text = "**" + RstDirectiveEngine.Label(caption) + "**" });
   output.Add(directive with { Text = fence + language });
-  output.AddRange(IncludedText.Affix(IncludedText.Dedent(selected.Select(i => content.Lines[i]).ToArray(),options),options,directive)); output.Add(directive with { Text = fence }); output.Add(directive with { Text = "" });
+  output.AddRange(rendered); output.Add(directive with { Text = fence }); output.Add(directive with { Text = "" });
   return output;
  }
  private static int LongestRun(string text, char marker) { int max = 0, current = 0; foreach (char c in text) { current = c == marker ? current + 1 : 0; max = Math.Max(max, current); } return max; }

@@ -27,7 +27,7 @@ public static class NativeSourceReader
     var literal = Regex.Match(trimmed, @"^\.\.\s+literalinclude::\s*(.+?)\s*$");
     if (literal.Success) {
      var options=ReadOptions(source,ref i,indent);
-     output.AddRange(LiteralIncludes.Expand(build, snapshot, line, literal.Groups[1].Value.Trim(), options, dependencies)); literalIndent = null; continue;
+     output.AddRange(LiteralIncludes.Expand(build, snapshot, line, literal.Groups[1].Value.Trim(), options, dependencies).Select(child=>child with{Text=new string(' ',indent)+child.Text,ColumnOffset=child.ColumnOffset-indent})); literalIndent = null; continue;
     }
     if (!include.Success) { output.Add(line); continue; }
     var includeOptions=ReadOptions(source,ref i,indent);

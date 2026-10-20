@@ -73,12 +73,14 @@ public static class RstDirectiveEngine
   }
   else if (d.Name is "code" or "code-block" or "sourcecode")
   {
-   CheckOptions(d, ["caption"]); string language = d.Argument.Trim();
+   CheckOptions(d, ["caption","dedent","name"]); string language = d.Argument.Trim();
    if (!Regex.IsMatch(language, @"^[\w+-]*$")) throw new DocForgeException("DOC_RST_LANGUAGE", "Invalid code-block language.");
    int ticks = Math.Max(3, d.Body.Select(l => l.Text.Split((char)96).Length).DefaultIfEmpty(3).Max());
    string fence = new((char)96, ticks);
    if (d.Options.TryGetValue("caption", out var caption)) { Emit("**" + Label(caption) + "**"); Emit(""); }
-   Emit(fence + language); lines.AddRange(d.Body); Emit(fence); Emit("");
+   string? codeName=d.Options.GetValueOrDefault("name")??label;
+   if(codeName is not null){if(string.IsNullOrWhiteSpace(codeName)||codeName.Any(char.IsControl))throw new DocForgeException("DOC_RST_LABEL","Code names must be visible text.");string anchor="code-"+MarkdownFrontend.Slug(codeName);Emit("<span id=\""+HtmlRenderer.Escape(anchor)+"\"></span>");Emit("");state.Symbols.Add(new("std","label",codeName,anchor,d.Options.GetValueOrDefault("caption")??codeName,new(d.Header.Path,d.Header.Line,1)));}
+   Emit(fence + language); lines.AddRange(IncludedText.Dedent(d.Body,d.Options)); Emit(fence); Emit("");
   }
   else if(d.Name=="rubric")
   {
