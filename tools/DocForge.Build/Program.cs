@@ -24,6 +24,7 @@ public static class Commands
 {
  public static async Task<CommandResult> Run(string root,string executable,IEnumerable<string> args, CancellationToken token=default,int timeoutSeconds=600, IReadOnlyDictionary<string,string>? environment=null)
  {
+  token.ThrowIfCancellationRequested();
   var start=new ProcessStartInfo(executable){WorkingDirectory=root,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false,CreateNoWindow=true};
   foreach(var arg in args) start.ArgumentList.Add(arg);
   if(environment is not null) foreach(var (key,value) in environment) start.Environment[key]=value;

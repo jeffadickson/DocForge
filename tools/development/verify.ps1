@@ -5,7 +5,7 @@ $artifact=Join-Path $repo ('build/verification/{0:000}/{1}' -f $Iteration,[guid]
 New-Item -ItemType Directory -Path $artifact -Force | Out-Null
 Push-Location $repo
 try {
- $arguments=@('msbuild','build.proj','-t:Verify',"-m:$Jobs",'-nologo',"-p:Jobs=$Jobs","-p:ArtifactDir=$artifact","-p:Coverage=$($Coverage.IsPresent.ToString().ToLowerInvariant())","-bl:$artifact/graph.binlog")
+ $arguments=@('msbuild','build.proj','-t:Verify',"-m:$Jobs",'-nologo','-nr:false',"-p:Jobs=$Jobs","-p:ArtifactDir=$artifact","-p:Coverage=$($Coverage.IsPresent.ToString().ToLowerInvariant())","-bl:$artifact/graph.binlog")
  if($Filter){$arguments+="-p:Filter=$Filter"}
  & dotnet @arguments
  if($LASTEXITCODE -ne 0){throw "Local verification failed; evidence: $artifact"}

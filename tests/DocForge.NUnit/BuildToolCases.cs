@@ -20,7 +20,17 @@ public sealed class BuildToolCases
  [Test]public void FilenameCannotClaimAnotherCheckpoint(){var p=Fixture();Write(p,"iterations/checkpoints/050.json",new{checkpoint=100,outcome="passed",sourceCommit=new string('a',40),platform="fixture"});Assert.Throws<InvalidDataException>(()=>EvidenceIndex.Generate(p.Root));}
  [Test]public void AbbreviatedSourceIsFlagged(){var p=Fixture();Write(p,"iterations/checkpoints/050.json",new{checkpoint=50,outcome="passed",sourceCommit="abcdef1",platform="fixture"});var result=EvidenceIndex.Generate(p.Root);Assert.That(Data.Text(result["runReports"]![0]!["sourceIdentityKind"]),Is.EqualTo("abbreviated-sha-unresolved"));Assert.That(result["provenanceWarnings"]!.AsArray().Count,Is.EqualTo(1));}
  [Test]public void BuildOnlyPlatformRemainsUnknown(){var p=Fixture();Write(p,"iterations/checkpoints/025.json",new{checkpoint=25,outcome="passed",sourceParent=new string('a',40),buildSucceeded=true,tests=(object?)null});var result=EvidenceIndex.Generate(p.Root);Assert.That(result["runReports"]![0]!["platform"],Is.Null);Assert.That(result["provenanceWarnings"]!.AsArray().Count,Is.EqualTo(1));}
- [Test]public void PortMatchesExistingRealIndex(){Assert.That(JsonNode.DeepEquals(EvidenceIndex.Generate(Suite.Root),Data.Read(Path.Combine(Suite.Root,"iterations/evidence-index.json"))),Is.True);}
+ [Test]public void PortMatchesExistingRealIndex(){
+  var actual=EvidenceIndex.Generate(Suite.Root);var saved=Data.Read(Path.Combine(Suite.Root,"iterations/evidence-index.json"));
+  foreach(string section in new[]{"runReports","productReviews"})foreach(var row in actual[section]!.AsArray()){
+   string path=Data.Text(row!["path"]);
+   Assert.That(Data.Text(row["sha256"]),Is.EqualTo(Data.HashFile(Path.Combine(Suite.Root,path))),path);
+   // Saved digests describe an earlier capture, not this checkout. The frozen audit guards history.
+   var prior=saved[section]!.AsArray().Single(r=>Data.Text(r!["path"])==path)!;
+   prior["sha256"]=row["sha256"]!.DeepClone();
+  }
+  Assert.That(JsonNode.DeepEquals(actual,saved),Is.True);
+ }
  [Test]public void FrozenAuditDetectsCorruptionAndUsesPinnedRevision(){
   var p=new TestProject();Commands.Git(p.Root,"init");Commands.Git(p.Root,"config","user.name","Fixture");Commands.Git(p.Root,"config","user.email","fixture@example.test");p.Write("report.json","{\"outcome\":\"passed\"}\n");Commands.Git(p.Root,"add","report.json");Commands.Git(p.Root,"commit","-m","Frozen");string frozen=Commands.Git(p.Root,"rev-parse","HEAD");HistoricalAudit.VerifyFrozenFile(p.Root,frozen,"report.json");p.Write("report.json","corrupted");Assert.Throws<InvalidDataException>(()=>HistoricalAudit.VerifyFrozenFile(p.Root,frozen,"report.json"));Commands.Git(p.Root,"add","report.json");Commands.Git(p.Root,"commit","-m","Later");p.Write("report.json","{\"outcome\":\"passed\"}\n");HistoricalAudit.VerifyFrozenFile(p.Root,frozen,"report.json");Assert.Throws<InvalidDataException>(()=>HistoricalAudit.VerifyFrozenFile(p.Root,"HEAD","report.json"));
  }

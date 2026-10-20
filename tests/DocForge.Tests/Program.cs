@@ -8,7 +8,7 @@ public static class Suite
 {
  public static string Root { get; private set; } = "";
  public static int Checkpoint { get; private set; }
- public static string Artifacts => Path.Combine(Root, "build", "checkpoint-data", Checkpoint.ToString("000"));
+ public static string Artifacts => Path.GetFullPath(Environment.GetEnvironmentVariable("DOCFORGE_TEST_ARTIFACTS") ?? Path.Combine(Root, "build", "checkpoint-data", Checkpoint.ToString("000")));
  public static List<AcceptanceCase> Cases { get; } = [];
  public static void Add(string name, string[] requirements, Action body) => Cases.Add(new(name, requirements, () => { body(); return Task.CompletedTask; }));
  public static void AddAsync(string name, string[] requirements, Func<Task> body) => Cases.Add(new(name, requirements, body));

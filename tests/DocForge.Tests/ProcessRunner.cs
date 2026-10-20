@@ -10,8 +10,11 @@ public static class ProcessRunner
   foreach (string directory in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator)) if (File.Exists(Path.Combine(directory, name))) return Path.Combine(directory, name);
   return "dotnet";
  }
- public static string Cli => Path.Combine(Suite.Root, "build", "bin", "DocForge.Cli", "Release", "net10.0", "DocForge.Cli.dll");
- public static Task<ProcessResult> Dotnet(string directory, params string[] args) => Run(Host, directory, args);
+ public static string Cli => Path.Combine(Environment.GetEnvironmentVariable("DOCFORGE_BUILD_ROOT") ?? Path.Combine(Suite.Root,"build"), "bin", "DocForge.Cli", Environment.GetEnvironmentVariable("DOCFORGE_CONFIGURATION") ?? "Release", "net10.0", "DocForge.Cli.dll");
+ public static Task<ProcessResult> Dotnet(string directory, params string[] args) {
+  if(args.FirstOrDefault()=="pack" && Path.GetFullPath(directory)==Suite.Root && Environment.GetEnvironmentVariable("DOCFORGE_BUILD_ROOT") is {} root)args=[..args,"-p:BuildRoot="+root];
+  return Run(Host, directory, args);
+ }
  public static async Task<ProcessResult> Run(string file, string directory, IEnumerable<string> args, IReadOnlyDictionary<string, string>? environment = null)
  {
   var info = new ProcessStartInfo(file) { WorkingDirectory = directory, RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };

@@ -1,5 +1,7 @@
 <Project>
  <PropertyGroup>
+  <TestSettings>tests.runsettings</TestSettings>
+  <TestSettings Condition="'$(Coverage)'=='true'">coverage.runsettings</TestSettings>
   <Collect Condition="'$(Coverage)'=='true'">--collect &quot;XPlat Code Coverage&quot;</Collect>
   <TestFilter Condition="'$(Filter)'!=''">--filter &quot;$(Filter)&quot;</TestFilter>
  </PropertyGroup>
@@ -8,7 +10,7 @@
   <Message Importance="high" Text="Starting independent check: $(Check)" />
   <Exec Condition="'$(Check)'!='tests' and '$(Check)'!='evidence-index'" Command="dotnet &quot;$(Helper)&quot; $(Check) --root &quot;$(Root)&quot;" />
   <Exec Condition="'$(Check)'=='evidence-index'" Command="dotnet &quot;$(Helper)&quot; evidence-index --root &quot;$(Root)&quot; --output &quot;$(ArtifactDir)/evidence-index.json&quot;" />
-  <Exec Condition="'$(Check)'=='tests'" Command="dotnet test &quot;$(Root)/tests/DocForge.NUnit/DocForge.NUnit.csproj&quot; -c $(Configuration) --no-build --no-restore --settings &quot;$(Root)/tools/development/coverage.runsettings&quot; --logger &quot;trx;LogFileName=results.trx&quot; --results-directory &quot;$(ArtifactDir)&quot; $(Collect) $(TestFilter)" EnvironmentVariables="DOCFORGE_TEST_ROOT=$(Root);DOCFORGE_CHECKPOINT=0;DOCFORGE_RUN_DIR=independent;DOCFORGE_VERIFICATION=1" />
+  <Exec Condition="'$(Check)'=='tests'" Command="dotnet test &quot;$(Root)/tests/DocForge.NUnit/DocForge.NUnit.csproj&quot; -c $(Configuration) -p:BuildRoot=&quot;$(BuildRoot)&quot; --no-build --no-restore --settings &quot;$(Root)/tools/development/$(TestSettings)&quot; --logger &quot;trx;LogFileName=results.trx&quot; --results-directory &quot;$(ArtifactDir)&quot; $(Collect) $(TestFilter)" EnvironmentVariables="MSBUILDDISABLENODEREUSE=1;DOCFORGE_TEST_ROOT=$(Root);DOCFORGE_CHECKPOINT=0;DOCFORGE_RUN_DIR=independent;DOCFORGE_VERIFICATION=1;DOCFORGE_TEST_ARTIFACTS=$(ArtifactDir)/test-work;DOCFORGE_BUILD_ROOT=$(BuildRoot);DOCFORGE_CONFIGURATION=$(Configuration)" />
   <ItemGroup Condition="'$(Check)'=='tests' and '$(Coverage)'=='true'"><CoverageFile Include="$(ArtifactDir)/**/coverage.cobertura.xml" /></ItemGroup>
   <Error Condition="'$(Check)'=='tests' and '$(Coverage)'=='true' and '@(CoverageFile)'==''" Text="Coverage report is missing" />
   <Exec Condition="'$(Check)'=='tests' and '$(Coverage)'=='true'" Command="dotnet tool run reportgenerator &quot;-reports:@(CoverageFile)&quot; &quot;-targetdir:$(ArtifactDir)/html&quot; &quot;-reporttypes:Html;JsonSummary;TextSummary&quot;" />

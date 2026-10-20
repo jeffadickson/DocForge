@@ -3,15 +3,21 @@
   <Configuration Condition="'$(Configuration)'==''">Release</Configuration>
   <Jobs Condition="'$(Jobs)'==''">$([System.Environment]::ProcessorCount)</Jobs>
   <ArtifactDir Condition="'$(ArtifactDir)'==''">$(MSBuildThisFileDirectory)build/verification/$([System.Guid]::NewGuid().ToString('N'))</ArtifactDir>
-  <Helper>$(MSBuildThisFileDirectory)build/bin/DocForge.Build/$(Configuration)/net10.0/DocForge.Build.dll</Helper>
+  <RunDir>$([System.IO.Path]::GetFullPath('$(ArtifactDir)', '$(MSBuildThisFileDirectory)'))</RunDir>
+  <CompileRoot>$(RunDir)/compiled</CompileRoot>
+  <Helper>$(CompileRoot)/bin/DocForge.Build/$(Configuration)/net10.0/DocForge.Build.dll</Helper>
   <Coverage Condition="'$(Coverage)'==''">false</Coverage>
  </PropertyGroup>
- <Target Name="Compile">
-  <MakeDir Directories="$(ArtifactDir)" />
-  <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)DocForge.slnx&quot; -c $(Configuration) --nologo -m:$(Jobs) -bl:&quot;$(ArtifactDir)/compile.binlog&quot;" />
+ <Target Name="Validate">
+  <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(Jobs)', '^[1-9][0-9]{0,3}$'))" Text="Jobs must be an integer from 1 to 1024." />
+  <Error Condition="$(Jobs) &gt; 1024" Text="Jobs must be an integer from 1 to 1024." />
+ </Target>
+ <Target Name="Compile" DependsOnTargets="Validate">
+  <MakeDir Directories="$(RunDir)" />
+  <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)DocForge.slnx&quot; -c $(Configuration) --nologo --disable-build-servers -p:BuildRoot=&quot;$(CompileRoot)&quot; -m:$(Jobs) -bl:&quot;$(RunDir)/compile.binlog&quot;" />
  </Target>
  <Target Name="Capture" DependsOnTargets="Compile">
-  <Exec Command="dotnet &quot;$(Helper)&quot; capture --root &quot;$(MSBuildThisFileDirectory).&quot; --directory &quot;$(ArtifactDir)&quot;" />
+  <Exec Command="dotnet &quot;$(Helper)&quot; capture --root &quot;$(MSBuildThisFileDirectory).&quot; --directory &quot;$(RunDir)&quot;" />
  </Target>
  <Target Name="Checks" DependsOnTargets="Capture">
   <ItemGroup>
@@ -21,12 +27,12 @@
    <Check Include="$(MSBuildThisFileDirectory)tools/build-job.proj"><AdditionalProperties>Check=audit</AdditionalProperties></Check>
    <Check Include="$(MSBuildThisFileDirectory)tools/build-job.proj"><AdditionalProperties>Check=tests</AdditionalProperties></Check>
   </ItemGroup>
-  <MSBuild Projects="@(Check)" Targets="Check" BuildInParallel="true" StopOnFirstFailure="false" Properties="Root=$(MSBuildThisFileDirectory).;Helper=$(Helper);ArtifactDir=$(ArtifactDir);Configuration=$(Configuration);Coverage=$(Coverage);Filter=$(Filter)" />
+  <MSBuild Projects="@(Check)" Targets="Check" BuildInParallel="true" StopOnFirstFailure="false" Properties="Root=$(MSBuildThisFileDirectory).;Helper=$(Helper);ArtifactDir=$(RunDir);BuildRoot=$(CompileRoot);Configuration=$(Configuration);Coverage=$(Coverage);Filter=$(Filter)" />
  </Target>
  <Target Name="Verify" DependsOnTargets="Checks">
-  <Exec Command="dotnet &quot;$(Helper)&quot; source-check --root &quot;$(MSBuildThisFileDirectory).&quot; --directory &quot;$(ArtifactDir)&quot;" />
-  <Exec Command="dotnet &quot;$(Helper)&quot; report --directory &quot;$(ArtifactDir)&quot;" />
-  <Message Importance="high" Text="Verification evidence: $(ArtifactDir); MSBuild workers: $(Jobs)" />
+  <Exec Command="dotnet &quot;$(Helper)&quot; source-check --root &quot;$(MSBuildThisFileDirectory).&quot; --directory &quot;$(RunDir)&quot;" />
+  <Exec Command="dotnet &quot;$(Helper)&quot; report --directory &quot;$(RunDir)&quot;" />
+  <Message Importance="high" Text="Verification evidence: $(RunDir); MSBuild workers: $(Jobs)" />
  </Target>
  <Target Name="PackagePair" DependsOnTargets="Compile">
   <Exec Command="dotnet &quot;$(Helper)&quot; release-pair --root &quot;$(MSBuildThisFileDirectory).&quot; --jobs $(Jobs)" />

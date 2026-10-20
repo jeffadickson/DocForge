@@ -15,6 +15,8 @@ dotnet run --project tools/DocForge.Build -- requirements
 
 These C# commands run on Windows and Linux with the pinned .NET SDK. The local build graph runs the check without regenerating files. No Python is needed for validation or generated views.
 
+The canonical source digest uses UTF-8 text with LF newlines, so Git's CRLF checkout conversion does not mark generated views stale. Verification source captures and newly generated evidence indexes still hash actual file bytes. The saved historical evidence index contains earlier capture digests that do not all match current checkout bytes; its semantic records are checked separately from newly computed digests. The frozen audit validates historical records against its pinned revision. Do not replace archived hashes with a claim that they were measured in a newer run.
+
 The check command verifies unique UIDs, preserved baseline identities and behavior, existing parent requirements, valid manual section sources, normative statements, verification fields and current generated views. It intentionally supports this catalogue's field vocabulary. The official StrictDoc export independently validates SDoc syntax and resolves requirement relations.
 
 Edit the canonical SDoc as text. An upstream StrictDoc export/editor remains an optional external integration, separate from the Python-free local build. The C# validator checks this project vocabulary and relationships; it does not claim to implement the full upstream StrictDoc grammar. No generated build directory belongs in source control.

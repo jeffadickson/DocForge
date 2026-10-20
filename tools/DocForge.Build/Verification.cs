@@ -15,7 +15,7 @@ public static class Verification
  public static void Check(string root,string directory)=>Data.Require(JsonNode.DeepEquals(Data.Read(Path.Combine(directory,"inputs.json"))["files"],System.Text.Json.JsonSerializer.SerializeToNode(Inputs(root))),"Source changed during independent verification.");
  public static int Report(string directory)
  {
-  var paths=Data.Files(directory).Where(p=>Path.GetFileName(p)=="results.trx").ToArray();Data.Require(paths.Length==1,"Expected exactly one NUnit results file.");
+  var paths=Data.Files(directory).Where(p=>Path.GetFileName(p)=="results.trx"&&!Data.Relative(directory,p).StartsWith("test-work/",StringComparison.Ordinal)).ToArray();Data.Require(paths.Length==1,"Expected exactly one NUnit results file.");
   var xml=XDocument.Load(paths[0]);XNamespace ns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010";
   var results=xml.Descendants(ns+"UnitTestResult").ToArray();var counts=new[]{"Passed","Failed","NotExecuted"}.ToDictionary(k=>k,k=>results.Count(r=>(string?)r.Attribute("outcome")==k));
   var unexpected=results.Select(r=>(string?)r.Attribute("outcome")??"").Except(["Passed","NotExecuted"]).Order(StringComparer.Ordinal).ToArray();
@@ -23,7 +23,7 @@ public static class Verification
   bool passed=counts["Passed"]>0 && unexpected.Length==0 && summary is "Completed" or "Passed";
   var capture=Path.Combine(directory,"inputs.json");
   // The enclosing MSBuild process still owns graph.binlog until this command returns.
-  var artifacts=Data.Files(directory).Where(p=>Path.GetFileName(p) is not ("verification.json" or "graph.binlog")).ToDictionary(p=>Data.Relative(directory,p),Data.HashFile);
+  var artifacts=Data.Files(directory).Where(p=>Path.GetFileName(p) is not ("verification.json" or "graph.binlog")&&!Data.Relative(directory,p).StartsWith("compiled/",StringComparison.Ordinal)&&!Data.Relative(directory,p).StartsWith("test-work/",StringComparison.Ordinal)).ToDictionary(p=>Data.Relative(directory,p),Data.HashFile);
   Data.Write(Path.Combine(directory,"verification.json"),new{schemaVersion=1,sourceParent=Data.Read(capture)["sourceParent"]?.DeepClone(),sourceDigest=Data.HashFile(capture),platform=System.Runtime.InteropServices.RuntimeInformation.OSDescription,tests=counts,unexpectedOutcomes=unexpected,resultSummaryOutcome=summary,outcome=passed?"passed":"failed",scope="Independent current-worktree verification; historical evidence is unchanged.",artifacts});
   Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new{outcome=passed?"passed":"failed",tests=counts}));return passed?0:1;
  }

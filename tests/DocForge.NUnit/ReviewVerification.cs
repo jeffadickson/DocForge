@@ -4,6 +4,11 @@ using DocForge.Build;
 namespace DocForge.NUnitTests;
 public sealed class ReviewVerification
 {
+ [Test] public void CancelledBuildCommandNeverLaunches(){using var token=new CancellationTokenSource();token.Cancel();Assert.ThrowsAsync<OperationCanceledException>(async()=>await Commands.Run(Suite.Root,"absent-build-command",[],token.Token));}
+ [Test] public void RequirementViewsSurviveCheckoutNewlineConversion(){
+  var p=new TestProject();foreach(string relative in new[]{"requirements/docforge.sdoc","requirements/archive/baseline-r5.json","requirements/requirements.json","requirements/register.md","docs/developer-manual.md","docs/requirements-traceability.md"})p.Write(relative,File.ReadAllText(Path.Combine(Suite.Root,relative)).Replace("\r\n","\n").Replace("\n","\r\n"));
+  Requirements.Execute(p.Root,false);
+ }
  [Test] public void SourceCaptureDetectsChangedInputs()
  {
   var p=new TestProject();p.Write("src/input.txt","before");
