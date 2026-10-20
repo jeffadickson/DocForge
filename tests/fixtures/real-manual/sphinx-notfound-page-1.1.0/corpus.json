@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "kind": "real-manual",
+  "sourceRevision": "97515fa3a23ed287889eb172721e9504063d4309",
+  "origin": "https://github.com/readthedocs/sphinx-notfound-page",
+  "licenseFile": "LICENSE",
+  "corpusRoot": ".",
+  "configurationFile": "docs/conf.py",
+  "fileHashes": {
+    "LICENSE": "04fce7bbdbc57b4bf1a8caa473473329a8483a37193c84a46a1b6f3e38f711b2",
+    "docs/conf.py": "073395fe066e817875afa7161072a549dbfb103e2430a5972e8d3aaa0c591d08",
+    "notfound/__init__.py": "2c6550c83b1689f7400a8eeacedc1bf115961ddb3513bb90f99a83f12023cb0e",
+    "notfound/extension.py": "64327722ecda63c7c70b7e3ce008f0b38d2444a5e623f4c624f566b6df89a058",
+    "notfound/utils.py": "7f50156ce65374befcf27837498198b390e979f9618a8598ddc0e71d6d9ff2fa",
+    "docs/404.rst": "9920931dbe8330ac5fad3216912c8c71055b872a52025f6335f964c8edf076ca",
+    "docs/configuration.rst": "a8d56151f10e4a1fbcca7a6470a6baf5ecdabbb820b496f2a2e91627ef9d8779",
+    "docs/faq.rst": "bf6a679e1899e85d957e5b94b4844bf830117482c6d5b1b6f0de0ae63a75882a",
+    "docs/get-involved.rst": "e0f707628c9d40b4453e4bd5c9db42cda99f5293b6098351001a9d42f72faf65",
+    "docs/how-it-works.rst": "d12660d9420c4c4df47428e36cedfdf4c26e08e82e457f76ad65b01a7288ffc1",
+    "docs/index.rst": "0969569b1b3c7266d3d53fb7b650dfe30d5fa6d3a5b822db3c406801b566eec6",
+    "docs/installation.rst": "55c5dd17a5c64a8ca7cf224798f7ed11f213fc2b18023570089ca38c47d1dc3d",
+    "docs/who-is-using-it.rst": "fd33a335417e5a7c2dd18429736e96d83c6cda4ad4a7d0f67a2942ec4d3513c2",
+    "docs/404-using-this-extension.png": "08357c636a23d3b84915e42609512a28cb4dc23592f5c91955864aa62959e83f",
+    "docs/404-without-this-extension.png": "661965c491d3d01d5041b7c5160fac32d42a2c85bf58543ee870718ca8ba6ac4",
+    "docs/_static/who-is-using-it/docs.carpentries.org.png": "3b9663e5fb26a4d7e579f925f87224b2da49315da541aa7ee503c292e0116b77",
+    "docs/_static/who-is-using-it/docs.jina.ai.png": "34f1527d2c2893926cc94e3589a1d8871f5684eded1db6a4b0b43551dd1816dd",
+    "docs/_static/who-is-using-it/docs.pyvista.org.png": "1b0129812c0052cfe84127aaf05704ef935b9dfb236fdbf92f4a867575f1e030",
+    "docs/_static/who-is-using-it/docs.readthedocs.io.png": "7406a64cbb0ed9f09baef487a45e6da5279d8d034c01070d99d3d6754b22e3dc",
+    "docs/_static/who-is-using-it/www.attrs.org.png": "6bf895cc805108080304eb5f755f6f059a35504161c36d37bb0d9f495d00326e",
+    "docs/_static/who-is-using-it/www.nengo.ai.png": "ac2d75c403ef3de7f9671091d620be7e74cc9dfaf69d4eb699c7840f4b0d7919",
+    "docs/_static/who-is-using-it/www.writethedocs.org.png": "cc878f0d8461cdb69580b42c58c7425717022d3ff287fee3d76b9c9f5f586f93",
+    "docs/loudly-crying-face.png": "4d4dfa5ade8185c71721f684b91f53101184711341deeb48ca2395cfdc474e8f",
+    "pyproject.toml": "5be198c6150fe5ef8b4df617f5b72d74b5df33ebdbfb688510520f9f7512e4b3"
+  },
+  "extensionSources": [
+    "notfound/extension.py"
+  ],
+  "includedSources": [
+    "notfound/__init__.py",
+    "notfound/utils.py"
+  ]
+}
