@@ -26,13 +26,7 @@ public static class NativeSourceReader
     var include = Regex.Match(trimmed, @"^\.\.\s+include::\s*(.+?)\s*$");
     var literal = Regex.Match(trimmed, @"^\.\.\s+literalinclude::\s*(.+?)\s*$");
     if (literal.Success) {
-     var options = new Dictionary<string,string>(StringComparer.Ordinal);
-     while (i + 1 < source.Lines.Count) {
-      string next = source.Lines[i + 1].Text; var option = Regex.Match(next, @"^\s+:([\w-]+):\s*(.*?)\s*$");
-      if (next.Trim().Length == 0) { i++; continue; }
-      if (!option.Success) break;
-      if (!options.TryAdd(option.Groups[1].Value, option.Groups[2].Value)) throw new DocForgeException("DOC_RST_OPTION_DUPLICATE", $"Duplicate option: {option.Groups[1].Value}"); i++;
-     }
+     var options=ReadOptions(source,ref i,indent);
      output.AddRange(LiteralIncludes.Expand(build, snapshot, line, literal.Groups[1].Value.Trim(), options, dependencies)); literalIndent = null; continue;
     }
     if (!include.Success) { output.Add(line); continue; }
@@ -64,7 +58,7 @@ public static class NativeSourceReader
   while(index+1<source.Lines.Count){
    string next=source.Lines[index+1].Text;if(string.IsNullOrWhiteSpace(next)){index++;continue;}
    int leading=next.Length-next.TrimStart().Length;if(leading<=indent)break;
-   var match=Regex.Match(next,@"^\s+:([\w-]+):\s*(.*?)\s*$");if(!match.Success)break;
+   var match=Regex.Match(next,@"^\s+:([\w-]+):(?=\s|$)\s*(.*?)\s*$");if(!match.Success)break;
    if(!options.TryAdd(match.Groups[1].Value,match.Groups[2].Value))throw new DocForgeException("DOC_RST_OPTION_DUPLICATE",$"Duplicate option: {match.Groups[1].Value}");index++;
   }
   return options;

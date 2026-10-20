@@ -1,0 +1,14 @@
+using NUnit.Framework;
+namespace DocForge.NUnitTests;
+public sealed class EvoRstBlocks
+{
+ static (string Html,DiagnosticBag Diagnostics) Render(string text){var d=new DiagnosticBag();var page=ReStructuredTextFrontend.Parse(SourceText.From("part.rst","part.rst",text),d);return(MarkdownFrontend.Render(page),d);}
+ [Test]public void CommentsDoNotLeakBody(){var result=Render("Title\n=====\n\n.. private comment\n\n   hidden secret\n\nVisible.");Assert.That(result.Html,Does.Not.Contain("hidden secret"));Assert.That(result.Html,Does.Contain("Visible."));Assert.That(Render(".. nonexistent:: body").Diagnostics.Items.Any(x=>x.Code=="DOC_RST_UNSUPPORTED"),Is.True);}
+ [Test]public void TransitionsAndSectionUnderlinesRemainDistinct(){var result=Render("Title\n=====\n\nFirst.\n\n----\n\nNext\n----\n");Assert.That(result.Html,Does.Contain("<hr"));Assert.That(result.Html,Does.Contain("id=\"next\""));Assert.That(result.Diagnostics.Items,Is.Empty);}
+ [Test]public void RubricsAreNotSections(){var d=new DiagnosticBag();var page=ReStructuredTextFrontend.Parse(SourceText.From("part.rst","part.rst",".. rubric:: Details <extra>"),d);Assert.That(page.Headings,Is.Empty);Assert.That(MarkdownFrontend.Render(page),Does.Contain("Details &lt;extra&gt;"));Assert.That(d.Items,Is.Empty);}
+ [Test]public void AddedVersionKeepsBodyMarkup(){var result=Render(".. versionadded:: 2.1\n\n   A **new** feature.\n");Assert.That(result.Html,Does.Contain("Added in version 2.1"));Assert.That(result.Html,Does.Contain("<strong>new</strong>"));Assert.That(result.Diagnostics.Items,Is.Empty);}
+ [Test]public void ChangedVersionKeepsReferenceProvenance(){var d=new DiagnosticBag();var page=ReStructuredTextFrontend.Parse(SourceText.From("part.rst","part.rst",".. versionchanged:: 3.0\n\n   :ref:`target`\n"),d);Assert.That(page.Links.Single().Source.Line,Is.EqualTo(3));Assert.That(MarkdownFrontend.Render(page),Does.Contain("Changed in version 3.0"));}
+ [Test]public void DeprecatedVersionKeepsReplacementText(){var result=Render(".. deprecated:: 4.0\n\n   Use the replacement.\n");Assert.That(result.Html,Does.Contain("Deprecated since version 4.0"));Assert.That(result.Html,Does.Contain("Use the replacement."));Assert.That(result.Diagnostics.Items,Is.Empty);}
+ [Test]public void CompoundBlocksRetainListsAndReferences(){var result=Render(".. compound::\n\n   Intro.\n\n   * first\n   * second\n");Assert.That(result.Html,Does.Contain("<ul>"));Assert.That(result.Html,Does.Contain("Intro."));Assert.That(result.Diagnostics.Items,Is.Empty);}
+ [Test]public void ContainerClassCannotInjectAttributes(){var result=Render(".. container:: highlighted example\n\n   **content**\n");Assert.That(result.Html,Does.Contain("class=\"highlighted example\""));Assert.That(result.Html,Does.Contain("<strong>content</strong>"));DocForge.Tests.Expect.Error("DOC_RST_CLASS",()=>Render(".. container:: x\" onclick=\"bad\n\n   body"));}
+}

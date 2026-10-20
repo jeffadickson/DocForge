@@ -32,7 +32,7 @@ public static class RstDirectiveEngine
   var options = new Dictionary<string,string>(StringComparer.Ordinal);
   while (body.Count > 0) {
    if (body[0].Text.Trim().Length == 0) { body.RemoveAt(0); continue; }
-   var option = Regex.Match(body[0].Text, @"^:([\w-]+):\s*(.*?)\s*$"); if (!option.Success) break;
+   var option = Regex.Match(body[0].Text, @"^:([\w-]+):(?=\s|$)\s*(.*?)\s*$"); if (!option.Success) break;
    if (!options.TryAdd(option.Groups[1].Value, option.Groups[2].Value)) throw new DocForgeException("DOC_RST_OPTION_DUPLICATE", $"Duplicate option: {option.Groups[1].Value}"); body.RemoveAt(0);
   }
   directive = new(match.Groups[2].Value.ToLowerInvariant(), match.Groups[3].Value, header, options, body, next); return true;
@@ -79,6 +79,40 @@ public static class RstDirectiveEngine
    string fence = new((char)96, ticks);
    if (d.Options.TryGetValue("caption", out var caption)) { Emit("**" + Label(caption) + "**"); Emit(""); }
    Emit(fence + language); lines.AddRange(d.Body); Emit(fence); Emit("");
+  }
+  else if(d.Name=="rubric")
+  {
+   CheckOptions(d,[]);if(string.IsNullOrWhiteSpace(d.Argument))throw new DocForgeException("DOC_RST_RUBRIC","rubric requires a title.");
+   Emit("<p class=\"rubric\"><strong>"+HtmlRenderer.Escape(d.Argument)+"</strong></p>");Emit("");
+  }
+  else if(d.Name=="versionadded")
+  {
+   CheckOptions(d,[]);if(string.IsNullOrWhiteSpace(d.Argument))throw new DocForgeException("DOC_RST_VERSION","versionadded requires a version.");
+   Emit("<aside class=\"versionadded\" role=\"note\"><p>Added in version "+HtmlRenderer.Escape(d.Argument)+"</p>");Emit("");
+   var converted=ReStructuredTextFrontend.Convert(source with{Lines=d.Body},diagnostics,state.Config,state.Depth+1,state.Document);lines.AddRange(converted.Lines);state.Symbols.AddRange(converted.Symbols);Emit("");Emit("</aside>");Emit("");
+  }
+  else if(d.Name=="versionchanged")
+  {
+   CheckOptions(d,[]);if(string.IsNullOrWhiteSpace(d.Argument))throw new DocForgeException("DOC_RST_VERSION","versionchanged requires a version.");
+   Emit("<aside class=\"versionchanged\" role=\"note\"><p>Changed in version "+HtmlRenderer.Escape(d.Argument)+"</p>");Emit("");
+   var converted=ReStructuredTextFrontend.Convert(source with{Lines=d.Body},diagnostics,state.Config,state.Depth+1,state.Document);lines.AddRange(converted.Lines);state.Symbols.AddRange(converted.Symbols);Emit("");Emit("</aside>");Emit("");
+  }
+  else if(d.Name=="deprecated")
+  {
+   CheckOptions(d,[]);if(string.IsNullOrWhiteSpace(d.Argument))throw new DocForgeException("DOC_RST_VERSION","deprecated requires a version.");
+   Emit("<aside class=\"deprecated\" role=\"note\"><p>Deprecated since version "+HtmlRenderer.Escape(d.Argument)+"</p>");Emit("");
+   var converted=ReStructuredTextFrontend.Convert(source with{Lines=d.Body},diagnostics,state.Config,state.Depth+1,state.Document);lines.AddRange(converted.Lines);state.Symbols.AddRange(converted.Symbols);Emit("");Emit("</aside>");Emit("");
+  }
+  else if(d.Name=="compound")
+  {
+   CheckOptions(d,[]);if(d.Argument.Length>0)throw new DocForgeException("DOC_RST_ARGUMENT","compound takes no argument.");
+   var converted=ReStructuredTextFrontend.Convert(source with{Lines=d.Body},diagnostics,state.Config,state.Depth+1,state.Document);lines.AddRange(converted.Lines);state.Symbols.AddRange(converted.Symbols);state.Navigation.AddRange(converted.Navigation);Emit("");
+  }
+  else if(d.Name=="container")
+  {
+   CheckOptions(d,[]);if(!Regex.IsMatch(d.Argument,@"^[a-zA-Z_][\w-]*(?:\s+[a-zA-Z_][\w-]*)*$"))throw new DocForgeException("DOC_RST_CLASS","container requires safe CSS class names.");
+   Emit("<div class=\""+HtmlRenderer.Escape(d.Argument)+"\">");Emit("");
+   var converted=ReStructuredTextFrontend.Convert(source with{Lines=d.Body},diagnostics,state.Config,state.Depth+1,state.Document);lines.AddRange(converted.Lines);state.Symbols.AddRange(converted.Symbols);Emit("");Emit("</div>");Emit("");
   }
   else if (d.Name == "only")
   {

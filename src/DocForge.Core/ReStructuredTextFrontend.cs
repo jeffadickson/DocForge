@@ -24,6 +24,10 @@ public static class ReStructuredTextFrontend
    int leadingTicks = text.TakeWhile(c => c == (char)96).Count();
    if (leadingTicks >= 3) { if (fenceLength == 0) fenceLength = leadingTicks; else if (leadingTicks >= fenceLength) fenceLength = 0; Emit(text, i); continue; }
    if (fenceLength > 0) { Emit(text, i); continue; }
+   string trimmedComment=text.TrimStart();
+   if(trimmedComment==".." || trimmedComment.StartsWith(".. ",StringComparison.Ordinal) && !Regex.IsMatch(trimmedComment,@"^\.\.\s+(?:[\w:-]+::|_|\[|\|)")){
+    int commentIndent=text.Length-trimmedComment.Length;while(i+1<source.Lines.Count){string next=source.Lines[i+1].Text;if(!string.IsNullOrWhiteSpace(next)&&next.Length-next.TrimStart().Length<=commentIndent)break;i++;}continue;
+   }
    if (RstTables.TryRender(source, i, diagnostics, out var table)) { output.AddRange(table.Source.Lines); i = table.Next - 1; continue; }
    if (Regex.IsMatch(text.Trim(), @"^\+[-=+]+\+$")) diagnostics.Add(new("DOC_RST_TABLE_UNSUPPORTED", "Grid tables require bridge mode in this revision.", Source: source.Position(i, 0)));
    if (RstDirectiveEngine.TryRender(source, i, state, diagnostics, out var block, pendingLabel)) { output.AddRange(block.Source.Lines); pendingLabel = null; i = block.Next - 1; continue; }
@@ -45,6 +49,7 @@ public static class ReStructuredTextFrontend
      Emit(fence, i); output.AddRange(literal.Select(l => l with { Text = l.Text.Length >= dedent ? l.Text[dedent..] : "", ColumnOffset = l.ColumnOffset + dedent })); Emit(fence, i); Emit("", i); i = next - 1; continue;
     }
    }
+   if(text.Trim().Length>=4 && text.Trim().All(c=>c==text.Trim()[0]) && "-_=+*#~".Contains(text.Trim()[0]) && (i==0 || string.IsNullOrWhiteSpace(source.Lines[i-1].Text)) && (i+1==source.Lines.Count || string.IsNullOrWhiteSpace(source.Lines[i+1].Text))){Emit("---",i);continue;}
    bool overlined=false;
    if (i + 2 < source.Lines.Count && IsUnderline(text, source.Lines[i + 1].Text.Trim().Length) && source.Lines[i + 2].Text.Trim() == text.Trim()) { overlined=true;i++; text = source.Lines[i].Text; }
    if (i + 1 < source.Lines.Count && text.Trim().Length > 0 && IsUnderline(source.Lines[i + 1].Text, text.Trim().Length))

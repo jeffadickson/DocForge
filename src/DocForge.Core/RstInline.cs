@@ -4,11 +4,24 @@ public static class RstInline
 {
  public static string Convert(string text, SourcePosition source, DiagnosticBag diagnostics, IReadOnlyDictionary<string,string>? substitutions = null)
  {
+  return string.Concat(Regex.Split(text,@"(\x60\x60.*?\x60\x60)").Select((part,index)=>index%2==1?part:ConvertMarkup(part,source,diagnostics,substitutions)));
+ }
+ private static string ConvertMarkup(string text,SourcePosition source,DiagnosticBag diagnostics,IReadOnlyDictionary<string,string>? substitutions)
+ {
   if (substitutions is not null) text = RstPreparation.Substitute(text, substitutions);
   text = Regex.Replace(text, @"\x60([^\x60<>]+)\s+<([^<>]+)>\x60_", m => "[" + m.Groups[1].Value.Trim() + "](" + m.Groups[2].Value + ")");
   return Regex.Replace(text, @":([\w:+-]+):\x60([^\x60]+)\x60", m => {
    string role = m.Groups[1].Value, target = m.Groups[2].Value, title = target;
    var explicitTitle = Regex.Match(target, @"^(.*?)\s*<([^<>]+)>$"); if (explicitTitle.Success) { title = explicitTitle.Groups[1].Value.Trim(); target = explicitTitle.Groups[2].Value; }
+   if(role is "emphasis" or "strong" or "title-reference" or "literal" or "code"){
+    string safe=target.Replace("*","\\*").Replace("_","\\_");
+    if(role is "literal" or "code"){string ticks=new((char)96,Math.Max(1,target.Split((char)96).Length));return ticks+" "+target+" "+ticks;}
+    return role=="strong"?"**"+safe+"**":"*"+safe+"*";
+   }
+   if(role=="abbr"){
+    var abbreviation=Regex.Match(target,@"^(.+?)\s+\((.+)\)$");
+    return abbreviation.Success?"<abbr title=\""+HtmlRenderer.Escape(abbreviation.Groups[2].Value)+"\">"+HtmlRenderer.Escape(abbreviation.Groups[1].Value)+"</abbr>":HtmlRenderer.Escape(target);
+   }
    string? kind = role switch { "ref" => "label", "doc" => "doc", "term" => "term", "numref" => "figure-title", _ => null };
    if (role == "doc" && !explicitTitle.Success) kind = "doc-title";
    if (kind is null && RstDomains.Roles.TryGetValue(role, out var domainRole)) {
