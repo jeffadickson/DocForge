@@ -42,13 +42,13 @@ public static class RstDirectiveEngine
   rendered = null!; if (!Read(source, index, out var d)) return false;
   var lines = new List<MappedLine>();
   void Emit(string text) => lines.Add(d.Header with { Text = text });
-  if (d.Name is "tab-set" or "tab-item")
+  if (d.Name is "tab-set" or "tab-item" or "tabs" or "tab")
   {
    CheckOptions(d,[]);
-   if(d.Name=="tab-item" && string.IsNullOrWhiteSpace(d.Argument))throw new DocForgeException("DOC_TAB_TITLE","tab-item requires a visible title.",new(d.Header.Path,d.Header.Line,1));
-   Emit(d.Name=="tab-set"?"<section class=\"tab-set\" aria-label=\"Alternative content\">":"<details class=\"tab-item\" open><summary>"+HtmlRenderer.Escape(d.Argument)+"</summary>"); Emit("");
+   if(d.Name is "tab-item" or "tab" && string.IsNullOrWhiteSpace(d.Argument))throw new DocForgeException("DOC_TAB_TITLE","tab-item requires a visible title.",new(d.Header.Path,d.Header.Line,1));
+   Emit(d.Name is "tab-set" or "tabs"?"<section class=\"tab-set\" aria-label=\"Alternative content\">":"<details class=\"tab-item\" open><summary>"+HtmlRenderer.Escape(d.Argument)+"</summary>"); Emit("");
    var converted=ReStructuredTextFrontend.Convert(source with {Lines=d.Body},diagnostics,state.Config,state.Depth+1,state.Document);
-   lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit(d.Name=="tab-set"?"</section>":"</details>"); Emit("");
+   lines.AddRange(converted.Lines); state.Symbols.AddRange(converted.Symbols); Emit(""); Emit(d.Name is "tab-set" or "tabs"?"</section>":"</details>"); Emit("");
   }
   else if (Admonitions.Contains(d.Name))
   {
@@ -115,6 +115,13 @@ public static class RstDirectiveEngine
    CheckOptions(d,[]);if(!Regex.IsMatch(d.Argument,@"^[a-zA-Z_][\w-]*(?:\s+[a-zA-Z_][\w-]*)*$"))throw new DocForgeException("DOC_RST_CLASS","container requires safe CSS class names.");
    Emit("<div class=\""+HtmlRenderer.Escape(d.Argument)+"\">");Emit("");
    var converted=ReStructuredTextFrontend.Convert(source with{Lines=d.Body},diagnostics,state.Config,state.Depth+1,state.Document);lines.AddRange(converted.Lines);state.Symbols.AddRange(converted.Symbols);Emit("");Emit("</div>");Emit("");
+  }
+  else if(d.Name=="confval")
+  {
+   CheckOptions(d,[]);string name=d.Argument.Trim();if(!Regex.IsMatch(name,@"^[\w.-]+$"))throw new DocForgeException("DOC_CONFVAL_NAME","confval requires one static configuration name.");
+   string anchor="confval-"+MarkdownFrontend.Slug(name);Emit("### "+new string((char)96,1)+name+new string((char)96,1)+" {#"+anchor+"}");Emit("");
+   state.Symbols.Add(new("std","confval",name,anchor,name,new(d.Header.Path,d.Header.Line,1)));
+   var converted=ReStructuredTextFrontend.Convert(source with{Lines=d.Body},diagnostics,state.Config,state.Depth+1,state.Document);lines.AddRange(converted.Lines);state.Symbols.AddRange(converted.Symbols);Emit("");
   }
   else if (d.Name == "only")
   {

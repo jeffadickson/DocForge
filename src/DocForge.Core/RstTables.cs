@@ -22,7 +22,7 @@ public static class RstTables
   var result = new List<MappedLine>();
   string Row(MappedLine line) {
    string[] cells = columns.Select(c => line.Text.Length <= c.Start ? "" : line.Text.Substring(c.Start, c==columns[^1] ? line.Text.Length-c.Start : Math.Min(c.Length, line.Text.Length - c.Start)).Trim()).ToArray();
-   return "| " + string.Join(" | ", cells.Select(cell => RstInline.Convert(cell, new(line.Path, line.Line, 1), diagnostics, source.Substitutions).Replace("|", "\\|"))) + " |";
+   return "| " + string.Join(" | ", cells.Select(cell => RstInline.Convert(cell, new(line.Path, line.Line, 1), diagnostics, source.Substitutions,source.NamedLinks).Replace("|", "\\|"))) + " |";
   }
   result.Add(header[0] with { Text = Row(header[0]) }); result.Add(source.Lines[index] with { Text = "| " + string.Join(" | ", columns.Select(_ => "---")) + " |" });
   result.AddRange(body.Select(line => line with { Text = Row(line) })); result.Add(source.Lines[index] with { Text = "" });

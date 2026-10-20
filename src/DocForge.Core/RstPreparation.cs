@@ -5,6 +5,7 @@ public static class RstPreparation
  public static SourceText Prepare(SourceText source, DiagnosticBag diagnostics)
  {
   var substitutions = new Dictionary<string,string>(source.Substitutions, StringComparer.Ordinal);
+  var namedLinks=new Dictionary<string,string>(source.NamedLinks,StringComparer.Ordinal);
   var definitions = new HashSet<int>(); int? literalScope = null; int fence = 0;
   for (int i = 0; i < source.Lines.Count; i++)
   {
@@ -14,6 +15,9 @@ public static class RstPreparation
    if (literalScope is int scope && (trimmed.Length == 0 || indent > scope)) continue;
    literalScope = null;
    if (Regex.IsMatch(trimmed, @"^\.\.\s+(code|code-block|sourcecode|parsed-literal)::") || (!trimmed.StartsWith(".. ", StringComparison.Ordinal) && trimmed.EndsWith("::", StringComparison.Ordinal))) { literalScope = indent; continue; }
+   var named=Regex.Match(trimmed,@"^\.\.\s+_([^:]+):\s+(.+)$");
+   if(named.Success){string name=NamedReferences.Normalize(named.Groups[1].Value);if(!namedLinks.TryAdd(name,named.Groups[2].Value.Trim()))diagnostics.Add(new("DOC_RST_LINK_DUPLICATE",$"Duplicate named reference: {name}",Source:source.Position(i,0)));definitions.Add(i);continue;}
+   if(RstImageSubstitutions.TryRead(source,i,out string imageName,out string imageMarkdown,out int nextImage)){if(!substitutions.TryAdd(imageName,imageMarkdown))diagnostics.Add(new("DOC_RST_SUBSTITUTION_DUPLICATE",$"Duplicate substitution: {imageName}",Source:source.Position(i,0)));while(i<nextImage){definitions.Add(i);i++;}i--;continue;}
    var replacement = Regex.Match(trimmed, @"^\.\.\s+\|([^|]+)\|\s+replace::\s*(.*)$");
    if (replacement.Success) {
     if (!substitutions.TryAdd(replacement.Groups[1].Value, replacement.Groups[2].Value)) diagnostics.Add(new("DOC_RST_SUBSTITUTION_DUPLICATE", $"Duplicate substitution: {replacement.Groups[1].Value}", Source: source.Position(i, 0)));
@@ -36,7 +40,7 @@ public static class RstPreparation
    footnoteIndent = null;
    output.Add(line with { Text = Regex.Replace(line.Text, @"\[([0-9]+|#[\w-]+)\]_", m => "[^" + m.Groups[1].Value.TrimStart('#') + "]") });
   }
-  return source with { Lines = output, Substitutions = substitutions };
+  return source with { Lines = output, Substitutions = substitutions, NamedLinks=NamedReferences.Resolve(namedLinks,diagnostics,source.Position(0,0)) };
  }
  public static string Substitute(string text, IReadOnlyDictionary<string,string> replacements) => Regex.Replace(text, @"\|([^|]+)\|", m => replacements.TryGetValue(m.Groups[1].Value, out var value) ? value : m.Value);
 }

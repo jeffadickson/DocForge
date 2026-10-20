@@ -9,3 +9,7 @@ Includes accept UTF-8 and resolve only within captured source or explicit includ
 Narrative support includes comments, transitions, rubrics, compound/container blocks and versionadded/versionchanged/deprecated notices. Standard emphasis, strong, literal, code, title-reference and abbreviation roles work; code spans preserve their content.
 
 See the copyable `examples/include-selection` project. Native reST remains a subset; this document does not claim complete Docutils or Sphinx compatibility.
+
+Named hyperlink definitions support simple and phrase references, case and whitespace normalization, and explicit aliases with cycle diagnostics. Missing names are content diagnostics. HTTP(S) image substitutions support alt text and optional HTTP(S) link targets. Local image substitutions remain outside this native subset.
+
+`tabs`/`tab` aliases render as static readable alternatives. Authored `confval` directives and roles publish standard-domain symbols; executable `conf.py` object registrations are still not imported.

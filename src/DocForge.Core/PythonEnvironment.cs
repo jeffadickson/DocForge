@@ -20,8 +20,12 @@ public static class PythonEnvironment
   PythonProbe probe;
   try { probe=JsonSerializer.Deserialize<PythonProbe>(result.Output,ConfigurationJson.Options) ?? throw new JsonException("Empty probe response."); }
   catch(JsonException error) { throw new DocForgeException("DOC_PYTHON_PROTOCOL",error.Message,operational:true); }
-  if(probe.Distributions is null || probe.Distributions.Any(d=>d is null || !d.Integrity || string.IsNullOrWhiteSpace(d.Name) || string.IsNullOrWhiteSpace(d.Version)) || probe.Distributions.Select(d=>d.Name).Distinct(StringComparer.Ordinal).Count()!=probe.Distributions.Count)throw new DocForgeException("DOC_PYTHON_INTEGRITY","Installed package payloads do not match their RECORD metadata.");
+  ValidateProbe(probe);
   return probe;
+ }
+ public static void ValidateProbe(PythonProbe probe)
+ {
+  if(string.IsNullOrWhiteSpace(probe.PythonVersion)||string.IsNullOrWhiteSpace(probe.Implementation)||probe.Distributions is null || probe.Distributions.Any(d=>d is null || !d.Integrity || string.IsNullOrWhiteSpace(d.Name) || string.IsNullOrWhiteSpace(d.Version)||string.IsNullOrWhiteSpace(d.PayloadFingerprint)||d.PayloadFingerprint.Length!=64||!d.PayloadFingerprint.All(Uri.IsHexDigit)) || probe.Distributions.Select(d=>d.Name).Distinct(StringComparer.Ordinal).Count()!=probe.Distributions.Count)throw new DocForgeException("DOC_PYTHON_INTEGRITY","Installed package payloads do not match their RECORD metadata.");
  }
  public static async Task<PythonLock> CreateAsync(ResolvedBuild build,string wheelhouse,CancellationToken token)
  {
@@ -49,27 +53,29 @@ public static class PythonEnvironment
   return (locked,RenderCache.HashText(JsonSerializer.Serialize(locked,ConfigurationJson.Options)));
  }
  public const string ProbeCode = """
-import base64,csv,hashlib,importlib.metadata,io,json,platform,re,sys
+import base64,concurrent.futures,csv,hashlib,importlib.metadata,io,json,platform,re,sys
 def payload(path,digest):
     return bool(digest) and '..' not in path.split('/') and not path.endswith('.pyc') and '.data/scripts/' not in path and not ('.dist-info/' in path and path.rsplit('/',1)[-1] in ('RECORD','INSTALLER','REQUESTED','direct_url.json'))
+def verify(item):
+    distribution,row=item
+    try:
+        algorithm,expected=row[1].split('=',1)
+        digest=hashlib.new(algorithm)
+        with distribution.locate_file(row[0]).open('rb') as stream:
+            for block in iter(lambda:stream.read(1024*1024),b''):digest.update(block)
+        actual=base64.urlsafe_b64encode(digest.digest()).rstrip(b'=').decode('ascii')
+        return actual==expected
+    except (OSError,ValueError):return False
 packages=[]
-for distribution in importlib.metadata.distributions():
-    name=re.sub(r'[-_.]+','-',distribution.metadata['Name']).lower()
-    record=distribution.read_text('RECORD')
-    entries=[]
-    integrity=record is not None
-    if record is not None:
-        for row in csv.reader(io.StringIO(record)):
-            if len(row)<2 or not payload(row[0],row[1]):
-                continue
-            entries.append(row[0]+'='+row[1])
-            try:
-                algorithm,expected=row[1].split('=',1)
-                actual=base64.urlsafe_b64encode(hashlib.new(algorithm,distribution.locate_file(row[0]).read_bytes()).digest()).rstrip(b'=').decode('ascii')
-                if actual!=expected: integrity=False
-            except (OSError,ValueError): integrity=False
-    fingerprint=hashlib.sha256('\n'.join(sorted(entries)).encode('utf-8')).hexdigest()
-    packages.append(dict(name=name,version=distribution.version,payloadFingerprint=fingerprint,integrity=integrity))
+with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+    for distribution in importlib.metadata.distributions():
+        name=re.sub(r'[-_.]+','-',distribution.metadata['Name']).lower()
+        record=distribution.read_text('RECORD')
+        rows=[] if record is None else [row for row in csv.reader(io.StringIO(record)) if len(row)>=2 and payload(row[0],row[1])]
+        entries=sorted(row[0]+'='+row[1] for row in rows)
+        integrity=record is not None and all(pool.map(verify,((distribution,row) for row in rows)))
+        fingerprint=hashlib.sha256('\n'.join(entries).encode('utf-8')).hexdigest()
+        packages.append(dict(name=name,version=distribution.version,payloadFingerprint=fingerprint,integrity=integrity))
 print(json.dumps(dict(pythonVersion=platform.python_version(),implementation=sys.implementation.name,distributions=sorted(packages,key=lambda d:d['name'])),sort_keys=True))
 """;
 }

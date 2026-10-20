@@ -58,7 +58,7 @@ public static class ReStructuredTextFrontend
     string prefix = new string('#', Math.Min(6, level)) + " "; Emit(prefix + text.Trim() + (pendingLabel is null ? "" : " {#" + pendingLabel + "}"), i, -prefix.Length); pendingLabel = null; i++; continue;
    }
    if (Regex.IsMatch(text.TrimStart(), @"^\.\.\s+[\w:-]+::")) diagnostics.Add(new("DOC_RST_UNSUPPORTED", $"Unsupported reStructuredText directive: {text.Trim()}", Source: source.Position(i, 0)));
-   Emit(RstInline.Convert(text, source.Position(i, 0), diagnostics, source.Substitutions), i);
+   Emit(RstInline.Convert(text, source.Position(i, 0), diagnostics, source.Substitutions,source.NamedLinks), i);
   }
   if (pendingLabel is not null) diagnostics.Add(new("DOC_RST_LABEL_UNSUPPORTED", "A section label must precede a supported heading.", Source: source.Position(Math.Max(0, source.Lines.Count - 1), 0)));
   return source with { Lines = output, Navigation = state.Navigation, NavigationDepth = state.NavigationDepth, Symbols = state.Symbols };
