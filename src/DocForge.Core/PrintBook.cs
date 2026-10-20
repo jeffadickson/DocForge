@@ -12,8 +12,8 @@ public static class PrintBook
    foreach(var element in document.Body.QuerySelectorAll("[id]"))element.Id=map[element.Id!];
    HtmlIds.RewriteReferences(document.Body.QuerySelectorAll("*"),map);
    foreach(var element in document.Body.QuerySelectorAll("[href],[src]"))foreach(string attr in new[]{"href","src"}){
-    if(element.GetAttribute(attr) is not {} value || value.StartsWith('#'))continue;
-    if(attr=="href"){string[] parts=value.Split('#',2);if(links.TryGetValue(parts[0],out string? chapter)){element.SetAttribute(attr,"#"+chapter+(parts.Length==2?"-"+Uri.UnescapeDataString(parts[1]):""));continue;}}
+    if(element.GetAttribute(attr) is not {} value || value.StartsWith('#') || value.StartsWith("//",StringComparison.Ordinal))continue;
+    if(attr=="href"){string[] parts=value.Split('#',2);string path=parts[0].Split('?',2)[0];if(links.TryGetValue(path,out string? chapter)){element.SetAttribute(attr,"#"+chapter+(parts.Length==2?"-"+Uri.UnescapeDataString(parts[1]):""));continue;}}
     if(value.StartsWith(build.Config.BasePath,StringComparison.Ordinal))element.SetAttribute(attr,"../../"+value[build.Config.BasePath.Length..]);
    }
    body.Append("<article lang=\""+HtmlRenderer.Escape(page.Scope?.Locale??build.Config.Locale)+"\" id=\""+prefix+"\">"+document.Body.InnerHtml+"</article>");

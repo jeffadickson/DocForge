@@ -6,7 +6,8 @@ namespace DocForge;
 public sealed class ManagedPlugins : IDisposable
 {
  private readonly List<AssemblyLoadContext> contexts=[];
- private readonly List<IDocForgePlugin> plugins=[];
+ private sealed record LoadedPlugin(IDocForgePlugin Instance,string Name,int Order,bool CompleteDependencies);
+ private readonly List<LoadedPlugin> plugins=[];
  private ManagedPlugins() {}
  public bool RequiresFullRebuild => plugins.Any(p=>!p.CompleteDependencies);
  public static ManagedPlugins Load(ResolvedBuild build,InputSnapshot snapshot)
@@ -35,18 +36,20 @@ public sealed class ManagedPlugins : IDisposable
     var type=assembly.GetType(item.Type,true)!;
     if(!typeof(IDocForgePlugin).IsAssignableFrom(type) || type.IsAbstract) throw new DocForgeException("DOC_PLUGIN_TYPE","Configured type must implement IDocForgePlugin.");
     var plugin=(IDocForgePlugin)Activator.CreateInstance(type)!;
-    if(plugin.ContractVersion!=1)throw new DocForgeException("DOC_EXTENSION_VERSION",$"Unsupported plugin contract: {plugin.Name}");
-    if(string.IsNullOrWhiteSpace(plugin.Name) || result.plugins.Any(p=>p.Name==plugin.Name))throw new DocForgeException("DOC_EXTENSION_DUPLICATE","Plugin names must be nonempty and unique.");
-    result.plugins.Add(plugin);
+    int contract=plugin.ContractVersion;string name=plugin.Name;int order=plugin.Order;bool complete=plugin.CompleteDependencies;
+    if(contract!=1)throw new DocForgeException("DOC_EXTENSION_VERSION",$"Unsupported plugin contract: {name}");
+    if(string.IsNullOrWhiteSpace(name) || result.plugins.Any(p=>p.Name==name))throw new DocForgeException("DOC_EXTENSION_DUPLICATE","Plugin names must be nonempty and unique.");
+    result.plugins.Add(new(plugin,name,order,complete));
    }
    return result;
   } catch(DocForgeException) { result.Dispose(); throw; }
-  catch(Exception e) when(e is ReflectionTypeLoadException or TypeLoadException or TargetInvocationException or MissingMethodException or BadImageFormatException or FileLoadException or FileNotFoundException) { result.Dispose(); throw new DocForgeException("DOC_PLUGIN_LOAD",e.GetBaseException().Message); }
+  catch(OperationCanceledException) { result.Dispose();throw; }
+  catch(Exception e) { result.Dispose(); throw new DocForgeException("DOC_PLUGIN_LOAD",e.GetBaseException().Message); }
  }
  public void Apply(DocPage page,ResolvedBuild build,InputSnapshot snapshot)
  {
   foreach(var plugin in plugins.OrderBy(p=>p.Order).ThenBy(p=>p.Name,StringComparer.Ordinal)) {
-   try { plugin.Transform(new(page,build.Config,snapshot,build.Directory)); }
+   try { plugin.Instance.Transform(new(page,build.Config,snapshot,build.Directory)); }
    catch(Exception e) when(e is not OperationCanceledException) { throw new DocForgeException("DOC_PLUGIN_TRANSFORM",$"{plugin.Name}: {e.GetBaseException().Message}"); }
   }
  }

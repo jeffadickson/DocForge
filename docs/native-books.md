@@ -9,3 +9,5 @@ EPUB archive timestamps and metadata dates are fixed for deterministic publicati
 Print output uses the HTML frontend with chapter-specific anchors. A browser or separate print engine produces PDF. No PDF engine is bundled.
 
 EPUB builds reject links to site pages omitted from `book.chapters` and local attachments that are not packaged. This check runs before publication and retains the previous site on failure (`DOC_EPUB_RESOURCE`). Include linked chapters or use explicit published HTTP(S) URLs for online resources. Selected chapter links retain query strings and fragments in the EPUB; external links still require connectivity.
+
+Print books convert links to selected chapters into chapter-local fragments and discard URL queries for those in-book destinations. External network-path URLs (`//host/path`) are preserved in print HTML; EPUB requires explicit HTTP(S) destinations.

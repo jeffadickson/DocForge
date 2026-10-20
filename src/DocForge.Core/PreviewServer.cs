@@ -5,6 +5,9 @@ namespace DocForge;
 public sealed record PreviewCallbacks(Action<string> Ready, Action<BuildResult, long> Build, Action<string> Log);
 public sealed class PreviewServer
 {
+ private readonly Func<ResolvedBuild,PreviewWatch> createWatch;
+ public PreviewServer():this(build=>new PreviewWatch(build)){}
+ internal PreviewServer(Func<ResolvedBuild,PreviewWatch> createWatch){this.createWatch=createWatch;}
  private string status = "{}";
  private readonly SemaphoreSlim connections = new(32);
  public async Task<BuildResult> RunAsync(ResolvedBuild build, string host, int port, PreviewCallbacks callbacks, CancellationToken token)
@@ -15,10 +18,10 @@ public sealed class PreviewServer
   try { listener.Start(); } catch (SocketException error) { throw new DocForgeException("DOC_PREVIEW_BIND", error.Message, operational: true); }
   var requests = new List<Task>();
   Task? watchTask = null;
-  using var watch = new PreviewWatch(build);
   using var lifetime = CancellationTokenSource.CreateLinkedTokenSource(token); token = lifetime.Token;
   try
   {
+   using var watch = createWatch(build);
    var result = await new BuildEngine().BuildAsync(build, token);
    status = Reporting.Serialize(new(result.Success ? "success" : "content-failure", result.Diagnostics, result.Pages, result.CacheHits));
    if (!result.Success && !File.Exists(Path.Combine(build.OutputRoot, OutputTransaction.Marker))) return result;

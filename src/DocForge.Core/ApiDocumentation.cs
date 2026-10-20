@@ -11,7 +11,8 @@ public static class ApiDocumentation
    var root=XElement.Load(reader); var result=new System.Text.StringBuilder();
    foreach (var node in root.Elements()) {
     if (node.Name.LocalName=="summary") result.AppendLine("<div class=\"api-summary\">"+Inline(node)+"</div>");
-    else if (node.Name.LocalName is "remarks" or "returns" or "value" or "example" or "param" or "typeparam" or "exception") result.AppendLine("<section><strong>"+HtmlRenderer.Escape(node.Name.LocalName+" "+(string?)node.Attribute("name"))+"</strong><div>"+Inline(node)+"</div></section>");
+    else if(node.Name.LocalName=="exception")result.AppendLine("<section><strong>exception <code>"+HtmlRenderer.Escape((string?)node.Attribute("cref")??"(unspecified type)")+"</code></strong><div>"+Inline(node)+"</div></section>");
+    else if (node.Name.LocalName is "remarks" or "returns" or "value" or "example" or "param" or "typeparam") result.AppendLine("<section><strong>"+HtmlRenderer.Escape(node.Name.LocalName+" "+(string?)node.Attribute("name"))+"</strong><div>"+Inline(node)+"</div></section>");
     else if(node.Name.LocalName=="seealso")result.AppendLine("<p>See also: "+Inline(new XElement("span",new XElement(node)))+"</p>");
     else if(node.Name.LocalName=="include")diagnostics.Add(new("DOC_API_INCLUDE_UNSUPPORTED","Expand XML include files before extraction; external files are never opened implicitly.",Severity.Warning,member.Source));
     else if (node.Name.LocalName=="inheritdoc") diagnostics.Add(new("DOC_API_INHERITDOC_UNSUPPORTED",$"Explicit inherited comments require expansion before extraction: {member.Id}",Severity.Warning,member.Source));
@@ -19,11 +20,11 @@ public static class ApiDocumentation
    return result.ToString();
   } catch(XmlException e) { diagnostics.Add(new("DOC_API_XML",e.Message,Source:member.Source)); return ""; }
  }
- public static IReadOnlyList<string> References(string xml)
+ public static IReadOnlyList<string> References(string xml,bool includeExceptions=false)
  {
   if(string.IsNullOrWhiteSpace(xml))return [];
   try { using var reader=XmlReader.Create(new StringReader(xml),new XmlReaderSettings {DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=1024*1024});
-   return XElement.Load(reader).Descendants().Where(e=>e.Name.LocalName is "see" or "seealso").Select(e=>(string?)e.Attribute("cref")).Where(v=>!string.IsNullOrWhiteSpace(v)).Cast<string>().Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
+   return XElement.Load(reader).Descendants().Where(e=>(e.Name.LocalName is "see" or "seealso") || (includeExceptions && e.Name.LocalName=="exception")).Select(e=>(string?)e.Attribute("cref")).Where(v=>!string.IsNullOrWhiteSpace(v)).Cast<string>().Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
   } catch(XmlException) { return []; }
  }
  public static IReadOnlyList<(string Url,string Title)> ExternalReferences(string xml,DiagnosticBag diagnostics,SourcePosition source)

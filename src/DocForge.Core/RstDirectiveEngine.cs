@@ -177,9 +177,8 @@ public static class RstDirectiveEngine
     string name = entry.Text.Trim(), title = name; var named = Regex.Match(name, @"^(.*?)\s*<([^<>]+)>$"); bool explicitTitle = named.Success;
     if (explicitTitle) { title = named.Groups[1].Value.Trim(); name = named.Groups[2].Value; }
     if (Uri.TryCreate(name, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https") { if (!hidden) Emit("- [" + Label(title) + "](" + name + ")"); continue; }
-    string relative = name.StartsWith('/') ? name.TrimStart('/') : PathRules.Portable(Path.Combine(Path.GetDirectoryName(source.RelativePath) ?? "", name));
-    var parts = new List<string>(); foreach (string part in relative.Split('/')) { if (part == ".") continue; if (part == "..") { if (parts.Count == 0) throw new DocForgeException("DOC_TOCTREE_PATH", "Toctree target leaves the docset."); parts.RemoveAt(parts.Count - 1); } else parts.Add(part); }
-    relative = string.Join("/", parts); if (Path.GetExtension(relative).Length == 0) relative += ".rst";
+    string relative;try{relative=RstDocTargets.Normalize(name,source.RelativePath,source.DocsetPrefix);}catch(DocForgeException error){throw new DocForgeException("DOC_TOCTREE_PATH",error.Message,new(d.Header.Path,d.Header.Line,1));}
+    if(Path.GetExtension(relative).Length==0)relative+=".rst";
     state.Navigation.Add(new(relative, explicitTitle ? title : null));
     if (!hidden) Emit("- [" + Label(title) + "](xref:std:" + (explicitTitle ? "doc" : "doc-title") + ":" + Uri.EscapeDataString(relative) + ")");
    }

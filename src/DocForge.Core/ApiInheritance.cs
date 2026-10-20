@@ -40,19 +40,26 @@ public static class ApiInheritance
       var names=baseMethod.Parameters.Zip(derivedMethod.Parameters).Where(p=>p.First.Name!=p.Second.Name).ToDictionary(p=>p.First.Name,p=>p.Second.Name,StringComparer.Ordinal);
       foreach(var attribute in parentRoot.Descendants().Where(e=>e.Name.LocalName is "param" or "paramref").Attributes("name"))if(names.TryGetValue(attribute.Value,out string? replacement))attribute.Value=replacement;
      }
-     if(parent is IMethodSymbol baseGeneric && current is IMethodSymbol derivedGeneric){
-      var typeNames=baseGeneric.TypeParameters.Zip(derivedGeneric.TypeParameters).Where(p=>p.First.Name!=p.Second.Name).ToDictionary(p=>p.First.Name,p=>p.Second.Name,StringComparer.Ordinal);
-      foreach(var attribute in parentRoot.Descendants().Where(e=>e.Name.LocalName is "typeparam" or "typeparamref").Attributes("name"))if(typeNames.TryGetValue(attribute.Value,out string? replacement))attribute.Value=replacement;
-     }
-     if(parent is INamedTypeSymbol baseType && current is INamedTypeSymbol derivedType){
-       var arguments=baseType.TypeParameters.Zip(baseType.TypeArguments).ToDictionary(p=>p.First.Name,p=>p.Second,StringComparer.Ordinal);
+     var methodTypeNames=parent is IMethodSymbol baseGeneric && current is IMethodSymbol derivedGeneric?baseGeneric.TypeParameters.Zip(derivedGeneric.TypeParameters).Where(p=>p.First.Name!=p.Second.Name).ToDictionary(p=>p.First.Name,p=>p.Second.Name,StringComparer.Ordinal):new Dictionary<string,string>(StringComparer.Ordinal);
+     // Preserve lexical ownership before containing-type substitutions can introduce the same names.
+     var methodAttributes=parentRoot.Descendants().Where(e=>e.Name.LocalName is "typeparam" or "typeparamref").Attributes("name").Where(a=>methodTypeNames.ContainsKey(a.Value)).ToArray();
+     var parentType=parent as INamedTypeSymbol??parent?.ContainingType;
+     var currentType=current as INamedTypeSymbol??current.ContainingType;
+     if(parentType is not null && currentType is not null){
+       var arguments=new Dictionary<string,ITypeSymbol>(StringComparer.Ordinal);
+       for(var type=parentType;type is not null;type=type.ContainingType)foreach(var pair in type.TypeParameters.Zip(type.TypeArguments))arguments.TryAdd(pair.First.Name,pair.Second);
+       var inScope=new HashSet<ITypeParameterSymbol>(SymbolEqualityComparer.Default);
+       for(var type=currentType;type is not null;type=type.ContainingType)foreach(var parameter in type.TypeParameters)inScope.Add(parameter);
+       var methodParameters=parent is IMethodSymbol parentMethod?parentMethod.TypeParameters.Select(p=>p.Name).ToHashSet(StringComparer.Ordinal):new HashSet<string>(StringComparer.Ordinal);
        foreach(var element in parentRoot.Descendants().Where(e=>e.Name.LocalName is "typeparam" or "typeparamref").ToArray()){
-        if(element.Attribute("name") is not { } name || !arguments.TryGetValue(name.Value,out var argument))continue;
-        if(argument is ITypeParameterSymbol parameter && derivedType.TypeParameters.Any(p=>SymbolEqualityComparer.Default.Equals(p,parameter)))name.Value=parameter.Name;
+        if(element.Attribute("name") is not { } name || methodParameters.Contains(name.Value) || !arguments.TryGetValue(name.Value,out var argument))continue;
+        if(element.Name.LocalName=="typeparam" && current is not INamedTypeSymbol)continue;
+        if(argument is ITypeParameterSymbol parameter && inScope.Contains(parameter))name.Value=parameter.Name;
         else if(element.Name.LocalName=="typeparam")element.Remove();
         else element.ReplaceWith(new XElement("c",argument.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat)));
        }
      }
+     foreach(var attribute in methodAttributes)attribute.Value=methodTypeNames[attribute.Value];
      if(parent is IPropertySymbol baseProperty && current is IPropertySymbol derivedProperty){
       var names=baseProperty.Parameters.Zip(derivedProperty.Parameters).Where(p=>p.First.Name!=p.Second.Name).ToDictionary(p=>p.First.Name,p=>p.Second.Name,StringComparer.Ordinal);
       foreach(var attribute in parentRoot.Descendants().Where(e=>e.Name.LocalName is "param" or "paramref").Attributes("name"))if(names.TryGetValue(attribute.Value,out string? replacement))attribute.Value=replacement;
