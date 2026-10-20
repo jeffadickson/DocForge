@@ -4,7 +4,7 @@ Install the chosen candidate package into an explicit tool directory using a loc
 
 The scheduled package case verifies installation, native init/build, uninstall, and reinstall of the exact candidate version while preserving authored source bytes. It is recovery evidence for one version. The controlled candidate-pair procedure below separately exercises one declared A -> B -> A transition. Arbitrary released-version combinations require their own evidence; no previous release is fabricated.
 
-Candidate runtime targets and evidence requirements are in tools/development/platforms.json. Linux support awaits its own workflow result. Package receipts include SHA256 and the source revision, and packages include dependency notices.
+Candidate runtime targets and evidence requirements are in tools/development/platforms.json. Windows and Ubuntu passed installed-package and controlled two-version acceptance in [run 39481193183](https://github.com/jeffadickson/DocForge/actions/runs/39481193183) at `13bcf73d597df7a0ce35dbb9237e050165673219`. Package receipts include SHA256 and the source revision, and packages include dependency notices.
 
 ### Abandoned staging directories
 
