@@ -7,5 +7,6 @@
   "testEvery": 50,
   "baseline": "b866c617350890fc084666583e1d090f3bc22379",
   "plannedImplementationCommits": 12,
-  "pushAfterPassingFinal": true
+  "pushAfterPassingFinal": true,
+  "evidence": "Source captures, retained failed attempts, raw NUnit/Coverlet bytes, ReportGenerator summary; no blanket requirement acceptance"
 }

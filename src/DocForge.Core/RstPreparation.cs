@@ -16,7 +16,7 @@ public static class RstPreparation
    literalScope = null;
    if (Regex.IsMatch(trimmed, @"^\.\.\s+(code|code-block|sourcecode|parsed-literal)::") || (!trimmed.StartsWith(".. ", StringComparison.Ordinal) && trimmed.EndsWith("::", StringComparison.Ordinal))) { literalScope = indent; continue; }
    var named=Regex.Match(trimmed,@"^\.\.\s+_([^:]+):\s+(.+)$");
-   if(named.Success){string name=NamedReferences.Normalize(named.Groups[1].Value);if(!namedLinks.TryAdd(name,named.Groups[2].Value.Trim()))diagnostics.Add(new("DOC_RST_LINK_DUPLICATE",$"Duplicate named reference: {name}",Source:source.Position(i,0)));definitions.Add(i);continue;}
+   if(named.Success){string name=NamedReferences.Normalize(named.Groups[1].Value);if(!namedLinks.TryAdd(name,NamedReferences.Destination(named.Groups[2].Value.Trim(),source.Lines[i],source)))diagnostics.Add(new("DOC_RST_LINK_DUPLICATE",$"Duplicate named reference: {name}",Source:source.Position(i,0)));definitions.Add(i);continue;}
    if(RstImageSubstitutions.TryRead(source,i,out string imageName,out string imageMarkdown,out int nextImage)){if(!substitutions.TryAdd(imageName,imageMarkdown))diagnostics.Add(new("DOC_RST_SUBSTITUTION_DUPLICATE",$"Duplicate substitution: {imageName}",Source:source.Position(i,0)));while(i<nextImage){definitions.Add(i);i++;}i--;continue;}
    var replacement = Regex.Match(trimmed, @"^\.\.\s+\|([^|]+)\|\s+replace::\s*(.*)$");
    if (replacement.Success) {

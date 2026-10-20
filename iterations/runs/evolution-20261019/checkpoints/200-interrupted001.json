@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": 200,
+  "outcome": "interrupted",
+  "buildSucceeded": true,
+  "tests": null,
+  "sourceSnapshot": "200-inputs-before-a480e71007c8.json",
+  "sourceDigest": "a480e71007c8ee2cbc5e630f927f2b6759a9854c0f540ff955298b2da6a36d8d",
+  "observedUtc": "2026-10-20T00:50:49.608496+00:00",
+  "observation": "Interrupted tool session; no surviving DocForge testhost or usable TRX found. A CoreCLR memory-initialization failure was also observed in the host shell. No passing or failing test counts are inferred.",
+  "artifactDirectories": [
+    "build/evolution/200/ab9aaefcbb754e62a438746be440cf23"
+  ]
+}

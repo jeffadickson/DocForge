@@ -28,6 +28,7 @@ public static class BuildSemantics
  public static void ValidateExpected(ExpectedManual expected)
  {
   if (new[] { expected.Pages,expected.Targets,expected.References,expected.Navigation,expected.Assets,expected.Diagnostics }.Any(a=>a is null || a.Any(string.IsNullOrWhiteSpace)) || expected.Omissions is null) throw new DocForgeException("DOC_MANIFEST_SCHEMA","Expected categories require nonnull arrays of nonempty strings and an omissions object.");
+  if(new[]{expected.Pages,expected.Targets,expected.References,expected.Navigation,expected.Assets,expected.Diagnostics}.Any(values=>values.Distinct(StringComparer.Ordinal).Count()!=values.Length))throw new DocForgeException("DOC_MANIFEST_SCHEMA","Expected manifest categories cannot contain duplicate entries.");
   if(expected.SchemaVersion!=1 || expected.Builder is not ("native" or "sphinx"))throw new DocForgeException("DOC_MANIFEST_SCHEMA","Expected manifest requires schemaVersion 1 and a native/sphinx builder.");
  }
  public static ManualComparison Compare(ExpectedManual expected, PublishedSemantics actual)
@@ -43,6 +44,8 @@ public static class BuildSemantics
    differences.AddRange(b.Except(a).Order(StringComparer.Ordinal).Select(x=>$"Unexpected {category}: {x}"));
   }
   Set("page",expected.Pages,actual.Pages); Set("target",expected.Targets,actual.Targets); Set("reference",expected.References,actual.References); Set("asset",expected.Assets,actual.Assets); Set("diagnostic",expected.Diagnostics,actual.Diagnostics);
+  var observed=new HashSet<string>(actual.Pages.Select(x=>"page:"+x).Concat(actual.Targets.Select(x=>"target:"+x)).Concat(actual.References.Select(x=>"reference:"+x)).Concat(actual.Assets.Select(x=>"asset:"+x)).Concat(actual.Diagnostics.Select(x=>"diagnostic:"+x)),StringComparer.Ordinal);
+  foreach(string omission in expected.Omissions.Keys.Where(x=>!observed.Contains(x)).Order(StringComparer.Ordinal))differences.Add("Unused omission: "+omission);
   if (!expected.Navigation.SequenceEqual(actual.Navigation,StringComparer.Ordinal)) differences.Add("Navigation order differs.");
   return new(differences.Count==0,actual.Builder,differences);
  }

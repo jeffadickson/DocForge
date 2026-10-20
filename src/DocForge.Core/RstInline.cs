@@ -10,11 +10,7 @@ public static class RstInline
  {
   if (substitutions is not null) text = RstPreparation.Substitute(text, substitutions);
   text = Regex.Replace(text, @"\x60([^\x60<>]+)\s+<([^<>]+)>\x60_", m => "[" + m.Groups[1].Value.Trim() + "](" + m.Groups[2].Value + ")");
-  if(namedLinks is not null)text=Regex.Replace(text,@"\x60([^\x60]+)\x60_(?!_)|(?<![\w\\])([\p{L}\p{Nd}][\w.-]*)_(?![\w_])",m=>{
-   string name=m.Groups[1].Success?m.Groups[1].Value:m.Groups[2].Value;
-   if(!namedLinks.ContainsKey(NamedReferences.Normalize(name)))diagnostics.Add(new("DOC_RST_LINK_MISSING",$"Named reference is missing: {name}",Source:source));
-   return namedLinks.TryGetValue(NamedReferences.Normalize(name),out string? url)?"["+RstDirectiveEngine.Label(name)+"]("+url.Replace(" ","%20").Replace("(","%28").Replace(")","%29")+")":m.Value;
-  });
+  if(namedLinks is not null)text=NamedReferences.Inline(text,namedLinks,source,diagnostics);
   return Regex.Replace(text, @":([\w:+-]+):\x60([^\x60]+)\x60", m => {
    string role = m.Groups[1].Value, target = m.Groups[2].Value, title = target;
    var explicitTitle = Regex.Match(target, @"^(.*?)\s*<([^<>]+)>$"); if (explicitTitle.Success) { title = explicitTitle.Groups[1].Value.Trim(); target = explicitTitle.Groups[2].Value; }

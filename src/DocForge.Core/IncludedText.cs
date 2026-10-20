@@ -4,8 +4,10 @@ public static class IncludedText
 {
  public static IReadOnlyList<MappedLine> Lines(IReadOnlyList<MappedLine> lines,IReadOnlyDictionary<string,string> options)
  {
-  int Bound(string key,int fallback){if(!options.TryGetValue(key,out string? value))return fallback;if(!int.TryParse(value,NumberStyles.Integer,CultureInfo.InvariantCulture,out int result))throw new DocForgeException("DOC_INCLUDE_LINES","Include line bounds must be integers.");return Math.Clamp(result<0?(int)Math.Max(0,(long)lines.Count+result):result,0,lines.Count);}
-  int start=Bound("start-line",0),end=Bound("end-line",lines.Count);
+  if(!options.ContainsKey("start-line")&&!options.ContainsKey("end-line"))return lines;
+  int count=lines.Count;if(count>0&&lines[^1].Text.Length==0)count--;
+  int Bound(string key,int fallback){if(!options.TryGetValue(key,out string? value))return fallback;if(!int.TryParse(value,NumberStyles.Integer,CultureInfo.InvariantCulture,out int result))throw new DocForgeException("DOC_INCLUDE_LINES","Include line bounds must be integers.");return Math.Clamp(result<0?(int)Math.Max(0,(long)count+result):result,0,count);}
+  int start=Bound("start-line",0),end=Bound("end-line",count);
   if(end<start)throw new DocForgeException("DOC_INCLUDE_LINES","Include end-line precedes start-line.");
   return lines.Skip(start).Take(end-start).ToArray();
  }

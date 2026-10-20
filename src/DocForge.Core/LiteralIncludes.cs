@@ -7,6 +7,7 @@ public static class LiteralIncludes
   IncludedText.Encoding(options);
   string target = NativeSourceReader.Resolve(build, Path.GetDirectoryName(directive.FullPath)!, argument);
   dependencies.Add(target); var content = SourceText.From(Path.GetRelativePath(build.SourceRoot, target), target, snapshot.ReadText(target));
+  if(content.Lines.Count>0&&content.Lines[^1].Text.Length==0)content=content with{Lines=content.Lines.Take(content.Lines.Count-1).ToArray()};
   string language = options.GetValueOrDefault("language") ?? "";
   if (!Regex.IsMatch(language, @"^[\w+-]*$")) throw new DocForgeException("DOC_LITERAL_LANGUAGE", "Invalid code language name.");
   foreach (string option in options.Keys) if (option is not ("language" or "lines" or "caption" or "start-at" or "start-after" or "end-at" or "end-before" or "dedent" or "prepend" or "append" or "encoding")) throw new DocForgeException("DOC_RST_OPTION_UNSUPPORTED", $"Unsupported literalinclude option: {option}", new(directive.Path, directive.Line, 1));
