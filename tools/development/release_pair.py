@@ -5,7 +5,12 @@ import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[2]
 BASELINE='2c98fc8f7709c742e9401b557fc78af9687fad6a'
 
-def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def filesystem_path(path):
+    value=os.path.abspath(path)
+    if os.name=='nt' and not value.startswith('\\\\?\\'):
+        value='\\\\?\\UNC\\'+value[2:] if value.startswith('\\\\') else '\\\\?\\'+value
+    return Path(value)
+def sha(path):return hashlib.sha256(filesystem_path(path).read_bytes()).hexdigest()
 def inspect_package(path,expected_hash,version,source):
     if not isinstance(source,str) or re.fullmatch('[0-9a-fA-F]{40}',source) is None:raise ValueError('A full source revision is required')
     if sha(path)!=expected_hash:raise ValueError('Package SHA-256 mismatch: '+str(path))
@@ -22,7 +27,7 @@ def validate_pair(a,b):
     if a['version']==b['version'] or a['sha256']==b['sha256'] or a['sourceRevision']==b['sourceRevision']:raise ValueError('Two distinct versions, packages and source revisions are required')
 
 def verify_installed_payload(tools,package):
-    installed=list((tools/'.store/docforge.cli'/package['version']).rglob('DocForge.Cli.dll'))
+    installed=list(filesystem_path(tools/'.store/docforge.cli'/package['version']).rglob('DocForge.Cli.dll'))
     if len(installed)!=1:raise ValueError('Cannot identify the installed tool payload')
     base=installed[0].parent.resolve()
     with zipfile.ZipFile(package['path']) as archive:
@@ -32,7 +37,7 @@ def verify_installed_payload(tools,package):
         for item in archive.infolist():
             if item.is_dir() or not item.filename.startswith(prefix):continue
             path=(base/item.filename[len(prefix):]).resolve()
-            if not path.is_relative_to(base) or not path.is_file() or sha(path)!=hashlib.sha256(archive.read(item)).hexdigest():raise ValueError('Installed payload differs from immutable package: '+item.filename)
+            if not path.is_relative_to(base) or not filesystem_path(path).is_file() or sha(path)!=hashlib.sha256(archive.read(item)).hexdigest():raise ValueError('Installed payload differs from immutable package: '+item.filename)
 
 def authored_snapshot(project):
     return {p.relative_to(project).as_posix():sha(p) for p in sorted(project.rglob('*')) if p.is_file() and p.relative_to(project).parts[0] not in ('_site','.docforge') and not p.name.endswith('.docforge.lock')}
