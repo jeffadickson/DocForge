@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "sourceParent": "cbaed6676a88f4973871b868f10776a8d2aad83a",
+  "sourceDigest": "d781ffcc7fdb94470570d5b9a245a33b3787032f11f15738753c3ea8269ad66c",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "tests": {
+    "Passed": 13,
+    "Failed": 0,
+    "NotExecuted": 0
+  },
+  "unexpectedOutcomes": [],
+  "resultSummaryOutcome": "Completed",
+  "outcome": "passed",
+  "scope": "Independent current-worktree verification; historical evidence is unchanged.",
+  "artifacts": {
+    "inputs.json": "d781ffcc7fdb94470570d5b9a245a33b3787032f11f15738753c3ea8269ad66c",
+    "results.trx": "279b0d6ba65659c333987ef2d818eed2fbf381807a2e0a351e7d6190ea54d25b",
+    "d27286d8-cd73-4852-ae94-42aa4fd0473d\\coverage.cobertura.xml": "af5d9d1017c2abc6a01a358c67a09b6f9230760a2f3614a3dca222157dd24303",
+    "d27286d8-cd73-4852-ae94-42aa4fd0473d\\coverage.opencover.xml": "0e9b19ace139848550790e7e6e7a2e6fcc1474a604fb6d8dad9c5ad7406155f5",
+    "jeffd_DELL15_2026-10-20_11_29_54\\In\\DELL15\\coverage.cobertura.xml": "af5d9d1017c2abc6a01a358c67a09b6f9230760a2f3614a3dca222157dd24303",
+    "jeffd_DELL15_2026-10-20_11_29_54\\In\\DELL15\\coverage.opencover.xml": "0e9b19ace139848550790e7e6e7a2e6fcc1474a604fb6d8dad9c5ad7406155f5"
+  }
+}

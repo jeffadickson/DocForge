@@ -32,6 +32,10 @@ public static class App
     return Finish("success",ExitCodes.Success,message:"External input refreshed. Review and copy the receipt hash into configuration.",details:receipt);
    }
    var build = ResolvedBuild.Load(Environment.CurrentDirectory, command);
+   if(command.Command=="clean-staging"){
+    var cleanup=StagingCleanup.Run(build,command.Get("apply") is not null);
+    return Finish("success",ExitCodes.Success,message:cleanup.Applied?"Abandoned staging cleanup completed.":"Staging report only; use --apply to delete eligible stages older than 24 hours.",details:cleanup);
+   }
    if (command.Command == "lock-python") {
     PathRules.ValidateRoots(build);
     string wheelhouse = command.Get("wheelhouse") ?? throw new DocForgeException("DOC_WHEELHOUSE_MISSING", "lock-python requires --wheelhouse with matching package artifacts.");

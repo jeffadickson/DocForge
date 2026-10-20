@@ -11,6 +11,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.402
@@ -28,6 +30,8 @@ jobs:
           & $python -m pip freeze --all | Out-File -Encoding ascii build/sphinx-runtime.txt
           & $python -m pip download --only-binary=:all: -r build/sphinx-runtime.txt -d build/sphinx-wheels
           if ($LASTEXITCODE -ne 0) { throw 'Bridge preparation failed.' }
+      - name: Audit frozen historical evidence
+        run: python tools/development/evolution_audit.py --ref c69ad6d532defccb58d4486ceb955e002897a57d
       - name: Independent NUnit and coverage verification
         shell: pwsh
         run: ./tools/development/verify.ps1 -Coverage

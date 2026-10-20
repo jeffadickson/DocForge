@@ -27,7 +27,7 @@ public static class EpubBook
    foreach(var link in chapters.SelectMany(p=>p.Links).Where(l=>l.Node.IsImage)) {
     token.ThrowIfCancellationRequested();
     string url=link.Node.Url??"";
-    if(!url.StartsWith(build.Config.BasePath,StringComparison.Ordinal) || Uri.TryCreate(url,UriKind.Absolute,out _))continue;
+    if(!url.StartsWith(build.Config.BasePath,StringComparison.Ordinal) || url.StartsWith("//",StringComparison.Ordinal))continue;
     string route=Uri.UnescapeDataString(url[build.Config.BasePath.Length..].Split('#','?')[0]); string local=PathRules.Confined(Path.GetDirectoryName(Path.GetDirectoryName(output)!)!,route);
     if(!File.Exists(local))continue;
     string media=StaticPaths.ContentType(local).Split(';')[0]; if(!media.StartsWith("image/",StringComparison.Ordinal))continue;

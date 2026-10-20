@@ -5,6 +5,7 @@ public static class CliHelp
 DocForge commands
   init                         Create a two-page native project without overwriting files
   build                        Build the selected configuration
+  clean-staging [--apply]       Report abandoned stages; explicitly delete eligible stages older than 24 hours
   serve                        Build and watch; defaults to 127.0.0.1:8080
   assess --source DIR          Statically inspect migration inputs without executing Python
   capabilities                 Show versioned native and bridge feature boundaries

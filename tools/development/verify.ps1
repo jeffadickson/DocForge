@@ -11,6 +11,9 @@ try {
  $env:DOCFORGE_TEST_ROOT=$repo;$env:DOCFORGE_CHECKPOINT='0';$env:DOCFORGE_RUN_DIR='independent';$env:DOCFORGE_VERIFICATION='1';$env:DOTNET_PROCESSOR_COUNT='2'
  python tools/development/verification.py capture $artifact
  if($LASTEXITCODE -ne 0){throw 'Source capture failed.'}
+ $stage='evidence-index-tests'
+ python -m unittest discover -s tools/development -p test_*.py
+ if($LASTEXITCODE -ne 0){throw 'Evidence index tests failed.'}
  $stage='build'
  dotnet build DocForge.slnx -c Release --nologo --disable-build-servers -m:1
  if($LASTEXITCODE -ne 0){throw 'Verification build failed.'}

@@ -1,3 +1,4 @@
+using System.Runtime.ExceptionServices;
 using System.Reflection;
 using System.Runtime.Loader;
 using System.Reflection.Metadata;
@@ -43,6 +44,7 @@ public sealed class ManagedPlugins : IDisposable
    }
    return result;
   } catch(DocForgeException) { result.Dispose(); throw; }
+  catch(TargetInvocationException error) when(error.InnerException is OperationCanceledException cancelled) { result.Dispose();ExceptionDispatchInfo.Capture(cancelled).Throw();throw; }
   catch(OperationCanceledException) { result.Dispose();throw; }
   catch(Exception e) { result.Dispose(); throw new DocForgeException("DOC_PLUGIN_LOAD",e.GetBaseException().Message); }
  }

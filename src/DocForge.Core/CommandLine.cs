@@ -2,7 +2,7 @@ using System.Globalization;
 namespace DocForge;
 public sealed record CommandLine(string Command, IReadOnlyDictionary<string, string> Options)
 {
- private static readonly HashSet<string> Flags = ["strict", "help", "version"];
+ private static readonly HashSet<string> Flags = ["strict", "help", "version", "apply"];
  private static readonly HashSet<string> Values = ["config", "diagnostics", "host", "port", "source", "output", "manifest", "wheelhouse", "corpus", "url", "timeout", "max-bytes"];
  public string? Get(string key) => Options.GetValueOrDefault(key);
  public static CommandLine Parse(string[] args)
@@ -10,7 +10,7 @@ public sealed record CommandLine(string Command, IReadOnlyDictionary<string, str
   string command = args.FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal)) ?? "help";
   int offset = args.Length > 0 && !args[0].StartsWith("--", StringComparison.Ordinal) ? 1 : 0;
   if (offset == 0) command = "help";
-  if (command is not ("help" or "init" or "build" or "serve" or "assess" or "capabilities" or "verify-manual" or "lock-python" or "refresh-input")) throw new DocForgeException("DOC_CLI_COMMAND", $"Unknown command: {command}");
+  if (command is not ("help" or "init" or "build" or "serve" or "assess" or "capabilities" or "verify-manual" or "lock-python" or "refresh-input" or "clean-staging")) throw new DocForgeException("DOC_CLI_COMMAND", $"Unknown command: {command}");
   var options = new Dictionary<string, string>(StringComparer.Ordinal);
   for (int i = offset; i < args.Length; i++)
   {
@@ -27,7 +27,9 @@ public sealed record CommandLine(string Command, IReadOnlyDictionary<string, str
   foreach(string key in options.Keys) {
    bool applicable=key switch {
     "help" or "version" or "diagnostics"=>true,
-    "config" or "strict"=>command is "build" or "serve" or "verify-manual" or "lock-python",
+    "apply"=>command=="clean-staging",
+    "config"=>command is "build" or "serve" or "verify-manual" or "lock-python" or "clean-staging",
+    "strict"=>command is "build" or "serve" or "verify-manual" or "lock-python",
     "host" or "port"=>command=="serve",
     "source"=>command=="assess",
     "output"=>command is "assess" or "capabilities" or "refresh-input",
