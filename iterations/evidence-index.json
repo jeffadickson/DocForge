@@ -1694,6 +1694,66 @@
           "iteration": 40,
           "summary": "Invalidate closure for untracked compilation inputs",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 41,
+          "summary": "DOC-031: prove missing local config never searches ancestors",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 42,
+          "summary": "DOC-031: explicitly selected ancestor config builds from child cwd",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 43,
+          "summary": "DOC-032: bind all configured roots to the selected config directory",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 44,
+          "summary": "DOC-032: relative config arguments from two cwd values preserve publication",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 45,
+          "summary": "DOC-033: reject omitted and unsupported schema versions",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 46,
+          "summary": "DOC-033: reject misspelled keys before source traversal in a CLI build",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 47,
+          "summary": "DOC-034: exercise defaults, explicit configuration and CLI strict precedence",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 48,
+          "summary": "DOC-034: prove environment source settings do not override native config",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 49,
+          "summary": "DOC-035: assert every documented minimal native configuration default",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 50,
+          "summary": "DOC-035: build the initialized site with only schemaVersion configured",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -5470,6 +5530,66 @@
           "run": "requirements-closure-20261020",
           "iteration": 40,
           "summary": "Invalidate closure for untracked compilation inputs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 41,
+          "summary": "DOC-031: prove missing local config never searches ancestors",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 42,
+          "summary": "DOC-031: explicitly selected ancestor config builds from child cwd",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 43,
+          "summary": "DOC-032: bind all configured roots to the selected config directory",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 44,
+          "summary": "DOC-032: relative config arguments from two cwd values preserve publication",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 45,
+          "summary": "DOC-033: reject omitted and unsupported schema versions",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 46,
+          "summary": "DOC-033: reject misspelled keys before source traversal in a CLI build",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 47,
+          "summary": "DOC-034: exercise defaults, explicit configuration and CLI strict precedence",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 48,
+          "summary": "DOC-034: prove environment source settings do not override native config",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 49,
+          "summary": "DOC-035: assert every documented minimal native configuration default",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 50,
+          "summary": "DOC-035: build the initialized site with only schemaVersion configured",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],

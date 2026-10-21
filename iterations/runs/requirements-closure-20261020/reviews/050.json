@@ -1,0 +1,9 @@
+{
+  "checkpoint": 50,
+  "repair": "Use supported NUnit Action overload instead of obsolete TestDelegate",
+  "scope": "Config discovery/selection, path resolution, schema-before-source ordering, precedence and exact defaults",
+  "outcome": "Narrow DOC031-035 criteria supported after dual-platform evidence",
+  "reviewer": "independent /root/close_review050",
+  "execution": "Full Windows654 passed/0failed/7explicit skips; no canonical closure yet",
+  "limits": "Generic earlier journal mappings are supporting only; final ledger must bind exact test pairs"
+}
