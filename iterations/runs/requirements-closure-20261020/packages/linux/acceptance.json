@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "outcome": "passed",
+  "platform": "Ubuntu 24.04.5 LTS",
+  "steps": [
+    {
+      "command": [
+        "dotnet",
+        "pack",
+        "src/DocForge.Cli/DocForge.Cli.csproj",
+        "-c",
+        "Release",
+        "--disable-build-servers",
+        "-m:2",
+        "-o",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/feed",
+        "-p:RepositoryCommit=7d66745af462d87eb5744b942aa710c580aec34b",
+        "-p:SourceRevisionId=7d66745af462d87eb5744b942aa710c580aec34b"
+      ],
+      "exitCode": 0,
+      "stdout": "  Determining projects to restore...\n  Restored /home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/candidate-source/src/DocForge.Cli/DocForge.Cli.csproj (in 461 ms).\n  Restored /home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/candidate-source/src/DocForge.Core/DocForge.Core.csproj (in 461 ms).\n  DocForge.Core -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/candidate-source/build/bin/DocForge.Core/Release/net10.0/DocForge.Core.dll\n  DocForge.Cli -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/candidate-source/build/bin/DocForge.Cli/Release/net10.0/DocForge.Cli.dll\n  DocForge.Cli -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/candidate-source/build/bin/DocForge.Cli/Release/net10.0/DocForge.Cli.dll\n  DocForge.Cli -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/candidate-source/build/bin/DocForge.Cli/Release/net10.0/publish/\n  Successfully created package '/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/feed/DocForge.Cli.0.1.0-dev.1.nupkg'.\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "dotnet",
+        "pack",
+        "src/DocForge.Cli/DocForge.Cli.csproj",
+        "-c",
+        "Release",
+        "--disable-build-servers",
+        "-m:2",
+        "-o",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/feed",
+        "-p:RepositoryCommit=2c98fc8f7709c742e9401b557fc78af9687fad6a",
+        "-p:SourceRevisionId=2c98fc8f7709c742e9401b557fc78af9687fad6a"
+      ],
+      "exitCode": 0,
+      "stdout": "  Determining projects to restore...\n  Restored /home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/baseline-source/src/DocForge.Core/DocForge.Core.csproj (in 464 ms).\n  Restored /home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/baseline-source/src/DocForge.Cli/DocForge.Cli.csproj (in 464 ms).\n  DocForge.Core -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/baseline-source/build/bin/DocForge.Core/Release/net10.0/DocForge.Core.dll\n  DocForge.Cli -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/baseline-source/build/bin/DocForge.Cli/Release/net10.0/DocForge.Cli.dll\n  DocForge.Cli -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/baseline-source/build/bin/DocForge.Cli/Release/net10.0/DocForge.Cli.dll\n  DocForge.Cli -> /home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/baseline-source/build/bin/DocForge.Cli/Release/net10.0/publish/\n  Successfully created package '/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/feed/DocForge.Cli.0.1.0-dev.nupkg'.\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "dotnet",
+        "tool",
+        "install",
+        "DocForge.Cli",
+        "--tool-path",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/installed-tool",
+        "--configfile",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/nuget.config",
+        "--add-source",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/feed",
+        "--no-http-cache",
+        "--version",
+        "0.1.0-dev"
+      ],
+      "exitCode": 0,
+      "stdout": "You can invoke the tool using the following command: docforge\nTool 'docforge.cli' (version '0.1.0-dev') was successfully installed.\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/installed-tool/docforge",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "0.1.0-dev\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/installed-tool/docforge",
+        "init"
+      ],
+      "exitCode": 0,
+      "stdout": "Created docforge.json and two source pages.\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/installed-tool/docforge",
+        "build",
+        "--strict",
+        "--diagnostics",
+        "json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"schemaVersion\":1,\"outcome\":\"success\",\"diagnostics\":[],\"pages\":2,\"cacheHits\":0,\"message\":\"Built 2 pages.\"}\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/installed-tool/docforge",
+        "build",
+        "--strict",
+        "--diagnostics",
+        "json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"schemaVersion\":1,\"outcome\":\"success\",\"diagnostics\":[],\"pages\":2,\"cacheHits\":2,\"message\":\"Built 2 pages.\"}\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "dotnet",
+        "tool",
+        "update",
+        "DocForge.Cli",
+        "--tool-path",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/installed-tool",
+        "--configfile",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/nuget.config",
+        "--add-source",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/feed",
+        "--no-http-cache",
+        "--version",
+        "0.1.0-dev.1"
+      ],
+      "exitCode": 0,
+      "stdout": "Tool 'docforge.cli' was successfully updated from version '0.1.0-dev' to version '0.1.0-dev.1'.\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/installed-tool/docforge",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "0.1.0-dev.1\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/installed-tool/docforge",
+        "build",
+        "--strict",
+        "--diagnostics",
+        "json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"schemaVersion\":1,\"outcome\":\"success\",\"diagnostics\":[],\"pages\":2,\"cacheHits\":0,\"message\":\"Built 2 pages.\"}\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/installed-tool/docforge",
+        "build",
+        "--strict",
+        "--diagnostics",
+        "json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"schemaVersion\":1,\"outcome\":\"success\",\"diagnostics\":[],\"pages\":2,\"cacheHits\":2,\"message\":\"Built 2 pages.\"}\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "dotnet",
+        "tool",
+        "update",
+        "DocForge.Cli",
+        "--tool-path",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/installed-tool",
+        "--configfile",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/nuget.config",
+        "--add-source",
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/feed",
+        "--no-http-cache",
+        "--version",
+        "0.1.0-dev",
+        "--allow-downgrade"
+      ],
+      "exitCode": 0,
+      "stdout": "Tool 'docforge.cli' was successfully updated from version '0.1.0-dev.1' to version '0.1.0-dev'.\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/installed-tool/docforge",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "0.1.0-dev\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/installed-tool/docforge",
+        "build",
+        "--strict",
+        "--diagnostics",
+        "json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"schemaVersion\":1,\"outcome\":\"success\",\"diagnostics\":[],\"pages\":2,\"cacheHits\":0,\"message\":\"Built 2 pages.\"}\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    },
+    {
+      "command": [
+        "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/installed-tool/docforge",
+        "build",
+        "--strict",
+        "--diagnostics",
+        "json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"schemaVersion\":1,\"outcome\":\"success\",\"diagnostics\":[],\"pages\":2,\"cacheHits\":2,\"message\":\"Built 2 pages.\"}\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    }
+  ],
+  "packages": [
+    {
+      "version": "0.1.0-dev",
+      "sourceRevision": "2c98fc8f7709c742e9401b557fc78af9687fad6a",
+      "sha256": "3016496e5918137d20114f048cb9790c2b52200d95f9a2fefad5a48f2d33e1f6",
+      "path": "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/feed/DocForge.Cli.0.1.0-dev.nupkg"
+    },
+    {
+      "version": "0.1.0-dev.1",
+      "sourceRevision": "7d66745af462d87eb5744b942aa710c580aec34b",
+      "sha256": "0175d1c14603e3be0e8ef1adf75e970a665202c73ac04d59401964f13b711ccd",
+      "path": "/home/jeffd/docforge-build-20261020/repo/build/release-pair/b38f3e97a8484891b15ffd918158a073/feed/DocForge.Cli.0.1.0-dev.1.nupkg"
+    }
+  ],
+  "stages": [
+    {
+      "installedPayloadVerified": true,
+      "action": "install-A",
+      "version": "0.1.0-dev",
+      "firstBuild": {
+        "schemaVersion": 1,
+        "outcome": "success",
+        "diagnostics": [],
+        "pages": 2,
+        "cacheHits": 0,
+        "message": "Built 2 pages."
+      },
+      "warmBuild": {
+        "schemaVersion": 1,
+        "outcome": "success",
+        "diagnostics": [],
+        "pages": 2,
+        "cacheHits": 2,
+        "message": "Built 2 pages."
+      },
+      "preview": "HTTP 200, authored content verified; process terminated after probe",
+      "authoredSha256": {
+        "docforge.json": "91e2cf70f69190c759f4a695d21edc003b6136871c2c600c89c4c02bc322e8ae",
+        "docs/guide.md": "a2a0286afafe0d865d113bc9db404d42297fb7bab9ec8e96d4e9c93ec8772c61",
+        "docs/index.md": "78c523158e04273d9b265ed1e097ab84e05a6c415449b4a4d54e5e32a62b480c"
+      },
+      "publishedEngine": "0.1.0-dev",
+      "cacheEngine": "0.1.0-dev"
+    },
+    {
+      "installedPayloadVerified": true,
+      "action": "upgrade-B",
+      "version": "0.1.0-dev.1",
+      "firstBuild": {
+        "schemaVersion": 1,
+        "outcome": "success",
+        "diagnostics": [],
+        "pages": 2,
+        "cacheHits": 0,
+        "message": "Built 2 pages."
+      },
+      "warmBuild": {
+        "schemaVersion": 1,
+        "outcome": "success",
+        "diagnostics": [],
+        "pages": 2,
+        "cacheHits": 2,
+        "message": "Built 2 pages."
+      },
+      "preview": "HTTP 200, authored content verified; process terminated after probe",
+      "authoredSha256": {
+        "docforge.json": "91e2cf70f69190c759f4a695d21edc003b6136871c2c600c89c4c02bc322e8ae",
+        "docs/guide.md": "a2a0286afafe0d865d113bc9db404d42297fb7bab9ec8e96d4e9c93ec8772c61",
+        "docs/index.md": "78c523158e04273d9b265ed1e097ab84e05a6c415449b4a4d54e5e32a62b480c"
+      },
+      "publishedEngine": "0.1.0-dev.1",
+      "cacheEngine": "0.1.0-dev.1"
+    },
+    {
+      "installedPayloadVerified": true,
+      "action": "rollback-A",
+      "version": "0.1.0-dev",
+      "firstBuild": {
+        "schemaVersion": 1,
+        "outcome": "success",
+        "diagnostics": [],
+        "pages": 2,
+        "cacheHits": 0,
+        "message": "Built 2 pages."
+      },
+      "warmBuild": {
+        "schemaVersion": 1,
+        "outcome": "success",
+        "diagnostics": [],
+        "pages": 2,
+        "cacheHits": 2,
+        "message": "Built 2 pages."
+      },
+      "preview": "HTTP 200, authored content verified; process terminated after probe",
+      "authoredSha256": {
+        "docforge.json": "91e2cf70f69190c759f4a695d21edc003b6136871c2c600c89c4c02bc322e8ae",
+        "docs/guide.md": "a2a0286afafe0d865d113bc9db404d42297fb7bab9ec8e96d4e9c93ec8772c61",
+        "docs/index.md": "78c523158e04273d9b265ed1e097ab84e05a6c415449b4a4d54e5e32a62b480c"
+      },
+      "publishedEngine": "0.1.0-dev",
+      "cacheEngine": "0.1.0-dev"
+    }
+  ],
+  "error": null,
+  "scope": "Controlled native schema-1 development-candidate compatibility; no claim for arbitrary or released version pairs."
+}

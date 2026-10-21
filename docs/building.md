@@ -85,3 +85,5 @@ records ten reviewed local checkpoints, full Windows and Ubuntu WSL graphs,
 repeated controlled package acceptance, matching-scope timing measurements and
 incremental output hashes. It distinguishes candidate code validation from the
 later documentation/evidence commit and retains failed attempts and skip reasons.
+
+The [100-iteration requirement closure run](../iterations/runs/requirements-closure-20261020/README.md) records renewed source-bound Windows/Linux full graphs at `b09828a` and controlled package acceptance at initial candidate `7d66745`. The requirements job now rejects stale or incomplete evidence for canonical Verified statuses. Follow the [bound closure workflow](requirements-workflow.md) when changing code or runtime fixtures covered by that ledger; `Compile` remains available while preparing changed source. This adds evidence guards without changing the manual-only hosted acceptance policy.

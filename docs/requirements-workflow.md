@@ -1,6 +1,6 @@
 # DocForge requirements workflow
 
-The canonical tracker is [requirements/docforge.sdoc](../requirements/docforge.sdoc). It contains 30 preserved capability parents and 95 refinements derived from the developer manual. Each refinement has a StrictDoc Parent relation, milestone, source section, normative statement and verification criterion. All 125 remain Proposed pending their full acceptance gates. EVIDENCE links point to scoped implementation assignments and checkpoint associations in iterations/evidence.json; these are not blanket verification.
+The canonical tracker is [requirements/docforge.sdoc](../requirements/docforge.sdoc). It contains 30 preserved capability parents and 95 refinements derived from the developer manual. Each refinement has a StrictDoc Parent relation, milestone, source section, normative statement and verification criterion. Twenty narrow refinements are Verified against the bound Windows/Linux acceptance ledger; 105 requirements remain Proposed. Verified EVIDENCE fields point to requirements/closure-evidence.json. Other EVIDENCE links retain scoped implementation assignments and checkpoint associations in iterations/evidence.json; these are not blanket verification.
 
 ## Edit and regenerate
 
@@ -38,3 +38,13 @@ Run `dotnet run --project tools/DocForge.Build -- evidence-index` to refresh the
 The index now exposes unmapped case names and each requirement's remaining acceptance text. Missing/invalid checkpoint provenance and mismatched checkpoint identities fail generation. Historical abbreviated source SHAs are preserved with explicit warnings rather than silently expanded or treated as full source identities. Independent verification also runs the evidence-index unit tests.
 
 The [100-iteration build hardening record](../iterations/runs/build-hardening-20261020/README.md) adds scoped DOC-010/DOC-029 journal associations and retained controlled package evidence without changing canonical statuses. Each journal hash describes the actual authored intermediate step; later repairs are represented by commits and final input captures. Full, focused, platform and package scopes remain separate. Aggregate test totals and the artifact-integrity command do not establish every acceptance clause or authenticate a manifest.
+
+## Bound requirement closure
+
+The [closure ledger](../requirements/closure-evidence.json) binds exact normative and acceptance text, SHA-256 hashes, a full code commit, and dedicated named tests to actual full Windows and Ubuntu WSL receipts. The [100-iteration closure run](../iterations/runs/requirements-closure-20261020/README.md) records reviews, repairs, raw source digests, skip scopes and controlled package acceptance. All 40 selected cases passed exactly once on each platform before the 20 canonical transitions. Broader capability parents and release gates remain open.
+
+Run `dotnet run --project tools/DocForge.Build -- requirements-closure` to check eligibility. The ordinary requirements check also validates every Verified row and requires its sole evidence reference to be the bound ledger claim. The additive evidence index mirrors that canonical state; aggregate test totals or generic journal associations cannot close clauses.
+
+The ledger checks report/capture/TRX integrity, source parents, runtime OS, result totals, exact passing case names and scoped code input sets/hashes. It does not authenticate execution or independently establish that every graph job ran. Real graph logs and binary logs remain the execution record. Valid UTF-8 textual inputs permit whole-file LF/CRLF checkout variants; binary inputs remain exact. Actual Windows/Linux captures retain distinct raw digests. Validation assumes stable files during the check.
+
+Changes anywhere in the ledger's shared code/runtime-fixture scope invalidate its existing source binding. Reopen all Verified claims sharing that ledger before verifying changed source, obtain a new clean committed candidate and full Windows/Linux receipts, re-review the exact clauses, update the ledger and reclose only supported claims. Do not weaken the guard, reuse stale captures or rewrite archived evidence. Documentation/evidence-only changes outside that code scope still receive metadata/link/integrity checks; their exact normative and acceptance text must continue to match.

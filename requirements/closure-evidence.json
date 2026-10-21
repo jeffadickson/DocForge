@@ -1,6 +1,17 @@
 {
-  "sourceCommit": "0000000000000000000000000000000000000000",
-  "runs": [],
+  "sourceCommit": "b09828abc881af662470d47bdd384ff8ccb5175b",
+  "runs": [
+    {
+      "directory": "iterations/runs/requirements-closure-20261020/acceptance-renewed/windows",
+      "reportSha256": "f4f4fc836139058e054cb3c4d036ac30ae83d7223f9626f48dcc60676e633234",
+      "platform": "windows"
+    },
+    {
+      "directory": "iterations/runs/requirements-closure-20261020/acceptance-renewed/linux",
+      "reportSha256": "084f00650fe322754a9fe88fad8e7e743704262ed9ee3f321ad7f28e57e5c304",
+      "platform": "linux"
+    }
+  ],
   "requirements": {
     "DOC-031": {
       "requirement": "DocForge shall load --config when supplied and otherwise only ./docforge.json, without searching ancestor directories.",
@@ -223,6 +234,6 @@
       "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
     }
   },
-  "scope": "Renewal plan after newline-fixture repair. Original passing receipts and the failed post-closure full run are preserved; fresh committed-source Windows/Linux receipts are required.",
+  "scope": "Reviewed exact clauses with actual full Windows and Ubuntu WSL coverage graphs. Integrity and scoped source correspondence, not execution authentication. Textual LF/CRLF checkout equivalence is explicit; raw platform digests remain distinct.",
   "schemaVersion": 1
 }

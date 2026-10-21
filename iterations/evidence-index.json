@@ -5866,9 +5866,9 @@
       ]
     },
     "DOC-031": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "Build in a child directory with an ancestor config and confirm missing-config failure; explicit --config selects that file.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-031"
       ],
@@ -5911,9 +5911,9 @@
       ]
     },
     "DOC-032": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "Invoke the same configuration from two working directories and compare resolved input and output paths.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-032"
       ],
@@ -5977,9 +5977,9 @@
       ]
     },
     "DOC-033": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "Omitted/unsupported schema versions and a misspelled key fail before parsing sources.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-033"
       ],
@@ -6073,9 +6073,9 @@
       ]
     },
     "DOC-034": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "Supply conflicting values through each channel and verify the documented precedence.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-034"
       ],
@@ -6118,9 +6118,9 @@
       ]
     },
     "DOC-035": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "A minimal schemaVersion-only config resolves to the exact defaults listed in the manual.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-035"
       ],
@@ -6175,9 +6175,9 @@
       ]
     },
     "DOC-036": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "Initialize over an existing config or authored page and verify nonzero outcome and unchanged file bytes.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-036"
       ],
@@ -6253,9 +6253,9 @@
       ]
     },
     "DOC-037": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "The help output documents config, strict, diagnostics, host and port flags in the manual's examples.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-037"
       ],
@@ -6334,9 +6334,9 @@
       ]
     },
     "DOC-038": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "Build without identity overrides and inspect the symbol keys for these three default values.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-038"
       ],
@@ -6691,9 +6691,9 @@
       "cases": []
     },
     "DOC-043": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "Parse the manual's Installation heading and register its explicit label.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-043"
       ],
@@ -6732,9 +6732,9 @@
       "cases": []
     },
     "DOC-044": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "Parse a std label and a .NET XML documentation ID with additional colons without truncating the canonical name.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-044"
       ],
@@ -6773,9 +6773,9 @@
       "cases": []
     },
     "DOC-045": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "A nested page links to a sibling page and nested image at the expected output paths.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-045"
       ],
@@ -6854,9 +6854,9 @@
       ]
     },
     "DOC-046": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "A source-root image link from a nested page renders beneath /manual/ rather than the host root.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-046"
       ],
@@ -6930,9 +6930,9 @@
       "cases": []
     },
     "DOC-048": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "A forward reference resolves; renderer instrumentation verifies it receives resolved semantic targets rather than raw syntax.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-048"
       ],
@@ -7239,9 +7239,9 @@
       ]
     },
     "DOC-054": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "Swap two entries and verify both navigation surfaces change consistently.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-054"
       ],
@@ -7314,9 +7314,9 @@
       ]
     },
     "DOC-055": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "An override changes the sidebar label without changing the page heading or semantic label.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-055"
       ],
@@ -7367,9 +7367,9 @@
       "cases": []
     },
     "DOC-056": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "An unlisted fixture is reachable and searchable but absent from the ordered reading chain.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-056"
       ],
@@ -7442,9 +7442,9 @@
       ]
     },
     "DOC-057": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "A missing entry yields a diagnostic pointing to its configuration path rather than an unrelated source page.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-057"
       ],
@@ -8094,9 +8094,9 @@
       ]
     },
     "DOC-068": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "Permute discovery order and verify byte-identical ordered diagnostic entries.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-068"
       ],
@@ -11815,9 +11815,9 @@
       ]
     },
     "DOC-113": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "Create symbols differing in each component and verify identity separation.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-113"
       ],
@@ -11995,9 +11995,9 @@
       ]
     },
     "DOC-116": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "Composed/decomposed forms compare equal while differently cased labels remain distinct.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-116"
       ],
