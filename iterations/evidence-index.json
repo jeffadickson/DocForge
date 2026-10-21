@@ -844,6 +844,66 @@
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {
+          "run": "build-hardening-20261020",
+          "iteration": 11,
+          "summary": "Stream SHA-256 file hashing instead of buffering whole artifacts",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 12,
+          "summary": "Publish JSON through an owned sibling temporary file",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 13,
+          "summary": "Serialize JSON before creating output directories",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 14,
+          "summary": "Clean owned JSON temporary files after failed publication",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 15,
+          "summary": "Regress JSON serialization failure retaining previous bytes",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 16,
+          "summary": "Regress serialization failure without creating destination roots",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 17,
+          "summary": "Regress temporary-file cleanup when destination publication fails",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 18,
+          "summary": "Regress streaming hashes for binary data and empty files",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 19,
+          "summary": "Restrict historical numbered report discovery to ASCII digits",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 20,
+          "summary": "Regress UTF-8 JSON round trips and replacement without BOM",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
           "run": "coverage-20261018",
           "iteration": 140,
           "summary": "Exercise EPUB local images and deterministic media packaging",
@@ -3874,6 +3934,66 @@
           "run": "build-hardening-20261020",
           "iteration": 10,
           "summary": "Regress root-relative paths and valueless generation flags",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 11,
+          "summary": "Stream SHA-256 file hashing instead of buffering whole artifacts",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 12,
+          "summary": "Publish JSON through an owned sibling temporary file",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 13,
+          "summary": "Serialize JSON before creating output directories",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 14,
+          "summary": "Clean owned JSON temporary files after failed publication",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 15,
+          "summary": "Regress JSON serialization failure retaining previous bytes",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 16,
+          "summary": "Regress serialization failure without creating destination roots",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 17,
+          "summary": "Regress temporary-file cleanup when destination publication fails",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 18,
+          "summary": "Regress streaming hashes for binary data and empty files",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 19,
+          "summary": "Restrict historical numbered report discovery to ASCII digits",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 20,
+          "summary": "Regress UTF-8 JSON round trips and replacement without BOM",
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {

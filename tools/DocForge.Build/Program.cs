@@ -10,13 +10,18 @@ public static class Data
 {
  public static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
  public static JsonNode Read(string path) => JsonNode.Parse(File.ReadAllText(path)) ?? throw new InvalidDataException(path);
- public static void Write(string path, object value) { Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!); File.WriteAllText(path, JsonSerializer.Serialize(value, Json) + "\n", new UTF8Encoding(false)); }
+ public static void Write(string path, object value) {
+  string json=JsonSerializer.Serialize(value,Json)+"\n";path=Path.GetFullPath(path);Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+  string temporary=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+  try {File.WriteAllText(temporary,json,new UTF8Encoding(false));File.Move(temporary,path,true);}
+  finally {if(File.Exists(temporary))File.Delete(temporary);}
+ }
  public static string Hash(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));
- public static string HashFile(string path) => Hash(File.ReadAllBytes(path));
+ public static string HashFile(string path) { using var stream=File.OpenRead(path);return Convert.ToHexStringLower(SHA256.HashData(stream)); }
  public static string Relative(string root, string path) => Path.GetRelativePath(root,path).Replace('\\','/');
  public static void Require(bool condition, string message) { if (!condition) throw new InvalidDataException(message); }
  public static IEnumerable<string> Files(string directory) => Directory.Exists(directory) ? Directory.EnumerateFiles(directory,"*",SearchOption.AllDirectories).Order(StringComparer.Ordinal) : [];
- public static IEnumerable<string> Numbered(string directory) => Directory.Exists(directory) ? Directory.EnumerateFiles(directory,"*.json").Where(p=>Regex.IsMatch(Path.GetFileName(p),@"^\d{3}\.json$")).Order(StringComparer.Ordinal) : [];
+ public static IEnumerable<string> Numbered(string directory) => Directory.Exists(directory) ? Directory.EnumerateFiles(directory,"*.json").Where(p=>Regex.IsMatch(Path.GetFileName(p),@"^[0-9]{3}\.json$")).Order(StringComparer.Ordinal) : [];
  public static string Text(JsonNode? node) => node?.GetValue<string>() ?? "";
 }
 public sealed record CommandResult(int ExitCode,string Output,string Error);
