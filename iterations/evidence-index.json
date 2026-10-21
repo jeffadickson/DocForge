@@ -1574,6 +1574,66 @@
           "iteration": 20,
           "summary": "Reject empty named acceptance obligations",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 21,
+          "summary": "Reject duplicate named test obligations",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 22,
+          "summary": "Reject unbound or malformed test identities",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 23,
+          "summary": "Require Windows acceptance evidence",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 24,
+          "summary": "Require Linux acceptance evidence",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 25,
+          "summary": "Reject duplicate platform receipts",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 26,
+          "summary": "Reject unknown acceptance platforms",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 27,
+          "summary": "Reject ledger and runtime platform disagreement",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 28,
+          "summary": "Reject altered report records",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 29,
+          "summary": "Reject changed captured-input bytes",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 30,
+          "summary": "Reject changed test receipt bytes",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -5230,6 +5290,66 @@
           "run": "requirements-closure-20261020",
           "iteration": 20,
           "summary": "Reject empty named acceptance obligations",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 21,
+          "summary": "Reject duplicate named test obligations",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 22,
+          "summary": "Reject unbound or malformed test identities",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 23,
+          "summary": "Require Windows acceptance evidence",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 24,
+          "summary": "Require Linux acceptance evidence",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 25,
+          "summary": "Reject duplicate platform receipts",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 26,
+          "summary": "Reject unknown acceptance platforms",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 27,
+          "summary": "Reject ledger and runtime platform disagreement",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 28,
+          "summary": "Reject altered report records",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 29,
+          "summary": "Reject changed captured-input bytes",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 30,
+          "summary": "Reject changed test receipt bytes",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],

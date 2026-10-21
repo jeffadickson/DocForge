@@ -35,4 +35,14 @@ public sealed class ClosureLedgerCases
  [Test]public void WrongAcceptanceDigestFails()=>Reject(f=>f.Claim["acceptanceSha256"]=new string('a',64),"Stale acceptance");
  [Test]public void MissingTestsFail()=>Reject(f=>f.Claim.Remove("tests"),"tests are required");
  [Test]public void EmptyTestsFail()=>Reject(f=>f.Claim["tests"]=new JsonArray(),"tests are required");
+[Test]public void DuplicateTestsFail()=>Reject(f=>f.Claim["tests"]=new JsonArray("Closure031_A","Closure031_A"),"duplicate closure test");
+[Test]public void InvalidTestNameFails()=>Reject(f=>f.Claim["tests"]=new JsonArray("AnyOldPassingTest"),"closure test");
+[Test]public void MissingWindowsFails()=>Reject(f=>f.Ledger["runs"]!.AsArray().RemoveAt(0),"Windows and Linux");
+[Test]public void MissingLinuxFails()=>Reject(f=>f.Ledger["runs"]!.AsArray().RemoveAt(1),"Windows and Linux");
+[Test]public void DuplicatePlatformFails()=>Reject(f=>f.Ledger["runs"]!.AsArray().Add(f.Run("windows").DeepClone()),"Duplicate");
+[Test]public void UnknownPlatformFails()=>Reject(f=>f.Run("windows")["platform"]="other","unknown");
+[Test]public void ForgedPlatformFails()=>Reject(f=>f.Report("windows",r=>r["platform"]="Ubuntu Linux"),"platform evidence");
+[Test]public void ChangedReportFails()=>Reject(f=>File.AppendAllText(Path.Combine(f.Dir("windows"),"verification.json")," "),"hash mismatch");
+[Test]public void ChangedCaptureBytesFail()=>Reject(f=>File.AppendAllText(Path.Combine(f.Dir("windows"),"inputs.json")," "),"hash mismatch");
+[Test]public void ChangedTrxBytesFail()=>Reject(f=>File.AppendAllText(Path.Combine(f.Dir("windows"),"results.trx")," "),"hash mismatch");
 }
