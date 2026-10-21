@@ -12,7 +12,12 @@
   <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(Jobs)', '^[1-9][0-9]{0,3}$'))" Text="Jobs must be an integer from 1 to 1024." />
   <Error Condition="$(Jobs) &gt; 1024" Text="Jobs must be an integer from 1 to 1024." />
  </Target>
- <Target Name="Compile" DependsOnTargets="Validate">
+ <UsingTask TaskName="DocForgeAcquireRun" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+  <ParameterGroup><Directory ParameterType="System.String" Required="true" /></ParameterGroup>
+  <Task><Code Type="Fragment" Language="cs" Source="$(MSBuildThisFileDirectory)tools/development/AcquireRun.cs" /></Task>
+ </UsingTask>
+ <Target Name="Prepare" DependsOnTargets="Validate"><DocForgeAcquireRun Directory="$(RunDir)" /></Target>
+ <Target Name="Compile" DependsOnTargets="Prepare">
   <MakeDir Directories="$(RunDir)" />
   <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)DocForge.slnx&quot; -c $(Configuration) --nologo --disable-build-servers -p:BuildRoot=&quot;$(CompileRoot)&quot; -m:$(Jobs) -bl:&quot;$(RunDir)/compile.binlog&quot;" />
  </Target>

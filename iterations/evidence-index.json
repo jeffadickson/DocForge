@@ -1084,6 +1084,66 @@
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {
+          "run": "build-hardening-20261020",
+          "iteration": 51,
+          "summary": "Acquire an exclusive per-evidence-directory OS file lease",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 52,
+          "summary": "Tie evidence leases to MSBuild build lifetime for cancellation cleanup",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 53,
+          "summary": "Reject reuse of a directory containing a source capture",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 54,
+          "summary": "Reject reuse of prior compilation evidence",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 55,
+          "summary": "Reserve graph output before compilation starts",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 56,
+          "summary": "Exclude the live owned lease from artifact hashing",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 57,
+          "summary": "Regress build-lifetime lease release after successful preparation",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 58,
+          "summary": "Regress concurrent ownership refusing the same evidence directory",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 59,
+          "summary": "Regress capture preservation when an existing run is selected",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 60,
+          "summary": "Support the current iteration range and regress independent run identities",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
           "run": "coverage-20261018",
           "iteration": 140,
           "summary": "Exercise EPUB local images and deterministic media packaging",
@@ -4354,6 +4414,66 @@
           "run": "build-hardening-20261020",
           "iteration": 50,
           "summary": "Regress touching and zero-duration intervals without false overlap",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 51,
+          "summary": "Acquire an exclusive per-evidence-directory OS file lease",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 52,
+          "summary": "Tie evidence leases to MSBuild build lifetime for cancellation cleanup",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 53,
+          "summary": "Reject reuse of a directory containing a source capture",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 54,
+          "summary": "Reject reuse of prior compilation evidence",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 55,
+          "summary": "Reserve graph output before compilation starts",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 56,
+          "summary": "Exclude the live owned lease from artifact hashing",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 57,
+          "summary": "Regress build-lifetime lease release after successful preparation",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 58,
+          "summary": "Regress concurrent ownership refusing the same evidence directory",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 59,
+          "summary": "Regress capture preservation when an existing run is selected",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 60,
+          "summary": "Support the current iteration range and regress independent run identities",
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {

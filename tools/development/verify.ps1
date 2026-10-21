@@ -1,4 +1,4 @@
-param([string]$Filter,[ValidateRange(0,20)][int]$Iteration=0,[switch]$Coverage,[ValidateRange(1,1024)][int]$Jobs=[Environment]::ProcessorCount)
+param([string]$Filter,[ValidateRange(0,100000)][int]$Iteration=0,[switch]$Coverage,[ValidateRange(1,1024)][int]$Jobs=[Environment]::ProcessorCount)
 $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $artifact=Join-Path $repo ('build/verification/{0:000}/{1}' -f $Iteration,[guid]::NewGuid().ToString('N'))

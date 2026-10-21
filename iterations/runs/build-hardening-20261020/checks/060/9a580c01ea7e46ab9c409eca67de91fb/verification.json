@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "sourceParent": "7eb8c5652c6688440e98eff3134cb8fe2f07771d",
+  "sourceDigest": "e69a383ca7dda6b329ade7094d3fb4d063d0c3a9f68e914bf7b8789c64d63112",
+  "platform": "Microsoft Windows 10.0.26200",
+  "tests": {
+    "Passed": 99,
+    "Failed": 0,
+    "NotExecuted": 0
+  },
+  "skips": [],
+  "countersMatch": true,
+  "reportedNotExecuted": "0",
+  "unexpectedOutcomes": [],
+  "resultSummaryOutcome": "Completed",
+  "outcome": "passed",
+  "scope": "Independent current-worktree verification; historical evidence is unchanged.",
+  "artifacts": {
+    "audit-finished.txt": "035ffca37e63956ccfe8aa5d9b7f69b156b4e6edad3c8586684e10aaf3a56e31",
+    "audit-started.txt": "f15901c0098eb7f558a8442659b9f8186c529bb7e3dea9715f414186ed538e2c",
+    "compile.binlog": "c346c7b2e23e240d715a78ef1428e2c86cf8c67f56f5cbc4f3271ad052e1c6ce",
+    "documentation-finished.txt": "97b829c458e079d4c86d3790e42034e3b3a946c1153d72c746d56c6e0ebf7061",
+    "documentation-started.txt": "96e6b81aeb7ca65b47029e8eecf453c7ade799a40c5b00dbabbde3b59d9dc5ec",
+    "evidence-index-finished.txt": "4406da8af887e08757d8c57d9992e9c4ea2871c6ade723b34ecbf9927a784efc",
+    "evidence-index-started.txt": "3144e5037252526d2887c7be5139c65e45c5bfc4d32cff965d0307b3a849f609",
+    "evidence-index.json": "d2fb4675c412d31fa1584d76939c1ef2d19b98764531432565a5dbb13a0a1691",
+    "inputs.json": "e69a383ca7dda6b329ade7094d3fb4d063d0c3a9f68e914bf7b8789c64d63112",
+    "requirements-finished.txt": "7bbd582c622017e2509153d0662b6bad363b69bdadb9f0caae0da973b97d82dc",
+    "requirements-started.txt": "7e19887e76c3ff8ac43b0a6831dc48d81dfcae93fef7619e18f01902df715d08",
+    "results.trx": "7f23dbc595b212a9cedec0db85364fad48e2ae45ad7344f0775719e5b326923b",
+    "scheduling.json": "251657d8a5ba06de9e06a2dffeeb032681557aeb90df984d4c228e85aec67ac0",
+    "tests-finished.txt": "7a0e926944307fd3c14cfc0a5e5432ef9b213a93b4c33fe0cd09608de4bc12ba",
+    "tests-started.txt": "31509081a27c3955d772f2aaf3f070b32332449110b33d00237d89d8170b3302"
+  }
+}
