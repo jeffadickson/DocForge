@@ -7143,6 +7143,18 @@
           "iteration": 236,
           "summary": "Verify orphan metadata is semantic and initial-only",
           "journal": "iterations/runs/evolution-20261019/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 71,
+          "summary": "DOC-056: an unlisted page remains published and searchable",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 72,
+          "summary": "DOC-056: unlisted pages do not join sidebars or the reading chain",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -7185,6 +7197,18 @@
           "iteration": 118,
           "summary": "Exercise portable configuration source locations for missing navigation",
           "journal": "iterations/runs/coverage-20261018/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 73,
+          "summary": "DOC-057: missing navigation fails with config-file provenance",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 74,
+          "summary": "DOC-057: explicitly named config paths remain the navigation diagnostic source",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -7784,6 +7808,18 @@
           "iteration": 38,
           "summary": "Stabilize diagnostic ordering and enforce known source coordinates",
           "journal": "iterations/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 75,
+          "summary": "DOC-068: permuted diagnostic payloads serialize in identical order",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 76,
+          "summary": "DOC-068: filesystem creation order leaves actual build diagnostics unchanged",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -11372,6 +11408,18 @@
           "iteration": 114,
           "summary": "Scope component symbol registration and reference lookup by complete identity",
           "journal": "iterations/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 77,
+          "summary": "DOC-113: each of six identity components separates registered symbols",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 78,
+          "summary": "DOC-113: scoped lookups select their exact full-identity target",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -11545,6 +11593,18 @@
           "iteration": 193,
           "summary": "Verify composed and decomposed named identifiers share a target",
           "journal": "iterations/runs/evolution-20261019/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 79,
+          "summary": "DOC-116: composed and decomposed labels resolve to the same symbol",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 80,
+          "summary": "DOC-116: differently cased labels remain independent resolved targets",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
