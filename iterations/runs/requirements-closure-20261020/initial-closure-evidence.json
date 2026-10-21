@@ -1,0 +1,239 @@
+{
+  "sourceCommit": "7d66745af462d87eb5744b942aa710c580aec34b",
+  "runs": [
+    {
+      "reportSha256": "c7e9086e427cf88b542ed90e400931dd55a440811a2acda093c82e67abb1d828",
+      "directory": "iterations/runs/requirements-closure-20261020/acceptance/windows",
+      "platform": "windows"
+    },
+    {
+      "reportSha256": "058d661190a002365cfc79afb5378f3eed70bdb7bc6c7df733d4f54c18e0dd87",
+      "directory": "iterations/runs/requirements-closure-20261020/acceptance/linux",
+      "platform": "linux"
+    }
+  ],
+  "requirements": {
+    "DOC-031": {
+      "requirement": "DocForge shall load --config when supplied and otherwise only ./docforge.json, without searching ancestor directories.",
+      "requirementSha256": "a258ba66cb59c9d1564b14c300ec5e944f7be9d7aa017b858030e4171c1adacc",
+      "acceptance": "Build in a child directory with an ancestor config and confirm missing-config failure; explicit --config selects that file.",
+      "acceptanceSha256": "f7fb6069a43e3b6e4549fd98b57bb4b12446386624faf07667fdd95a03b431e1",
+      "tests": [
+        "Closure031_A",
+        "Closure031_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-032": {
+      "requirement": "DocForge shall resolve --config relative to the working directory and configured paths relative to the selected configuration file.",
+      "requirementSha256": "31f842344bc57cdf4a3b0540e879b25b2c0d053a89062b3abe22fdf3154efd31",
+      "acceptance": "Invoke the same configuration from two working directories and compare resolved input and output paths.",
+      "acceptanceSha256": "9fa12d2d8b2e2a7b5b3d2213f27cb2e8b5e0c46d98a40040703a8629b14e5258",
+      "tests": [
+        "Closure032_A",
+        "Closure032_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-033": {
+      "requirement": "DocForge shall require schemaVersion 1 and reject unknown configuration keys.",
+      "requirementSha256": "7e41b0500f477924ce27b0cedf70a509168a28c34c49e7251db16ebe0c0d4ac9",
+      "acceptance": "Omitted/unsupported schema versions and a misspelled key fail before parsing sources.",
+      "acceptanceSha256": "2261991d7ec020c6f03bba08166fdd4943ccba906879a28077634e1e68bdf61d",
+      "tests": [
+        "Closure033_A",
+        "Closure033_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-034": {
+      "requirement": "DocForge shall apply CLI settings over explicit configuration over defaults, without environment-variable configuration overrides.",
+      "requirementSha256": "4ba09b05147230a13b8362b2eb4ee5289077d9f9320dc5b4c4c4aff1af6543af",
+      "acceptance": "Supply conflicting values through each channel and verify the documented precedence.",
+      "acceptanceSha256": "ee9647684ecd49bb8366e1471c4535ca1811ddc42f07552d57e3b74a8e8f937f",
+      "tests": [
+        "Closure034_A",
+        "Closure034_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-035": {
+      "requirement": "DocForge shall apply the documented source, output, cache, basePath, entry, strict, mode, Python-enable and navigation defaults in native mode.",
+      "requirementSha256": "ba00ded427b90eaeb22b51c2e8e85e5078bb462a5709315f1115ace8bc825045",
+      "acceptance": "A minimal schemaVersion-only config resolves to the exact defaults listed in the manual.",
+      "acceptanceSha256": "6fe1001efa2f553ec77949603c667b72d1a4aa16e0f0880a8d25ee69a596d9d8",
+      "tests": [
+        "Closure035_A",
+        "Closure035_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-036": {
+      "requirement": "DocForge shall refuse to overwrite existing files during init.",
+      "requirementSha256": "64701d2461c8247605482c46bd32f80f363947cb33aa69fbe8d6ca05c9d825bb",
+      "acceptance": "Initialize over an existing config or authored page and verify nonzero outcome and unchanged file bytes.",
+      "acceptanceSha256": "c2632522ad2c55d7fbd280915dc7d366ce06890b4cc4249f17d856b3a0651e6e",
+      "tests": [
+        "Closure036_A",
+        "Closure036_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-037": {
+      "requirement": "DocForge shall provide help for the proposed init, build and serve command interfaces.",
+      "requirementSha256": "147cb427b2032b9994f038225430d26ce4f4ac9202979c0fe150af64d34decaf",
+      "acceptance": "The help output documents config, strict, diagnostics, host and port flags in the manual's examples.",
+      "acceptanceSha256": "4a8d7ae67ad32e433952688a1c5c21221d284a43c6e7fd073059ddcf13898dfd",
+      "tests": [
+        "Closure037_A",
+        "Closure037_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-038": {
+      "requirement": "DocForge shall use local/current/en as default project/version/locale identity namespaces before versioned publishing is enabled.",
+      "requirementSha256": "99b38d162ea9d2ff7188d26b1eede7bbb0eaf12c93f52dc0ce3d7a99251d5217",
+      "acceptance": "Build without identity overrides and inspect the symbol keys for these three default values.",
+      "acceptanceSha256": "5b9bdc0f5895b9b3b9565d299ec6603a0f83aacc9cf8f662c5452ec0adb6bc49",
+      "tests": [
+        "Closure038_A",
+        "Closure038_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-043": {
+      "requirement": "DocForge shall recognize the proposed {#label} heading extension separately from CommonMark syntax.",
+      "requirementSha256": "cc8d3101ed854639f4cc76cdcad6bc1a512f47f6d70a704f045efc784ccc87db",
+      "acceptance": "Parse the manual's Installation heading and register its explicit label.",
+      "acceptanceSha256": "389abeb4d13cce8f913572fd80157ab5107e99b05bc7485c6822f93ea5169d35",
+      "tests": [
+        "Closure043_A",
+        "Closure043_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-044": {
+      "requirement": "DocForge shall parse xref destinations as domain:kind:canonical-name by splitting only the first two colons after xref:.",
+      "requirementSha256": "e03fa4726bff4722d5084c818f1ece9c9ef75d24c5aecc1af251dbc81bcd74fe",
+      "acceptance": "Parse a std label and a .NET XML documentation ID with additional colons without truncating the canonical name.",
+      "acceptanceSha256": "2ef6cd864343a8eae89fceed6ef253dbf77819546304b1c0ae5396a0468be437",
+      "tests": [
+        "Closure044_A",
+        "Closure044_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-045": {
+      "requirement": "DocForge shall resolve relative page and image paths against the containing source file.",
+      "requirementSha256": "b872a2adfa97a8630fb9b8fd4764b831ce3388fac82c9295666e21efe2188b0c",
+      "acceptance": "A nested page links to a sibling page and nested image at the expected output paths.",
+      "acceptanceSha256": "249b7480882dcde9b719350610f268da09ac4b1a329fe89ff13aa3ef5d0043eb",
+      "tests": [
+        "Closure045_A",
+        "Closure045_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-046": {
+      "requirement": "DocForge shall resolve leading-slash authored page/image paths against the docset source root and render them under basePath.",
+      "requirementSha256": "8565656bfbeb18df22b7a1bc559ea6eb8a37950357f0059c4060cc1eb22733ff",
+      "acceptance": "A source-root image link from a nested page renders beneath /manual/ rather than the host root.",
+      "acceptanceSha256": "927ac4b933a056350d997d42752e96c17bd6caae5c6b88e4985c8b0e1a903426",
+      "tests": [
+        "Closure046_A",
+        "Closure046_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-048": {
+      "requirement": "DocForge shall register discovered symbols before reference resolution and render only resolved document nodes.",
+      "requirementSha256": "0ecced28a095c89af7a26a77b7f5c0fee64ca9321f528cee955dd4a7c9019038",
+      "acceptance": "A forward reference resolves; renderer instrumentation verifies it receives resolved semantic targets rather than raw syntax.",
+      "acceptanceSha256": "8c685f9766623d27739f963a60ed2df7413e55c82b12907484bcd9e7764f06d1",
+      "tests": [
+        "Closure048_A",
+        "Closure048_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-054": {
+      "requirement": "DocForge shall use configured navigation order for both the sidebar and previous/next links.",
+      "requirementSha256": "a70fa403807fb91c4b212bcafa29eb584d507c20a558de510921f44704dd918a",
+      "acceptance": "Swap two entries and verify both navigation surfaces change consistently.",
+      "acceptanceSha256": "0fa68048e5831e80a59bac95c44b0793e02221e5295165efb760547cbe949a08",
+      "tests": [
+        "Closure054_A",
+        "Closure054_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-055": {
+      "requirement": "DocForge shall use page titles by default and limit configured title overrides to navigation.",
+      "requirementSha256": "c785f5dc89ac15b4b895f4ea441866f24aa9078d9b9c0cd97cf537093612e81f",
+      "acceptance": "An override changes the sidebar label without changing the page heading or semantic label.",
+      "acceptanceSha256": "c0a725b91847930ec487a0b13ccd25d1a55898958b8d7d65543bc7ada05261fe",
+      "tests": [
+        "Closure055_A",
+        "Closure055_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-056": {
+      "requirement": "DocForge shall build and index unlisted pages while excluding them from previous/next navigation.",
+      "requirementSha256": "af8f56dce7f84e217accef15185c07db81819403e7a344dbce42d69937d38710",
+      "acceptance": "An unlisted fixture is reachable and searchable but absent from the ordered reading chain.",
+      "acceptanceSha256": "068866acb71c6c5c44784b6860c42e1adfc35479e0c579a5cc269b0af414778e",
+      "tests": [
+        "Closure056_A",
+        "Closure056_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-057": {
+      "requirement": "DocForge shall fail with the configuration location when navigation names a nonexistent page.",
+      "requirementSha256": "559259a34401d52bad0eccaad5b582895d4a5dabe62609b511d1287d2b2e0da1",
+      "acceptance": "A missing entry yields a diagnostic pointing to its configuration path rather than an unrelated source page.",
+      "acceptanceSha256": "083554f23fd87b2e71fb0374df73ea52618b7de5e8e3cd35d94c7d16352054ac",
+      "tests": [
+        "Closure057_A",
+        "Closure057_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-068": {
+      "requirement": "DocForge shall sort diagnostics by normalized relative path, line, column, code and message.",
+      "requirementSha256": "008223a75523d240928da4284bfb4e1e45a08f27dc19bf5edb1a2c951d182116",
+      "acceptance": "Permute discovery order and verify byte-identical ordered diagnostic entries.",
+      "acceptanceSha256": "0293bcf9ed3ad3ae9b71a19892b9ed2c6a5674a9587d580cf25a08d3b3b5c93d",
+      "tests": [
+        "Closure068_A",
+        "Closure068_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-113": {
+      "requirement": "DocForge shall key each symbol by project, version, locale, domain, kind and canonical name.",
+      "requirementSha256": "64b42e9b615e4cb1527843a426136b9b4505558538401a8a93590e5d3a7a9a60",
+      "acceptance": "Create symbols differing in each component and verify identity separation.",
+      "acceptanceSha256": "9d278b438750b92b4420cc071d73e4f544ac119fe1efdef65e3d8ff853776934",
+      "tests": [
+        "Closure113_A",
+        "Closure113_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-116": {
+      "requirement": "DocForge shall compare case-sensitive identifiers after Unicode NFC normalization.",
+      "requirementSha256": "2ae56bc10e8d7c9d3c8cbc13ba60e7b40b35fa2f701f34035cb583aab3d4e660",
+      "acceptance": "Composed/decomposed forms compare equal while differently cased labels remain distinct.",
+      "acceptanceSha256": "47440021df5901a80aaf8de863a5a19c1aae452e46c562f3367e53e263d5c162",
+      "tests": [
+        "Closure116_A",
+        "Closure116_B"
+      ],
+      "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    }
+  },
+  "scope": "Reviewed exact clauses with actual full Windows and Ubuntu WSL coverage graphs. Integrity and scoped source correspondence, not execution authentication. Textual LF/CRLF checkout equivalence is explicit; raw platform digests remain distinct.",
+  "schemaVersion": 1
+}

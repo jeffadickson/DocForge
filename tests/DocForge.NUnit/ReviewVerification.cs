@@ -7,6 +7,10 @@ public sealed class ReviewVerification
  [Test] public void CancelledBuildCommandNeverLaunches(){using var token=new CancellationTokenSource();token.Cancel();Assert.ThrowsAsync<OperationCanceledException>(async()=>await Commands.Run(Suite.Root,"absent-build-command",[],token.Token));}
  [Test] public void RequirementViewsSurviveCheckoutNewlineConversion(){
   var p=new TestProject();foreach(string relative in new[]{"requirements/docforge.sdoc","requirements/archive/baseline-r5.json","requirements/requirements.json","requirements/register.md","docs/developer-manual.md","docs/requirements-traceability.md"})p.Write(relative,File.ReadAllText(Path.Combine(Suite.Root,relative)).Replace("\r\n","\n").Replace("\n","\r\n"));
+  // This fixture tests generated-view newline portability; Verified evidence has its own guard cases.
+  string canonical=Path.Combine(p.Root,"requirements/docforge.sdoc");File.WriteAllText(canonical,File.ReadAllText(canonical).Replace("STATUS: Verified","STATUS: Proposed"));
+  Requirements.Execute(p.Root,true);
+  foreach(string relative in new[]{"requirements/docforge.sdoc","requirements/requirements.json","requirements/register.md","docs/requirements-traceability.md"}){string path=Path.Combine(p.Root,relative);File.WriteAllText(path,File.ReadAllText(path).Replace("\r\n","\n").Replace("\n","\r\n"));}
   Requirements.Execute(p.Root,false);
  }
  [Test] public void SourceCaptureDetectsChangedInputs()

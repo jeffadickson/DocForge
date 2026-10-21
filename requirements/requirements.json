@@ -3,7 +3,7 @@
   "project": "DocForge",
   "revision": 7,
   "canonicalSource": "requirements/docforge.sdoc",
-  "canonicalSha256": "6c37e67bdfbc1b56f76b42cef0040e16cf05de2ac33c3052bdb86085b500ee0e",
+  "canonicalSha256": "cb9c69ad3503032be7df79c8e02ca53f5740f40870ce7b3bf803e048f5f0721a",
   "trackerStatus": "Canonical StrictDoc catalogue",
   "requirements": [
     {
@@ -466,7 +466,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-031 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-031"
       ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
@@ -481,7 +481,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-032 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-032"
       ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
@@ -496,7 +496,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-033 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-033"
       ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
@@ -511,7 +511,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-034 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-034"
       ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
@@ -526,7 +526,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-035 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-035"
       ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
@@ -541,7 +541,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-036 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-036"
       ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
@@ -556,7 +556,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-037 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-037"
       ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
@@ -571,7 +571,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-038 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-038"
       ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
@@ -644,7 +644,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-043 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-043"
       ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
@@ -659,7 +659,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-044 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-044"
       ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
@@ -674,7 +674,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-045 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-045"
       ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
@@ -689,7 +689,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-046 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-046"
       ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
@@ -719,7 +719,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-048 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-048"
       ],
       "source": "docs/developer-manual.md#build-model",
       "kind": "Refinement"
@@ -807,7 +807,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-054 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-054"
       ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
@@ -821,7 +821,9 @@
       "acceptance": "An override changes the sidebar label without changing the page heading or semantic label.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "requirements/closure-evidence.json#/requirements/DOC-055"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -835,7 +837,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-056 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-056"
       ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
@@ -849,7 +851,9 @@
       "acceptance": "A missing entry yields a diagnostic pointing to its configuration path rather than an unrelated source page.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "requirements/closure-evidence.json#/requirements/DOC-057"
+      ],
       "source": "docs/developer-manual.md#proposed-author-workflow",
       "kind": "Refinement"
     },
@@ -1009,7 +1013,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-068 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-068"
       ],
       "source": "docs/developer-manual.md#output-and-diagnostics",
       "kind": "Refinement"
@@ -1676,7 +1680,7 @@
       "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-113 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-113"
       ],
       "source": "docs/developer-manual.md#build-model",
       "kind": "Refinement"
@@ -1718,7 +1722,9 @@
       "acceptance": "Composed/decomposed forms compare equal while differently cased labels remain distinct.",
       "status": "Proposed",
       "owner": "Unassigned",
-      "evidence": [],
+      "evidence": [
+        "requirements/closure-evidence.json#/requirements/DOC-116"
+      ],
       "source": "docs/developer-manual.md#author-content",
       "kind": "Refinement"
     },

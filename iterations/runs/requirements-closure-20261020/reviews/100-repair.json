@@ -1,0 +1,9 @@
+{
+  "outcome": "Repair approved",
+  "reviewer": "independent /root/close_review100",
+  "repair": "Newline-only fixture regenerates fixture-local Proposed views before CRLF conversion; production guard unchanged",
+  "focusedRepair": "132passed0failed0skipped",
+  "initialFailure": "Full100:694passed1failed7skipped; missing closure ledger in temporary newline fixture",
+  "checkpoint": 100,
+  "evidencePolicy": "All statuses reopened pending renewed source-bound Windows/Linux receipts; original evidence preserved"
+}

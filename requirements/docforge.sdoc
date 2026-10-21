@@ -534,7 +534,7 @@ TITLE: Configuration discovery
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-031 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-031
 STATEMENT: >>>
 DocForge shall load --config when supplied and otherwise only ./docforge.json, without searching ancestor directories.
 <<<
@@ -553,7 +553,7 @@ TITLE: Configuration path resolution
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-032 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-032
 STATEMENT: >>>
 DocForge shall resolve --config relative to the working directory and configured paths relative to the selected configuration file.
 <<<
@@ -572,7 +572,7 @@ TITLE: Configuration version validation
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-033 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-033
 STATEMENT: >>>
 DocForge shall require schemaVersion 1 and reject unknown configuration keys.
 <<<
@@ -591,7 +591,7 @@ TITLE: Configuration precedence
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-034 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-034
 STATEMENT: >>>
 DocForge shall apply CLI settings over explicit configuration over defaults, without environment-variable configuration overrides.
 <<<
@@ -610,7 +610,7 @@ TITLE: Native configuration defaults
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-035 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-035
 STATEMENT: >>>
 DocForge shall apply the documented source, output, cache, basePath, entry, strict, mode, Python-enable and navigation defaults in native mode.
 <<<
@@ -629,7 +629,7 @@ TITLE: Nonoverwriting initialization
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-036 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-036
 STATEMENT: >>>
 DocForge shall refuse to overwrite existing files during init.
 <<<
@@ -648,7 +648,7 @@ TITLE: CLI help
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-037 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-037
 STATEMENT: >>>
 DocForge shall provide help for the proposed init, build and serve command interfaces.
 <<<
@@ -667,7 +667,7 @@ TITLE: Native identity defaults
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-038 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-038
 STATEMENT: >>>
 DocForge shall use local/current/en as default project/version/locale identity namespaces before versioned publishing is enabled.
 <<<
@@ -762,7 +762,7 @@ TITLE: Explicit Markdown heading labels
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-043 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-043
 STATEMENT: >>>
 DocForge shall recognize the proposed {#label} heading extension separately from CommonMark syntax.
 <<<
@@ -781,7 +781,7 @@ TITLE: Semantic link grammar
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-044 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-044
 STATEMENT: >>>
 DocForge shall parse xref destinations as domain:kind:canonical-name by splitting only the first two colons after xref:.
 <<<
@@ -800,7 +800,7 @@ TITLE: Source-relative content paths
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-045 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-045
 STATEMENT: >>>
 DocForge shall resolve relative page and image paths against the containing source file.
 <<<
@@ -819,7 +819,7 @@ TITLE: Docset-root content paths
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-046 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-046
 STATEMENT: >>>
 DocForge shall resolve leading-slash authored page/image paths against the docset source root and render them under basePath.
 <<<
@@ -857,7 +857,7 @@ TITLE: Build pipeline order
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#build-model
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-048 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-048
 STATEMENT: >>>
 DocForge shall register discovered symbols before reference resolution and render only resolved document nodes.
 <<<
@@ -971,7 +971,7 @@ TITLE: Navigation ordering
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-054 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-054
 STATEMENT: >>>
 DocForge shall use configured navigation order for both the sidebar and previous/next links.
 <<<
@@ -990,7 +990,7 @@ TITLE: Navigation title overrides
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-055
 STATEMENT: >>>
 DocForge shall use page titles by default and limit configured title overrides to navigation.
 <<<
@@ -1009,7 +1009,7 @@ TITLE: Unlisted page behavior
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-056 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-056
 STATEMENT: >>>
 DocForge shall build and index unlisted pages while excluding them from previous/next navigation.
 <<<
@@ -1028,7 +1028,7 @@ TITLE: Missing navigation target
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#proposed-author-workflow
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-057
 STATEMENT: >>>
 DocForge shall fail with the configuration location when navigation names a nonexistent page.
 <<<
@@ -1237,7 +1237,7 @@ TITLE: Deterministic diagnostic ordering
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#output-and-diagnostics
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-068 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-068
 STATEMENT: >>>
 DocForge shall sort diagnostics by normalized relative path, line, column, code and message.
 <<<
@@ -2092,7 +2092,7 @@ TITLE: Full symbol identity
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#build-model
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-113 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-113
 STATEMENT: >>>
 DocForge shall key each symbol by project, version, locale, domain, kind and canonical name.
 <<<
@@ -2149,7 +2149,7 @@ TITLE: Identifier normalization
 MILESTONE: M1
 SOURCE: docs/developer-manual.md#author-content
 OWNER: Unassigned
-EVIDENCE: None
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-116
 STATEMENT: >>>
 DocForge shall compare case-sensitive identifiers after Unicode NFC normalization.
 <<<

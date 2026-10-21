@@ -223,6 +223,6 @@
       "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
     }
   },
-  "scope": "Acceptance plan only until actual source-bound Windows/Linux runs are recorded; integrity is not authenticity.",
+  "scope": "Renewal plan after newline-fixture repair. Original passing receipts and the failed post-closure full run are preserved; fresh committed-source Windows/Linux receipts are required.",
   "schemaVersion": 1
 }

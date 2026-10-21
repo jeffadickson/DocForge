@@ -5870,7 +5870,7 @@
       "acceptance": "Build in a child directory with an ancestor config and confirm missing-config failure; explicit --config selects that file.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-031 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-031"
       ],
       "assignments": [
         {
@@ -5878,6 +5878,12 @@
           "iteration": 6,
           "summary": "Resolve explicit configuration and project-relative paths",
           "journal": "iterations/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 91,
+          "summary": "Close DOC-031 and DOC-032 against their passing dual-platform acceptance pairs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -5909,7 +5915,7 @@
       "acceptance": "Invoke the same configuration from two working directories and compare resolved input and output paths.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-032 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-032"
       ],
       "assignments": [
         {
@@ -5917,6 +5923,12 @@
           "iteration": 6,
           "summary": "Resolve explicit configuration and project-relative paths",
           "journal": "iterations/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 91,
+          "summary": "Close DOC-031 and DOC-032 against their passing dual-platform acceptance pairs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -5969,7 +5981,7 @@
       "acceptance": "Omitted/unsupported schema versions and a misspelled key fail before parsing sources.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-033 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-033"
       ],
       "assignments": [
         {
@@ -6007,6 +6019,12 @@
           "iteration": 20,
           "summary": "Exercise unsafe publication variants and NFC identity collisions",
           "journal": "iterations/runs/coverage-20261018/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 92,
+          "summary": "Close DOC-033 and DOC-034 against their passing dual-platform acceptance pairs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -6059,7 +6077,7 @@
       "acceptance": "Supply conflicting values through each channel and verify the documented precedence.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-034 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-034"
       ],
       "assignments": [
         {
@@ -6067,6 +6085,12 @@
           "iteration": 37,
           "summary": "Validate mode applicability and retain explicit strict CLI overrides",
           "journal": "iterations/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 92,
+          "summary": "Close DOC-033 and DOC-034 against their passing dual-platform acceptance pairs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -6098,7 +6122,7 @@
       "acceptance": "A minimal schemaVersion-only config resolves to the exact defaults listed in the manual.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-035 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-035"
       ],
       "assignments": [
         {
@@ -6118,6 +6142,12 @@
           "iteration": 240,
           "summary": "Verify explicit substitutions render extension-free localized text",
           "journal": "iterations/runs/evolution-20261019/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 93,
+          "summary": "Close DOC-035 and DOC-036 against their passing dual-platform acceptance pairs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -6149,7 +6179,7 @@
       "acceptance": "Initialize over an existing config or authored page and verify nonzero outcome and unchanged file bytes.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-036 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-036"
       ],
       "assignments": [
         {
@@ -6168,6 +6198,12 @@
           "run": "requirements-closure-20261020",
           "iteration": 52,
           "summary": "DOC-036: an authored page alone prevents partial initialization",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 93,
+          "summary": "Close DOC-035 and DOC-036 against their passing dual-platform acceptance pairs",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
@@ -6221,7 +6257,7 @@
       "acceptance": "The help output documents config, strict, diagnostics, host and port flags in the manual's examples.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-037 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-037"
       ],
       "assignments": [
         {
@@ -6265,6 +6301,12 @@
           "iteration": 54,
           "summary": "DOC-037: JSON help is available before configuration loading",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 94,
+          "summary": "Close DOC-037 and DOC-038 against their passing dual-platform acceptance pairs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -6296,7 +6338,7 @@
       "acceptance": "Build without identity overrides and inspect the symbol keys for these three default values.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-038 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-038"
       ],
       "assignments": [
         {
@@ -6315,6 +6357,12 @@
           "run": "requirements-closure-20261020",
           "iteration": 56,
           "summary": "DOC-038: default semantic keys precede publication without overrides",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 94,
+          "summary": "Close DOC-037 and DOC-038 against their passing dual-platform acceptance pairs",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
@@ -6647,7 +6695,7 @@
       "acceptance": "Parse the manual's Installation heading and register its explicit label.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-043 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-043"
       ],
       "assignments": [
         {
@@ -6673,6 +6721,12 @@
           "iteration": 58,
           "summary": "DOC-043: explicit Installation label survives HTML publication",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 95,
+          "summary": "Close DOC-043 and DOC-044 against their passing dual-platform acceptance pairs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": []
@@ -6682,7 +6736,7 @@
       "acceptance": "Parse a std label and a .NET XML documentation ID with additional colons without truncating the canonical name.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-044 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-044"
       ],
       "assignments": [
         {
@@ -6708,6 +6762,12 @@
           "iteration": 60,
           "summary": "DOC-044: canonical XML documentation colons remain part of member identity",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 95,
+          "summary": "Close DOC-043 and DOC-044 against their passing dual-platform acceptance pairs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": []
@@ -6717,7 +6777,7 @@
       "acceptance": "A nested page links to a sibling page and nested image at the expected output paths.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-045 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-045"
       ],
       "assignments": [
         {
@@ -6761,6 +6821,12 @@
           "iteration": 62,
           "summary": "DOC-045: nested source-relative image is published at its source route",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 96,
+          "summary": "Close DOC-045 and DOC-046 against their passing dual-platform acceptance pairs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -6792,7 +6858,7 @@
       "acceptance": "A source-root image link from a nested page renders beneath /manual/ rather than the host root.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-046 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-046"
       ],
       "assignments": [
         {
@@ -6811,6 +6877,12 @@
           "run": "requirements-closure-20261020",
           "iteration": 64,
           "summary": "DOC-046: source-root image bytes are copied independently of nesting",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 96,
+          "summary": "Close DOC-045 and DOC-046 against their passing dual-platform acceptance pairs",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
@@ -6862,7 +6934,7 @@
       "acceptance": "A forward reference resolves; renderer instrumentation verifies it receives resolved semantic targets rather than raw syntax.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-048 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-048"
       ],
       "assignments": [
         {
@@ -6881,6 +6953,12 @@
           "run": "requirements-closure-20261020",
           "iteration": 66,
           "summary": "DOC-048: observe resolved semantic links at the real renderer boundary",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 97,
+          "summary": "Close DOC-048 and DOC-054 against their passing dual-platform acceptance pairs",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
@@ -7165,7 +7243,7 @@
       "acceptance": "Swap two entries and verify both navigation surfaces change consistently.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-054 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-054"
       ],
       "assignments": [
         {
@@ -7203,6 +7281,12 @@
           "iteration": 68,
           "summary": "DOC-054: navigation swaps consistently reverse previous and next links",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 97,
+          "summary": "Close DOC-048 and DOC-054 against their passing dual-platform acceptance pairs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -7233,7 +7317,9 @@
       "status": "Proposed",
       "acceptance": "An override changes the sidebar label without changing the page heading or semantic label.",
       "verification": "full-acceptance-pending",
-      "evidence": [],
+      "evidence": [
+        "requirements/closure-evidence.json#/requirements/DOC-055"
+      ],
       "assignments": [
         {
           "run": "coverage-20261018",
@@ -7270,6 +7356,12 @@
           "iteration": 70,
           "summary": "DOC-055: title overrides preserve semantic label identity and target title",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 98,
+          "summary": "Close DOC-055 and DOC-056 against their passing dual-platform acceptance pairs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": []
@@ -7279,7 +7371,7 @@
       "acceptance": "An unlisted fixture is reachable and searchable but absent from the ordered reading chain.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-056 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-056"
       ],
       "assignments": [
         {
@@ -7317,6 +7409,12 @@
           "iteration": 72,
           "summary": "DOC-056: unlisted pages do not join sidebars or the reading chain",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 98,
+          "summary": "Close DOC-055 and DOC-056 against their passing dual-platform acceptance pairs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -7347,7 +7445,9 @@
       "status": "Proposed",
       "acceptance": "A missing entry yields a diagnostic pointing to its configuration path rather than an unrelated source page.",
       "verification": "full-acceptance-pending",
-      "evidence": [],
+      "evidence": [
+        "requirements/closure-evidence.json#/requirements/DOC-057"
+      ],
       "assignments": [
         {
           "run": "coverage-20261018",
@@ -7371,6 +7471,12 @@
           "run": "requirements-closure-20261020",
           "iteration": 74,
           "summary": "DOC-057: explicitly named config paths remain the navigation diagnostic source",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 99,
+          "summary": "Close DOC-057 and DOC-068 against their passing dual-platform acceptance pairs",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
@@ -7992,7 +8098,7 @@
       "acceptance": "Permute discovery order and verify byte-identical ordered diagnostic entries.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-068 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-068"
       ],
       "assignments": [
         {
@@ -8011,6 +8117,12 @@
           "run": "requirements-closure-20261020",
           "iteration": 76,
           "summary": "DOC-068: filesystem creation order leaves actual build diagnostics unchanged",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 99,
+          "summary": "Close DOC-057 and DOC-068 against their passing dual-platform acceptance pairs",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
@@ -11707,7 +11819,7 @@
       "acceptance": "Create symbols differing in each component and verify identity separation.",
       "verification": "full-acceptance-pending",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-113 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-113"
       ],
       "assignments": [
         {
@@ -11738,6 +11850,12 @@
           "run": "requirements-closure-20261020",
           "iteration": 78,
           "summary": "DOC-113: scoped lookups select their exact full-identity target",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 100,
+          "summary": "Close DOC-113 and DOC-116 against their passing dual-platform acceptance pairs",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
@@ -11880,7 +11998,9 @@
       "status": "Proposed",
       "acceptance": "Composed/decomposed forms compare equal while differently cased labels remain distinct.",
       "verification": "full-acceptance-pending",
-      "evidence": [],
+      "evidence": [
+        "requirements/closure-evidence.json#/requirements/DOC-116"
+      ],
       "assignments": [
         {
           "run": "coverage-20261018",
@@ -11928,6 +12048,12 @@
           "run": "requirements-closure-20261020",
           "iteration": 80,
           "summary": "DOC-116: differently cased labels remain independent resolved targets",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 100,
+          "summary": "Close DOC-113 and DOC-116 against their passing dual-platform acceptance pairs",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
