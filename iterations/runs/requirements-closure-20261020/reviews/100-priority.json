@@ -1,0 +1,8 @@
+{
+  "execution": "132 passed, 0 failed, 0 skipped; renew complete source receipts before closure",
+  "repair": "Invert lower-priority codes in diagnostic precedence fixture so code-before-column fails",
+  "outcome": "Reviewed and approved",
+  "checkpoint": 100,
+  "preserved": "7cafcd2 full Windows695/0/7 and Ubuntu698/0/4 under renewal-1",
+  "reviewer": "independent /root/close_review100"
+}
