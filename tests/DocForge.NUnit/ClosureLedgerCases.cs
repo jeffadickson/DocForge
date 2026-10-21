@@ -7,13 +7,13 @@ public sealed class ClosureLedgerCases
 {
  sealed class Fixture {
   public string Root {get;}=new TestProject().Root;
-  public JsonArray Rows {get;}=new(new JsonObject{["id"]="DOC-031",["acceptance"]="Acceptance fixture."});
+  public JsonArray Rows {get;}=new(new JsonObject{["id"]="DOC-031",["requirement"]="DocForge shall exercise the fixture.",["acceptance"]="Acceptance fixture."});
   public JsonObject Ledger {get;}
   public JsonObject Claim=>Ledger["requirements"]!["DOC-031"]!.AsObject();
   public string Dir(string platform)=>Path.Combine(Root,"evidence",platform);
   public JsonObject Run(string platform)=>Ledger["runs"]!.AsArray().Single(r=>Data.Text(r!["platform"])==platform)!.AsObject();
   public Fixture(){Directory.CreateDirectory(Path.Combine(Root,"src"));File.WriteAllText(Path.Combine(Root,"src/probe.cs"),"// fixed compiler input\n");Commands.Git(Root,"init");Commands.Git(Root,"add","src");Commands.Git(Root,"-c","user.name=DocForge fixture","-c","user.email=fixture@example.invalid","commit","-m","fixture");string commit=Commands.Git(Root,"rev-parse","HEAD");
-   Ledger=new JsonObject{["schemaVersion"]=1,["sourceCommit"]=commit,["requirements"]=new JsonObject{["DOC-031"]=new JsonObject{["acceptance"]="Acceptance fixture.",["acceptanceSha256"]=ClosureEvidence.AcceptanceHash("Acceptance fixture."),["tests"]=new JsonArray("Closure031_A")}},["runs"]=new JsonArray()};
+   Ledger=new JsonObject{["schemaVersion"]=1,["sourceCommit"]=commit,["requirements"]=new JsonObject{["DOC-031"]=new JsonObject{["requirement"]="DocForge shall exercise the fixture.",["requirementSha256"]=ClosureEvidence.AcceptanceHash("DocForge shall exercise the fixture."),["acceptance"]="Acceptance fixture.",["acceptanceSha256"]=ClosureEvidence.AcceptanceHash("Acceptance fixture."),["tests"]=new JsonArray("Closure031_A")}},["runs"]=new JsonArray()};
    foreach(string platform in new[]{"windows","linux"}){string d=Dir(platform);Directory.CreateDirectory(d);Data.Write(Path.Combine(d,"inputs.json"),new{sourceParent=commit,files=new Dictionary<string,string>{{"src/probe.cs",Data.HashFile(Path.Combine(Root,"src/probe.cs"))}}});Trx(platform,"<UnitTestResult testName=\"Closure031_A\" outcome=\"Passed\"/>");Data.Write(Path.Combine(d,"verification.json"),new{sourceParent=commit,outcome="passed",platform=platform=="windows"?"Microsoft Windows":"Ubuntu Linux",tests=new{Passed=1,Failed=0,NotExecuted=0}});Ledger["runs"]!.AsArray().Add(new JsonObject{["platform"]=platform,["directory"]="evidence/"+platform});Refresh(platform);}Save();
   }
   public void Trx(string platform,string results,string summary="Completed")=>File.WriteAllText(Path.Combine(Dir(platform),"results.trx"),"<TestRun xmlns=\"http://microsoft.com/schemas/VisualStudio/TeamTest/2010\"><Results>"+results+"</Results><ResultSummary outcome=\""+summary+"\"/></TestRun>");
@@ -56,4 +56,14 @@ public sealed class ClosureLedgerCases
 [Test]public void ChangedCompilerSourceFails()=>Reject(f=>File.WriteAllText(Path.Combine(f.Root,"src/probe.cs"),"// changed\n"),"git exited");
 [Test]public void UntrackedCompilerSourceFails()=>Reject(f=>File.WriteAllText(Path.Combine(f.Root,"src/extra.cs"),"// extra\n"),"input set changed");
  [Test]public void BorrowedRequirementCaseFails()=>Reject(f=>f.Claim["tests"]=new JsonArray("Closure032_A"),"does not match its requirement");
+ [Test]public void CanonicalVerifiedRequiresTheBoundReference(){var f=new Fixture();f.Rows[0]!["status"]="Verified";f.Rows[0]!["evidence"]=new JsonArray("some old evidence");Assert.That(Assert.Throws<InvalidDataException>(()=>Requirements.ValidateVerified(f.Root,f.Rows))!.Message,Does.Contain("not the bound closure"));f.Rows[0]!["evidence"]=new JsonArray(ClosureEvidence.Ledger+"#/requirements/DOC-031");Assert.DoesNotThrow(()=>Requirements.ValidateVerified(f.Root,f.Rows));}
+ [Test]public void CanonicalUnclaimedVerifiedRequirementFails(){var f=new Fixture();f.Rows.Add(new JsonObject{["id"]="DOC-032",["status"]="Verified",["evidence"]=new JsonArray("nonempty")});Assert.That(Assert.Throws<InvalidDataException>(()=>Requirements.ValidateVerified(f.Root,f.Rows))!.Message,Does.Contain("lacks a bound closure claim"));}
+ [Test]public void DirtyCapturedCompilerInputFails()=>Reject(f=>f.Capture("windows",c=>c["files"]!["src/probe.cs"]=Data.Hash(System.Text.Encoding.UTF8.GetBytes("// different tested source\n"))),"Captured closure input changed");
+ [Test]public void MissingCapturedInputFails()=>Reject(f=>f.Capture("windows",c=>c["files"]!.AsObject().Remove("src/probe.cs")),"Captured closure input set");
+ [Test]public void ExtraCapturedInputFails()=>Reject(f=>f.Capture("windows",c=>c["files"]!["src/extra.cs"]=new string('a',64)),"Captured closure input set");
+ [Test]public void CrLfCheckoutVariantPasses(){var f=new Fixture();string source=File.ReadAllText(Path.Combine(f.Root,"src/probe.cs")).Replace("\r\n","\n").Replace("\n","\r\n");f.Capture("windows",c=>c["files"]!["src/probe.cs"]=Data.Hash(System.Text.Encoding.UTF8.GetBytes(source)));f.Save();Assert.DoesNotThrow(()=>f.Validate());}
+ [Test]public void UntrackedRootLockfileFails()=>Reject(f=>File.WriteAllText(Path.Combine(f.Root,"packages.lock.json"),"{}"),"input set changed");
+ [Test]public void UntrackedExampleFails()=>Reject(f=>{Directory.CreateDirectory(Path.Combine(f.Root,"examples"));File.WriteAllText(Path.Combine(f.Root,"examples/runtime.md"),"changed runtime fixture");},"input set changed");
+ [Test]public void TraversingEvidencePathFails()=>Reject(f=>f.Run("windows")["directory"]="../outside","archived");
+ [Test]public void ChangedNormativeStatementFails()=>Reject(f=>f.Rows[0]!["requirement"]="DocForge shall do something different.","Stale normative binding");
 }

@@ -5,7 +5,7 @@ public static class EvidenceIndex
 {
  public static JsonObject Generate(string root)
  {
-  var requirements=new JsonObject();foreach(var row in Data.Read(Path.Combine(root,"requirements/requirements.json"))["requirements"]!.AsArray().Select(r=>r!))requirements[Data.Text(row["id"])]=new JsonObject{["status"]=row["status"]?.DeepClone(),["acceptance"]=row["acceptance"]?.DeepClone(),["verification"]="full-acceptance-pending",["assignments"]=new JsonArray(),["cases"]=new JsonArray()};
+  var requirements=new JsonObject();foreach(var row in Data.Read(Path.Combine(root,"requirements/requirements.json"))["requirements"]!.AsArray().Select(r=>r!))requirements[Data.Text(row["id"])]=new JsonObject{["status"]=row["status"]?.DeepClone(),["acceptance"]=row["acceptance"]?.DeepClone(),["verification"]=Data.Text(row["status"])=="Verified"?"canonical-verified-see-bound-evidence":"full-acceptance-pending",["evidence"]=row["evidence"]?.DeepClone()??new JsonArray(),["assignments"]=new JsonArray(),["cases"]=new JsonArray()};
   var reports=new JsonArray();var reviews=new JsonArray();var unmapped=new JsonArray();var warnings=new JsonArray();
   var runs=new List<(string Name,string Path)>{("original-150",Path.Combine(root,"iterations"))};string runRoot=Path.Combine(root,"iterations/runs");if(Directory.Exists(runRoot))runs.AddRange(Directory.EnumerateDirectories(runRoot).Order(StringComparer.Ordinal).Select(p=>(Path.GetFileName(p),p)));
   foreach(var (name,directory) in runs){

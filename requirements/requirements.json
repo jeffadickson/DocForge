@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "project": "DocForge",
-  "revision": 6,
+  "revision": 7,
   "canonicalSource": "requirements/docforge.sdoc",
   "canonicalSha256": "6c37e67bdfbc1b56f76b42cef0040e16cf05de2ac33c3052bdb86085b500ee0e",
   "trackerStatus": "Canonical StrictDoc catalogue",
