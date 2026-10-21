@@ -1,0 +1,90 @@
+[
+  {
+    "target": "Validate",
+    "project": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build.proj",
+    "start": "2026-10-20T19:44:12.380596-07:00",
+    "end": "2026-10-20T19:44:12.3952394-07:00",
+    "seconds": 0.0146434,
+    "success": true
+  },
+  {
+    "target": "Prepare",
+    "project": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build.proj",
+    "start": "2026-10-20T19:44:12.3955028-07:00",
+    "end": "2026-10-20T19:44:13.9011641-07:00",
+    "seconds": 1.5056613,
+    "success": true
+  },
+  {
+    "target": "Compile",
+    "project": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build.proj",
+    "start": "2026-10-20T19:44:13.9012268-07:00",
+    "end": "2026-10-20T19:44:42.6465254-07:00",
+    "seconds": 28.7452986,
+    "success": true
+  },
+  {
+    "target": "Capture",
+    "project": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build.proj",
+    "start": "2026-10-20T19:44:42.6465972-07:00",
+    "end": "2026-10-20T19:44:43.2249437-07:00",
+    "seconds": 0.5783465,
+    "success": true
+  },
+  {
+    "target": "Check",
+    "project": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\tools\\build-job.proj",
+    "start": "2026-10-20T19:44:43.2511708-07:00",
+    "end": "2026-10-20T19:44:43.5947768-07:00",
+    "seconds": 0.343606,
+    "success": true
+  },
+  {
+    "target": "Check",
+    "project": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\tools\\build-job.proj",
+    "start": "2026-10-20T19:44:43.8369475-07:00",
+    "end": "2026-10-20T19:44:44.4288359-07:00",
+    "seconds": 0.5918884,
+    "success": true
+  },
+  {
+    "target": "Check",
+    "project": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\tools\\build-job.proj",
+    "start": "2026-10-20T19:44:43.8240489-07:00",
+    "end": "2026-10-20T19:44:44.4748151-07:00",
+    "seconds": 0.6507662,
+    "success": true
+  },
+  {
+    "target": "Check",
+    "project": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\tools\\build-job.proj",
+    "start": "2026-10-20T19:44:43.822229-07:00",
+    "end": "2026-10-20T19:44:46.5330942-07:00",
+    "seconds": 2.7108652,
+    "success": true
+  },
+  {
+    "target": "Check",
+    "project": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\tools\\build-job.proj",
+    "start": "2026-10-20T19:44:43.6549108-07:00",
+    "end": "2026-10-20T19:46:26.7062406-07:00",
+    "seconds": 103.0513298,
+    "success": true
+  },
+  {
+    "target": "Checks",
+    "project": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build.proj",
+    "start": "2026-10-20T19:44:43.2250139-07:00",
+    "end": "2026-10-20T19:46:26.7173513-07:00",
+    "seconds": 103.4923374,
+    "success": true
+  },
+  {
+    "target": "Verify",
+    "project": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build.proj",
+    "start": "2026-10-20T19:46:26.7179382-07:00",
+    "end": "2026-10-20T19:46:28.119437-07:00",
+    "seconds": 1.4014988,
+    "success": true
+  }
+]

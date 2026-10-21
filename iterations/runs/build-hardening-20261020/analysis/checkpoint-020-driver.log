@@ -1,0 +1,51 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  DocForge.Build -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Build\Release\net10.0\DocForge.Build.dll
+  DocForge.Core -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Core\Release\net10.0\DocForge.Core.dll
+  DocForge.Cli -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Cli\Release\net10.0\DocForge.Cli.dll
+  DocForge.Tests -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Tests\Release\net10.0\DocForge.Tests.dll
+  DocForge.NUnit -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+BinaryLogger wrote to: C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-20-9af1b6a932934dfb8301c79addfefa5f-compile.binlog
+
+Time Elapsed 00:00:38.74
+PASS: evidence-index
+  41 local documentation links checked (no network or interpreter).
+  PASS: documentation
+  Completed independent check: documentation
+  PASS: evidence-index
+  Completed independent check: evidence-index
+  Test run for C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-020-9af1b6a932934dfb8301c79addfefa5f\compiled\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll (.NETCoreApp,Version=v10.0)
+  A total of 1 test files matched the specified pattern.
+  300 records, 12 checkpoint commits/builds, 6 NUnit/Coverlet checkpoints and exact frozen source/artifacts verified.
+  PASS: audit
+  Completed independent check: audit
+    Failed FailedMoveLeavesNoTemporaryFile [59 ms]
+EXEC : error Message:  [C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tools\build-job.proj]
+       Assert.That(()=>Data.Write(target,new{x=1}), Throws.InstanceOf<IOException>())
+    Expected: instance of <System.IO.IOException>
+    But was:  <System.UnauthorizedAccessException: Access to the path is denied.
+     at System.IO.FileSystem.MoveFile(String sourceFullPath, String destFullPath, Boolean overwrite)
+     at DocForge.Build.Data.Write(String path, Object value) in C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tools\DocForge.Build\Program.cs:line 16
+     at DocForge.NUnitTests.HardeningDataCases.<>c__DisplayClass2_0.<FailedMoveLeavesNoTemporaryFile>b__0() in C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tests\DocForge.NUnit\HardeningDataCases.cs:line 9
+     at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+     at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  --- End of stack trace from previous location ---
+     at NUnit.Framework.Internal.ExceptionHelper.Rethrow(Exception exception)
+     at NUnit.Framework.Internal.Reflect.DynamicInvokeWithTransparentExceptions(Delegate delegate)
+     at NUnit.Framework.Internal.ExceptionHelper.RecordException(Delegate parameterlessDelegate, String parameterName)>
+  
+    Stack Trace:
+       at DocForge.NUnitTests.HardeningDataCases.FailedMoveLeavesNoTemporaryFile() in C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tests\DocForge.NUnit\HardeningDataCases.cs:line 9
+  
+  1)    at DocForge.NUnitTests.HardeningDataCases.FailedMoveLeavesNoTemporaryFile() in C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tests\DocForge.NUnit\HardeningDataCases.cs:line 9
+  
+  
+  Results File: C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-020-9af1b6a932934dfb8301c79addfefa5f\results.trx
+  
+  Failed!  - Failed:     1, Passed:    49, Skipped:     0, Total:    50, Duration: 2 s - DocForge.NUnit.dll (net10.0)
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tools\build-job.proj(13,3): error MSB3073: The command "dotnet test "C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\./tests/DocForge.NUnit/DocForge.NUnit.csproj" -c Release -p:BuildRoot="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-020-9af1b6a932934dfb8301c79addfefa5f/compiled" --no-build --no-restore --settings "C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\./tools/development/tests.runsettings" --logger "trx;LogFileName=results.trx" --results-directory "C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-020-9af1b6a932934dfb8301c79addfefa5f"  --filter "FullyQualifiedName~BuildArgumentCases|FullyQualifiedName~BuildToolCases|FullyQualifiedName~ReviewVerification|FullyQualifiedName~Hardening"" exited with code 1.

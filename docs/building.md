@@ -79,3 +79,9 @@ Focused hardening checkpoints may explicitly reuse a compiler directory only in
 sequential runs. Full verification uses the default isolated compiler directory;
 sharing an explicit CompileRoot across concurrent invocations is unsupported.
 Acceptance remains manual-only and invokes the maintained PackagePair target.
+
+The [100-iteration build hardening run](../iterations/runs/build-hardening-20261020/README.md)
+records ten reviewed local checkpoints, full Windows and Ubuntu WSL graphs,
+repeated controlled package acceptance, matching-scope timing measurements and
+incremental output hashes. It distinguishes candidate code validation from the
+later documentation/evidence commit and retains failed attempts and skip reasons.

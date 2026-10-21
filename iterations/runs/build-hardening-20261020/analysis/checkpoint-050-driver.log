@@ -1,0 +1,51 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  DocForge.Build -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Build\Release\net10.0\DocForge.Build.dll
+  DocForge.Core -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Core\Release\net10.0\DocForge.Core.dll
+  DocForge.Cli -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Cli\Release\net10.0\DocForge.Cli.dll
+  DocForge.Tests -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Tests\Release\net10.0\DocForge.Tests.dll
+  DocForge.NUnit -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+BinaryLogger wrote to: C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-50-8f07915dac164689a030d4bbd1f9d5f3-compile.binlog
+
+Time Elapsed 00:00:14.69
+PASS: evidence-index
+  41 local documentation links checked (no network or interpreter).
+  PASS: documentation
+  Completed independent check: documentation
+  PASS: evidence-index
+  Completed independent check: evidence-index
+  Test run for C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-050-8f07915dac164689a030d4bbd1f9d5f3\compiled\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll (.NETCoreApp,Version=v10.0)
+  A total of 1 test files matched the specified pattern.
+  300 records, 12 checkpoint commits/builds, 6 NUnit/Coverlet checkpoints and exact frozen source/artifacts verified.
+  PASS: audit
+  Completed independent check: audit
+    Skipped ProbeDetectsTamperedPayload [35 ms]
+    Skipped CurrentRunHasContiguousRealArtifactRecords [2 ms]
+    Skipped CurrentSnapshotMatchesActualSources [< 1 ms]
+    Skipped Acceptance: filesystem links cannot escape source roots [8 ms]
+    Skipped Acceptance: pinned Sphinx builds separately and strict failure preserves publication [1 ms]
+    Skipped ReplacedOutputLinkCannotDiscardBackup [7 ms]
+  Results File: C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-050-8f07915dac164689a030d4bbd1f9d5f3\results.trx
+  
+  Passed!  - Failed:     0, Passed:   556, Skipped:     6, Total:   562, Duration: 1 m 10 s - DocForge.NUnit.dll (net10.0)
+  
+  Attachments:
+    C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-050-8f07915dac164689a030d4bbd1f9d5f3\5e54927e-6141-4cf5-b2c4-9b1f28121e26\coverage.cobertura.xml
+    C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-050-8f07915dac164689a030d4bbd1f9d5f3\5e54927e-6141-4cf5-b2c4-9b1f28121e26\coverage.opencover.xml
+  2026-10-20T19:28:59: Arguments
+  2026-10-20T19:28:59:  -reports:C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-050-8f07915dac164689a030d4bbd1f9d5f3\5e54927e-6141-4cf5-b2c4-9b1f28121e26\coverage.cobertura.xml;C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-050-8f07915dac164689a030d4bbd1f9d5f3\jeffd_OPTIPLEX7090_2026-10-20_19_27_47\In\OPTIPLEX7090\coverage.cobertura.xml
+  2026-10-20T19:28:59:  -targetdir:C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-050-8f07915dac164689a030d4bbd1f9d5f3/html
+  2026-10-20T19:28:59:  -reporttypes:Html;JsonSummary;TextSummary
+  2026-10-20T19:29:00: Writing report file 'C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-050-8f07915dac164689a030d4bbd1f9d5f3/html\index.html'
+  2026-10-20T19:29:00: Writing report file 'C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-050-8f07915dac164689a030d4bbd1f9d5f3/html\Summary.json'
+  2026-10-20T19:29:00: Writing report file 'C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-050-8f07915dac164689a030d4bbd1f9d5f3/html\Summary.txt'
+  2026-10-20T19:29:00: Report generation took 0.7 seconds
+  Completed independent check: tests
+  PASS: source-check
+  {"outcome":"failed","tests":{"Passed":556,"Failed":0,"NotExecuted":6}}
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build.proj(34,3): error MSB3073: The command "dotnet "C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-050-8f07915dac164689a030d4bbd1f9d5f3/compiled/bin/DocForge.Build/Release/net10.0/DocForge.Build.dll" report --directory "C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-050-8f07915dac164689a030d4bbd1f9d5f3"" exited with code 1.

@@ -1,0 +1,18 @@
+{
+  "changedInputs": [
+    "docs/building.md",
+    "docs/implementation-status.md",
+    "docs/requirements-workflow.md"
+  ],
+  "fullInputCaptureSha256": "b71b456f7821bcbac8d4c6be2ca5dba92eb825b4dff066c69525924b5269179f",
+  "codeCandidate": "ed74d35ab4b15776debe0dc7f22a5dbcf7f73c93",
+  "finalInputCaptureSha256": "6bbc1ded13882583af6c681a690a1d375320d762734c4e48fdcbe4967aa51464",
+  "checks": [
+    "requirements passed",
+    "documentation passed: 44 local links",
+    "evidence-index generation passed",
+    "frozen historical audit passed"
+  ],
+  "scope": "Final documentation/evidence only; full NUnit/coverage remains the earlier recorded scopes",
+  "unchangedCodeAndRequirementInputs": true
+}

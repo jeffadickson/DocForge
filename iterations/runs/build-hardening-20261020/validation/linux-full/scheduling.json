@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "Name": "requirements",
+      "Started": "2026-10-21T02:48:46.7189867+00:00",
+      "Finished": "2026-10-21T02:48:47.3813523+00:00",
+      "Seconds": 0.6623656
+    },
+    {
+      "Name": "documentation",
+      "Started": "2026-10-21T02:48:48.5926283+00:00",
+      "Finished": "2026-10-21T02:48:49.1919475+00:00",
+      "Seconds": 0.5993192
+    },
+    {
+      "Name": "evidence-index",
+      "Started": "2026-10-21T02:48:48.4060201+00:00",
+      "Finished": "2026-10-21T02:48:49.5250341+00:00",
+      "Seconds": 1.119014
+    },
+    {
+      "Name": "audit",
+      "Started": "2026-10-21T02:48:48.5451315+00:00",
+      "Finished": "2026-10-21T02:48:50.713664+00:00",
+      "Seconds": 2.1685325
+    },
+    {
+      "Name": "tests",
+      "Started": "2026-10-21T02:48:48.0938094+00:00",
+      "Finished": "2026-10-21T02:49:52.9185693+00:00",
+      "Seconds": 64.8247599
+    }
+  ],
+  "elapsedSeconds": 66.1995826,
+  "peakConcurrentChecks": 4,
+  "scope": "Observed job intervals only; not a throughput comparison."
+}

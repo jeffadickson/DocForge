@@ -1,0 +1,51 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  DocForge.Core -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Core\Release\net10.0\DocForge.Core.dll
+  DocForge.Build -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Build\Release\net10.0\DocForge.Build.dll
+  DocForge.Cli -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Cli\Release\net10.0\DocForge.Cli.dll
+  DocForge.Tests -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Tests\Release\net10.0\DocForge.Tests.dll
+  DocForge.NUnit -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+BinaryLogger wrote to: C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-10-0dd70937669d4f42b2958a0f70edea35-compile.binlog
+
+Time Elapsed 00:00:11.33
+PASS: evidence-index
+  41 local documentation links checked (no network or interpreter).
+  PASS: documentation
+  Completed independent check: documentation
+  PASS: evidence-index
+  Completed independent check: evidence-index
+  Test run for C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-010-0dd70937669d4f42b2958a0f70edea35\compiled\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll (.NETCoreApp,Version=v10.0)
+  A total of 1 test files matched the specified pattern.
+  300 records, 12 checkpoint commits/builds, 6 NUnit/Coverlet checkpoints and exact frozen source/artifacts verified.
+  PASS: audit
+  Completed independent check: audit
+    Failed FrozenAuditDetectsCorruptionAndUsesPinnedRevision [1 s]
+EXEC : error Message:  [C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tools\build-job.proj]
+     System.InvalidOperationException : git exited 128: 
+EXEC : warning : in the working copy of 'report.json', LF will be replaced by CRLF the next time Git touches it [C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tools\build-job.proj]
+EXEC : error : unable to write file .git/objects/07/2db5ae2df331c19f60fc74f0efd90163706a96: Filename too long [C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tools\build-job.proj]
+EXEC : error : report.json: failed to insert into database [C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tools\build-job.proj]
+EXEC : error : unable to index file 'report.json' [C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tools\build-job.proj]
+  fatal: adding files failed
+  
+    Stack Trace:
+       at DocForge.Build.Commands.Run(String root, String executable, IEnumerable`1 args, CancellationToken token, Int32 timeoutSeconds, IReadOnlyDictionary`2 environment) in C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tools\DocForge.Build\Program.cs:line 37
+     at DocForge.Build.Commands.Git(String root, String[] args) in C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tools\DocForge.Build\Program.cs:line 40
+     at DocForge.NUnitTests.BuildToolCases.FrozenAuditDetectsCorruptionAndUsesPinnedRevision() in C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tests\DocForge.NUnit\BuildToolCases.cs:line 35
+     at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+     at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  1)    at DocForge.Build.Commands.Run(String root, String executable, IEnumerable`1 args, CancellationToken token, Int32 timeoutSeconds, IReadOnlyDictionary`2 environment) in C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tools\DocForge.Build\Program.cs:line 37
+     at DocForge.Build.Commands.Git(String root, String[] args) in C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tools\DocForge.Build\Program.cs:line 40
+     at DocForge.NUnitTests.BuildToolCases.FrozenAuditDetectsCorruptionAndUsesPinnedRevision() in C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tests\DocForge.NUnit\BuildToolCases.cs:line 35
+     at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+     at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  
+  Results File: C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-010-0dd70937669d4f42b2958a0f70edea35\results.trx
+  
+  Failed!  - Failed:     1, Passed:    42, Skipped:     0, Total:    43, Duration: 2 s - DocForge.NUnit.dll (net10.0)
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\tools\build-job.proj(13,3): error MSB3073: The command "dotnet test "C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\./tests/DocForge.NUnit/DocForge.NUnit.csproj" -c Release -p:BuildRoot="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-010-0dd70937669d4f42b2958a0f70edea35/compiled" --no-build --no-restore --settings "C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\./tools/development/tests.runsettings" --logger "trx;LogFileName=results.trx" --results-directory "C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-010-0dd70937669d4f42b2958a0f70edea35"  --filter "FullyQualifiedName~BuildArgumentCases|FullyQualifiedName~BuildToolCases|FullyQualifiedName~ReviewVerification|FullyQualifiedName~Hardening"" exited with code 1.

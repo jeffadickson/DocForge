@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  Restored C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\iterations\runs\build-machine-20261020\analysis\reader.csproj (in 175 ms).
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\iterations\runs\build-machine-20261020\analysis\binlog-reader.cs(8,45): error CS8604: Possible null reference argument for parameter 'c' in 'string Key(BuildEventContext c)'. [C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\iterations\runs\build-machine-20261020\analysis\reader.csproj]
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\iterations\runs\build-machine-20261020\analysis\binlog-reader.cs(9,63): error CS8604: Possible null reference argument for parameter 'c' in 'string Key(BuildEventContext c)'. [C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\iterations\runs\build-machine-20261020\analysis\reader.csproj]
+
+Build FAILED.
+
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\iterations\runs\build-machine-20261020\analysis\binlog-reader.cs(8,45): error CS8604: Possible null reference argument for parameter 'c' in 'string Key(BuildEventContext c)'. [C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\iterations\runs\build-machine-20261020\analysis\reader.csproj]
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\iterations\runs\build-machine-20261020\analysis\binlog-reader.cs(9,63): error CS8604: Possible null reference argument for parameter 'c' in 'string Key(BuildEventContext c)'. [C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\iterations\runs\build-machine-20261020\analysis\reader.csproj]
+    0 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:06.55

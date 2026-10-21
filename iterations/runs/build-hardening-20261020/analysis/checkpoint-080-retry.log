@@ -1,0 +1,24 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  DocForge.Core -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Core\Release\net10.0\DocForge.Core.dll
+  DocForge.Build -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Build\Release\net10.0\DocForge.Build.dll
+  DocForge.Cli -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Cli\Release\net10.0\DocForge.Cli.dll
+  DocForge.Tests -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.Tests\Release\net10.0\DocForge.Tests.dll
+  DocForge.NUnit -> C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+BinaryLogger wrote to: C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-80-83a79894362b435cbb97dd791e839581-compile.binlog
+
+Time Elapsed 00:00:14.90
+PASS: evidence-index
+    Skipped LinkedDirectoryIsRejected [68 ms]
+  Results File: C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-080-83a79894362b435cbb97dd791e839581\results.trx
+  
+  Passed!  - Failed:     0, Passed:   115, Skipped:     1, Total:   116, Duration: 26 s - DocForge.NUnit.dll (net10.0)
+  Completed independent check: tests
+  PASS: source-check
+  {"outcome":"passed","tests":{"Passed":115,"Failed":0,"NotExecuted":1}}
+  Verification evidence: C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-080-83a79894362b435cbb97dd791e839581; MSBuild workers: 4

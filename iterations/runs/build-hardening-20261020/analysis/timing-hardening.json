@@ -1,0 +1,106 @@
+{
+  "scope": "FullyQualifiedName~ParallelBuildCases|FullyQualifiedName~HardeningReportCases|FullyQualifiedName~HardeningArtifactCases",
+  "policy": "Sequential runs, separate cold compiler workspaces, warm SDK/NuGet caches; single pair cannot establish general speedup",
+  "runs": [
+    {
+      "testIdentityDigest": "3d6cbb5c074e50c939f663fa19ede4e56d227a02ab306da6cbeb3200d6b7a733",
+      "tests": {
+        "Passed": 36,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "seconds": 70.9211975,
+      "sourceDigest": "ee0616818eb82cadb538fd0ada3ed1a1082e9cc7cbe4a39d94e607e04c9df7ed",
+      "jobs": 1,
+      "scheduling": {
+        "schemaVersion": 1,
+        "checks": [
+          {
+            "Name": "requirements",
+            "Started": "2026-10-20T19:51:52.6606516-07:00",
+            "Finished": "2026-10-20T19:51:52.9997418-07:00",
+            "Seconds": 0.3390902
+          },
+          {
+            "Name": "documentation",
+            "Started": "2026-10-20T19:51:53.0174302-07:00",
+            "Finished": "2026-10-20T19:51:53.5715802-07:00",
+            "Seconds": 0.55415
+          },
+          {
+            "Name": "evidence-index",
+            "Started": "2026-10-20T19:51:53.583237-07:00",
+            "Finished": "2026-10-20T19:51:54.1266029-07:00",
+            "Seconds": 0.5433659
+          },
+          {
+            "Name": "audit",
+            "Started": "2026-10-20T19:51:54.1331652-07:00",
+            "Finished": "2026-10-20T19:51:57.6336328-07:00",
+            "Seconds": 3.5004676
+          },
+          {
+            "Name": "tests",
+            "Started": "2026-10-20T19:51:57.6423625-07:00",
+            "Finished": "2026-10-20T19:52:15.8584477-07:00",
+            "Seconds": 18.2160852
+          }
+        ],
+        "elapsedSeconds": 23.1977961,
+        "peakConcurrentChecks": 1,
+        "scope": "Observed job intervals only; not a throughput comparison."
+      },
+      "directory": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build\\verification\\100\\487d9ffdc6404f2482639d8bbb882e9a"
+    },
+    {
+      "testIdentityDigest": "3d6cbb5c074e50c939f663fa19ede4e56d227a02ab306da6cbeb3200d6b7a733",
+      "tests": {
+        "Passed": 36,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "seconds": 31.1710931,
+      "sourceDigest": "ee0616818eb82cadb538fd0ada3ed1a1082e9cc7cbe4a39d94e607e04c9df7ed",
+      "jobs": 4,
+      "scheduling": {
+        "schemaVersion": 1,
+        "checks": [
+          {
+            "Name": "requirements",
+            "Started": "2026-10-20T19:52:37.0315947-07:00",
+            "Finished": "2026-10-20T19:52:37.2411483-07:00",
+            "Seconds": 0.2095536
+          },
+          {
+            "Name": "documentation",
+            "Started": "2026-10-20T19:52:37.4522963-07:00",
+            "Finished": "2026-10-20T19:52:37.9386067-07:00",
+            "Seconds": 0.4863104
+          },
+          {
+            "Name": "evidence-index",
+            "Started": "2026-10-20T19:52:37.4508135-07:00",
+            "Finished": "2026-10-20T19:52:37.9058594-07:00",
+            "Seconds": 0.4550459
+          },
+          {
+            "Name": "audit",
+            "Started": "2026-10-20T19:52:37.4532053-07:00",
+            "Finished": "2026-10-20T19:52:39.6581146-07:00",
+            "Seconds": 2.2049093
+          },
+          {
+            "Name": "tests",
+            "Started": "2026-10-20T19:52:37.3016995-07:00",
+            "Finished": "2026-10-20T19:52:47.2677252-07:00",
+            "Seconds": 9.9660257
+          }
+        ],
+        "elapsedSeconds": 10.2361305,
+        "peakConcurrentChecks": 4,
+        "scope": "Observed job intervals only; not a throughput comparison."
+      },
+      "directory": "C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build\\verification\\100\\042c3b4a424f4b468b47491444b37d6b"
+    }
+  ]
+}
