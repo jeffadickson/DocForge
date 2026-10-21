@@ -1,0 +1,7 @@
+{
+  "checkpoint": 40,
+  "outcome": "No blocking findings after repair",
+  "tests": "78 passed, zero failed/skipped",
+  "repair": "Bind ClosureNNN_ case prefix to owning DOC-NNN",
+  "reviewer": "independent /root/close_review040"
+}

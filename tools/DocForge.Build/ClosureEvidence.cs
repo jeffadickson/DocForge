@@ -16,7 +16,7 @@ public static class ClosureEvidence
   foreach(var (id,claim) in claims){Data.Require(byId.ContainsKey(id)&&claim is JsonObject,"Unknown or malformed closure claim: "+id);
    string acceptance=Data.Text(byId[id]["acceptance"]);Data.Require(Data.Text(claim!["acceptance"])==acceptance&&Data.Text(claim["acceptanceSha256"])==AcceptanceHash(acceptance),"Stale acceptance binding: "+id);
    Data.Require(claim["tests"] is JsonArray tests&&tests.Count>0&&tests.Count<=64,"Closure tests are required: "+id);
-   var names=claim["tests"]!.AsArray().Select(Data.Text).ToArray();Data.Require(names.All(n=>Regex.IsMatch(n,@"\AClosure[0-9]{3}_[A-Za-z0-9_]+\z"))&&names.Distinct(StringComparer.Ordinal).Count()==names.Length,"Invalid or duplicate closure test: "+id);required.Add(id,names);
+   var names=claim["tests"]!.AsArray().Select(Data.Text).ToArray();Data.Require(names.All(n=>Regex.IsMatch(n,@"\AClosure[0-9]{3}_[A-Za-z0-9_]+\z"))&&names.Distinct(StringComparer.Ordinal).Count()==names.Length,"Invalid or duplicate closure test: "+id);Data.Require(names.All(n=>n.StartsWith("Closure"+id[4..]+"_",StringComparison.Ordinal)),"Closure test does not match its requirement identity: "+id);required.Add(id,names);
    // CLAIM
   }
   // CLAIMS

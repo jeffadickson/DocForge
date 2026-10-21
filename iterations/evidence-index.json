@@ -1634,6 +1634,66 @@
           "iteration": 30,
           "summary": "Reject changed test receipt bytes",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 31,
+          "summary": "Reject a run reporting overall failure",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 32,
+          "summary": "Reject reports from another source revision",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 33,
+          "summary": "Reject captures from another source revision",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 34,
+          "summary": "Reject absent required acceptance tests",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 35,
+          "summary": "Reject skipped required acceptance tests",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 36,
+          "summary": "Reject ambiguous repeated acceptance test identities",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 37,
+          "summary": "Reject error outcomes even inside a passed report",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 38,
+          "summary": "Reject an unsuccessful TRX summary",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 39,
+          "summary": "Invalidate closure when committed compilation content changes",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 40,
+          "summary": "Invalidate closure for untracked compilation inputs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -5350,6 +5410,66 @@
           "run": "requirements-closure-20261020",
           "iteration": 30,
           "summary": "Reject changed test receipt bytes",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 31,
+          "summary": "Reject a run reporting overall failure",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 32,
+          "summary": "Reject reports from another source revision",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 33,
+          "summary": "Reject captures from another source revision",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 34,
+          "summary": "Reject absent required acceptance tests",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 35,
+          "summary": "Reject skipped required acceptance tests",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 36,
+          "summary": "Reject ambiguous repeated acceptance test identities",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 37,
+          "summary": "Reject error outcomes even inside a passed report",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 38,
+          "summary": "Reject an unsuccessful TRX summary",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 39,
+          "summary": "Invalidate closure when committed compilation content changes",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 40,
+          "summary": "Invalidate closure for untracked compilation inputs",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],

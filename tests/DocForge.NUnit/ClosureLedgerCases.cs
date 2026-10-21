@@ -45,4 +45,15 @@ public sealed class ClosureLedgerCases
 [Test]public void ChangedReportFails()=>Reject(f=>File.AppendAllText(Path.Combine(f.Dir("windows"),"verification.json")," "),"hash mismatch");
 [Test]public void ChangedCaptureBytesFail()=>Reject(f=>File.AppendAllText(Path.Combine(f.Dir("windows"),"inputs.json")," "),"hash mismatch");
 [Test]public void ChangedTrxBytesFail()=>Reject(f=>File.AppendAllText(Path.Combine(f.Dir("windows"),"results.trx")," "),"hash mismatch");
+[Test]public void FailedRunFails()=>Reject(f=>f.Report("windows",r=>r["outcome"]="failed"),"did not pass");
+[Test]public void WrongReportParentFails()=>Reject(f=>f.Report("windows",r=>r["sourceParent"]=new string('a',40)),"commit mismatch");
+[Test]public void WrongCaptureParentFails()=>Reject(f=>f.Capture("windows",r=>r["sourceParent"]=new string('a',40)),"commit mismatch");
+[Test]public void MissingRequiredCaseFails()=>Reject(f=>{f.Trx("windows","<UnitTestResult testName=\"Other\" outcome=\"Passed\"/>");f.Refresh("windows");},"did not pass exactly once");
+[Test]public void SkippedRequiredCaseFails()=>Reject(f=>{f.Trx("windows","<UnitTestResult testName=\"Closure031_A\" outcome=\"NotExecuted\"/>");f.Report("windows",r=>r["tests"]=new JsonObject{["Passed"]=0,["Failed"]=0,["NotExecuted"]=1});},"did not pass exactly once");
+[Test]public void DuplicateRequiredCaseFails()=>Reject(f=>{f.Trx("windows","<UnitTestResult testName=\"Closure031_A\" outcome=\"Passed\"/><UnitTestResult testName=\"Closure031_A\" outcome=\"Passed\"/>");f.Report("windows",r=>r["tests"]!["Passed"]=2);},"did not pass exactly once");
+[Test]public void UnexpectedCaseOutcomeFails()=>Reject(f=>{f.Trx("windows","<UnitTestResult testName=\"Closure031_A\" outcome=\"Error\"/>");f.Refresh("windows");},"Unsuccessful closure test");
+[Test]public void FailedSummaryFails()=>Reject(f=>{f.Trx("windows","<UnitTestResult testName=\"Closure031_A\" outcome=\"Passed\"/>","Failed");f.Refresh("windows");},"summary");
+[Test]public void ChangedCompilerSourceFails()=>Reject(f=>File.WriteAllText(Path.Combine(f.Root,"src/probe.cs"),"// changed\n"),"git exited");
+[Test]public void UntrackedCompilerSourceFails()=>Reject(f=>File.WriteAllText(Path.Combine(f.Root,"src/extra.cs"),"// extra\n"),"input set changed");
+ [Test]public void BorrowedRequirementCaseFails()=>Reject(f=>f.Claim["tests"]=new JsonArray("Closure032_A"),"does not match its requirement");
 }
