@@ -784,6 +784,66 @@
           "journal": "iterations/journal.jsonl"
         },
         {
+          "run": "build-hardening-20261020",
+          "iteration": 1,
+          "summary": "Reject unknown helper commands before filesystem work",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 2,
+          "summary": "Constrain options to their helper command",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 3,
+          "summary": "Reject missing option values and option-token substitution",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 4,
+          "summary": "Reject duplicate options instead of silently overriding provenance",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 5,
+          "summary": "Parse generate as a valueless requirements flag",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 6,
+          "summary": "Validate helper worker budgets with invariant bounded parsing",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 7,
+          "summary": "Resolve helper artifact paths relative to the selected repository",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 8,
+          "summary": "Use validated argument parsing in the helper entry point",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 9,
+          "summary": "Regress unsupported, missing and duplicated helper options",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 10,
+          "summary": "Regress root-relative paths and valueless generation flags",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
           "run": "coverage-20261018",
           "iteration": 140,
           "summary": "Exercise EPUB local images and deterministic media packaging",
@@ -3755,6 +3815,66 @@
           "iteration": 147,
           "summary": "Preserve checkpoint attempts automatically and guard duplicate acceptance case names",
           "journal": "iterations/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 1,
+          "summary": "Reject unknown helper commands before filesystem work",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 2,
+          "summary": "Constrain options to their helper command",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 3,
+          "summary": "Reject missing option values and option-token substitution",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 4,
+          "summary": "Reject duplicate options instead of silently overriding provenance",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 5,
+          "summary": "Parse generate as a valueless requirements flag",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 6,
+          "summary": "Validate helper worker budgets with invariant bounded parsing",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 7,
+          "summary": "Resolve helper artifact paths relative to the selected repository",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 8,
+          "summary": "Use validated argument parsing in the helper entry point",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 9,
+          "summary": "Regress unsupported, missing and duplicated helper options",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 10,
+          "summary": "Regress root-relative paths and valueless generation flags",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {
           "run": "coverage-20261018",
@@ -10260,7 +10380,7 @@
         "skipped": 1
       },
       "path": "iterations/checkpoints/050.json",
-      "sha256": "5e3af2710a4293cd33528368083b3e1f54371f176c071a98982cbf03df5bcb3e"
+      "sha256": "d948ee52cc06449814f92452501a41666b4807f359fb2f613698885e45cae21f"
     },
     {
       "kind": "test-suite",
@@ -10276,7 +10396,7 @@
         "skipped": 1
       },
       "path": "iterations/checkpoints/100.json",
-      "sha256": "ae988f368cbe8ba6d0a32b4d9699dbc6c88ef7a153388091dba48974157da78c"
+      "sha256": "2630d9274e209dc3a5c1ce3a0f6ee5b2e98cddcf9a2bce5c46af08c598926a7b"
     },
     {
       "kind": "test-suite",
@@ -10292,7 +10412,7 @@
         "skipped": 1
       },
       "path": "iterations/checkpoints/150.json",
-      "sha256": "8129c5adb15e0fb56cb6cc636855f0cff31f88c719d2229de6c01c0d65353f40"
+      "sha256": "a4b83d0d85af487284b132aaad8e2f984da1cc1a41902687889d85a996041f77"
     },
     {
       "kind": "test-suite",
@@ -10998,7 +11118,7 @@
     {
       "run": "coverage-20261018",
       "checkpoint": 50,
-      "name": "ReservedSegmentsFail(\"COM\u00b9.txt\")",
+      "name": "ReservedSegmentsFail(\"COM¹.txt\")",
       "outcome": "Passed",
       "report": "iterations/runs/coverage-20261018/checkpoints/050.json"
     },
@@ -11096,7 +11216,7 @@
     {
       "run": "coverage-20261018",
       "checkpoint": 50,
-      "name": "ReservedSegmentsFail(\"lpt\u00b2.png\")",
+      "name": "ReservedSegmentsFail(\"lpt².png\")",
       "outcome": "Passed",
       "report": "iterations/runs/coverage-20261018/checkpoints/050.json"
     },
@@ -11453,7 +11573,7 @@
     {
       "run": "coverage-20261018",
       "checkpoint": 100,
-      "name": "ReservedSegmentsFail(\"COM\u00b9.txt\")",
+      "name": "ReservedSegmentsFail(\"COM¹.txt\")",
       "outcome": "Passed",
       "report": "iterations/runs/coverage-20261018/checkpoints/100.json"
     },
@@ -11978,7 +12098,7 @@
     {
       "run": "coverage-20261018",
       "checkpoint": 100,
-      "name": "ReservedSegmentsFail(\"lpt\u00b2.png\")",
+      "name": "ReservedSegmentsFail(\"lpt².png\")",
       "outcome": "Passed",
       "report": "iterations/runs/coverage-20261018/checkpoints/100.json"
     },
@@ -13357,7 +13477,7 @@
     {
       "run": "coverage-20261018",
       "checkpoint": 150,
-      "name": "ReservedSegmentsFail(\"COM\u00b9.txt\")",
+      "name": "ReservedSegmentsFail(\"COM¹.txt\")",
       "outcome": "Passed",
       "report": "iterations/runs/coverage-20261018/checkpoints/150.json"
     },
@@ -13903,7 +14023,7 @@
     {
       "run": "coverage-20261018",
       "checkpoint": 150,
-      "name": "ReservedSegmentsFail(\"lpt\u00b2.png\")",
+      "name": "ReservedSegmentsFail(\"lpt².png\")",
       "outcome": "Passed",
       "report": "iterations/runs/coverage-20261018/checkpoints/150.json"
     },
@@ -14911,7 +15031,7 @@
     {
       "run": "evolution-20261019",
       "checkpoint": 50,
-      "name": "ReservedSegmentsFail(\"lpt\u00b2.png\")",
+      "name": "ReservedSegmentsFail(\"lpt².png\")",
       "outcome": "Passed",
       "report": "iterations/runs/evolution-20261019/checkpoints/050.json"
     },
@@ -15338,7 +15458,7 @@
     {
       "run": "evolution-20261019",
       "checkpoint": 50,
-      "name": "ReservedSegmentsFail(\"COM\u00b9.txt\")",
+      "name": "ReservedSegmentsFail(\"COM¹.txt\")",
       "outcome": "Passed",
       "report": "iterations/runs/evolution-20261019/checkpoints/050.json"
     },
@@ -16773,7 +16893,7 @@
     {
       "run": "evolution-20261019",
       "checkpoint": 100,
-      "name": "ReservedSegmentsFail(\"lpt\u00b2.png\")",
+      "name": "ReservedSegmentsFail(\"lpt².png\")",
       "outcome": "Passed",
       "report": "iterations/runs/evolution-20261019/checkpoints/100.json"
     },
@@ -18754,7 +18874,7 @@
     {
       "run": "evolution-20261019",
       "checkpoint": 100,
-      "name": "ReservedSegmentsFail(\"COM\u00b9.txt\")",
+      "name": "ReservedSegmentsFail(\"COM¹.txt\")",
       "outcome": "Passed",
       "report": "iterations/runs/evolution-20261019/checkpoints/100.json"
     },
@@ -19566,7 +19686,7 @@
     {
       "run": "evolution-20261019",
       "checkpoint": 150,
-      "name": "ReservedSegmentsFail(\"lpt\u00b2.png\")",
+      "name": "ReservedSegmentsFail(\"lpt².png\")",
       "outcome": "Passed",
       "report": "iterations/runs/evolution-20261019/checkpoints/150.json"
     },
@@ -19972,7 +20092,7 @@
     {
       "run": "evolution-20261019",
       "checkpoint": 150,
-      "name": "ReservedSegmentsFail(\"COM\u00b9.txt\")",
+      "name": "ReservedSegmentsFail(\"COM¹.txt\")",
       "outcome": "Passed",
       "report": "iterations/runs/evolution-20261019/checkpoints/150.json"
     },
@@ -22653,7 +22773,7 @@
     {
       "run": "evolution-20261019",
       "checkpoint": 200,
-      "name": "ReservedSegmentsFail(\"COM\u00b9.txt\")",
+      "name": "ReservedSegmentsFail(\"COM¹.txt\")",
       "outcome": "Passed",
       "report": "iterations/runs/evolution-20261019/checkpoints/200.json"
     },
@@ -23507,7 +23627,7 @@
     {
       "run": "evolution-20261019",
       "checkpoint": 200,
-      "name": "ReservedSegmentsFail(\"lpt\u00b2.png\")",
+      "name": "ReservedSegmentsFail(\"lpt².png\")",
       "outcome": "Passed",
       "report": "iterations/runs/evolution-20261019/checkpoints/200.json"
     },
@@ -24690,7 +24810,7 @@
     {
       "run": "evolution-20261019",
       "checkpoint": 250,
-      "name": "ReservedSegmentsFail(\"lpt\u00b2.png\")",
+      "name": "ReservedSegmentsFail(\"lpt².png\")",
       "outcome": "Passed",
       "report": "iterations/runs/evolution-20261019/checkpoints/250.json"
     },
@@ -25348,7 +25468,7 @@
     {
       "run": "evolution-20261019",
       "checkpoint": 250,
-      "name": "ReservedSegmentsFail(\"COM\u00b9.txt\")",
+      "name": "ReservedSegmentsFail(\"COM¹.txt\")",
       "outcome": "Passed",
       "report": "iterations/runs/evolution-20261019/checkpoints/250.json"
     },
@@ -28554,7 +28674,7 @@
     {
       "run": "evolution-20261019",
       "checkpoint": 300,
-      "name": "ReservedSegmentsFail(\"COM\u00b9.txt\")",
+      "name": "ReservedSegmentsFail(\"COM¹.txt\")",
       "outcome": "Passed",
       "report": "iterations/runs/evolution-20261019/checkpoints/300.json"
     },
@@ -29198,7 +29318,7 @@
     {
       "run": "evolution-20261019",
       "checkpoint": 300,
-      "name": "ReservedSegmentsFail(\"lpt\u00b2.png\")",
+      "name": "ReservedSegmentsFail(\"lpt².png\")",
       "outcome": "Passed",
       "report": "iterations/runs/evolution-20261019/checkpoints/300.json"
     },
@@ -29394,7 +29514,7 @@
       "decision": "accept",
       "score": 6.54,
       "path": "iterations/runs/product-review-20261020/001.json",
-      "sha256": "8e266437513a4777e15baec630fd817190af58494ae334c37e041f8d733ce2fd"
+      "sha256": "a8ecf162f0d8315442c84f3255083fb61ecbbf407bd7dcf1d92e7b77059e21bc"
     },
     {
       "run": "product-review-20261020",
@@ -29402,7 +29522,7 @@
       "decision": "accept",
       "score": 6.6,
       "path": "iterations/runs/product-review-20261020/002.json",
-      "sha256": "cf091dcf3e24dc4ffec51cf40b2e968713eb113a60e9bc2ccb46cab971f60c27"
+      "sha256": "b946c2c56a7b7273a55c109151d1d3004558d210fcace0075c724ccc48f64b4c"
     },
     {
       "run": "product-review-20261020",
@@ -29410,7 +29530,7 @@
       "decision": "accept",
       "score": 6.66,
       "path": "iterations/runs/product-review-20261020/003.json",
-      "sha256": "c3bc3ac97d541220485e5ddd9be988f77d65eaf2d6606b0f416134bcb5360013"
+      "sha256": "f14979ac8b50de312bc7506527de88d243d958471674da3c2f4b2fb30ec3f1e8"
     },
     {
       "run": "product-review-20261020",
@@ -29418,7 +29538,7 @@
       "decision": "accept",
       "score": 6.7,
       "path": "iterations/runs/product-review-20261020/004.json",
-      "sha256": "12316dc18ee33b334d91ccc06a64471cab25d24475296e11fb795d893433eceb"
+      "sha256": "b070529ce692fc4a213f8177d991d41a04a9ecedbebd1ec67ac4e6f4bf230a47"
     },
     {
       "run": "product-review-20261020",
@@ -29426,7 +29546,7 @@
       "decision": "accept",
       "score": 6.74,
       "path": "iterations/runs/product-review-20261020/005.json",
-      "sha256": "4c3bf99cb44cf4f11ebeec426c8ee7e8876ee0c1f1d3b1216cac88cd9d685e7d"
+      "sha256": "5ee0cfee12d5df5213aea2aa68f533adfb8daf06baf7c85545fad96f11500d08"
     },
     {
       "run": "product-review-20261020",
@@ -29434,7 +29554,7 @@
       "decision": "accept",
       "score": 6.76,
       "path": "iterations/runs/product-review-20261020/006.json",
-      "sha256": "7cb1814e9736c3f95906a8c8a169c5e29ede08abfa4060ee9762f32e7b7cbd04"
+      "sha256": "b784ea348ac8f20b2adac7b4cabe39619567764603c7b9b60db8cb9cb94942a3"
     },
     {
       "run": "product-review-20261020",
@@ -29442,7 +29562,7 @@
       "decision": "accept",
       "score": 6.78,
       "path": "iterations/runs/product-review-20261020/007.json",
-      "sha256": "c421c582ae58019853f95700d3b85f9b20aaafdea27f819dfb5146c31095f350"
+      "sha256": "cb5dd8b17f75fda11d41959deb1dcd5368d8f16fd40162141ecb44d3627d1111"
     },
     {
       "run": "product-review-20261020",
@@ -29450,7 +29570,7 @@
       "decision": "accept",
       "score": 6.8,
       "path": "iterations/runs/product-review-20261020/008.json",
-      "sha256": "7c128e19d2ae9852eea0441de3cad2891f7087d2d97639f3c3b0112c31a5ef44"
+      "sha256": "37ae41afd20214199b1f3008d75773c4d6d7b1dffa76679254e32958ecf2fd35"
     },
     {
       "run": "product-review-20261020",
@@ -29458,7 +29578,7 @@
       "decision": "accept",
       "score": 6.82,
       "path": "iterations/runs/product-review-20261020/009.json",
-      "sha256": "7b7bee6b08cfadb3625dbfe1f9267508ba7271823ae2903decd90dd03e801dc6"
+      "sha256": "f80d555d55ae24085e1292100589afef920f0cfaaf86af95a0af942e7cc43620"
     },
     {
       "run": "product-review-20261020",
@@ -29466,7 +29586,7 @@
       "decision": "accept",
       "score": 6.84,
       "path": "iterations/runs/product-review-20261020/010.json",
-      "sha256": "9f1b1b44af605846b06137f05481a66523c67768d2e3531df885f929b8c8b79f"
+      "sha256": "2c3793de5bde597be8f41a190d4e940d946614e761c7b97cb8bce824f5eb9e7c"
     },
     {
       "run": "product-review-20261020",
@@ -29474,7 +29594,7 @@
       "decision": "accept",
       "score": 6.9,
       "path": "iterations/runs/product-review-20261020/011.json",
-      "sha256": "38f7cc734efaa68c4ecac1388a1ee23640e035862e45ba2f8109f8aa63f423f0"
+      "sha256": "f18785874dbf23aa15df943503a0dc4ba926c204744f20f44151dd1a7da67533"
     },
     {
       "run": "product-review-20261020",
@@ -29482,7 +29602,7 @@
       "decision": "accept",
       "score": 6.96,
       "path": "iterations/runs/product-review-20261020/012.json",
-      "sha256": "c64dac4c9ff07eaa63771d60881014bc008133792c684be518b68cc98d2786e8"
+      "sha256": "657789af7ba8f85b696035e44daa16664dd2785b7cc469fe4c18cfe0f5cbc4f0"
     },
     {
       "run": "product-review-20261020",
@@ -29490,7 +29610,7 @@
       "decision": "accept",
       "score": 7.02,
       "path": "iterations/runs/product-review-20261020/013.json",
-      "sha256": "30f589400f58ce87332d938c511776513d8e19d3678d6214445c89a1e157f3de"
+      "sha256": "7c8cd1aa0003214c923f96c6f3bfc5d76b29bf62f0aa5cc6e8fc10375b0f2556"
     },
     {
       "run": "product-review-20261020",
@@ -29498,7 +29618,7 @@
       "decision": "accept",
       "score": 7.08,
       "path": "iterations/runs/product-review-20261020/014.json",
-      "sha256": "68fcf21453bf80941833556801e9f012b8a6d682c1fde98bdae04459199ce9dc"
+      "sha256": "c4a04799a73f1d3e11d3445eac0e24556090de625a0e7bf2f5ecc95084fa918c"
     },
     {
       "run": "product-review-20261020",
@@ -29506,7 +29626,7 @@
       "decision": "accept",
       "score": 7.1,
       "path": "iterations/runs/product-review-20261020/015.json",
-      "sha256": "632429285ebac380c79e02f896e269308d491e6e3ebcdb9a6c9808e9a36fc07d"
+      "sha256": "6d1f1cda034a9be65c9f57f6d0ef70c53c11cc4879d489ecf606e68a89613f40"
     },
     {
       "run": "product-review-20261020",
@@ -29514,7 +29634,7 @@
       "decision": "accept",
       "score": 7.14,
       "path": "iterations/runs/product-review-20261020/016.json",
-      "sha256": "ccf5734e3c479b7efb35a5d94511f9670a410bbb18cd18bdc903cfe3e4ea6fa4"
+      "sha256": "baaa26feca475f746f64fc3496cd6bac3923ed55e8e2b6ae743df518a1872671"
     },
     {
       "run": "product-review-20261020",
@@ -29522,7 +29642,7 @@
       "decision": "accept",
       "score": 7.24,
       "path": "iterations/runs/product-review-20261020/017.json",
-      "sha256": "2da79b771a3ef676fa7b3723c3c7479b2f54abc7e1fa597fee147515744b53a9"
+      "sha256": "63eb4f2afe5287b597754c54538d7199f06e863d0666b794b5864bb04db8821e"
     },
     {
       "run": "product-review-20261020",
@@ -29530,7 +29650,7 @@
       "decision": "accept",
       "score": 7.28,
       "path": "iterations/runs/product-review-20261020/018.json",
-      "sha256": "d7657de91299f2354d89a35fcebcf81d7da69f482e2ebd2213d3a16865ad25dc"
+      "sha256": "2184ba8ccef892df7b642598447f7e1191cc8ebc47e8766414bca818c85558fb"
     },
     {
       "run": "product-review-20261020",
@@ -29538,7 +29658,7 @@
       "decision": "accept",
       "score": 7.3,
       "path": "iterations/runs/product-review-20261020/019.json",
-      "sha256": "b99c13a4289a3996b0806394858a7651e0d286f0ddaf71a8bbfe9f52f70342b9"
+      "sha256": "725d7054cbe3160024b6b33d533d97a11418a5b2fdab132b06a8ef9334d6b3b8"
     },
     {
       "run": "product-review-20261020",
@@ -29546,7 +29666,7 @@
       "decision": "accept",
       "score": 7.34,
       "path": "iterations/runs/product-review-20261020/020.json",
-      "sha256": "13d40a229ed26a1e101e11c3e3ac7869e58bc8b3191f395bde2a2a70e2cb38e5"
+      "sha256": "4f04923c1f1af1a7e7ea7a2d5f475ad058db01c94db6cca58f80662976ab1f5f"
     }
   ]
 }

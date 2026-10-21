@@ -37,10 +37,10 @@ public static class Commands
   if(result.ExitCode!=0) throw new InvalidOperationException($"{executable} exited {result.ExitCode}: {result.Output}\n{result.Error}");
   return result;
  }
- public static string Git(string root,params string[] args)=>Run(root,"git",args).GetAwaiter().GetResult().Output.Trim();
+ public static string Git(string root,params string[] args)=>Run(root,"git",new[]{"-c","core.longpaths=true"}.Concat(args)).GetAwaiter().GetResult().Output.Trim();
  public static byte[] GitBytes(string root,params string[] args)
  {
-  var start=new ProcessStartInfo("git"){WorkingDirectory=root,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false,CreateNoWindow=true};foreach(string arg in args)start.ArgumentList.Add(arg);
+  var start=new ProcessStartInfo("git"){WorkingDirectory=root,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false,CreateNoWindow=true};start.ArgumentList.Add("-c");start.ArgumentList.Add("core.longpaths=true");foreach(string arg in args)start.ArgumentList.Add(arg);
   using var process=Process.Start(start)!;using var data=new MemoryStream();var error=process.StandardError.ReadToEndAsync();process.StandardOutput.BaseStream.CopyTo(data);process.WaitForExit();
   if(process.ExitCode!=0)throw new InvalidOperationException(error.GetAwaiter().GetResult());return data.ToArray();
  }
@@ -50,21 +50,20 @@ public static class Program
  public static async Task<int> Main(string[] args)
  {
   try {
-   string root=Directory.GetCurrentDirectory();
-   string Option(string key,string fallback){int i=Array.IndexOf(args,key);return i<0?fallback:i+1<args.Length?args[i+1]:throw new ArgumentException("Missing "+key);}
-   root=Path.GetFullPath(Option("--root",root));string command=args.FirstOrDefault()??"help";
+   var options=new BuildArguments(args);string root=options.Root;string command=options.Command;
+   string Option(string key,string fallback)=>options.Get(key,fallback);
    switch(command){
-    case "requirements": Requirements.Execute(root,args.Contains("--generate"));break;
-    case "evidence-index": Data.Write(Option("--output",Path.Combine(root,"iterations/evidence-index.json")),EvidenceIndex.Generate(root));break;
+    case "requirements": Requirements.Execute(root,options.Has("--generate"));break;
+    case "evidence-index": Data.Write(options.PathOption("--output","iterations/evidence-index.json"),EvidenceIndex.Generate(root));break;
     case "audit": HistoricalAudit.Execute(root,Option("--ref",HistoricalAudit.Frozen));break;
-    case "capture": Verification.Capture(root,Option("--directory","build/verification/current"));break;
-    case "source-check": Verification.Check(root,Option("--directory","build/verification/current"));break;
-    case "report": return Verification.Report(Option("--directory","build/verification/current"));
+    case "capture": Verification.Capture(root,options.PathOption("--directory","build/verification/current"));break;
+    case "source-check": Verification.Check(root,options.PathOption("--directory","build/verification/current"));break;
+    case "report": return Verification.Report(options.PathOption("--directory","build/verification/current"));
     case "documentation": Documentation.Check(root);break;
-    case "release-pair": await ReleasePair.Execute(root,Option("--directory",Path.Combine(root,"build/release-pair",Guid.NewGuid().ToString("N"))),Option("--baseline-ref",ReleasePair.Baseline),int.Parse(Option("--jobs",Environment.ProcessorCount.ToString()),System.Globalization.CultureInfo.InvariantCulture));break;
+    case "release-pair": await ReleasePair.Execute(root,options.PathOption("--directory",Path.Combine("build/release-pair",Guid.NewGuid().ToString("N"))),Option("--baseline-ref",ReleasePair.Baseline),options.Jobs);break;
     default: Console.WriteLine("DocForge C# build helpers: requirements [--generate], evidence-index [--output FILE], audit [--ref SHA], documentation, capture/source-check/report --directory DIR, release-pair [--jobs N]. All accept --root DIR.");return command=="help"?0:2;
    }
    Console.WriteLine($"PASS: {command}");return 0;
-  } catch(Exception error){Console.Error.WriteLine(error.ToString());return 1;}
+  } catch(ArgumentException error){Console.Error.WriteLine(error.Message);return 2;} catch(Exception error){Console.Error.WriteLine(error.ToString());return 1;}
  }
 }

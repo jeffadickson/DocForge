@@ -4,3 +4,4 @@ iterations/runs/evolution-20261019/checkpoints/**/*.xml -text
 iterations/runs/evolution-20261019/checkpoints/**/*.trx -text
 iterations/runs/evolution-20261019/checkpoints/**/reportgenerator-summary.json -text
 iterations/runs/build-machine-20261020/** -text
+iterations/runs/build-hardening-20261020/** -text
