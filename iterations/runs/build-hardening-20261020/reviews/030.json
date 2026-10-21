@@ -1,0 +1,10 @@
+{
+  "outcome": "findings repaired and re-reviewed",
+  "checkpoint": 30,
+  "findings": [
+    "P2: capture all evidence records consumed by independent jobs",
+    "Hash regex must reject a trailing newline"
+  ],
+  "reviewer": "independent Codex subagent /root/review_030",
+  "resolution": "Numbered root/run reports and all checkpoint artifacts are captured; strict hash anchors and regressions added. Reviewer confirmed both resolved."
+}

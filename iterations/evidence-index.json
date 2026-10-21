@@ -904,6 +904,66 @@
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {
+          "run": "build-hardening-20261020",
+          "iteration": 21,
+          "summary": "Capture Git attribute policy as a build input",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 22,
+          "summary": "Capture optional SDK and package policy control files",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 23,
+          "summary": "Capture active evidence registers and authored journals",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 24,
+          "summary": "List deterministic changed added and removed source paths",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 25,
+          "summary": "Version source captures and record runtime architecture provenance",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 26,
+          "summary": "Validate capture file keys and SHA-256 values before comparison",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 27,
+          "summary": "Regress source additions with an actionable path diagnostic",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 28,
+          "summary": "Regress removed source detection",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 29,
+          "summary": "Regress build-policy and authored-journal fingerprints",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 30,
+          "summary": "Regress malformed source captures and sorted change diagnostics",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
           "run": "coverage-20261018",
           "iteration": 140,
           "summary": "Exercise EPUB local images and deterministic media packaging",
@@ -3994,6 +4054,66 @@
           "run": "build-hardening-20261020",
           "iteration": 20,
           "summary": "Regress UTF-8 JSON round trips and replacement without BOM",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 21,
+          "summary": "Capture Git attribute policy as a build input",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 22,
+          "summary": "Capture optional SDK and package policy control files",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 23,
+          "summary": "Capture active evidence registers and authored journals",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 24,
+          "summary": "List deterministic changed added and removed source paths",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 25,
+          "summary": "Version source captures and record runtime architecture provenance",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 26,
+          "summary": "Validate capture file keys and SHA-256 values before comparison",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 27,
+          "summary": "Regress source additions with an actionable path diagnostic",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 28,
+          "summary": "Regress removed source detection",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 29,
+          "summary": "Regress build-policy and authored-journal fingerprints",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 30,
+          "summary": "Regress malformed source captures and sorted change diagnostics",
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {
