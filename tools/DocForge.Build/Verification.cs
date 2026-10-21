@@ -32,16 +32,21 @@ public static class Verification
  }
  public static int Report(string directory)
  {
-  var paths=Data.Files(directory).Where(p=>Path.GetFileName(p)=="results.trx"&&!Data.Relative(directory,p).StartsWith("test-work/",StringComparison.Ordinal)).ToArray();Data.Require(paths.Length==1,"Expected exactly one NUnit results file.");
-  var xml=XDocument.Load(paths[0]);XNamespace ns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010";
-  var results=xml.Descendants(ns+"UnitTestResult").ToArray();var counts=new[]{"Passed","Failed","NotExecuted"}.ToDictionary(k=>k,k=>results.Count(r=>(string?)r.Attribute("outcome")==k));
+  var paths=new[]{Path.Combine(directory,"results.trx")};Data.Require(File.Exists(paths[0]),"Expected root NUnit results.trx.");
+  using var reader=System.Xml.XmlReader.Create(paths[0],new System.Xml.XmlReaderSettings{DtdProcessing=System.Xml.DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=64L*1024*1024});var xml=XDocument.Load(reader);XNamespace ns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010";
+  Data.Require(xml.Root?.Name==ns+"TestRun","Expected a TRX TestRun root.");Data.Require(xml.Root!.Elements(ns+"Results").Count()==1,"Expected one TRX Results container.");Data.Require(xml.Root.Element(ns+"Results")!.Elements().All(e=>e.Name==ns+"UnitTestResult"),"Unexpected TRX result element.");var results=xml.Root.Element(ns+"Results")!.Elements(ns+"UnitTestResult").ToArray();var counts=new[]{"Passed","Failed","NotExecuted"}.ToDictionary(k=>k,k=>results.Count(r=>(string?)r.Attribute("outcome")==k));
+  var identities=results.Select(r=>(string?)r.Attribute("executionId")).Where(id=>!string.IsNullOrEmpty(id)).ToArray();Data.Require(identities.Distinct(StringComparer.Ordinal).Count()==identities.Length,"Duplicate TRX execution identity.");
   var unexpected=results.Select(r=>(string?)r.Attribute("outcome")??"").Except(["Passed","NotExecuted"]).Order(StringComparer.Ordinal).ToArray();
-  string? summary=(string?)xml.Descendants(ns+"ResultSummary").SingleOrDefault()?.Attribute("outcome");
-  bool passed=counts["Passed"]>0 && unexpected.Length==0 && summary is "Completed" or "Passed";
+  Data.Require(xml.Root!.Elements(ns+"ResultSummary").Count()==1,"Expected one TRX ResultSummary.");string? summary=(string?)xml.Descendants(ns+"ResultSummary").SingleOrDefault()?.Attribute("outcome");
+  Data.Require(xml.Root!.Element(ns+"ResultSummary")!.Elements(ns+"Counters").Count()<=1,"Duplicate TRX counters.");var counters=xml.Root.Element(ns+"ResultSummary")?.Element(ns+"Counters");
+  bool Counter(string name,int actual)=>counters?.Attribute(name) is not {} attribute||int.TryParse(attribute.Value,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out int declared)&&declared==actual;
+  bool countersMatch=new[]{"error","timeout","aborted","inconclusive","passedButRunAborted","notRunnable","disconnected","warning","completed","inProgress","pending"}.All(name=>Counter(name,0))&&Counter("executed",results.Length-counts["NotExecuted"])&&Counter("total",results.Length)&&Counter("passed",counts["Passed"])&&Counter("failed",counts["Failed"])&&Counter("notExecuted",counts["NotExecuted"]);
+  bool passed=countersMatch&&counts["Passed"]>0 && unexpected.Length==0 && summary is "Completed" or "Passed";
+  var skips=results.Where(r=>(string?)r.Attribute("outcome")=="NotExecuted").OrderBy(r=>(string?)r.Attribute("testName"),StringComparer.Ordinal).Select(r=>new{name=(string?)r.Attribute("testName")??"(unnamed)",reason=(string?)r.Element(ns+"Output")?.Element(ns+"ErrorInfo")?.Element(ns+"Message")??"No skip reason recorded."}).ToArray();
   var capture=Path.Combine(directory,"inputs.json");
   // The enclosing MSBuild process still owns graph.binlog until this command returns.
   var artifacts=Data.Files(directory).Where(p=>Path.GetFileName(p) is not ("verification.json" or "graph.binlog")&&!Data.Relative(directory,p).StartsWith("compiled/",StringComparison.Ordinal)&&!Data.Relative(directory,p).StartsWith("test-work/",StringComparison.Ordinal)).ToDictionary(p=>Data.Relative(directory,p),Data.HashFile);
-  Data.Write(Path.Combine(directory,"verification.json"),new{schemaVersion=1,sourceParent=Data.Read(capture)["sourceParent"]?.DeepClone(),sourceDigest=Data.HashFile(capture),platform=System.Runtime.InteropServices.RuntimeInformation.OSDescription,tests=counts,unexpectedOutcomes=unexpected,resultSummaryOutcome=summary,outcome=passed?"passed":"failed",scope="Independent current-worktree verification; historical evidence is unchanged.",artifacts});
+  Data.Write(Path.Combine(directory,"verification.json"),new{schemaVersion=1,sourceParent=Data.Read(capture)["sourceParent"]?.DeepClone(),sourceDigest=Data.HashFile(capture),platform=System.Runtime.InteropServices.RuntimeInformation.OSDescription,tests=counts,skips,countersMatch,unexpectedOutcomes=unexpected,resultSummaryOutcome=summary,outcome=passed?"passed":"failed",scope="Independent current-worktree verification; historical evidence is unchanged.",artifacts});
   Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new{outcome=passed?"passed":"failed",tests=counts}));return passed?0:1;
  }
 }
