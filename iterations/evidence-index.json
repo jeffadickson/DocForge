@@ -1514,6 +1514,66 @@
           "iteration": 10,
           "summary": "Enforce bound evidence for every canonical Verified status",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 11,
+          "summary": "Exercise complete dual-platform closure and read-only validation",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 12,
+          "summary": "Regress missing closure evidence file",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 13,
+          "summary": "Regress unsupported closure schema versions",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 14,
+          "summary": "Regress absent closure claim collection",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 15,
+          "summary": "Regress empty closure claim collection",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 16,
+          "summary": "Reject claims for unknown requirement identities",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 17,
+          "summary": "Reject evidence for changed normative acceptance text",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 18,
+          "summary": "Reject malformed acceptance digests",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 19,
+          "summary": "Reject missing named acceptance obligations",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 20,
+          "summary": "Reject empty named acceptance obligations",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -5110,6 +5170,66 @@
           "run": "requirements-closure-20261020",
           "iteration": 10,
           "summary": "Enforce bound evidence for every canonical Verified status",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 11,
+          "summary": "Exercise complete dual-platform closure and read-only validation",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 12,
+          "summary": "Regress missing closure evidence file",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 13,
+          "summary": "Regress unsupported closure schema versions",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 14,
+          "summary": "Regress absent closure claim collection",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 15,
+          "summary": "Regress empty closure claim collection",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 16,
+          "summary": "Reject claims for unknown requirement identities",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 17,
+          "summary": "Reject evidence for changed normative acceptance text",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 18,
+          "summary": "Reject malformed acceptance digests",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 19,
+          "summary": "Reject missing named acceptance obligations",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 20,
+          "summary": "Reject empty named acceptance obligations",
           "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "sourceParent": "f9bdd6d96c76890f1c60c1de1f419d0d81595d07",
+  "sourceDigest": "03827f8642d2f6b9a6bb151773d372efbf1fd018accc2e36b8a823d57776c51c",
+  "platform": "Microsoft Windows 10.0.26200",
+  "testIdentityDigest": "80112c050ba14eb0da06bcc84f518d885ab9638faddc73cf43610e36ae47827e",
+  "tests": {
+    "Passed": 57,
+    "Failed": 0,
+    "NotExecuted": 0
+  },
+  "skips": [],
+  "countersMatch": true,
+  "reportedNotExecuted": "0",
+  "unexpectedOutcomes": [],
+  "resultSummaryOutcome": "Completed",
+  "outcome": "passed",
+  "scope": "Independent current-worktree verification; historical evidence is unchanged.",
+  "artifacts": {
+    "audit-finished.txt": "682e7e7bedc201566f2ee800aaa9e9cbd68cb75a88765b73ec09ee19957c4a4c",
+    "audit-started.txt": "042ca25d9ca87a8da0d014ef71b887126070f35802480708bd2f0a432e8003c0",
+    "compile.binlog": "b0e1b1c15a78badd54ed8887ba431191272f0840306a37391cc45c69c9d9b59a",
+    "documentation-finished.txt": "a966c8b9ed44f130b0f75e27e416b7b267bd1fa5c87140f58eb8fa56ffdf3c76",
+    "documentation-started.txt": "d625dc82e4626ddb625ec984116c12d461674b5755d58dc8b85f9b1438d06d41",
+    "evidence-index-finished.txt": "b46b6877bb24fe52385f768254df11112ed13eb409bb941d244f6c10f4aac499",
+    "evidence-index-started.txt": "d6be7cbd585f5c00c29be2074728f7fb27ad4ff3de24a52538d1e85c937ffdf7",
+    "evidence-index.json": "824902c8da90351f6dd1445a031dc5e1d60f93e4332fd7098b4a41d15a239bb3",
+    "inputs.json": "03827f8642d2f6b9a6bb151773d372efbf1fd018accc2e36b8a823d57776c51c",
+    "requirements-finished.txt": "6cd754981b52342941182819c7adac8ab2f6223c23ddba3a2f1169702f340d13",
+    "requirements-started.txt": "a0e4820849c1fb9903c8f60ddc1b04d431cf854bae58c65a0fa59afeb8630421",
+    "results.trx": "7063394063d1d115a0ffde1cbdc70f50816566af4c09dbdacad5babc7bb558cc",
+    "scheduling.json": "fa5b1ec779e588d4dfaeba27802b0994ba622522010166f3013afb6e66a4d2e3",
+    "tests-finished.txt": "202dda69a0f91fc9fda6f42386d1861c3ffac0fcfeac7a5176c8cb54e9e7789e",
+    "tests-started.txt": "1517e5190298da96ceccc82b811d5395fbb30dd250517a9d05ec668998988a27"
+  }
+}
