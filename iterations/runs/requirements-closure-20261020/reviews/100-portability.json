@@ -1,0 +1,16 @@
+{
+  "checkpoint": 100,
+  "scope": "Receipt portability correction without production code changes",
+  "reviewer": "independent /root/close_review100",
+  "sourceCommit": "b09828abc881af662470d47bdd384ff8ccb5175b",
+  "policy": "Fresh checkout yields whole-file newline variants; old mixed receipt unchanged; strict policy unchanged",
+  "windowsFull": {
+    "passed": 695,
+    "branchCoverage": 77.4,
+    "skipped": 7,
+    "failed": 0,
+    "lineCoverage": 91.8
+  },
+  "review": "Final receipt hashes, all40 named cases, cross-runtime logs and docs approved; no further changes requested",
+  "guardChecks": "Windows and native-LF Linux requirements-closure and ordinary requirements passed before final reclosure"
+}

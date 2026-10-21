@@ -2,8 +2,8 @@
   "sourceCommit": "b09828abc881af662470d47bdd384ff8ccb5175b",
   "runs": [
     {
-      "directory": "iterations/runs/requirements-closure-20261020/acceptance-renewed/windows",
-      "reportSha256": "f4f4fc836139058e054cb3c4d036ac30ae83d7223f9626f48dcc60676e633234",
+      "directory": "iterations/runs/requirements-closure-20261020/acceptance-portable/windows",
+      "reportSha256": "c1f5ae88803c709f6b463b0971b91634d255f12e368c3051d81cfb50454951c1",
       "platform": "windows"
     },
     {

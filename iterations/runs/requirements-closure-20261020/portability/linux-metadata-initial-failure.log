@@ -1,0 +1,9 @@
+From /mnt/c/Users/jeffd/Documents/Codex/2026-10-20/continue-docforge-development-on-this-build/work/DocForge
+   b09828a..1ef1938  main       -> origin/main
+System.IO.InvalidDataException: Captured closure input changed: .gitattributes
+   at DocForge.Build.Data.Require(Boolean condition, String message) in /home/jeffd/docforge-build-20261020/repo/tools/DocForge.Build/Program.cs:line 23
+   at DocForge.Build.ClosureEvidence.CheckCapture(JsonNode capture, Dictionary`2 expected) in /home/jeffd/docforge-build-20261020/repo/tools/DocForge.Build/ClosureEvidence.cs:line 57
+   at DocForge.Build.ClosureEvidence.Validate(String root, JsonArray rows) in /home/jeffd/docforge-build-20261020/repo/tools/DocForge.Build/ClosureEvidence.cs:line 25
+   at DocForge.Build.Requirements.ValidateVerified(String root, JsonArray rows) in /home/jeffd/docforge-build-20261020/repo/tools/DocForge.Build/Requirements.cs:line 27
+   at DocForge.Build.Requirements.Execute(String root, Boolean generate) in /home/jeffd/docforge-build-20261020/repo/tools/DocForge.Build/Requirements.cs:line 45
+   at DocForge.Build.Program.Main(String[] args) in /home/jeffd/docforge-build-20261020/repo/tools/DocForge.Build/Program.cs:line 64
