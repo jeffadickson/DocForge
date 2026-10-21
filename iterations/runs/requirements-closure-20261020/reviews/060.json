@@ -1,0 +1,7 @@
+{
+  "checkpoint": 60,
+  "reviewer": "independent /root/close_review060",
+  "repair": "Both init refusal scenarios now assert actual CLI exit 1, DOC_INIT_EXISTS and preserved bytes",
+  "execution": "98 passed, 0 failed, 0 skipped; focused Windows graph; canonical closures pending dual-platform evidence",
+  "outcome": "No remaining blocking findings"
+}

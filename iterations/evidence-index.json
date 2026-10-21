@@ -6049,6 +6049,18 @@
           "iteration": 8,
           "summary": "Initialize a copyable two-page project without overwriting content",
           "journal": "iterations/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 51,
+          "summary": "DOC-036: initialization preserves every existing authored byte on refusal",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 52,
+          "summary": "DOC-036: an authored page alone prevents partial initialization",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -6130,6 +6142,18 @@
           "iteration": 71,
           "summary": "Exercise finite help and version envelopes through the managed CLI",
           "journal": "iterations/runs/coverage-20261018/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 53,
+          "summary": "DOC-037: actual human CLI help lists every manual option",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 54,
+          "summary": "DOC-037: JSON help is available before configuration loading",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -6166,6 +6190,18 @@
           "iteration": 4,
           "summary": "Model native configuration defaults and identity namespaces",
           "journal": "iterations/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 55,
+          "summary": "DOC-038: inspect all published symbol identity defaults",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 56,
+          "summary": "DOC-038: default semantic keys precede publication without overrides",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": []
@@ -6498,6 +6534,18 @@
           "iteration": 12,
           "summary": "Exercise many CRLF Unicode headings while preserving authored labels",
           "journal": "iterations/runs/coverage-20261018/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 57,
+          "summary": "DOC-043: parse the manual Installation heading and register its explicit label",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 58,
+          "summary": "DOC-043: explicit Installation label survives HTML publication",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": []
@@ -6518,6 +6566,18 @@
           "iteration": 53,
           "summary": "Translate reStructuredText section labels and semantic reference roles",
           "journal": "iterations/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 59,
+          "summary": "DOC-044: standard label grammar resolves to a semantic URL",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 60,
+          "summary": "DOC-044: canonical XML documentation colons remain part of member identity",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": []
