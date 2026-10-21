@@ -1204,6 +1204,66 @@
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {
+          "run": "build-hardening-20261020",
+          "iteration": 71,
+          "summary": "Reuse the pinned native Markdown parser for build documentation checks",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 72,
+          "summary": "Extract real Markdown links including reference destinations",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 73,
+          "summary": "Validate local Markdown image assets as well as navigation links",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 74,
+          "summary": "Reject local documentation targets outside the repository boundary",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 75,
+          "summary": "Reject absolute file destinations while keeping remote URLs read-only",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 76,
+          "summary": "Attach deterministic source line numbers to broken-link diagnostics",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 77,
+          "summary": "Regress fenced and inline examples without treating them as live links",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 78,
+          "summary": "Regress reference links and missing image destinations",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 79,
+          "summary": "Regress escaped spaces nested parentheses query and fragment paths",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 80,
+          "summary": "Regress outside-checkout paths absolute files and remote links",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
           "run": "coverage-20261018",
           "iteration": 140,
           "summary": "Exercise EPUB local images and deterministic media packaging",
@@ -4594,6 +4654,66 @@
           "run": "build-hardening-20261020",
           "iteration": 70,
           "summary": "Regress caller cancellation separately from elapsed timeouts",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 71,
+          "summary": "Reuse the pinned native Markdown parser for build documentation checks",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 72,
+          "summary": "Extract real Markdown links including reference destinations",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 73,
+          "summary": "Validate local Markdown image assets as well as navigation links",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 74,
+          "summary": "Reject local documentation targets outside the repository boundary",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 75,
+          "summary": "Reject absolute file destinations while keeping remote URLs read-only",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 76,
+          "summary": "Attach deterministic source line numbers to broken-link diagnostics",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 77,
+          "summary": "Regress fenced and inline examples without treating them as live links",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 78,
+          "summary": "Regress reference links and missing image destinations",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 79,
+          "summary": "Regress escaped spaces nested parentheses query and fragment paths",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 80,
+          "summary": "Regress outside-checkout paths absolute files and remote links",
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {

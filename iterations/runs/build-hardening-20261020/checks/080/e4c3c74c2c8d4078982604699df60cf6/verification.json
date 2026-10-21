@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "sourceParent": "d9fa931438a619e328249e36ec0e61ea8fdfbaf7",
+  "sourceDigest": "6019df420c3d77c1fd04c77f4a85da3b7208d2ed117c4253da74b217be156178",
+  "platform": "Microsoft Windows 10.0.26200",
+  "tests": {
+    "Passed": 115,
+    "Failed": 0,
+    "NotExecuted": 0
+  },
+  "skips": [],
+  "countersMatch": true,
+  "reportedNotExecuted": "0",
+  "unexpectedOutcomes": [],
+  "resultSummaryOutcome": "Completed",
+  "outcome": "passed",
+  "scope": "Independent current-worktree verification; historical evidence is unchanged.",
+  "artifacts": {
+    "audit-finished.txt": "c10dbf6d58597827d0bf27515550af8938b52d5902e1aedfd6685f8c7822c391",
+    "audit-started.txt": "1b6ddda9b093f0325a0baf2b3e2ba9391a0f642baee460886a19b20864615db3",
+    "compile.binlog": "63b857c5a6865410c798907cabc9d728dc7c6eac07956f2af344d427b723a7ff",
+    "documentation-finished.txt": "5e4b83df72f028209b578b36dc2d42cf09c9da6153f710d6d4c6f3cf38070c03",
+    "documentation-started.txt": "e9da3a60f8535d927859caa1b427dfa74c82001529f39e507368187e4f2c75a1",
+    "evidence-index-finished.txt": "3f3fccd5eb4884b9616c5d16205c13b9f43f63393b0a79c9ba309d5f87c87d32",
+    "evidence-index-started.txt": "6acd12a189b929b4c89031f3e3b678e1d3d8a2d5a8dbd88eae103ba6b144136f",
+    "evidence-index.json": "e95318f757455a090e703e645e9cc1fd003c75fd4a4c3d4b9a22e09016ec1408",
+    "inputs.json": "6019df420c3d77c1fd04c77f4a85da3b7208d2ed117c4253da74b217be156178",
+    "requirements-finished.txt": "51aa45d6c657b54c6a7a06d19f6344ada258473153178ee7810ef1770ff80c08",
+    "requirements-started.txt": "d47283ef15a44ba8f2ee19441eeb323f48bf76e3713b7f5b3608cd2bffdf6940",
+    "results.trx": "2435a2b0b56b3784c2462bdb9c595f624323fd17d7b951ece29b6ddfe52a60b9",
+    "scheduling.json": "99850a5313ee486e8a257b6fc2ea233f482e4664fd27292b952857a6a2127526",
+    "tests-finished.txt": "bd8aa31d200ae32f92e9bbb4fe1d0e0ccc2f72f8fb787074c43356bff7c29833",
+    "tests-started.txt": "4a4cf26689d098e19f5592bd14563c80070ea19ea3093c0560f7069b756d64e7"
+  }
+}

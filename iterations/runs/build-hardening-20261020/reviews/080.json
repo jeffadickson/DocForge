@@ -1,0 +1,8 @@
+{
+  "limits": "Stable checkout check, no concurrent filesystem replacement guarantee",
+  "repair": "Reject reparse components below repository root before target acceptance",
+  "reviewer": "independent Codex subagent /root/review_080",
+  "outcome": "no blocking findings after repair",
+  "tests": "115 passed, zero failed, one directory-link privilege skip",
+  "checkpoint": 80
+}
