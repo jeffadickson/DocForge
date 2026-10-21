@@ -6,7 +6,7 @@ public sealed class BuildArguments
  public BuildArguments(string[] args)
  {
   Command=args.FirstOrDefault()??"help";
-  if(!new[]{"help","requirements","evidence-index","audit","capture","source-check","report","verify-artifacts","documentation","release-pair"}.Contains(Command))throw new ArgumentException("Unknown command: "+Command);
+  if(!new[]{"help","requirements-closure","requirements","evidence-index","audit","capture","source-check","report","verify-artifacts","documentation","release-pair"}.Contains(Command))throw new ArgumentException("Unknown command: "+Command);
     string[] extra=Command switch {"requirements"=>["--generate"],"evidence-index"=>["--output"],"audit"=>["--ref"],"capture" or "source-check" or "report" or "verify-artifacts"=>["--directory"],"release-pair"=>["--directory","--baseline-ref","--jobs"],_=>[]};
   for(int i=1;i<args.Length;i++){
    string key=args[i];if(key!="--root"&&!extra.Contains(key))throw new ArgumentException("Unsupported option for "+Command+": "+key);

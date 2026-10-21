@@ -1,0 +1,11 @@
+{
+  "lineEndings": "Exact bytes or complete LF/CRLF UTF8 checkout variants; raw per-platform digests preserved",
+  "limits": "Integrity not authenticity; negative regression tranche follows",
+  "repairs": [
+    "Compare captured compilation/runtime input sets and hashes, not only HEAD",
+    "Include examples, root lockfile, attributes and relevant manual/build policy"
+  ],
+  "checkpoint": 10,
+  "outcome": "No blocking findings after repairs",
+  "reviewer": "independent /root/close_review010"
+}

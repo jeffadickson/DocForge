@@ -1454,6 +1454,66 @@
           "iteration": 300,
           "summary": "Distill final release evidence without claiming unrun platform or migration gates",
           "journal": "iterations/runs/evolution-20261019/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 1,
+          "summary": "Generate honest requirement status counts and status columns",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 2,
+          "summary": "Define a versioned requirement closure evidence contract",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 3,
+          "summary": "Bind closure claims to known canonical requirement identities",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 4,
+          "summary": "Require exact acceptance text digests and explicit named test obligations",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 5,
+          "summary": "Bind saved evidence records to manifest hashes without rewriting them",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 6,
+          "summary": "Read required passing test identities from bounded DTD-free TRX",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 7,
+          "summary": "Reject closure evidence for changed compiler and test inputs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 8,
+          "summary": "Require both Windows and Linux evidence with every obligation passed",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 9,
+          "summary": "Expose explicit read-only requirement closure validation",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 10,
+          "summary": "Enforce bound evidence for every canonical Verified status",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -4991,6 +5051,66 @@
           "iteration": 5,
           "summary": "Allow the new scheduled test checkpoints without weakening existing run guards",
           "journal": "iterations/runs/evolution-20261019/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 1,
+          "summary": "Generate honest requirement status counts and status columns",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 2,
+          "summary": "Define a versioned requirement closure evidence contract",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 3,
+          "summary": "Bind closure claims to known canonical requirement identities",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 4,
+          "summary": "Require exact acceptance text digests and explicit named test obligations",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 5,
+          "summary": "Bind saved evidence records to manifest hashes without rewriting them",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 6,
+          "summary": "Read required passing test identities from bounded DTD-free TRX",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 7,
+          "summary": "Reject closure evidence for changed compiler and test inputs",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 8,
+          "summary": "Require both Windows and Linux evidence with every obligation passed",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 9,
+          "summary": "Expose explicit read-only requirement closure validation",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 10,
+          "summary": "Enforce bound evidence for every canonical Verified status",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": []

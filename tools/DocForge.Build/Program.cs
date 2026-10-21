@@ -60,6 +60,7 @@ public static class Program
    var options=new BuildArguments(args);string root=options.Root;string command=options.Command;
    string Option(string key,string fallback)=>options.Get(key,fallback);
    switch(command){
+    case "requirements-closure": Console.WriteLine("Eligible closures: "+string.Join(", ",ClosureEvidence.Validate(root,Requirements.Read(root)).Order(StringComparer.Ordinal)));break;
     case "requirements": Requirements.Execute(root,options.Has("--generate"));break;
     case "evidence-index": Data.Write(options.PathOption("--output","iterations/evidence-index.json"),EvidenceIndex.Generate(root));break;
     case "audit": HistoricalAudit.Execute(root,Option("--ref",HistoricalAudit.Frozen));break;
@@ -69,7 +70,7 @@ public static class Program
     case "verify-artifacts": Verification.VerifyArtifacts(options.PathOption("--directory","build/verification/current"));break;
     case "documentation": Documentation.Check(root);break;
     case "release-pair": await ReleasePair.Execute(root,options.PathOption("--directory",Path.Combine("build/release-pair",Guid.NewGuid().ToString("N"))),Option("--baseline-ref",ReleasePair.Baseline),options.Jobs);break;
-    default: Console.WriteLine("DocForge C# build helpers: requirements [--generate], evidence-index [--output FILE], audit [--ref SHA], documentation, capture/source-check/report/verify-artifacts --directory DIR, release-pair [--jobs N]. All accept --root DIR.");return command=="help"?0:2;
+    default: Console.WriteLine("DocForge C# build helpers: requirements-closure, requirements [--generate], evidence-index [--output FILE], audit [--ref SHA], documentation, capture/source-check/report/verify-artifacts --directory DIR, release-pair [--jobs N]. All accept --root DIR.");return command=="help"?0:2;
    }
    Console.WriteLine($"PASS: {command}");return 0;
   } catch(ArgumentException error){Console.Error.WriteLine(error.Message);return 2;} catch(Exception error){Console.Error.WriteLine(error.ToString());return 1;}
