@@ -66,9 +66,10 @@ public static class Program
     case "capture": Verification.Capture(root,options.PathOption("--directory","build/verification/current"));break;
     case "source-check": Verification.Check(root,options.PathOption("--directory","build/verification/current"));break;
     case "report": return Verification.Report(options.PathOption("--directory","build/verification/current"));
+    case "verify-artifacts": Verification.VerifyArtifacts(options.PathOption("--directory","build/verification/current"));break;
     case "documentation": Documentation.Check(root);break;
     case "release-pair": await ReleasePair.Execute(root,options.PathOption("--directory",Path.Combine("build/release-pair",Guid.NewGuid().ToString("N"))),Option("--baseline-ref",ReleasePair.Baseline),options.Jobs);break;
-    default: Console.WriteLine("DocForge C# build helpers: requirements [--generate], evidence-index [--output FILE], audit [--ref SHA], documentation, capture/source-check/report --directory DIR, release-pair [--jobs N]. All accept --root DIR.");return command=="help"?0:2;
+    default: Console.WriteLine("DocForge C# build helpers: requirements [--generate], evidence-index [--output FILE], audit [--ref SHA], documentation, capture/source-check/report/verify-artifacts --directory DIR, release-pair [--jobs N]. All accept --root DIR.");return command=="help"?0:2;
    }
    Console.WriteLine($"PASS: {command}");return 0;
   } catch(ArgumentException error){Console.Error.WriteLine(error.Message);return 2;} catch(Exception error){Console.Error.WriteLine(error.ToString());return 1;}

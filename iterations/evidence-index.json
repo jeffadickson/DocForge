@@ -1324,6 +1324,66 @@
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {
+          "run": "build-hardening-20261020",
+          "iteration": 91,
+          "summary": "Add read-only verification of declared artifact byte digests",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 92,
+          "summary": "Constrain manifest keys and digests before reading artifact paths",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 93,
+          "summary": "Verify captured source bytes against the recorded source digest",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 94,
+          "summary": "Expose artifact integrity through the validated helper command interface",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 95,
+          "summary": "Regress artifact round-trip and read-only evidence handling",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 96,
+          "summary": "Regress missing and changed artifact diagnostics",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 97,
+          "summary": "Regress unsafe manifest paths and malformed byte digests",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 98,
+          "summary": "Record stable test-name and outcome identity digests in verification reports",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 99,
+          "summary": "Use the maintained package target in manual acceptance and document hardened evidence",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 100,
+          "summary": "Regress test identity equivalence independently of adapter result order",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
           "run": "coverage-20261018",
           "iteration": 140,
           "summary": "Exercise EPUB local images and deterministic media packaging",
@@ -4834,6 +4894,66 @@
           "run": "build-hardening-20261020",
           "iteration": 90,
           "summary": "Regress portable archive alias and reserved-name boundaries",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 91,
+          "summary": "Add read-only verification of declared artifact byte digests",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 92,
+          "summary": "Constrain manifest keys and digests before reading artifact paths",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 93,
+          "summary": "Verify captured source bytes against the recorded source digest",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 94,
+          "summary": "Expose artifact integrity through the validated helper command interface",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 95,
+          "summary": "Regress artifact round-trip and read-only evidence handling",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 96,
+          "summary": "Regress missing and changed artifact diagnostics",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 97,
+          "summary": "Regress unsafe manifest paths and malformed byte digests",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 98,
+          "summary": "Record stable test-name and outcome identity digests in verification reports",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 99,
+          "summary": "Use the maintained package target in manual acceptance and document hardened evidence",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 100,
+          "summary": "Regress test identity equivalence independently of adapter result order",
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {

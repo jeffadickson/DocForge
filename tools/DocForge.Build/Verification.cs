@@ -30,6 +30,17 @@ public static class Verification
   var changed=before.Select(p=>p.Key).Union(after.Keys,StringComparer.Ordinal).Order(StringComparer.Ordinal).Where(path=>!before.ContainsKey(path)||!after.ContainsKey(path)||Data.Text(before[path])!=after[path]).ToArray();
   Data.Require(changed.Length==0,"Source changed during independent verification: "+string.Join(", ",changed.Take(20))+(changed.Length>20?$" (+{changed.Length-20} more)":""));
  }
+ public static void VerifyArtifacts(string directory){
+  directory=Path.GetFullPath(directory);var report=Data.Read(Path.Combine(directory,"verification.json"));Data.Require(report["artifacts"] is JsonObject,"Invalid artifact manifest.");
+  Data.Require(report["sourceDigest"] is JsonValue source&&source.TryGetValue<string>(out var sourceDigest)&&System.Text.RegularExpressions.Regex.IsMatch(sourceDigest,@"\A[0-9a-f]{64}\z"),"Invalid source digest.");
+  string capture=Path.Combine(directory,"inputs.json");Data.Require(File.Exists(capture)&&(File.GetAttributes(capture)&FileAttributes.ReparsePoint)==0&&Data.HashFile(capture)==Data.Text(report["sourceDigest"]),"Source capture digest mismatch.");
+  var failures=new List<string>();foreach(var (relative,value) in report["artifacts"]!.AsObject().OrderBy(p=>p.Key,StringComparer.Ordinal)){
+   Data.Require(relative.Length>0&&!relative.Contains((char)92)&&!relative.Contains(':')&&!Path.IsPathRooted(relative)&&!relative.Split('/').Any(s=>s is "" or "." or ".."),"Invalid artifact path: "+relative);
+   Data.Require(value is JsonValue v&&v.TryGetValue<string>(out var digest)&&System.Text.RegularExpressions.Regex.IsMatch(digest,@"\A[0-9a-f]{64}\z"),"Invalid artifact digest: "+relative);
+   string path=directory;foreach(string segment in relative.Split('/')){path=Path.Combine(path,segment);Data.Require(!Path.Exists(path)||(File.GetAttributes(path)&FileAttributes.ReparsePoint)==0,"Artifact link is not permitted: "+relative);}string hash=Data.Text(value);if(!File.Exists(path))failures.Add(relative+": missing");else if(Data.HashFile(path)!=hash)failures.Add(relative+": changed");
+  }
+  Data.Require(failures.Count==0,"Artifact integrity failed: "+string.Join(", ",failures));
+ }
  public static int Report(string directory)
  {
   var inputCapture=ReadCapture(directory);if(inputCapture["schemaVersion"]?.GetValue<int>()==2)JobTimeline.Write(directory);
@@ -44,10 +55,11 @@ public static class Verification
   bool countersMatch=new[]{"error","timeout","aborted","inconclusive","passedButRunAborted","notRunnable","disconnected","warning","completed","inProgress","pending"}.All(name=>Counter(name,0))&&Counter("executed",results.Length-counts["NotExecuted"])&&Counter("total",results.Length)&&Counter("passed",counts["Passed"])&&Counter("failed",counts["Failed"])&&(Counter("notExecuted",counts["NotExecuted"])||Counter("notExecuted",0));
   bool passed=countersMatch&&counts["Passed"]>0 && unexpected.Length==0 && summary is "Completed" or "Passed";
   var skips=results.Where(r=>(string?)r.Attribute("outcome")=="NotExecuted").OrderBy(r=>(string?)r.Attribute("testName"),StringComparer.Ordinal).Select(r=>new{name=(string?)r.Attribute("testName")??"(unnamed)",reason=(string?)r.Element(ns+"Output")?.Element(ns+"ErrorInfo")?.Element(ns+"Message")??"No skip reason recorded."}).ToArray();
+  string testIdentityDigest=Data.Hash(System.Text.Encoding.UTF8.GetBytes(System.Text.Json.JsonSerializer.Serialize(results.Select(r=>new{name=(string?)r.Attribute("testName")??"",outcome=(string?)r.Attribute("outcome")??""}).OrderBy(r=>r.name,StringComparer.Ordinal).ThenBy(r=>r.outcome,StringComparer.Ordinal))));
   var capture=Path.Combine(directory,"inputs.json");
   // The enclosing MSBuild process still owns graph.binlog until this command returns.
   var artifacts=Data.Files(directory).Where(p=>Path.GetFileName(p) is not ("verification.json" or "graph.binlog" or ".docforge-run.lock")&&!Data.Relative(directory,p).StartsWith("compiled/",StringComparison.Ordinal)&&!Data.Relative(directory,p).StartsWith("test-work/",StringComparison.Ordinal)).ToDictionary(p=>Data.Relative(directory,p),Data.HashFile);
-  Data.Write(Path.Combine(directory,"verification.json"),new{schemaVersion=1,sourceParent=Data.Read(capture)["sourceParent"]?.DeepClone(),sourceDigest=Data.HashFile(capture),platform=System.Runtime.InteropServices.RuntimeInformation.OSDescription,tests=counts,skips,countersMatch,reportedNotExecuted=(string?)counters?.Attribute("notExecuted"),unexpectedOutcomes=unexpected,resultSummaryOutcome=summary,outcome=passed?"passed":"failed",scope="Independent current-worktree verification; historical evidence is unchanged.",artifacts});
+  Data.Write(Path.Combine(directory,"verification.json"),new{schemaVersion=1,sourceParent=Data.Read(capture)["sourceParent"]?.DeepClone(),sourceDigest=Data.HashFile(capture),platform=System.Runtime.InteropServices.RuntimeInformation.OSDescription,testIdentityDigest,tests=counts,skips,countersMatch,reportedNotExecuted=(string?)counters?.Attribute("notExecuted"),unexpectedOutcomes=unexpected,resultSummaryOutcome=summary,outcome=passed?"passed":"failed",scope="Independent current-worktree verification; historical evidence is unchanged.",artifacts});
   Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new{outcome=passed?"passed":"failed",tests=counts}));return passed?0:1;
  }
 }

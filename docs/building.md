@@ -58,3 +58,24 @@ Unique graph directories deliberately do not reuse compiler intermediates across
 `BuildEngine` parses independent documents and renders separate HTML pages with a bounded .NET worker pool, defaulting to available processors. It merges parsed pages and cache records in source order; plugin callbacks, shared symbol/link resolution, book generation and final atomic publication remain ordered. Embedders can set `MaxDegreeOfParallelism`, including 1 for a serial comparison. Diagnostics retain their stable sort order. Tests compare serial/parallel cold and warm output bytes, diagnostics and preservation of the previous publication on failure.
 
 MSBuild is the maintained .NET compiler/project scheduler, with incremental compilation and binary logs. Make/Ninja are capable schedulers but do not replace the .NET project graph or the need to identify safe independent work. There is no objective single most capable build system for every workload; this uses the SDK's native graph rather than introducing another scheduler or a dependency on a build framework.
+
+Verification directories are reserved by a build-lifetime exclusive lease before
+compilation. Choose a fresh directory: existing compiler evidence or input captures
+are preserved and refused. The lock file can remain after release; its existence
+alone does not indicate an active owner. Cancellation releases the operating-system
+handle; a terminated graph can leave partial evidence without a successful report.
+
+The helper command `verify-artifacts --directory DIR` rehashes declared evidence
+and the source capture without modifying it. It checks recorded byte integrity,
+not provenance or authenticity. `graph.binlog` is finalized by the enclosing
+MSBuild process after reporting and is excluded from the report manifest.
+Reports include a sorted test-name/outcome digest for comparing equivalent scopes.
+NUnit skips come from result records; the adapter can report a zero `notExecuted`
+summary counter despite recorded skips. Other contradictory counters fail reporting.
+Subprocess text receipts retain bounded output and explicitly mark truncation.
+The PowerShell wrapper accepts iteration labels through 100000.
+
+Focused hardening checkpoints may explicitly reuse a compiler directory only in
+sequential runs. Full verification uses the default isolated compiler directory;
+sharing an explicit CompileRoot across concurrent invocations is unsupported.
+Acceptance remains manual-only and invokes the maintained PackagePair target.

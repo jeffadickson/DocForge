@@ -1,0 +1,11 @@
+{
+  "checkpoint": 100,
+  "limits": [
+    "Static review; runtime validation parent-owned",
+    "Manifest authenticity and adversarial filesystem replacement are outside scope"
+  ],
+  "scope": "Artifact byte integrity, deterministic test digest, CLI, manual acceptance PackagePair target",
+  "repair": "Compiler-caught generated char literal replaced with char92 guard before successful compile",
+  "reviewer": "independent Codex subagent /root/review_100",
+  "outcome": "no blocking functional findings"
+}
