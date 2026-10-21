@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "sourceParent": "3419b1b3a13fb9a7a5e64138a68fcfc0dc247260",
+  "sourceDigest": "c6d6b27ca50498e8a4d067aeff9bcb4c261910dcfdcfbe5380c4fea099caa2ca",
+  "platform": "Microsoft Windows 10.0.26200",
+  "tests": {
+    "Passed": 129,
+    "Failed": 0,
+    "NotExecuted": 1
+  },
+  "skips": [
+    {
+      "name": "LinkedDirectoryIsRejected",
+      "reason": "Creating directory links is unavailable: A required privilege is not held by the client. : 'C:\\Users\\jeffd\\Documents\\Codex\\2026-10-20\\continue-docforge-development-on-this-build\\work\\DocForge\\build\\verification\\hardening-090-99e0c83b7ed84141a64991a1bc2db00c\\test-work\\22de907dd3e344f0a431c8247d7a8077\\docs/linked'."
+    }
+  ],
+  "countersMatch": true,
+  "reportedNotExecuted": "0",
+  "unexpectedOutcomes": [],
+  "resultSummaryOutcome": "Completed",
+  "outcome": "passed",
+  "scope": "Independent current-worktree verification; historical evidence is unchanged.",
+  "artifacts": {
+    "audit-finished.txt": "a5c945232be268c17d7a69fa5f8ed7394177c9d007938f9293b2179fe06caa70",
+    "audit-started.txt": "a01e20698a552512050bda3a06a323cc841ff0905e5453d406d90572fa6aface",
+    "compile.binlog": "b95bd3fe1053e46bb81e19bd95389786ebb44122c823fefcd012cd48c71e9c71",
+    "documentation-finished.txt": "05d81429bfa00a4b181ae27b36840317f673b7ff8e009823f4f491edda38b5ce",
+    "documentation-started.txt": "5d438c947fb0259cc73a97524516287915c2482dc340d8aa3e069353df61983b",
+    "evidence-index-finished.txt": "fe805fb19c55d86923778c9dd07f2cc72f8adbd1d7293c4d79eedc91d7681077",
+    "evidence-index-started.txt": "2cd073991b69c3e5730153d6262fc5caa00cf7bbdb4212d250b5c66bbd615e01",
+    "evidence-index.json": "040e470828b1cb2da0a75cf4ac6f653efce17bf295baf132048315cb765560eb",
+    "inputs.json": "c6d6b27ca50498e8a4d067aeff9bcb4c261910dcfdcfbe5380c4fea099caa2ca",
+    "requirements-finished.txt": "015be589f37abc2b5c032e293405b078ac21aadb58fc00b8ae8bb5e4f98a5086",
+    "requirements-started.txt": "06a018511c2ae3ed8e6e8215329fe0726fd4e6f7534a2913947e7ffe5d4b93ff",
+    "results.trx": "59418a1030474fdb624bd83b3c9d469b4c74926277a8aa4a14746a04a28928c3",
+    "scheduling.json": "aa2e4bb56f60ef969a6e3b14e1770289e8746771994c0249a123ef77515d7ae4",
+    "tests-finished.txt": "91f49341a62b3bc4e7d1bf9b0a889b665545d03a3df7c56d45672e198d5dc8a4",
+    "tests-started.txt": "533040b2e244c73db1394ab81b989f9b2f2e2ca1f127eae093420b0c2c4126dc"
+  }
+}

@@ -1264,6 +1264,66 @@
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {
+          "run": "build-hardening-20261020",
+          "iteration": 81,
+          "summary": "Reject archive traversal and alias path segments before extraction",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 82,
+          "summary": "Reject portable reserved names and alternate-stream archive paths",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 83,
+          "summary": "Reject archive names that alias after trailing-dot or space handling",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 84,
+          "summary": "Reject symbolic-link payload entries in installed package verification",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 85,
+          "summary": "Reject duplicate portable payload destinations even on case-sensitive hosts",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 86,
+          "summary": "Stream ZIP entry hashes instead of buffering installed payloads",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 87,
+          "summary": "Regress valid Unicode spaced and directory archive entries",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 88,
+          "summary": "Regress duplicate case-alias payload detection",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 89,
+          "summary": "Regress symbolic-link package payload rejection and regular payload success",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 90,
+          "summary": "Regress portable archive alias and reserved-name boundaries",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
           "run": "coverage-20261018",
           "iteration": 140,
           "summary": "Exercise EPUB local images and deterministic media packaging",
@@ -4714,6 +4774,66 @@
           "run": "build-hardening-20261020",
           "iteration": 80,
           "summary": "Regress outside-checkout paths absolute files and remote links",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 81,
+          "summary": "Reject archive traversal and alias path segments before extraction",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 82,
+          "summary": "Reject portable reserved names and alternate-stream archive paths",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 83,
+          "summary": "Reject archive names that alias after trailing-dot or space handling",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 84,
+          "summary": "Reject symbolic-link payload entries in installed package verification",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 85,
+          "summary": "Reject duplicate portable payload destinations even on case-sensitive hosts",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 86,
+          "summary": "Stream ZIP entry hashes instead of buffering installed payloads",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 87,
+          "summary": "Regress valid Unicode spaced and directory archive entries",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 88,
+          "summary": "Regress duplicate case-alias payload detection",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 89,
+          "summary": "Regress symbolic-link package payload rejection and regular payload success",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 90,
+          "summary": "Regress portable archive alias and reserved-name boundaries",
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {

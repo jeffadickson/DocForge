@@ -17,6 +17,7 @@ public static class Data
   finally {if(File.Exists(temporary))File.Delete(temporary);}
  }
  public static string Hash(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));
+ public static string HashStream(Stream stream)=>Convert.ToHexStringLower(SHA256.HashData(stream));
  public static string HashFile(string path) { using var stream=File.OpenRead(path);return Convert.ToHexStringLower(SHA256.HashData(stream)); }
  public static string Relative(string root, string path) => Path.GetRelativePath(root,path).Replace('\\','/');
  public static void Require(bool condition, string message) { if (!condition) throw new InvalidDataException(message); }

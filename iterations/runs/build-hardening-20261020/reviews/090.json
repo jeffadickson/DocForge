@@ -1,0 +1,9 @@
+{
+  "limits": "Controlled package acceptance pending final code checkpoint",
+  "outcome": "no blocking findings after repair",
+  "reviewer": "independent Codex subagent /root/review_090",
+  "reference": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+  "checkpoint": 90,
+  "tests": "136 focused passed, zero failed, one link-privilege skip",
+  "repair": "Include six superscript COM/LPT device names in portable archive validation"
+}

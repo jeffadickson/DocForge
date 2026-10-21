@@ -1,0 +1,1013 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4041a588-eaea-4343-8143-fa43d0f61f19" name="jeffd@OPTIPLEX7090 2026-10-20 19:42:23" runUser="OPTIPLEX7090\jeffd" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-20T19:42:23.3130541-07:00" queuing="2026-10-20T19:42:23.3130543-07:00" start="2026-10-20T19:42:20.5303893-07:00" finish="2026-10-20T19:43:06.2016264-07:00" />
+  <TestSettings name="default" id="1267bd7f-798b-410b-9eab-cefd5f0e7bd9">
+    <Deployment runDeploymentRoot="jeffd_OPTIPLEX7090_2026-10-20_19_42_23" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="2e5ff687-8c73-4196-bf94-3a06e2318a52" testId="3159f475-6971-a71a-398b-ba2fb2953d2b" testName="InstalledPayloadAndLongPathsAreVerified" computerName="OPTIPLEX7090" duration="00:00:00.1546360" startTime="2026-10-20T19:42:27.2814350-07:00" endTime="2026-10-20T19:42:27.4360719-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2e5ff687-8c73-4196-bf94-3a06e2318a52" />
+    <UnitTestResult executionId="1cf344e3-7812-4286-bd63-128356e37d6b" testId="e2382eb2-5581-8135-770d-8911ebeb8e4b" testName="AmbiguousArchivePathsFail(&quot;aux/file&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0118549" startTime="2026-10-20T19:42:58.9805429-07:00" endTime="2026-10-20T19:42:58.9923972-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1cf344e3-7812-4286-bd63-128356e37d6b" />
+    <UnitTestResult executionId="2a6ad15f-96a1-49fd-a9df-8ad3b8f12f38" testId="bc7e9209-0fb0-dceb-3a43-fc19605de7e9" testName="CounterMismatchFails" computerName="OPTIPLEX7090" duration="00:00:00.0552010" startTime="2026-10-20T19:43:04.1163205-07:00" endTime="2026-10-20T19:43:04.1715211-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2a6ad15f-96a1-49fd-a9df-8ad3b8f12f38">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="921a1fa1-0625-4360-9ae3-667cab01ab1c" testId="544898f4-b5f2-d8f7-7c97-91c16db9e45d" testName="SuperscriptDeviceNamesFail(&quot;COM³.tar.gz&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0069130" startTime="2026-10-20T19:42:59.2778676-07:00" endTime="2026-10-20T19:42:59.2847800-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="921a1fa1-0625-4360-9ae3-667cab01ab1c" />
+    <UnitTestResult executionId="1f2eea44-1aaa-4510-9920-2d15bf943b43" testId="c8e089cb-bda8-8522-9295-d8b3015dba04" testName="UnsafeCaptureKeysFail(&quot;../escape&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0113590" startTime="2026-10-20T19:42:29.2018253-07:00" endTime="2026-10-20T19:42:29.2131843-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1f2eea44-1aaa-4510-9920-2d15bf943b43" />
+    <UnitTestResult executionId="83444e0a-e902-4da7-ba2f-fb5e798fab3d" testId="446b16e5-dfbb-d987-bfdd-b597e2b8aaa1" testName="ExistingCaptureIsNeverOverwritten" computerName="OPTIPLEX7090" duration="00:00:04.4370760" startTime="2026-10-20T19:42:30.2519756-07:00" endTime="2026-10-20T19:42:34.6890846-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="83444e0a-e902-4da7-ba2f-fb5e798fab3d" />
+    <UnitTestResult executionId="04add4d6-74af-46d3-9fe6-86c3b24167c7" testId="12163f66-3257-8a48-b444-1b039f380af5" testName="RegularPayloadPasses" computerName="OPTIPLEX7090" duration="00:00:00.0576180" startTime="2026-10-20T19:42:59.2038050-07:00" endTime="2026-10-20T19:42:59.2614230-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="04add4d6-74af-46d3-9fe6-86c3b24167c7" />
+    <UnitTestResult executionId="8500a68c-d44a-4081-9e58-b96aa0e339d2" testId="2c21c87b-e8eb-f823-d1b7-cde7375ead78" testName="PolicyInputsInvalidateCapture(&quot;NuGet.Config&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0904800" startTime="2026-10-20T19:42:28.9954372-07:00" endTime="2026-10-20T19:42:29.0859238-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8500a68c-d44a-4081-9e58-b96aa0e339d2" />
+    <UnitTestResult executionId="e93ff99a-ddf2-467e-bc8b-d92f175cfb28" testId="d73c92f5-0527-90d6-7957-be1952cbebc5" testName="DuplicateExecutionIdentityFails" computerName="OPTIPLEX7090" duration="00:00:00.0410540" startTime="2026-10-20T19:43:04.2605945-07:00" endTime="2026-10-20T19:43:04.3016479-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e93ff99a-ddf2-467e-bc8b-d92f175cfb28" />
+    <UnitTestResult executionId="90866a66-b8fb-4f28-be30-b090f04b0043" testId="6638437f-bf4f-3d3d-b882-11ad44f5dd8b" testName="CallerCancellationStaysCancellation" computerName="OPTIPLEX7090" duration="00:00:00.3281130" startTime="2026-10-20T19:42:59.3177623-07:00" endTime="2026-10-20T19:42:59.6458792-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="90866a66-b8fb-4f28-be30-b090f04b0043" />
+    <UnitTestResult executionId="57507973-4e0c-47e4-9fe8-79eb0559a91a" testId="12b22cd9-0d9d-f78a-67b6-3576dc8f0e05" testName="ExistingCompilerLogIsPreserved" computerName="OPTIPLEX7090" duration="00:00:05.6217910" startTime="2026-10-20T19:42:34.6894583-07:00" endTime="2026-10-20T19:42:40.3112895-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57507973-4e0c-47e4-9fe8-79eb0559a91a" />
+    <UnitTestResult executionId="c398c824-ce0a-4bdd-a4d4-1915d15a27ce" testId="4f3694a5-4e6a-a281-dd8a-011632f16bcf" testName="EmptyTimelineHasNoConcurrency" computerName="OPTIPLEX7090" duration="00:00:00.0020980" startTime="2026-10-20T19:43:04.7868055-07:00" endTime="2026-10-20T19:43:04.7889038-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c398c824-ce0a-4bdd-a4d4-1915d15a27ce" />
+    <UnitTestResult executionId="4f1cd1b6-73d5-4882-8dbc-244349c05f38" testId="ab247a4e-d696-6c02-9b0f-b48404697aed" testName="FailedMoveLeavesNoTemporaryFile" computerName="OPTIPLEX7090" duration="00:00:00.0241800" startTime="2026-10-20T19:42:29.3331810-07:00" endTime="2026-10-20T19:42:29.3573615-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f1cd1b6-73d5-4882-8dbc-244349c05f38" />
+    <UnitTestResult executionId="038e583a-fc77-45e2-a524-2c29ce7d3c3f" testId="eb8565c2-69e9-f45d-488f-7ee02143f44a" testName="RemoteLinksAreNotFetched" computerName="OPTIPLEX7090" duration="00:00:00.0228720" startTime="2026-10-20T19:42:30.2251277-07:00" endTime="2026-10-20T19:42:30.2480006-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="038e583a-fc77-45e2-a524-2c29ce7d3c3f">
+      <Output>
+        <StdOut>0 local documentation links checked (no network or interpreter).</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="62e11d5d-b257-407b-863e-404f0aa80e1b" testId="805cdae6-abb6-977e-4697-974bd8e0e542" testName="DtdIsRejected" computerName="OPTIPLEX7090" duration="00:00:00.0789800" startTime="2026-10-20T19:43:04.1815447-07:00" endTime="2026-10-20T19:43:04.2605251-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62e11d5d-b257-407b-863e-404f0aa80e1b" />
+    <UnitTestResult executionId="d725f253-e7f2-459f-86e9-f3862de8834c" testId="7b9a4997-acfa-415c-f82d-d08276636e8d" testName="SleepTimesOut" computerName="OPTIPLEX7090" duration="00:00:01.1757190" startTime="2026-10-20T19:43:02.1015129-07:00" endTime="2026-10-20T19:43:03.2772399-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d725f253-e7f2-459f-86e9-f3862de8834c" />
+    <UnitTestResult executionId="2fd14dc0-a840-4b90-bdd8-e691c2b62784" testId="b0e21856-2b24-11f8-3c81-c37ce817c942" testName="NonRepositoryFilesFail(&quot;%2e%2e/escape.md&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0443599" startTime="2026-10-20T19:42:30.1536122-07:00" endTime="2026-10-20T19:42:30.1979720-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2fd14dc0-a840-4b90-bdd8-e691c2b62784" />
+    <UnitTestResult executionId="c7360a36-8967-4c0c-b4fe-2aed2ab5c3a8" testId="550243ce-204c-2dbe-5e8d-509a471afe8d" testName="JsonReplacementIsUtf8WithoutBom" computerName="OPTIPLEX7090" duration="00:00:00.0406040" startTime="2026-10-20T19:42:29.3801771-07:00" endTime="2026-10-20T19:42:29.4207814-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c7360a36-8967-4c0c-b4fe-2aed2ab5c3a8" />
+    <UnitTestResult executionId="a07e5367-95db-4f51-b9a3-0f056cbdb8ca" testId="a6b8cf25-b3fa-b815-27bf-67ee48bc7c7d" testName="InvalidTimeoutNeverLaunches" computerName="OPTIPLEX7090" duration="00:00:00.0015530" startTime="2026-10-20T19:43:02.0978977-07:00" endTime="2026-10-20T19:43:02.0994503-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a07e5367-95db-4f51-b9a3-0f056cbdb8ca" />
+    <UnitTestResult executionId="5af9d23b-2b03-47bf-93a5-2c698f2f64c7" testId="f3d2382f-059b-889d-10d6-cb6c0df6a58c" testName="UnknownRequirementFailsClosed" computerName="OPTIPLEX7090" duration="00:00:00.0485290" startTime="2026-10-20T19:42:28.2381430-07:00" endTime="2026-10-20T19:42:28.2866702-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5af9d23b-2b03-47bf-93a5-2c698f2f64c7" />
+    <UnitTestResult executionId="9211238d-3f5c-448c-af90-bad5553c0472" testId="30cb878a-1f18-0079-e086-a1e2f9754e44" testName="RequirementViewsSurviveCheckoutNewlineConversion" computerName="OPTIPLEX7090" duration="00:00:00.0877180" startTime="2026-10-20T19:43:05.3987548-07:00" endTime="2026-10-20T19:43:05.4864732-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9211238d-3f5c-448c-af90-bad5553c0472">
+      <Output>
+        <StdOut>125 requirements (30 baseline + 95 refinements), IDs, parents, source anchors and views valid.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d07621b1-7c68-4a3a-b737-24a3ff8f7d17" testId="b245d91c-23f7-c021-6089-ef472c188038" testName="MalformedReceiptFails" computerName="OPTIPLEX7090" duration="00:00:00.0888070" startTime="2026-10-20T19:43:04.7889438-07:00" endTime="2026-10-20T19:43:04.8777509-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d07621b1-7c68-4a3a-b737-24a3ff8f7d17" />
+    <UnitTestResult executionId="9ee6be1f-b20f-4627-aef2-f7c688c64663" testId="55953e89-e173-e105-6748-5e24d5c15bfe" testName="InvalidHashFails(&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0145870" startTime="2026-10-20T19:42:28.6790432-07:00" endTime="2026-10-20T19:42:28.6936278-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ee6be1f-b20f-4627-aef2-f7c688c64663" />
+    <UnitTestResult executionId="2c9abd81-531b-4162-b755-b2bfca01bba5" testId="7d7376da-9bac-1855-1750-f5c91ba4680f" testName="RequirementParentMutationIsRejected" computerName="OPTIPLEX7090" duration="00:00:00.0960820" startTime="2026-10-20T19:42:28.1387810-07:00" endTime="2026-10-20T19:42:28.2348659-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2c9abd81-531b-4162-b755-b2bfca01bba5" />
+    <UnitTestResult executionId="21584ef3-aa6e-4638-b5e6-f0f5297573aa" testId="44ffe661-c58e-b45b-9eea-2fae43bbadbf" testName="ArchivedPathsCannotEscape(&quot;folder\\escape&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0042509" startTime="2026-10-20T19:42:23.3052655-07:00" endTime="2026-10-20T19:42:23.3095156-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="21584ef3-aa6e-4638-b5e6-f0f5297573aa" />
+    <UnitTestResult executionId="d4441b47-931d-4774-9dce-e2acd6d0dc3e" testId="795b8e0d-f5c7-13ab-52c2-1e05e295fe41" testName="MissingOrInvalidProvenanceFails(null)" computerName="OPTIPLEX7090" duration="00:00:00.0873560" startTime="2026-10-20T19:42:27.4423842-07:00" endTime="2026-10-20T19:42:27.5297411-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d4441b47-931d-4774-9dce-e2acd6d0dc3e" />
+    <UnitTestResult executionId="203392c0-1290-4e14-a4d3-a9caf831dec7" testId="5ed398ca-b6a3-b394-16cc-6b880fbaa427" testName="AddedSourceIsReported" computerName="OPTIPLEX7090" duration="00:00:00.0711860" startTime="2026-10-20T19:42:28.2953949-07:00" endTime="2026-10-20T19:42:28.3665827-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="203392c0-1290-4e14-a4d3-a9caf831dec7" />
+    <UnitTestResult executionId="be82d794-1f01-4ed0-9921-f97f82f2ac28" testId="7fbdf2ef-197f-ca63-1c3a-66f00bc508ae" testName="AbnormalSummaryCounterFails(&quot;passedButRunAborted&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0536950" startTime="2026-10-20T19:43:03.5584003-07:00" endTime="2026-10-20T19:43:03.6120957-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be82d794-1f01-4ed0-9921-f97f82f2ac28">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d6e4f9d2-a503-428a-a8db-b28c86fb8ec0" testId="07581b3f-0dfb-b074-5875-4011f5e87a89" testName="FloodIsDrainedAndMarked" computerName="OPTIPLEX7090" duration="00:00:00.2851050" startTime="2026-10-20T19:42:59.6461920-07:00" endTime="2026-10-20T19:42:59.9312986-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d6e4f9d2-a503-428a-a8db-b28c86fb8ec0" />
+    <UnitTestResult executionId="71f30dd5-0aa6-4d52-b0c5-caa8d1a30645" testId="41d621c5-4686-5989-9cda-10f23e9e90a4" testName="OversizedTimeoutNeverLaunches" computerName="OPTIPLEX7090" duration="00:00:00.0012890" startTime="2026-10-20T19:43:02.0998524-07:00" endTime="2026-10-20T19:43:02.1011418-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="71f30dd5-0aa6-4d52-b0c5-caa8d1a30645" />
+    <UnitTestResult executionId="8d461dbb-960a-46ad-b28e-48343b5327b1" testId="214c2ed5-468d-90ca-1b04-c4c2c6263b09" testName="AmbiguousArchivePathsFail(&quot;NUL.txt&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0057640" startTime="2026-10-20T19:42:58.9737330-07:00" endTime="2026-10-20T19:42:58.9794963-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8d461dbb-960a-46ad-b28e-48343b5327b1" />
+    <UnitTestResult executionId="cf6abab9-bb8b-414d-aa21-1b37f2771d56" testId="7d66de76-21fc-73ac-8d4e-a9f7449b930a" testName="AmbiguousArchivePathsFail(&quot;trailing.&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0047149" startTime="2026-10-20T19:42:59.0023359-07:00" endTime="2026-10-20T19:42:59.0070508-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cf6abab9-bb8b-414d-aa21-1b37f2771d56" />
+    <UnitTestResult executionId="bf11f5ae-c2b3-4e4d-b23a-0ef78c8c5373" testId="7943f6c5-5a2b-a5cf-c7dc-5664b405ab6a" testName="MissingOrInvalidProvenanceFails(&quot;wrong&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.1130530" startTime="2026-10-20T19:42:27.5413733-07:00" endTime="2026-10-20T19:42:27.6544276-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf11f5ae-c2b3-4e4d-b23a-0ef78c8c5373" />
+    <UnitTestResult executionId="30261e21-8dc8-44b2-9123-99a5fd0f7916" testId="77086182-2ee9-372d-a05a-bf350c871123" testName="PathsUseExplicitRoot" computerName="OPTIPLEX7090" duration="00:00:00.0004180" startTime="2026-10-20T19:42:23.2004787-07:00" endTime="2026-10-20T19:42:23.2008963-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="30261e21-8dc8-44b2-9123-99a5fd0f7916" />
+    <UnitTestResult executionId="439a920e-4ea9-4f22-a5cd-9aa4f51a3207" testId="67d2044f-a2ee-8f5d-c8bf-c8671d6127a7" testName="AbnormalRunSummaryCannotPassEvenWhenCasesPassed(&quot;Aborted&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0345950" startTime="2026-10-20T19:43:05.2975502-07:00" endTime="2026-10-20T19:43:05.3321457-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="439a920e-4ea9-4f22-a5cd-9aa4f51a3207">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="571c0428-67b4-46df-b8b6-50b84899b8a3" testId="7fbd794a-d02c-2378-ffef-345afc1ffb48" testName="NonRepositoryFilesFail(&quot;../escape.md&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0404820" startTime="2026-10-20T19:42:30.1126692-07:00" endTime="2026-10-20T19:42:30.1531498-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="571c0428-67b4-46df-b8b6-50b84899b8a3" />
+    <UnitTestResult executionId="f601261e-d820-4537-ab4a-863a07fbe398" testId="21d34dc0-70cf-e94c-6646-f009e3a8688b" testName="InvalidWorkerBudgetFails(&quot;0&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0008880" startTime="2026-10-20T19:42:23.1981860-07:00" endTime="2026-10-20T19:42:23.1990733-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f601261e-d820-4537-ab4a-863a07fbe398" />
+    <UnitTestResult executionId="7b7819eb-2858-485e-a9a2-cefea597480c" testId="17fc3913-03ea-dbc9-af9c-f4299d862b43" testName="SuperscriptDeviceNamesFail(&quot;COM¹&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0072680" startTime="2026-10-20T19:42:59.2616458-07:00" endTime="2026-10-20T19:42:59.2689139-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7b7819eb-2858-485e-a9a2-cefea597480c" />
+    <UnitTestResult executionId="ca01a30e-4853-4add-a2a7-315d74e10f9a" testId="6b6cd1a8-8df4-0b87-1659-0e6de2bbe949" testName="SameVersionHashOrSourceCannotCountAsPair(1)" computerName="OPTIPLEX7090" duration="00:00:00.0011580" startTime="2026-10-20T19:42:28.2365798-07:00" endTime="2026-10-20T19:42:28.2377380-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ca01a30e-4853-4add-a2a7-315d74e10f9a" />
+    <UnitTestResult executionId="10f4389d-b16c-4d8f-85dd-23a3ba1ad257" testId="150e021b-a62a-0e0c-81e6-517fa95b687a" testName="OwnedDirectoryFailsBeforeWork" computerName="OPTIPLEX7090" duration="00:00:04.3824080" startTime="2026-10-20T19:42:46.1686313-07:00" endTime="2026-10-20T19:42:50.5510711-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="10f4389d-b16c-4d8f-85dd-23a3ba1ad257" />
+    <UnitTestResult executionId="c8f666a4-dd12-40e8-8ac3-d41c9015312e" testId="ab77df47-4071-7b3a-bb0a-edba1c94c292" testName="InvalidHashFails(&quot;invalid&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0296320" startTime="2026-10-20T19:42:28.6489152-07:00" endTime="2026-10-20T19:42:28.6785460-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c8f666a4-dd12-40e8-8ac3-d41c9015312e" />
+    <UnitTestResult executionId="6c0e435f-fb1b-424f-acb4-07a6015288df" testId="edd0733f-2858-21c9-e337-eac38577ece5" testName="InheritedPipesRemainUnderDeadline" computerName="OPTIPLEX7090" duration="00:00:02.1636070" startTime="2026-10-20T19:42:59.9313556-07:00" endTime="2026-10-20T19:43:02.0949789-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6c0e435f-fb1b-424f-acb4-07a6015288df" />
+    <UnitTestResult executionId="d2650821-cc13-4ab7-b6a8-b7bb9f93e57f" testId="a9f4a296-cb5b-7855-0f8d-706fe10e1571" testName="SameVersionHashOrSourceCannotCountAsPair(0)" computerName="OPTIPLEX7090" duration="00:00:00.0011220" startTime="2026-10-20T19:42:28.2351674-07:00" endTime="2026-10-20T19:42:28.2362890-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d2650821-cc13-4ab7-b6a8-b7bb9f93e57f" />
+    <UnitTestResult executionId="35a91dca-8223-4b5f-b13a-49c4fbdce55b" testId="ed0c719c-19d0-371e-dad6-db6c2c6d9034" testName="PolicyInputsInvalidateCapture(&quot;.gitattributes&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0669920" startTime="2026-10-20T19:42:28.6965884-07:00" endTime="2026-10-20T19:42:28.7635805-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="35a91dca-8223-4b5f-b13a-49c4fbdce55b" />
+    <UnitTestResult executionId="f7842a5f-908b-4f9f-8808-9c0f597d28f9" testId="7765a8cd-8be8-5717-89d8-5145efdbea80" testName="CodeExamplesAreIgnored" computerName="OPTIPLEX7090" duration="00:00:00.0577830" startTime="2026-10-20T19:42:29.8130145-07:00" endTime="2026-10-20T19:42:29.8707981-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f7842a5f-908b-4f9f-8808-9c0f597d28f9">
+      <Output>
+        <StdOut>0 local documentation links checked (no network or interpreter).</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="27b7522b-8a44-4d38-ae89-8bdd09dce3e3" testId="90d7b6fd-78f4-a652-e63d-33d8ccbfe242" testName="InvalidCaptureBudgetNeverLaunches" computerName="OPTIPLEX7090" duration="00:00:00.0022670" startTime="2026-10-20T19:43:02.0952017-07:00" endTime="2026-10-20T19:43:02.0974682-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="27b7522b-8a44-4d38-ae89-8bdd09dce3e3" />
+    <UnitTestResult executionId="3a92526b-2bee-4c81-b524-c6ed18aac5c3" testId="29951498-2f59-895e-2c40-b83b3b8f9e1d" testName="AmbiguousArchivePathsFail(&quot;trailing &quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0069910" startTime="2026-10-20T19:42:59.0085718-07:00" endTime="2026-10-20T19:42:59.0155621-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3a92526b-2bee-4c81-b524-c6ed18aac5c3" />
+    <UnitTestResult executionId="467530cf-7fc5-4f46-8a16-4c8170c6d3e8" testId="d0c89676-2abe-ceac-eb9e-78c2d4faed47" testName="IncorrectNonzeroSkipCounterFails" computerName="OPTIPLEX7090" duration="00:00:00.0330970" startTime="2026-10-20T19:43:04.3680267-07:00" endTime="2026-10-20T19:43:04.4011242-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="467530cf-7fc5-4f46-8a16-4c8170c6d3e8">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":1}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e11c96d5-222e-4ae8-9989-320e1f1a9782" testId="d52803ce-1cfc-639c-1277-2cc41b6906a1" testName="SuperscriptDeviceNamesFail(&quot;COM².txt&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0083710" startTime="2026-10-20T19:42:59.2691703-07:00" endTime="2026-10-20T19:42:59.2775419-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e11c96d5-222e-4ae8-9989-320e1f1a9782" />
+    <UnitTestResult executionId="2aa14bfd-e4b9-42cd-b656-3cfc02c44bef" testId="aa2dc161-33cc-6cfe-ebd8-fab1f281cfca" testName="PolicyInputsInvalidateCapture(&quot;Directory.Build.targets&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0687950" startTime="2026-10-20T19:42:28.8016403-07:00" endTime="2026-10-20T19:42:28.8704367-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2aa14bfd-e4b9-42cd-b656-3cfc02c44bef" />
+    <UnitTestResult executionId="0edfe637-f6e1-4274-a69d-daf142e520c9" testId="2ad5627c-7a7e-a16d-e281-8abf5ca7b99e" testName="CompleteReceiptsWriteSchedule" computerName="OPTIPLEX7090" duration="00:00:00.1772360" startTime="2026-10-20T19:43:04.6094746-07:00" endTime="2026-10-20T19:43:04.7867148-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0edfe637-f6e1-4274-a69d-daf142e520c9" />
+    <UnitTestResult executionId="ac4dc1cd-b42a-4045-a35f-08812c80aeb0" testId="4dcf5ab2-7865-e033-8dd5-7874b97c2992" testName="NonDeviceMultiDigitNamePasses" computerName="OPTIPLEX7090" duration="00:00:00.0117439" startTime="2026-10-20T19:42:59.1705018-07:00" endTime="2026-10-20T19:42:59.1822454-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac4dc1cd-b42a-4045-a35f-08812c80aeb0" />
+    <UnitTestResult executionId="3e4326be-81ea-46f2-8214-8025b3b0194b" testId="7aff6785-d694-4b69-823b-afa08aa4da99" testName="GenerateDoesNotConsumeRoot" computerName="OPTIPLEX7090" duration="00:00:00.0014340" startTime="2026-10-20T19:42:23.1829849-07:00" endTime="2026-10-20T19:42:23.1844187-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3e4326be-81ea-46f2-8214-8025b3b0194b" />
+    <UnitTestResult executionId="aca795a5-253e-4b93-9813-518913c32a47" testId="cd36a641-ca9f-8994-dffe-b4d67738efd7" testName="LinkPayloadFails" computerName="OPTIPLEX7090" duration="00:00:00.0786620" startTime="2026-10-20T19:42:59.0910916-07:00" endTime="2026-10-20T19:42:59.1697532-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aca795a5-253e-4b93-9813-518913c32a47" />
+    <UnitTestResult executionId="297093f7-d81f-4b23-8265-d0323271c619" testId="62202dae-72f1-de14-1845-2bcd79ffc8f4" testName="EncodedPathQueryAndFragmentWork" computerName="OPTIPLEX7090" duration="00:00:00.0332530" startTime="2026-10-20T19:42:29.8709449-07:00" endTime="2026-10-20T19:42:29.9041962-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="297093f7-d81f-4b23-8265-d0323271c619">
+      <Output>
+        <StdOut>1 local documentation links checked (no network or interpreter).</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="94b63d5e-18b1-4baf-92d0-76a37b3cf98c" testId="2b1433fe-5a43-c198-d15e-cd1f2ae367a5" testName="PolicyInputsInvalidateCapture(&quot;iterations/runs/active/journal.jsonl&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0472570" startTime="2026-10-20T19:42:29.0977349-07:00" endTime="2026-10-20T19:42:29.1449932-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="94b63d5e-18b1-4baf-92d0-76a37b3cf98c" />
+    <UnitTestResult executionId="b6f3f938-aec5-4a81-a109-1f117be0899d" testId="5b5bc8d7-4405-08ff-2cde-c06d3e480d1f" testName="AbnormalRunSummaryCannotPassEvenWhenCasesPassed(&quot;Error&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0542120" startTime="2026-10-20T19:43:05.3324368-07:00" endTime="2026-10-20T19:43:05.3866466-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b6f3f938-aec5-4a81-a109-1f117be0899d">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="14e56133-08e0-4dee-8939-ed002ec21543" testId="c05f00aa-ec5f-692a-17ce-55b6b88fc786" testName="InvalidWorkerBudgetFails(&quot;1,000&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0001230" startTime="2026-10-20T19:42:23.2001829-07:00" endTime="2026-10-20T19:42:23.2003056-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="14e56133-08e0-4dee-8939-ed002ec21543" />
+    <UnitTestResult executionId="06c9523d-0daf-4661-95fa-9756a52b233f" testId="0f3ed583-bdd6-5f34-be89-d2ac923f99ea" testName="AbbreviatedSourceIsFlagged" computerName="OPTIPLEX7090" duration="00:00:00.0749020" startTime="2026-10-20T19:42:23.2011035-07:00" endTime="2026-10-20T19:42:23.2760049-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="06c9523d-0daf-4661-95fa-9756a52b233f" />
+    <UnitTestResult executionId="b56e3994-fab1-4b12-a162-0858103094a5" testId="7e9250d3-24a8-22a6-470f-66047efa5722" testName="ArchivedPathsCannotEscape(&quot;/absolute&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0214410" startTime="2026-10-20T19:42:23.2837586-07:00" endTime="2026-10-20T19:42:23.3051998-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b56e3994-fab1-4b12-a162-0858103094a5" />
+    <UnitTestResult executionId="4d421757-0389-4cfc-a989-4189849d6add" testId="e9a0fc04-65a5-2a70-e4ca-8ece8c965af0" testName="RemovedSourceIsReported" computerName="OPTIPLEX7090" duration="00:00:00.0562970" startTime="2026-10-20T19:42:29.1453104-07:00" endTime="2026-10-20T19:42:29.2016066-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d421757-0389-4cfc-a989-4189849d6add" />
+    <UnitTestResult executionId="e34e9939-410d-4c25-9e61-cab8b3833d40" testId="9205f728-82c8-76a3-2c99-baeb05c3393b" testName="ArchivedPathsCannotEscape(&quot;../escape&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0073040" startTime="2026-10-20T19:42:23.2761440-07:00" endTime="2026-10-20T19:42:23.2834471-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e34e9939-410d-4c25-9e61-cab8b3833d40" />
+    <UnitTestResult executionId="f037c032-8f6a-41b8-95b3-a33241db430f" testId="1114671c-a5ec-4272-2975-4a9e59898741" testName="MissingOrInvalidProvenanceFails(&quot;aaaaaa&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0970660" startTime="2026-10-20T19:42:27.6622548-07:00" endTime="2026-10-20T19:42:27.7593218-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f037c032-8f6a-41b8-95b3-a33241db430f" />
+    <UnitTestResult executionId="9dbfb4ac-d137-47c8-929d-f7e68ea718dc" testId="d0df37eb-1d12-25c9-3968-f366b557153b" testName="AuthoredSnapshotDetectsAddedFilesAndIgnoresGeneratedState" computerName="OPTIPLEX7090" duration="00:00:00.0416100" startTime="2026-10-20T19:42:23.3096038-07:00" endTime="2026-10-20T19:42:23.3512133-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9dbfb4ac-d137-47c8-929d-f7e68ea718dc" />
+    <UnitTestResult executionId="8fa65e41-3775-485a-9c7f-528d134c8811" testId="9c4169d6-6686-bc38-d679-2157af0e2005" testName="UnsafeCaptureKeysFail(&quot;a//b&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0105869" startTime="2026-10-20T19:42:29.2917731-07:00" endTime="2026-10-20T19:42:29.3023582-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8fa65e41-3775-485a-9c7f-528d134c8811" />
+    <UnitTestResult executionId="21a68af8-3c0f-4338-a4f5-6fa1280249c5" testId="41e09940-06d2-cfdd-affc-b84d149daa7d" testName="DuplicatePayloadTargetFails" computerName="OPTIPLEX7090" duration="00:00:00.0662720" startTime="2026-10-20T19:42:59.0246349-07:00" endTime="2026-10-20T19:42:59.0909087-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="21a68af8-3c0f-4338-a4f5-6fa1280249c5" />
+    <UnitTestResult executionId="2aea4206-cfd0-4725-8d68-8bcbd82d1a90" testId="b8e2add8-f90e-fdbb-50df-9483db1c055d" testName="SuperscriptDeviceNamesFail(&quot;LPT².txt&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0042890" startTime="2026-10-20T19:42:59.3050207-07:00" endTime="2026-10-20T19:42:59.3093120-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2aea4206-cfd0-4725-8d68-8bcbd82d1a90" />
+    <UnitTestResult executionId="ee2af278-1b47-463f-815b-96c80b5759f3" testId="7c1f26dc-cb0c-4a9a-bb30-9592ac5d7e06" testName="MissingImageFails" computerName="OPTIPLEX7090" duration="00:00:00.0210510" startTime="2026-10-20T19:42:29.9723512-07:00" endTime="2026-10-20T19:42:29.9934021-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ee2af278-1b47-463f-815b-96c80b5759f3" />
+    <UnitTestResult executionId="645b5cd6-fedf-42c2-876d-76ec7e34396f" testId="b5d2c2ee-abf8-c724-dd0b-7600f593287a" testName="InvalidOptionsFail(&quot;documentation|--jobs|2&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0006800" startTime="2026-10-20T19:42:23.1946871-07:00" endTime="2026-10-20T19:42:23.1953663-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="645b5cd6-fedf-42c2-876d-76ec7e34396f" />
+    <UnitTestResult executionId="6e8116a1-c3a7-4b25-ba0c-4454e2cb54cf" testId="56809f0e-2f1b-3401-8a95-eb77f878e233" testName="UnsafeCaptureKeysFail(&quot;/absolute&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0754890" startTime="2026-10-20T19:42:29.2160211-07:00" endTime="2026-10-20T19:42:29.2915133-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6e8116a1-c3a7-4b25-ba0c-4454e2cb54cf" />
+    <UnitTestResult executionId="f9bd2339-1a13-4785-b4c8-8f02b491d4d9" testId="6ffee026-c69b-667f-1c0c-3ccca3fbe6a9" testName="InvalidOptionsFail(&quot;requirements|--generate|--generate&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0000340" startTime="2026-10-20T19:42:23.1957127-07:00" endTime="2026-10-20T19:42:23.1957463-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9bd2339-1a13-4785-b4c8-8f02b491d4d9" />
+    <UnitTestResult executionId="75ad196f-abdf-44d6-be42-198b7325e9f8" testId="e468f5be-d17e-f0e6-3582-ce0952082b47" testName="SkipEvidenceRetainsReason" computerName="OPTIPLEX7090" duration="00:00:00.0719370" startTime="2026-10-20T19:43:04.4900227-07:00" endTime="2026-10-20T19:43:04.5619598-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="75ad196f-abdf-44d6-be42-198b7325e9f8">
+      <Output>
+        <StdOut>{"outcome":"passed","tests":{"Passed":1,"Failed":0,"NotExecuted":1}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="319bf5b7-afc2-4f54-a4fb-1aa6dc96ff3e" testId="a3118f5d-c844-189d-c314-1d455aca0b24" testName="CancelledBuildCommandNeverLaunches" computerName="OPTIPLEX7090" duration="00:00:00.0032080" startTime="2026-10-20T19:43:05.3877895-07:00" endTime="2026-10-20T19:43:05.3909973-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="319bf5b7-afc2-4f54-a4fb-1aa6dc96ff3e" />
+    <UnitTestResult executionId="589246f2-285e-4d45-bc5e-aacd5a9111af" testId="1a575819-b483-6506-231e-09e180f90853" testName="InvalidOptionsFail(&quot;audit|--root|x|--root|y&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0000410" startTime="2026-10-20T19:42:23.1956639-07:00" endTime="2026-10-20T19:42:23.1957044-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="589246f2-285e-4d45-bc5e-aacd5a9111af" />
+    <UnitTestResult executionId="fb84547d-9d58-4dbc-84f9-79090a3cd76e" testId="c21042c9-ae95-ef00-40de-170e0f746096" testName="AmbiguousArchivePathsFail(&quot;a/./b&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0063250" startTime="2026-10-20T19:42:58.9610743-07:00" endTime="2026-10-20T19:42:58.9673998-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb84547d-9d58-4dbc-84f9-79090a3cd76e" />
+    <UnitTestResult executionId="a342c0a2-13ae-408a-b4a7-0de5eb58bda6" testId="848309ce-e73b-0090-2880-da7f468c89ca" testName="BuildOnlyPlatformRemainsUnknown" computerName="OPTIPLEX7090" duration="00:00:00.0416110" startTime="2026-10-20T19:42:23.3512762-07:00" endTime="2026-10-20T19:42:23.3928866-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a342c0a2-13ae-408a-b4a7-0de5eb58bda6" />
+    <UnitTestResult executionId="fd715cb6-cd24-4fbc-aa6a-d1e92c6c8a47" testId="26dee011-8484-06ab-cc8c-0404b8aeac01" testName="AmbiguousArchivePathsFail(&quot;COM1.bin&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0047590" startTime="2026-10-20T19:42:58.9926646-07:00" endTime="2026-10-20T19:42:58.9974231-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fd715cb6-cd24-4fbc-aa6a-d1e92c6c8a47" />
+    <UnitTestResult executionId="8e6f4370-b802-4a92-8068-cd4e1377a98b" testId="8d8f0f10-16cd-9334-fa0e-939207f72f87" testName="MalformedSummaryCounterFails" computerName="OPTIPLEX7090" duration="00:00:00.0478590" startTime="2026-10-20T19:43:04.4024182-07:00" endTime="2026-10-20T19:43:04.4502769-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8e6f4370-b802-4a92-8068-cd4e1377a98b">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f9178291-c719-4a4d-968a-cad9230dfcd9" testId="8f55d8b1-be52-f5eb-1a1c-71f3a8cff60c" testName="StreamingHashMatchesBytes(0)" computerName="OPTIPLEX7090" duration="00:00:00.0069050" startTime="2026-10-20T19:42:29.4972678-07:00" endTime="2026-10-20T19:42:29.5041705-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9178291-c719-4a4d-968a-cad9230dfcd9" />
+    <UnitTestResult executionId="51bd3226-12aa-492c-a4ab-930c1e813352" testId="83e95430-3c97-8785-d56b-345312db91a9" testName="AbnormalSummaryCounterFails(&quot;pending&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0430740" startTime="2026-10-20T19:43:03.9362511-07:00" endTime="2026-10-20T19:43:03.9793263-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="51bd3226-12aa-492c-a4ab-930c1e813352">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3d2ad0fa-ba92-4097-aa9d-123c6add8f46" testId="0487dc10-9b6a-a752-cce5-9b4c3c224b30" testName="PortMatchesExistingRealIndex" computerName="OPTIPLEX7090" duration="00:00:00.2537670" startTime="2026-10-20T19:42:27.8728605-07:00" endTime="2026-10-20T19:42:28.1266286-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d2ad0fa-ba92-4097-aa9d-123c6add8f46" />
+    <UnitTestResult executionId="d6731016-7e6d-4a50-9f0f-2c360a0252b0" testId="da481712-c1ad-33e2-eb74-9786f2997eb2" testName="AbnormalResultsCannotPass(&quot;Aborted&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0650720" startTime="2026-10-20T19:43:05.2301606-07:00" endTime="2026-10-20T19:43:05.2952309-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d6731016-7e6d-4a50-9f0f-2c360a0252b0">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8f89c1e8-bcc0-4f07-902c-337a90c7d421" testId="04d84a73-bc64-ccd2-12b0-fe1444300ffa" testName="AbnormalSummaryCounterFails(&quot;disconnected&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0992920" startTime="2026-10-20T19:43:03.7171753-07:00" endTime="2026-10-20T19:43:03.8164674-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8f89c1e8-bcc0-4f07-902c-337a90c7d421">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="13ce5290-2e7e-4f6c-9f47-b3748cec1c45" testId="1e7c2a4d-3371-dd41-0548-1df0a4bfc511" testName="MissingReceiptFails" computerName="OPTIPLEX7090" duration="00:00:00.1008390" startTime="2026-10-20T19:43:04.8784631-07:00" endTime="2026-10-20T19:43:04.9793030-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="13ce5290-2e7e-4f6c-9f47-b3748cec1c45" />
+    <UnitTestResult executionId="e6f8ba4f-bb80-49b4-a7f4-48ac9aa3e606" testId="cfabea72-3c29-bd05-7cf1-27fd78e63826" testName="SourceCaptureDetectsChangedInputs" computerName="OPTIPLEX7090" duration="00:00:00.4402720" startTime="2026-10-20T19:43:05.4866686-07:00" endTime="2026-10-20T19:43:05.9269428-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6f8ba4f-bb80-49b4-a7f4-48ac9aa3e606" />
+    <UnitTestResult executionId="2e680df0-174e-4969-a424-a30651d4546b" testId="73708b7c-e379-34e1-7d4f-5c6500c73b49" testName="AbnormalResultsCannotPass(&quot;Error&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0811030" startTime="2026-10-20T19:43:05.1459105-07:00" endTime="2026-10-20T19:43:05.2270124-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2e680df0-174e-4969-a424-a30651d4546b">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="12f3ad97-07ed-4535-8094-d7bf8a0fe631" testId="d1ba34c2-9d1e-7b14-f97e-fba894110485" testName="MissingOrInvalidProvenanceFails(&quot;gggggggggggggggggggggggggggggggggggggggg&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0338040" startTime="2026-10-20T19:42:27.7695780-07:00" endTime="2026-10-20T19:42:27.8033838-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="12f3ad97-07ed-4535-8094-d7bf8a0fe631" />
+    <UnitTestResult executionId="e0987fc4-be17-4021-937c-b2c82af41057" testId="85d9ba15-848a-39d6-dd8c-f38a2fd196f1" testName="LinkedDirectoryIsRejected" computerName="OPTIPLEX7090" duration="00:00:00.0655580" startTime="2026-10-20T19:42:29.9055000-07:00" endTime="2026-10-20T19:42:29.9710580-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e0987fc4-be17-4021-937c-b2c82af41057">
+      <Output>
+        <StdOut>Creating directory links is unavailable: A required privilege is not held by the client. : 'C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-090-a4b006d7baec4b2caf3aecfc985c4d38\test-work\3c4f47d3a6ac492a8ff1a4a448081c28\docs/linked'.</StdOut>
+        <ErrorInfo>
+          <Message>Creating directory links is unavailable: A required privilege is not held by the client. : 'C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-090-a4b006d7baec4b2caf3aecfc985c4d38\test-work\3c4f47d3a6ac492a8ff1a4a448081c28\docs/linked'.</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9463b980-2542-4813-8874-6b9275d696f5" testId="4c8f27d0-9379-57c2-d8a2-d608d78e2a58" testName="PolicyInputsInvalidateCapture(&quot;Directory.Packages.props&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0968580" startTime="2026-10-20T19:42:28.8763071-07:00" endTime="2026-10-20T19:42:28.9731664-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9463b980-2542-4813-8874-6b9275d696f5" />
+    <UnitTestResult executionId="97b9007e-ae71-4a43-b0b5-085c880351bb" testId="38971ccd-6951-565b-a451-febde4f9758f" testName="EmptySuiteFails" computerName="OPTIPLEX7090" duration="00:00:00.0397480" startTime="2026-10-20T19:43:04.3074526-07:00" endTime="2026-10-20T19:43:04.3472003-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="97b9007e-ae71-4a43-b0b5-085c880351bb">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":0,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4d5556b2-0762-4e32-93c1-a02ef677c948" testId="a827775b-7b57-d673-7d2f-9bb31aec45d2" testName="AbnormalSummaryCounterFails(&quot;inconclusive&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0457030" startTime="2026-10-20T19:43:03.5101624-07:00" endTime="2026-10-20T19:43:03.5558490-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d5556b2-0762-4e32-93c1-a02ef677c948">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="409bd139-c04c-450d-b941-f3b6bcc74028" testId="eeb05d66-b362-9ac6-c476-d919b6120dc0" testName="DefaultCommandIsHelp" computerName="OPTIPLEX7090" duration="00:00:00.0097460" startTime="2026-10-20T19:42:23.1706472-07:00" endTime="2026-10-20T19:42:23.1802463-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="409bd139-c04c-450d-b941-f3b6bcc74028" />
+    <UnitTestResult executionId="115385bf-731e-4395-8a33-b4f2c361d796" testId="81cb5298-a810-729d-5f27-6faf20f9e9ac" testName="AngleDestinationWithSpacesWorks" computerName="OPTIPLEX7090" duration="00:00:00.1781160" startTime="2026-10-20T19:42:29.6337832-07:00" endTime="2026-10-20T19:42:29.8119003-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="115385bf-731e-4395-8a33-b4f2c361d796">
+      <Output>
+        <StdOut>1 local documentation links checked (no network or interpreter).</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f07cad3a-776b-4c47-8537-170e41860be4" testId="7018b39a-ba20-ed78-340a-a64c976fb2c9" testName="NumberedFilesAreAsciiAndOrdered" computerName="OPTIPLEX7090" duration="00:00:00.0596110" startTime="2026-10-20T19:42:29.4275113-07:00" endTime="2026-10-20T19:42:29.4871230-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f07cad3a-776b-4c47-8537-170e41860be4" />
+    <UnitTestResult executionId="93859934-2f15-49e6-8ae4-2eb1b650df61" testId="3571af73-aad5-9d2b-df72-866f6f0dadc2" testName="StreamingHashMatchesBytes(1048577)" computerName="OPTIPLEX7090" duration="00:00:00.1284240" startTime="2026-10-20T19:42:29.5044680-07:00" endTime="2026-10-20T19:42:29.6328928-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="93859934-2f15-49e6-8ae4-2eb1b650df61" />
+    <UnitTestResult executionId="06726b8a-89e6-40da-ac6b-44394f4dcfac" testId="9520934d-06e2-36e5-f577-4b5dcec78f28" testName="PortableArchivePathsSupportUnicodeAndSpaces" computerName="OPTIPLEX7090" duration="00:00:00.0196420" startTime="2026-10-20T19:42:59.1824591-07:00" endTime="2026-10-20T19:42:59.2021011-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="06726b8a-89e6-40da-ac6b-44394f4dcfac" />
+    <UnitTestResult executionId="9860da62-b9b6-49d0-9627-fe3d6dbb3425" testId="517572b9-6761-23f2-8fed-ab8bc754b992" testName="InvalidOptionsFail(&quot;capture|--directory|--root|x&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0000900" startTime="2026-10-20T19:42:23.1955646-07:00" endTime="2026-10-20T19:42:23.1956547-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9860da62-b9b6-49d0-9627-fe3d6dbb3425" />
+    <UnitTestResult executionId="b0c6610d-8da4-4333-9aaa-078f4ca0507e" testId="9f98bce0-a124-fabe-be16-6e23fb286ec1" testName="UnsafeCaptureKeysFail(&quot;a/./b&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0260740" startTime="2026-10-20T19:42:29.3041050-07:00" endTime="2026-10-20T19:42:29.3301800-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b0c6610d-8da4-4333-9aaa-078f4ca0507e" />
+    <UnitTestResult executionId="7dfbb277-32fd-4738-81a6-bd307ab0bee3" testId="474be789-b2cb-6fd0-a667-c3392aa5f204" testName="InvalidWorkerBudgetFails(&quot;-1&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0001299" startTime="2026-10-20T19:42:23.1998652-07:00" endTime="2026-10-20T19:42:23.1999955-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7dfbb277-32fd-4738-81a6-bd307ab0bee3" />
+    <UnitTestResult executionId="057df2cb-a217-4636-8e3e-e46e3d77956e" testId="37ef6804-76c7-9f4a-9992-6ce89c7cd638" testName="AbnormalSummaryCounterFails(&quot;timeout&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0562580" startTime="2026-10-20T19:43:03.4134960-07:00" endTime="2026-10-20T19:43:03.4697538-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="057df2cb-a217-4636-8e3e-e46e3d77956e">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f6391a4d-f4bf-4626-9ccb-9b620907b46f" testId="097d97e2-b5d1-61d3-3677-28a01d0f5544" testName="EvidenceInputsInvalidateCapture(&quot;iterations/runs/active/checkpoints/010/Summary.json&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0608970" startTime="2026-10-20T19:42:28.5875929-07:00" endTime="2026-10-20T19:42:28.6484900-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f6391a4d-f4bf-4626-9ccb-9b620907b46f" />
+    <UnitTestResult executionId="bd1fef02-d01c-495d-aba4-9a16b8567778" testId="311aa476-de62-1008-0ce8-5a4efeb0d8f9" testName="AmbiguousArchivePathsFail(&quot;a//b&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0045010" startTime="2026-10-20T19:42:58.9677386-07:00" endTime="2026-10-20T19:42:58.9722390-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bd1fef02-d01c-495d-aba4-9a16b8567778" />
+    <UnitTestResult executionId="881daa30-6f55-4857-93a9-8ce86ac59467" testId="d227d6df-5517-c442-9ce8-3efddb7f2249" testName="AbnormalSummaryCounterFails(&quot;notRunnable&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0978760" startTime="2026-10-20T19:43:03.6188782-07:00" endTime="2026-10-20T19:43:03.7167566-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="881daa30-6f55-4857-93a9-8ce86ac59467">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7bd1c289-da5a-400b-9d70-98e28672d1a6" testId="b5dfe817-cac4-7ccf-6c8c-123fef7133aa" testName="UnexpectedResultElementFails" computerName="OPTIPLEX7090" duration="00:00:00.0415610" startTime="2026-10-20T19:43:04.5624483-07:00" endTime="2026-10-20T19:43:04.6040095-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7bd1c289-da5a-400b-9d70-98e28672d1a6" />
+    <UnitTestResult executionId="f6f5284a-9798-49ae-a18a-bd83e977a940" testId="b0101c83-a2d1-5e60-f202-0d735dd64223" testName="OtherDirectoryIsIndependent" computerName="OPTIPLEX7090" duration="00:00:05.8431520" startTime="2026-10-20T19:42:40.3252245-07:00" endTime="2026-10-20T19:42:46.1684208-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f6f5284a-9798-49ae-a18a-bd83e977a940" />
+    <UnitTestResult executionId="585d3a09-4a51-4ff0-8662-49cf0a866169" testId="044467ea-362f-c40b-e221-6f7e5e35b222" testName="SuperscriptDeviceNamesFail(&quot;LPT¹&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0122230" startTime="2026-10-20T19:42:59.2851607-07:00" endTime="2026-10-20T19:42:59.2973830-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="585d3a09-4a51-4ff0-8662-49cf0a866169" />
+    <UnitTestResult executionId="7dcb3ed8-1a84-4bc5-a665-7b010bb95ac9" testId="feecc2aa-de49-1848-796c-15978ca30b43" testName="MissingReferenceDestinationFails" computerName="OPTIPLEX7090" duration="00:00:00.1182290" startTime="2026-10-20T19:42:29.9934915-07:00" endTime="2026-10-20T19:42:30.1117197-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7dcb3ed8-1a84-4bc5-a665-7b010bb95ac9" />
+    <UnitTestResult executionId="db69b077-4921-429f-94dc-276e69ea8620" testId="c61bc6fa-dff9-9e23-0b44-0c0ee357f93e" testName="CiIsManualAndLocalGraphIsParallel" computerName="OPTIPLEX7090" duration="00:00:00.0043620" startTime="2026-10-20T19:43:05.3914280-07:00" endTime="2026-10-20T19:43:05.3957900-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="db69b077-4921-429f-94dc-276e69ea8620" />
+    <UnitTestResult executionId="d9229ed1-e981-43cd-891d-79c4b6d98225" testId="fcae4d6f-55e8-f10b-16ff-76b802fe7f3a" testName="AbnormalSummaryCounterFails(&quot;aborted&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0385950" startTime="2026-10-20T19:43:03.4700394-07:00" endTime="2026-10-20T19:43:03.5086344-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d9229ed1-e981-43cd-891d-79c4b6d98225">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2ac64ce2-bf9b-4b58-9010-20be184afa11" testId="25d33bcb-a152-54fa-df95-5c62efe720e6" testName="AmbiguousArchivePathsFail(&quot;a?b&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0054770" startTime="2026-10-20T19:42:59.0164504-07:00" endTime="2026-10-20T19:42:59.0219267-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2ac64ce2-bf9b-4b58-9010-20be184afa11" />
+    <UnitTestResult executionId="c0f16763-fcaf-406f-9c03-c7e373e83824" testId="84ba5f50-694d-2d07-62a0-293ede93431a" testName="ReversedReceiptFails" computerName="OPTIPLEX7090" duration="00:00:00.1633070" startTime="2026-10-20T19:43:04.9796743-07:00" endTime="2026-10-20T19:43:05.1429812-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c0f16763-fcaf-406f-9c03-c7e373e83824" />
+    <UnitTestResult executionId="628e417c-644a-42b4-b84d-146d0b2644d1" testId="8644e0a8-1b35-572b-ef36-e775a2cfca5c" testName="EvidenceInputsInvalidateCapture(&quot;iterations/checkpoints/010.json&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0396160" startTime="2026-10-20T19:42:28.4158848-07:00" endTime="2026-10-20T19:42:28.4554982-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="628e417c-644a-42b4-b84d-146d0b2644d1" />
+    <UnitTestResult executionId="a78f90e0-df4a-4a8b-abf9-445bd47f0672" testId="139d00de-dab2-6fdf-1b5f-efb54b6db347" testName="NonRepositoryFilesFail(&quot;file:///tmp/outside.md&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0180270" startTime="2026-10-20T19:42:30.2010492-07:00" endTime="2026-10-20T19:42:30.2190753-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a78f90e0-df4a-4a8b-abf9-445bd47f0672" />
+    <UnitTestResult executionId="4ab1430f-36e3-4149-b026-9123ce048af3" testId="64c4d373-e8b2-3d7b-396d-d672bb1719dc" testName="ChangesAreSorted" computerName="OPTIPLEX7090" duration="00:00:00.0331059" startTime="2026-10-20T19:42:28.3823739-07:00" endTime="2026-10-20T19:42:28.4154801-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4ab1430f-36e3-4149-b026-9123ce048af3" />
+    <UnitTestResult executionId="fd27610e-e39f-4181-8283-e3c796583ea7" testId="20796b60-8e33-0563-2150-6875c3618de5" testName="EvidenceRunsAndExplicitCasesRemainScoped" computerName="OPTIPLEX7090" duration="00:00:00.1522350" startTime="2026-10-20T19:42:23.3932953-07:00" endTime="2026-10-20T19:42:23.5455306-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fd27610e-e39f-4181-8283-e3c796583ea7" />
+    <UnitTestResult executionId="76811cec-1e06-4595-bc8c-95082bc388cb" testId="cb7ba6ee-c30f-d8d9-3b37-f9274bd2cd45" testName="AbnormalSummaryCounterFails(&quot;error&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.1150400" startTime="2026-10-20T19:43:03.2964737-07:00" endTime="2026-10-20T19:43:03.4115153-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="76811cec-1e06-4595-bc8c-95082bc388cb">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1323ca2d-353f-4ad5-a405-5119bfbde912" testId="0ea8a8bc-1e38-ec99-52ef-0f9e7b3fbe4b" testName="AbnormalSummaryCounterFails(&quot;warning&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0487940" startTime="2026-10-20T19:43:03.8216940-07:00" endTime="2026-10-20T19:43:03.8704880-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1323ca2d-353f-4ad5-a405-5119bfbde912">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="099e3ca4-2294-4f61-b5d8-ed2f42277a59" testId="b3048351-03fe-628a-d9cb-2563c7242542" testName="InvalidOptionsFail(&quot;unknown&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0098500" startTime="2026-10-20T19:42:23.1847875-07:00" endTime="2026-10-20T19:42:23.1946369-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="099e3ca4-2294-4f61-b5d8-ed2f42277a59" />
+    <UnitTestResult executionId="f9fac05a-900d-45b7-88ef-dcef9d3a12af" testId="55fe3f31-41da-6ac9-70e6-f32b8791fdfb" testName="AbnormalSummaryCounterFails(&quot;inProgress&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0551700" startTime="2026-10-20T19:43:03.8746334-07:00" endTime="2026-10-20T19:43:03.9298033-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9fac05a-900d-45b7-88ef-dcef9d3a12af">
+      <Output>
+        <StdOut>{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3de4ef97-479c-4473-bdcb-b35d7cedbfa8" testId="c8cf4bb1-1bdb-2ea8-be12-3fe669facff7" testName="EvidenceInputsInvalidateCapture(&quot;iterations/runs/active/checkpoints/010.json&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0644250" startTime="2026-10-20T19:42:28.4560199-07:00" endTime="2026-10-20T19:42:28.5204445-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3de4ef97-479c-4473-bdcb-b35d7cedbfa8" />
+    <UnitTestResult executionId="9353e11f-e7c8-4599-baa0-935a82c5b2a1" testId="2528375e-3b17-f772-c731-bb6e8be195a2" testName="NestedFixtureTrxIsIgnored" computerName="OPTIPLEX7090" duration="00:00:00.0386720" startTime="2026-10-20T19:43:04.4512865-07:00" endTime="2026-10-20T19:43:04.4899591-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9353e11f-e7c8-4599-baa0-935a82c5b2a1">
+      <Output>
+        <StdOut>{"outcome":"passed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c59d5cea-1be0-4a2e-9ab9-1a6b3c6b9906" testId="a3968eb5-0a35-ac12-bd73-1e1a48b95ebf" testName="TouchingIntervalsAreNotConcurrent" computerName="OPTIPLEX7090" duration="00:00:00.0017520" startTime="2026-10-20T19:43:05.1430763-07:00" endTime="2026-10-20T19:43:05.1448280-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c59d5cea-1be0-4a2e-9ab9-1a6b3c6b9906" />
+    <UnitTestResult executionId="889c7c53-227a-414c-b349-fc3635605ad3" testId="53311ac4-624e-e24a-02c4-4286bfce088a" testName="AmbiguousArchivePathsFail(&quot;file:stream&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0044590" startTime="2026-10-20T19:42:58.9977722-07:00" endTime="2026-10-20T19:42:59.0022315-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="889c7c53-227a-414c-b349-fc3635605ad3" />
+    <UnitTestResult executionId="4d409b83-17d9-4ffa-b592-01aeb12870c0" testId="b9abcb27-f790-88b2-7246-d841541c9d65" testName="SuperscriptDeviceNamesFail(&quot;LPT³.tar.gz&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0047330" startTime="2026-10-20T19:42:59.3115294-07:00" endTime="2026-10-20T19:42:59.3162619-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d409b83-17d9-4ffa-b592-01aeb12870c0" />
+    <UnitTestResult executionId="74804ba4-6f19-4dbe-a960-8bda1388e92f" testId="ac504b88-3a18-7aa8-68af-32d0b9b469c1" testName="SerializationFailurePreservesPreviousFile" computerName="OPTIPLEX7090" duration="00:00:00.0095930" startTime="2026-10-20T19:42:29.4873934-07:00" endTime="2026-10-20T19:42:29.4969846-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="74804ba4-6f19-4dbe-a960-8bda1388e92f" />
+    <UnitTestResult executionId="5cd608aa-d3b5-4b91-a20c-9e03e6d8c600" testId="01e8cefd-2bea-8691-7b6a-0b954e14ea64" testName="AmbiguousArchivePathsFail(&quot;a/../b&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0126270" startTime="2026-10-20T19:42:58.9483568-07:00" endTime="2026-10-20T19:42:58.9609833-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5cd608aa-d3b5-4b91-a20c-9e03e6d8c600" />
+    <UnitTestResult executionId="c7bb7d3f-d564-4461-b1fd-b05be81dc89f" testId="259b465f-3c51-4aa9-cb51-7085c9c45aa2" testName="AdapterZeroSkipCounterUsesActualResults" computerName="OPTIPLEX7090" duration="00:00:00.1173630" startTime="2026-10-20T19:43:03.9843814-07:00" endTime="2026-10-20T19:43:04.1017453-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c7bb7d3f-d564-4461-b1fd-b05be81dc89f">
+      <Output>
+        <StdOut>{"outcome":"passed","tests":{"Passed":1,"Failed":0,"NotExecuted":1}}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a0d12f77-70e4-4108-ab03-5a3f85790d3a" testId="756b8236-5ab2-2a46-d777-fea6c337653d" testName="SuccessfulBuildReleasesLease" computerName="OPTIPLEX7090" duration="00:00:08.3955740" startTime="2026-10-20T19:42:50.5512980-07:00" endTime="2026-10-20T19:42:58.9469341-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a0d12f77-70e4-4108-ab03-5a3f85790d3a" />
+    <UnitTestResult executionId="4b9e884b-ee5d-48a8-a558-79d4a13fb34d" testId="cebde197-d0b1-94c5-2df6-4103847ad4aa" testName="InvalidWorkerBudgetFails(&quot; 2&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0000480" startTime="2026-10-20T19:42:23.2003181-07:00" endTime="2026-10-20T19:42:23.2003658-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4b9e884b-ee5d-48a8-a558-79d4a13fb34d" />
+    <UnitTestResult executionId="6c22557d-afa6-446c-b24a-2b8403b2bc43" testId="29c51366-e797-e0bf-f952-7d021ccbb060" testName="PackageHashVersionAndSourceAreVerified" computerName="OPTIPLEX7090" duration="00:00:00.0513460" startTime="2026-10-20T19:42:27.8210946-07:00" endTime="2026-10-20T19:42:27.8724413-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6c22557d-afa6-446c-b24a-2b8403b2bc43" />
+    <UnitTestResult executionId="e72b633c-0689-4e6f-825f-23734d24f693" testId="4043dac1-0258-8f2d-2e52-e8bdde0bd380" testName="InvalidOptionsFail(&quot;capture|--directory&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0001170" startTime="2026-10-20T19:42:23.1953953-07:00" endTime="2026-10-20T19:42:23.1955124-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e72b633c-0689-4e6f-825f-23734d24f693" />
+    <UnitTestResult executionId="983738ab-2be0-4b56-8d4e-377308b48bf0" testId="4253ae83-4b6e-2521-1c8f-a269498b3812" testName="SameVersionHashOrSourceCannotCountAsPair(2)" computerName="OPTIPLEX7090" duration="00:00:00.0002240" startTime="2026-10-20T19:42:28.2378024-07:00" endTime="2026-10-20T19:42:28.2380263-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="983738ab-2be0-4b56-8d4e-377308b48bf0" />
+    <UnitTestResult executionId="0986a152-155f-461a-9cf1-15697077caf3" testId="56140a8b-d553-a445-eacf-cc35e9017cfe" testName="InvalidWorkerBudgetFails(&quot;1025&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0005999" startTime="2026-10-20T19:42:23.1991077-07:00" endTime="2026-10-20T19:42:23.1997067-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0986a152-155f-461a-9cf1-15697077caf3" />
+    <UnitTestResult executionId="9115adb6-0564-4a65-b57b-ff67d0c30cd7" testId="95313a48-362f-2b02-b23d-143caa042eb8" testName="EvidenceInputsInvalidateCapture(&quot;iterations/runs/active/001.json&quot;)" computerName="OPTIPLEX7090" duration="00:00:00.0609820" startTime="2026-10-20T19:42:28.5205127-07:00" endTime="2026-10-20T19:42:28.5814942-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9115adb6-0564-4a65-b57b-ff67d0c30cd7" />
+    <UnitTestResult executionId="7a62771e-6698-4dae-b258-6706602b97ad" testId="0ecf7c1e-c669-2c57-485d-8cf3a9ed9ea4" testName="FrozenAuditDetectsCorruptionAndUsesPinnedRevision" computerName="OPTIPLEX7090" duration="00:00:03.6438700" startTime="2026-10-20T19:42:23.6290573-07:00" endTime="2026-10-20T19:42:27.2729465-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7a62771e-6698-4dae-b258-6706602b97ad" />
+    <UnitTestResult executionId="b8bdf848-6095-4dc0-843b-5acfdca95f32" testId="ac647e74-43e6-f856-f1d7-ccea51b69a80" testName="FilenameCannotClaimAnotherCheckpoint" computerName="OPTIPLEX7090" duration="00:00:00.0439620" startTime="2026-10-20T19:42:23.5714317-07:00" endTime="2026-10-20T19:42:23.6153946-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b8bdf848-6095-4dc0-843b-5acfdca95f32" />
+    <UnitTestResult executionId="00b2d57d-c7dc-454c-95a8-52fb186ffa0f" testId="5cabd460-e979-e7ec-6f97-19bbd2f7ffc2" testName="InvalidValueCreatesNoDirectory" computerName="OPTIPLEX7090" duration="00:00:00.0168860" startTime="2026-10-20T19:42:29.3594872-07:00" endTime="2026-10-20T19:42:29.3763724-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="00b2d57d-c7dc-454c-95a8-52fb186ffa0f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="UnknownRequirementFailsClosed" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="f3d2382f-059b-889d-10d6-cb6c0df6a58c">
+      <Execution id="5af9d23b-2b03-47bf-93a5-2c698f2f64c7" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="UnknownRequirementFailsClosed" />
+    </UnitTest>
+    <UnitTest name="FloodIsDrainedAndMarked" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="07581b3f-0dfb-b074-5875-4011f5e87a89">
+      <Execution id="d6e4f9d2-a503-428a-a8db-b28c86fb8ec0" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningProcessCases" name="FloodIsDrainedAndMarked" />
+    </UnitTest>
+    <UnitTest name="AmbiguousArchivePathsFail(&quot;a//b&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="311aa476-de62-1008-0ce8-5a4efeb0d8f9">
+      <Execution id="bd1fef02-d01c-495d-aba4-9a16b8567778" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="AmbiguousArchivePathsFail(&quot;a//b&quot;)" />
+    </UnitTest>
+    <UnitTest name="PolicyInputsInvalidateCapture(&quot;Directory.Build.targets&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="aa2dc161-33cc-6cfe-ebd8-fab1f281cfca">
+      <Execution id="2aa14bfd-e4b9-42cd-b656-3cfc02c44bef" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="PolicyInputsInvalidateCapture(&quot;Directory.Build.targets&quot;)" />
+    </UnitTest>
+    <UnitTest name="ChangesAreSorted" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="64c4d373-e8b2-3d7b-396d-d672bb1719dc">
+      <Execution id="4ab1430f-36e3-4149-b026-9123ce048af3" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="ChangesAreSorted" />
+    </UnitTest>
+    <UnitTest name="MissingOrInvalidProvenanceFails(null)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="795b8e0d-f5c7-13ab-52c2-1e05e295fe41">
+      <Execution id="d4441b47-931d-4774-9dce-e2acd6d0dc3e" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="MissingOrInvalidProvenanceFails(null)" />
+    </UnitTest>
+    <UnitTest name="GenerateDoesNotConsumeRoot" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="7aff6785-d694-4b69-823b-afa08aa4da99">
+      <Execution id="3e4326be-81ea-46f2-8214-8025b3b0194b" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="GenerateDoesNotConsumeRoot" />
+    </UnitTest>
+    <UnitTest name="DuplicatePayloadTargetFails" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="41e09940-06d2-cfdd-affc-b84d149daa7d">
+      <Execution id="21a68af8-3c0f-4338-a4f5-6fa1280249c5" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="DuplicatePayloadTargetFails" />
+    </UnitTest>
+    <UnitTest name="EncodedPathQueryAndFragmentWork" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="62202dae-72f1-de14-1845-2bcd79ffc8f4">
+      <Execution id="297093f7-d81f-4b23-8265-d0323271c619" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDocumentationCases" name="EncodedPathQueryAndFragmentWork" />
+    </UnitTest>
+    <UnitTest name="EvidenceInputsInvalidateCapture(&quot;iterations/runs/active/001.json&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="95313a48-362f-2b02-b23d-143caa042eb8">
+      <Execution id="9115adb6-0564-4a65-b57b-ff67d0c30cd7" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="EvidenceInputsInvalidateCapture(&quot;iterations/runs/active/001.json&quot;)" />
+    </UnitTest>
+    <UnitTest name="StreamingHashMatchesBytes(1048577)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="3571af73-aad5-9d2b-df72-866f6f0dadc2">
+      <Execution id="93859934-2f15-49e6-8ae4-2eb1b650df61" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDataCases" name="StreamingHashMatchesBytes(1048577)" />
+    </UnitTest>
+    <UnitTest name="InvalidValueCreatesNoDirectory" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="5cabd460-e979-e7ec-6f97-19bbd2f7ffc2">
+      <Execution id="00b2d57d-c7dc-454c-95a8-52fb186ffa0f" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDataCases" name="InvalidValueCreatesNoDirectory" />
+    </UnitTest>
+    <UnitTest name="AbnormalRunSummaryCannotPassEvenWhenCasesPassed(&quot;Aborted&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="67d2044f-a2ee-8f5d-c8bf-c8671d6127a7">
+      <Execution id="439a920e-4ea9-4f22-a5cd-9aa4f51a3207" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.ReviewVerification" name="AbnormalRunSummaryCannotPassEvenWhenCasesPassed(&quot;Aborted&quot;)" />
+    </UnitTest>
+    <UnitTest name="InvalidOptionsFail(&quot;capture|--directory|--root|x&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="517572b9-6761-23f2-8fed-ab8bc754b992">
+      <Execution id="9860da62-b9b6-49d0-9627-fe3d6dbb3425" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="InvalidOptionsFail(&quot;capture|--directory|--root|x&quot;)" />
+    </UnitTest>
+    <UnitTest name="CallerCancellationStaysCancellation" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="6638437f-bf4f-3d3d-b882-11ad44f5dd8b">
+      <Execution id="90866a66-b8fb-4f28-be30-b090f04b0043" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningProcessCases" name="CallerCancellationStaysCancellation" />
+    </UnitTest>
+    <UnitTest name="SameVersionHashOrSourceCannotCountAsPair(2)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="4253ae83-4b6e-2521-1c8f-a269498b3812">
+      <Execution id="983738ab-2be0-4b56-8d4e-377308b48bf0" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="SameVersionHashOrSourceCannotCountAsPair(2)" />
+    </UnitTest>
+    <UnitTest name="AmbiguousArchivePathsFail(&quot;NUL.txt&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="214c2ed5-468d-90ca-1b04-c4c2c6263b09">
+      <Execution id="8d461dbb-960a-46ad-b28e-48343b5327b1" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="AmbiguousArchivePathsFail(&quot;NUL.txt&quot;)" />
+    </UnitTest>
+    <UnitTest name="RequirementParentMutationIsRejected" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="7d7376da-9bac-1855-1750-f5c91ba4680f">
+      <Execution id="2c9abd81-531b-4162-b755-b2bfca01bba5" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="RequirementParentMutationIsRejected" />
+    </UnitTest>
+    <UnitTest name="UnsafeCaptureKeysFail(&quot;a//b&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="9c4169d6-6686-bc38-d679-2157af0e2005">
+      <Execution id="8fa65e41-3775-485a-9c7f-528d134c8811" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="UnsafeCaptureKeysFail(&quot;a//b&quot;)" />
+    </UnitTest>
+    <UnitTest name="AbnormalSummaryCounterFails(&quot;warning&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="0ea8a8bc-1e38-ec99-52ef-0f9e7b3fbe4b">
+      <Execution id="1323ca2d-353f-4ad5-a405-5119bfbde912" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="AbnormalSummaryCounterFails(&quot;warning&quot;)" />
+    </UnitTest>
+    <UnitTest name="DtdIsRejected" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="805cdae6-abb6-977e-4697-974bd8e0e542">
+      <Execution id="62e11d5d-b257-407b-863e-404f0aa80e1b" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="DtdIsRejected" />
+    </UnitTest>
+    <UnitTest name="FilenameCannotClaimAnotherCheckpoint" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="ac647e74-43e6-f856-f1d7-ccea51b69a80">
+      <Execution id="b8bdf848-6095-4dc0-843b-5acfdca95f32" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="FilenameCannotClaimAnotherCheckpoint" />
+    </UnitTest>
+    <UnitTest name="AbnormalRunSummaryCannotPassEvenWhenCasesPassed(&quot;Error&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="5b5bc8d7-4405-08ff-2cde-c06d3e480d1f">
+      <Execution id="b6f3f938-aec5-4a81-a109-1f117be0899d" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.ReviewVerification" name="AbnormalRunSummaryCannotPassEvenWhenCasesPassed(&quot;Error&quot;)" />
+    </UnitTest>
+    <UnitTest name="MissingReceiptFails" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="1e7c2a4d-3371-dd41-0548-1df0a4bfc511">
+      <Execution id="13ce5290-2e7e-4f6c-9f47-b3748cec1c45" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningTimelineCases" name="MissingReceiptFails" />
+    </UnitTest>
+    <UnitTest name="SuperscriptDeviceNamesFail(&quot;COM³.tar.gz&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="544898f4-b5f2-d8f7-7c97-91c16db9e45d">
+      <Execution id="921a1fa1-0625-4360-9ae3-667cab01ab1c" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="SuperscriptDeviceNamesFail(&quot;COM³.tar.gz&quot;)" />
+    </UnitTest>
+    <UnitTest name="EvidenceInputsInvalidateCapture(&quot;iterations/runs/active/checkpoints/010.json&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="c8cf4bb1-1bdb-2ea8-be12-3fe669facff7">
+      <Execution id="3de4ef97-479c-4473-bdcb-b35d7cedbfa8" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="EvidenceInputsInvalidateCapture(&quot;iterations/runs/active/checkpoints/010.json&quot;)" />
+    </UnitTest>
+    <UnitTest name="ArchivedPathsCannotEscape(&quot;/absolute&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="7e9250d3-24a8-22a6-470f-66047efa5722">
+      <Execution id="b56e3994-fab1-4b12-a162-0858103094a5" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="ArchivedPathsCannotEscape(&quot;/absolute&quot;)" />
+    </UnitTest>
+    <UnitTest name="SuperscriptDeviceNamesFail(&quot;LPT¹&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="044467ea-362f-c40b-e221-6f7e5e35b222">
+      <Execution id="585d3a09-4a51-4ff0-8662-49cf0a866169" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="SuperscriptDeviceNamesFail(&quot;LPT¹&quot;)" />
+    </UnitTest>
+    <UnitTest name="EmptySuiteFails" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="38971ccd-6951-565b-a451-febde4f9758f">
+      <Execution id="97b9007e-ae71-4a43-b0b5-085c880351bb" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="EmptySuiteFails" />
+    </UnitTest>
+    <UnitTest name="PolicyInputsInvalidateCapture(&quot;NuGet.Config&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="2c21c87b-e8eb-f823-d1b7-cde7375ead78">
+      <Execution id="8500a68c-d44a-4081-9e58-b96aa0e339d2" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="PolicyInputsInvalidateCapture(&quot;NuGet.Config&quot;)" />
+    </UnitTest>
+    <UnitTest name="AbnormalSummaryCounterFails(&quot;aborted&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="fcae4d6f-55e8-f10b-16ff-76b802fe7f3a">
+      <Execution id="d9229ed1-e981-43cd-891d-79c4b6d98225" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="AbnormalSummaryCounterFails(&quot;aborted&quot;)" />
+    </UnitTest>
+    <UnitTest name="SameVersionHashOrSourceCannotCountAsPair(1)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="6b6cd1a8-8df4-0b87-1659-0e6de2bbe949">
+      <Execution id="ca01a30e-4853-4add-a2a7-315d74e10f9a" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="SameVersionHashOrSourceCannotCountAsPair(1)" />
+    </UnitTest>
+    <UnitTest name="RemovedSourceIsReported" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="e9a0fc04-65a5-2a70-e4ca-8ece8c965af0">
+      <Execution id="4d421757-0389-4cfc-a989-4189849d6add" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="RemovedSourceIsReported" />
+    </UnitTest>
+    <UnitTest name="EmptyTimelineHasNoConcurrency" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="4f3694a5-4e6a-a281-dd8a-011632f16bcf">
+      <Execution id="c398c824-ce0a-4bdd-a4d4-1915d15a27ce" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningTimelineCases" name="EmptyTimelineHasNoConcurrency" />
+    </UnitTest>
+    <UnitTest name="AbnormalSummaryCounterFails(&quot;notRunnable&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="d227d6df-5517-c442-9ce8-3efddb7f2249">
+      <Execution id="881daa30-6f55-4857-93a9-8ce86ac59467" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="AbnormalSummaryCounterFails(&quot;notRunnable&quot;)" />
+    </UnitTest>
+    <UnitTest name="ExistingCompilerLogIsPreserved" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="12b22cd9-0d9d-f78a-67b6-3576dc8f0e05">
+      <Execution id="57507973-4e0c-47e4-9fe8-79eb0559a91a" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningLeaseCases" name="ExistingCompilerLogIsPreserved" />
+    </UnitTest>
+    <UnitTest name="ReversedReceiptFails" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="84ba5f50-694d-2d07-62a0-293ede93431a">
+      <Execution id="c0f16763-fcaf-406f-9c03-c7e373e83824" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningTimelineCases" name="ReversedReceiptFails" />
+    </UnitTest>
+    <UnitTest name="SleepTimesOut" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="7b9a4997-acfa-415c-f82d-d08276636e8d">
+      <Execution id="d725f253-e7f2-459f-86e9-f3862de8834c" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningProcessCases" name="SleepTimesOut" />
+    </UnitTest>
+    <UnitTest name="DuplicateExecutionIdentityFails" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="d73c92f5-0527-90d6-7957-be1952cbebc5">
+      <Execution id="e93ff99a-ddf2-467e-bc8b-d92f175cfb28" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="DuplicateExecutionIdentityFails" />
+    </UnitTest>
+    <UnitTest name="InstalledPayloadAndLongPathsAreVerified" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="3159f475-6971-a71a-398b-ba2fb2953d2b">
+      <Execution id="2e5ff687-8c73-4196-bf94-3a06e2318a52" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="InstalledPayloadAndLongPathsAreVerified" />
+    </UnitTest>
+    <UnitTest name="MalformedSummaryCounterFails" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="8d8f0f10-16cd-9334-fa0e-939207f72f87">
+      <Execution id="8e6f4370-b802-4a92-8068-cd4e1377a98b" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="MalformedSummaryCounterFails" />
+    </UnitTest>
+    <UnitTest name="AbnormalResultsCannotPass(&quot;Error&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="73708b7c-e379-34e1-7d4f-5c6500c73b49">
+      <Execution id="2e680df0-174e-4969-a424-a30651d4546b" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.ReviewVerification" name="AbnormalResultsCannotPass(&quot;Error&quot;)" />
+    </UnitTest>
+    <UnitTest name="RequirementViewsSurviveCheckoutNewlineConversion" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="30cb878a-1f18-0079-e086-a1e2f9754e44">
+      <Execution id="9211238d-3f5c-448c-af90-bad5553c0472" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.ReviewVerification" name="RequirementViewsSurviveCheckoutNewlineConversion" />
+    </UnitTest>
+    <UnitTest name="ExistingCaptureIsNeverOverwritten" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="446b16e5-dfbb-d987-bfdd-b597e2b8aaa1">
+      <Execution id="83444e0a-e902-4da7-ba2f-fb5e798fab3d" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningLeaseCases" name="ExistingCaptureIsNeverOverwritten" />
+    </UnitTest>
+    <UnitTest name="InvalidOptionsFail(&quot;capture|--directory&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="4043dac1-0258-8f2d-2e52-e8bdde0bd380">
+      <Execution id="e72b633c-0689-4e6f-825f-23734d24f693" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="InvalidOptionsFail(&quot;capture|--directory&quot;)" />
+    </UnitTest>
+    <UnitTest name="AbnormalSummaryCounterFails(&quot;timeout&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="37ef6804-76c7-9f4a-9992-6ce89c7cd638">
+      <Execution id="057df2cb-a217-4636-8e3e-e46e3d77956e" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="AbnormalSummaryCounterFails(&quot;timeout&quot;)" />
+    </UnitTest>
+    <UnitTest name="ArchivedPathsCannotEscape(&quot;folder\\escape&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="44ffe661-c58e-b45b-9eea-2fae43bbadbf">
+      <Execution id="21584ef3-aa6e-4638-b5e6-f0f5297573aa" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="ArchivedPathsCannotEscape(&quot;folder\\escape&quot;)" />
+    </UnitTest>
+    <UnitTest name="MissingOrInvalidProvenanceFails(&quot;aaaaaa&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="1114671c-a5ec-4272-2975-4a9e59898741">
+      <Execution id="f037c032-8f6a-41b8-95b3-a33241db430f" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="MissingOrInvalidProvenanceFails(&quot;aaaaaa&quot;)" />
+    </UnitTest>
+    <UnitTest name="AbbreviatedSourceIsFlagged" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="0f3ed583-bdd6-5f34-be89-d2ac923f99ea">
+      <Execution id="06c9523d-0daf-4661-95fa-9756a52b233f" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="AbbreviatedSourceIsFlagged" />
+    </UnitTest>
+    <UnitTest name="SuperscriptDeviceNamesFail(&quot;COM².txt&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="d52803ce-1cfc-639c-1277-2cc41b6906a1">
+      <Execution id="e11c96d5-222e-4ae8-9989-320e1f1a9782" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="SuperscriptDeviceNamesFail(&quot;COM².txt&quot;)" />
+    </UnitTest>
+    <UnitTest name="CancelledBuildCommandNeverLaunches" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="a3118f5d-c844-189d-c314-1d455aca0b24">
+      <Execution id="319bf5b7-afc2-4f54-a4fb-1aa6dc96ff3e" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.ReviewVerification" name="CancelledBuildCommandNeverLaunches" />
+    </UnitTest>
+    <UnitTest name="CompleteReceiptsWriteSchedule" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="2ad5627c-7a7e-a16d-e281-8abf5ca7b99e">
+      <Execution id="0edfe637-f6e1-4274-a69d-daf142e520c9" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningTimelineCases" name="CompleteReceiptsWriteSchedule" />
+    </UnitTest>
+    <UnitTest name="SuperscriptDeviceNamesFail(&quot;LPT³.tar.gz&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="b9abcb27-f790-88b2-7246-d841541c9d65">
+      <Execution id="4d409b83-17d9-4ffa-b592-01aeb12870c0" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="SuperscriptDeviceNamesFail(&quot;LPT³.tar.gz&quot;)" />
+    </UnitTest>
+    <UnitTest name="DefaultCommandIsHelp" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="eeb05d66-b362-9ac6-c476-d919b6120dc0">
+      <Execution id="409bd139-c04c-450d-b941-f3b6bcc74028" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="DefaultCommandIsHelp" />
+    </UnitTest>
+    <UnitTest name="InvalidOptionsFail(&quot;audit|--root|x|--root|y&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="1a575819-b483-6506-231e-09e180f90853">
+      <Execution id="589246f2-285e-4d45-bc5e-aacd5a9111af" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="InvalidOptionsFail(&quot;audit|--root|x|--root|y&quot;)" />
+    </UnitTest>
+    <UnitTest name="CiIsManualAndLocalGraphIsParallel" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="c61bc6fa-dff9-9e23-0b44-0c0ee357f93e">
+      <Execution id="db69b077-4921-429f-94dc-276e69ea8620" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.ReviewVerification" name="CiIsManualAndLocalGraphIsParallel" />
+    </UnitTest>
+    <UnitTest name="AmbiguousArchivePathsFail(&quot;a?b&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="25d33bcb-a152-54fa-df95-5c62efe720e6">
+      <Execution id="2ac64ce2-bf9b-4b58-9010-20be184afa11" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="AmbiguousArchivePathsFail(&quot;a?b&quot;)" />
+    </UnitTest>
+    <UnitTest name="FailedMoveLeavesNoTemporaryFile" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="ab247a4e-d696-6c02-9b0f-b48404697aed">
+      <Execution id="4f1cd1b6-73d5-4882-8dbc-244349c05f38" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDataCases" name="FailedMoveLeavesNoTemporaryFile" />
+    </UnitTest>
+    <UnitTest name="AmbiguousArchivePathsFail(&quot;trailing.&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="7d66de76-21fc-73ac-8d4e-a9f7449b930a">
+      <Execution id="cf6abab9-bb8b-414d-aa21-1b37f2771d56" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="AmbiguousArchivePathsFail(&quot;trailing.&quot;)" />
+    </UnitTest>
+    <UnitTest name="InheritedPipesRemainUnderDeadline" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="edd0733f-2858-21c9-e337-eac38577ece5">
+      <Execution id="6c0e435f-fb1b-424f-acb4-07a6015288df" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningProcessCases" name="InheritedPipesRemainUnderDeadline" />
+    </UnitTest>
+    <UnitTest name="MissingReferenceDestinationFails" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="feecc2aa-de49-1848-796c-15978ca30b43">
+      <Execution id="7dcb3ed8-1a84-4bc5-a665-7b010bb95ac9" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDocumentationCases" name="MissingReferenceDestinationFails" />
+    </UnitTest>
+    <UnitTest name="InvalidOptionsFail(&quot;unknown&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="b3048351-03fe-628a-d9cb-2563c7242542">
+      <Execution id="099e3ca4-2294-4f61-b5d8-ed2f42277a59" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="InvalidOptionsFail(&quot;unknown&quot;)" />
+    </UnitTest>
+    <UnitTest name="AbnormalSummaryCounterFails(&quot;pending&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="83e95430-3c97-8785-d56b-345312db91a9">
+      <Execution id="51bd3226-12aa-492c-a4ab-930c1e813352" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="AbnormalSummaryCounterFails(&quot;pending&quot;)" />
+    </UnitTest>
+    <UnitTest name="PortMatchesExistingRealIndex" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="0487dc10-9b6a-a752-cce5-9b4c3c224b30">
+      <Execution id="3d2ad0fa-ba92-4097-aa9d-123c6add8f46" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="PortMatchesExistingRealIndex" />
+    </UnitTest>
+    <UnitTest name="OtherDirectoryIsIndependent" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="b0101c83-a2d1-5e60-f202-0d735dd64223">
+      <Execution id="f6f5284a-9798-49ae-a18a-bd83e977a940" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningLeaseCases" name="OtherDirectoryIsIndependent" />
+    </UnitTest>
+    <UnitTest name="AmbiguousArchivePathsFail(&quot;a/./b&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="c21042c9-ae95-ef00-40de-170e0f746096">
+      <Execution id="fb84547d-9d58-4dbc-84f9-79090a3cd76e" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="AmbiguousArchivePathsFail(&quot;a/./b&quot;)" />
+    </UnitTest>
+    <UnitTest name="AbnormalSummaryCounterFails(&quot;error&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="cb7ba6ee-c30f-d8d9-3b37-f9274bd2cd45">
+      <Execution id="76811cec-1e06-4595-bc8c-95082bc388cb" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="AbnormalSummaryCounterFails(&quot;error&quot;)" />
+    </UnitTest>
+    <UnitTest name="NonRepositoryFilesFail(&quot;../escape.md&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="7fbd794a-d02c-2378-ffef-345afc1ffb48">
+      <Execution id="571c0428-67b4-46df-b8b6-50b84899b8a3" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDocumentationCases" name="NonRepositoryFilesFail(&quot;../escape.md&quot;)" />
+    </UnitTest>
+    <UnitTest name="AbnormalResultsCannotPass(&quot;Aborted&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="da481712-c1ad-33e2-eb74-9786f2997eb2">
+      <Execution id="d6731016-7e6d-4a50-9f0f-2c360a0252b0" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.ReviewVerification" name="AbnormalResultsCannotPass(&quot;Aborted&quot;)" />
+    </UnitTest>
+    <UnitTest name="AbnormalSummaryCounterFails(&quot;inProgress&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="55fe3f31-41da-6ac9-70e6-f32b8791fdfb">
+      <Execution id="f9fac05a-900d-45b7-88ef-dcef9d3a12af" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="AbnormalSummaryCounterFails(&quot;inProgress&quot;)" />
+    </UnitTest>
+    <UnitTest name="SuperscriptDeviceNamesFail(&quot;LPT².txt&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="b8e2add8-f90e-fdbb-50df-9483db1c055d">
+      <Execution id="2aea4206-cfd0-4725-8d68-8bcbd82d1a90" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="SuperscriptDeviceNamesFail(&quot;LPT².txt&quot;)" />
+    </UnitTest>
+    <UnitTest name="PolicyInputsInvalidateCapture(&quot;iterations/runs/active/journal.jsonl&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="2b1433fe-5a43-c198-d15e-cd1f2ae367a5">
+      <Execution id="94b63d5e-18b1-4baf-92d0-76a37b3cf98c" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="PolicyInputsInvalidateCapture(&quot;iterations/runs/active/journal.jsonl&quot;)" />
+    </UnitTest>
+    <UnitTest name="InvalidHashFails(&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="55953e89-e173-e105-6748-5e24d5c15bfe">
+      <Execution id="9ee6be1f-b20f-4627-aef2-f7c688c64663" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="InvalidHashFails(&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n&quot;)" />
+    </UnitTest>
+    <UnitTest name="JsonReplacementIsUtf8WithoutBom" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="550243ce-204c-2dbe-5e8d-509a471afe8d">
+      <Execution id="c7360a36-8967-4c0c-b4fe-2aed2ab5c3a8" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDataCases" name="JsonReplacementIsUtf8WithoutBom" />
+    </UnitTest>
+    <UnitTest name="PackageHashVersionAndSourceAreVerified" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="29c51366-e797-e0bf-f952-7d021ccbb060">
+      <Execution id="6c22557d-afa6-446c-b24a-2b8403b2bc43" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="PackageHashVersionAndSourceAreVerified" />
+    </UnitTest>
+    <UnitTest name="OversizedTimeoutNeverLaunches" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="41d621c5-4686-5989-9cda-10f23e9e90a4">
+      <Execution id="71f30dd5-0aa6-4d52-b0c5-caa8d1a30645" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningProcessCases" name="OversizedTimeoutNeverLaunches" />
+    </UnitTest>
+    <UnitTest name="EvidenceInputsInvalidateCapture(&quot;iterations/checkpoints/010.json&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="8644e0a8-1b35-572b-ef36-e775a2cfca5c">
+      <Execution id="628e417c-644a-42b4-b84d-146d0b2644d1" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="EvidenceInputsInvalidateCapture(&quot;iterations/checkpoints/010.json&quot;)" />
+    </UnitTest>
+    <UnitTest name="RegularPayloadPasses" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="12163f66-3257-8a48-b444-1b039f380af5">
+      <Execution id="04add4d6-74af-46d3-9fe6-86c3b24167c7" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="RegularPayloadPasses" />
+    </UnitTest>
+    <UnitTest name="UnsafeCaptureKeysFail(&quot;a/./b&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="9f98bce0-a124-fabe-be16-6e23fb286ec1">
+      <Execution id="b0c6610d-8da4-4333-9aaa-078f4ca0507e" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="UnsafeCaptureKeysFail(&quot;a/./b&quot;)" />
+    </UnitTest>
+    <UnitTest name="SkipEvidenceRetainsReason" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="e468f5be-d17e-f0e6-3582-ce0952082b47">
+      <Execution id="75ad196f-abdf-44d6-be42-198b7325e9f8" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="SkipEvidenceRetainsReason" />
+    </UnitTest>
+    <UnitTest name="PolicyInputsInvalidateCapture(&quot;Directory.Packages.props&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="4c8f27d0-9379-57c2-d8a2-d608d78e2a58">
+      <Execution id="9463b980-2542-4813-8874-6b9275d696f5" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="PolicyInputsInvalidateCapture(&quot;Directory.Packages.props&quot;)" />
+    </UnitTest>
+    <UnitTest name="BuildOnlyPlatformRemainsUnknown" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="848309ce-e73b-0090-2880-da7f468c89ca">
+      <Execution id="a342c0a2-13ae-408a-b4a7-0de5eb58bda6" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="BuildOnlyPlatformRemainsUnknown" />
+    </UnitTest>
+    <UnitTest name="InvalidHashFails(&quot;invalid&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="ab77df47-4071-7b3a-bb0a-edba1c94c292">
+      <Execution id="c8f666a4-dd12-40e8-8ac3-d41c9015312e" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="InvalidHashFails(&quot;invalid&quot;)" />
+    </UnitTest>
+    <UnitTest name="InvalidWorkerBudgetFails(&quot;1025&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="56140a8b-d553-a445-eacf-cc35e9017cfe">
+      <Execution id="0986a152-155f-461a-9cf1-15697077caf3" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="InvalidWorkerBudgetFails(&quot;1025&quot;)" />
+    </UnitTest>
+    <UnitTest name="InvalidOptionsFail(&quot;documentation|--jobs|2&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="b5d2c2ee-abf8-c724-dd0b-7600f593287a">
+      <Execution id="645b5cd6-fedf-42c2-876d-76ec7e34396f" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="InvalidOptionsFail(&quot;documentation|--jobs|2&quot;)" />
+    </UnitTest>
+    <UnitTest name="AdapterZeroSkipCounterUsesActualResults" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="259b465f-3c51-4aa9-cb51-7085c9c45aa2">
+      <Execution id="c7bb7d3f-d564-4461-b1fd-b05be81dc89f" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="AdapterZeroSkipCounterUsesActualResults" />
+    </UnitTest>
+    <UnitTest name="ArchivedPathsCannotEscape(&quot;../escape&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="9205f728-82c8-76a3-2c99-baeb05c3393b">
+      <Execution id="e34e9939-410d-4c25-9e61-cab8b3833d40" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="ArchivedPathsCannotEscape(&quot;../escape&quot;)" />
+    </UnitTest>
+    <UnitTest name="LinkPayloadFails" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="cd36a641-ca9f-8994-dffe-b4d67738efd7">
+      <Execution id="aca795a5-253e-4b93-9813-518913c32a47" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="LinkPayloadFails" />
+    </UnitTest>
+    <UnitTest name="AmbiguousArchivePathsFail(&quot;a/../b&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="01e8cefd-2bea-8691-7b6a-0b954e14ea64">
+      <Execution id="5cd608aa-d3b5-4b91-a20c-9e03e6d8c600" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="AmbiguousArchivePathsFail(&quot;a/../b&quot;)" />
+    </UnitTest>
+    <UnitTest name="EvidenceRunsAndExplicitCasesRemainScoped" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="20796b60-8e33-0563-2150-6875c3618de5">
+      <Execution id="fd27610e-e39f-4181-8283-e3c796583ea7" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="EvidenceRunsAndExplicitCasesRemainScoped" />
+    </UnitTest>
+    <UnitTest name="MissingOrInvalidProvenanceFails(&quot;wrong&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="7943f6c5-5a2b-a5cf-c7dc-5664b405ab6a">
+      <Execution id="bf11f5ae-c2b3-4e4d-b23a-0ef78c8c5373" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="MissingOrInvalidProvenanceFails(&quot;wrong&quot;)" />
+    </UnitTest>
+    <UnitTest name="LinkedDirectoryIsRejected" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="85d9ba15-848a-39d6-dd8c-f38a2fd196f1">
+      <Execution id="e0987fc4-be17-4021-937c-b2c82af41057" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDocumentationCases" name="LinkedDirectoryIsRejected" />
+    </UnitTest>
+    <UnitTest name="UnsafeCaptureKeysFail(&quot;/absolute&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="56809f0e-2f1b-3401-8a95-eb77f878e233">
+      <Execution id="6e8116a1-c3a7-4b25-ba0c-4454e2cb54cf" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="UnsafeCaptureKeysFail(&quot;/absolute&quot;)" />
+    </UnitTest>
+    <UnitTest name="AmbiguousArchivePathsFail(&quot;aux/file&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="e2382eb2-5581-8135-770d-8911ebeb8e4b">
+      <Execution id="1cf344e3-7812-4286-bd63-128356e37d6b" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="AmbiguousArchivePathsFail(&quot;aux/file&quot;)" />
+    </UnitTest>
+    <UnitTest name="SuccessfulBuildReleasesLease" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="756b8236-5ab2-2a46-d777-fea6c337653d">
+      <Execution id="a0d12f77-70e4-4108-ab03-5a3f85790d3a" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningLeaseCases" name="SuccessfulBuildReleasesLease" />
+    </UnitTest>
+    <UnitTest name="InvalidOptionsFail(&quot;requirements|--generate|--generate&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="6ffee026-c69b-667f-1c0c-3ccca3fbe6a9">
+      <Execution id="f9bd2339-1a13-4785-b4c8-8f02b491d4d9" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="InvalidOptionsFail(&quot;requirements|--generate|--generate&quot;)" />
+    </UnitTest>
+    <UnitTest name="NumberedFilesAreAsciiAndOrdered" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="7018b39a-ba20-ed78-340a-a64c976fb2c9">
+      <Execution id="f07cad3a-776b-4c47-8537-170e41860be4" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDataCases" name="NumberedFilesAreAsciiAndOrdered" />
+    </UnitTest>
+    <UnitTest name="AngleDestinationWithSpacesWorks" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="81cb5298-a810-729d-5f27-6faf20f9e9ac">
+      <Execution id="115385bf-731e-4395-8a33-b4f2c361d796" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDocumentationCases" name="AngleDestinationWithSpacesWorks" />
+    </UnitTest>
+    <UnitTest name="AbnormalSummaryCounterFails(&quot;inconclusive&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="a827775b-7b57-d673-7d2f-9bb31aec45d2">
+      <Execution id="4d5556b2-0762-4e32-93c1-a02ef677c948" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="AbnormalSummaryCounterFails(&quot;inconclusive&quot;)" />
+    </UnitTest>
+    <UnitTest name="InvalidCaptureBudgetNeverLaunches" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="90d7b6fd-78f4-a652-e63d-33d8ccbfe242">
+      <Execution id="27b7522b-8a44-4d38-ae89-8bdd09dce3e3" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningProcessCases" name="InvalidCaptureBudgetNeverLaunches" />
+    </UnitTest>
+    <UnitTest name="NestedFixtureTrxIsIgnored" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="2528375e-3b17-f772-c731-bb6e8be195a2">
+      <Execution id="9353e11f-e7c8-4599-baa0-935a82c5b2a1" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="NestedFixtureTrxIsIgnored" />
+    </UnitTest>
+    <UnitTest name="CodeExamplesAreIgnored" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="7765a8cd-8be8-5717-89d8-5145efdbea80">
+      <Execution id="f7842a5f-908b-4f9f-8808-9c0f597d28f9" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDocumentationCases" name="CodeExamplesAreIgnored" />
+    </UnitTest>
+    <UnitTest name="AmbiguousArchivePathsFail(&quot;file:stream&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="53311ac4-624e-e24a-02c4-4286bfce088a">
+      <Execution id="889c7c53-227a-414c-b349-fc3635605ad3" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="AmbiguousArchivePathsFail(&quot;file:stream&quot;)" />
+    </UnitTest>
+    <UnitTest name="InvalidWorkerBudgetFails(&quot; 2&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="cebde197-d0b1-94c5-2df6-4103847ad4aa">
+      <Execution id="4b9e884b-ee5d-48a8-a558-79d4a13fb34d" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="InvalidWorkerBudgetFails(&quot; 2&quot;)" />
+    </UnitTest>
+    <UnitTest name="SameVersionHashOrSourceCannotCountAsPair(0)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="a9f4a296-cb5b-7855-0f8d-706fe10e1571">
+      <Execution id="d2650821-cc13-4ab7-b6a8-b7bb9f93e57f" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="SameVersionHashOrSourceCannotCountAsPair(0)" />
+    </UnitTest>
+    <UnitTest name="StreamingHashMatchesBytes(0)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="8f55d8b1-be52-f5eb-1a1c-71f3a8cff60c">
+      <Execution id="f9178291-c719-4a4d-968a-cad9230dfcd9" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDataCases" name="StreamingHashMatchesBytes(0)" />
+    </UnitTest>
+    <UnitTest name="AmbiguousArchivePathsFail(&quot;trailing &quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="29951498-2f59-895e-2c40-b83b3b8f9e1d">
+      <Execution id="3a92526b-2bee-4c81-b524-c6ed18aac5c3" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="AmbiguousArchivePathsFail(&quot;trailing &quot;)" />
+    </UnitTest>
+    <UnitTest name="FrozenAuditDetectsCorruptionAndUsesPinnedRevision" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="0ecf7c1e-c669-2c57-485d-8cf3a9ed9ea4">
+      <Execution id="7a62771e-6698-4dae-b258-6706602b97ad" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="FrozenAuditDetectsCorruptionAndUsesPinnedRevision" />
+    </UnitTest>
+    <UnitTest name="SourceCaptureDetectsChangedInputs" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="cfabea72-3c29-bd05-7cf1-27fd78e63826">
+      <Execution id="e6f8ba4f-bb80-49b4-a7f4-48ac9aa3e606" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.ReviewVerification" name="SourceCaptureDetectsChangedInputs" />
+    </UnitTest>
+    <UnitTest name="UnexpectedResultElementFails" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="b5dfe817-cac4-7ccf-6c8c-123fef7133aa">
+      <Execution id="7bd1c289-da5a-400b-9d70-98e28672d1a6" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="UnexpectedResultElementFails" />
+    </UnitTest>
+    <UnitTest name="IncorrectNonzeroSkipCounterFails" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="d0c89676-2abe-ceac-eb9e-78c2d4faed47">
+      <Execution id="467530cf-7fc5-4f46-8a16-4c8170c6d3e8" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="IncorrectNonzeroSkipCounterFails" />
+    </UnitTest>
+    <UnitTest name="AmbiguousArchivePathsFail(&quot;COM1.bin&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="26dee011-8484-06ab-cc8c-0404b8aeac01">
+      <Execution id="fd715cb6-cd24-4fbc-aa6a-d1e92c6c8a47" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="AmbiguousArchivePathsFail(&quot;COM1.bin&quot;)" />
+    </UnitTest>
+    <UnitTest name="OwnedDirectoryFailsBeforeWork" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="150e021b-a62a-0e0c-81e6-517fa95b687a">
+      <Execution id="10f4389d-b16c-4d8f-85dd-23a3ba1ad257" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningLeaseCases" name="OwnedDirectoryFailsBeforeWork" />
+    </UnitTest>
+    <UnitTest name="NonRepositoryFilesFail(&quot;file:///tmp/outside.md&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="139d00de-dab2-6fdf-1b5f-efb54b6db347">
+      <Execution id="a78f90e0-df4a-4a8b-abf9-445bd47f0672" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDocumentationCases" name="NonRepositoryFilesFail(&quot;file:///tmp/outside.md&quot;)" />
+    </UnitTest>
+    <UnitTest name="NonRepositoryFilesFail(&quot;%2e%2e/escape.md&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="b0e21856-2b24-11f8-3c81-c37ce817c942">
+      <Execution id="2fd14dc0-a840-4b90-bdd8-e691c2b62784" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDocumentationCases" name="NonRepositoryFilesFail(&quot;%2e%2e/escape.md&quot;)" />
+    </UnitTest>
+    <UnitTest name="NonDeviceMultiDigitNamePasses" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="4dcf5ab2-7865-e033-8dd5-7874b97c2992">
+      <Execution id="ac4dc1cd-b42a-4045-a35f-08812c80aeb0" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="NonDeviceMultiDigitNamePasses" />
+    </UnitTest>
+    <UnitTest name="PathsUseExplicitRoot" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="77086182-2ee9-372d-a05a-bf350c871123">
+      <Execution id="30261e21-8dc8-44b2-9123-99a5fd0f7916" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="PathsUseExplicitRoot" />
+    </UnitTest>
+    <UnitTest name="MalformedReceiptFails" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="b245d91c-23f7-c021-6089-ef472c188038">
+      <Execution id="d07621b1-7c68-4a3a-b737-24a3ff8f7d17" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningTimelineCases" name="MalformedReceiptFails" />
+    </UnitTest>
+    <UnitTest name="SuperscriptDeviceNamesFail(&quot;COM¹&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="17fc3913-03ea-dbc9-af9c-f4299d862b43">
+      <Execution id="7b7819eb-2858-485e-a9a2-cefea597480c" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="SuperscriptDeviceNamesFail(&quot;COM¹&quot;)" />
+    </UnitTest>
+    <UnitTest name="InvalidWorkerBudgetFails(&quot;1,000&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="c05f00aa-ec5f-692a-17ce-55b6b88fc786">
+      <Execution id="14e56133-08e0-4dee-8939-ed002ec21543" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="InvalidWorkerBudgetFails(&quot;1,000&quot;)" />
+    </UnitTest>
+    <UnitTest name="PolicyInputsInvalidateCapture(&quot;.gitattributes&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="ed0c719c-19d0-371e-dad6-db6c2c6d9034">
+      <Execution id="35a91dca-8223-4b5f-b13a-49c4fbdce55b" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="PolicyInputsInvalidateCapture(&quot;.gitattributes&quot;)" />
+    </UnitTest>
+    <UnitTest name="TouchingIntervalsAreNotConcurrent" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="a3968eb5-0a35-ac12-bd73-1e1a48b95ebf">
+      <Execution id="c59d5cea-1be0-4a2e-9ab9-1a6b3c6b9906" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningTimelineCases" name="TouchingIntervalsAreNotConcurrent" />
+    </UnitTest>
+    <UnitTest name="AbnormalSummaryCounterFails(&quot;disconnected&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="04d84a73-bc64-ccd2-12b0-fe1444300ffa">
+      <Execution id="8f89c1e8-bcc0-4f07-902c-337a90c7d421" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="AbnormalSummaryCounterFails(&quot;disconnected&quot;)" />
+    </UnitTest>
+    <UnitTest name="InvalidWorkerBudgetFails(&quot;0&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="21d34dc0-70cf-e94c-6646-f009e3a8688b">
+      <Execution id="f601261e-d820-4537-ab4a-863a07fbe398" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="InvalidWorkerBudgetFails(&quot;0&quot;)" />
+    </UnitTest>
+    <UnitTest name="AddedSourceIsReported" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="5ed398ca-b6a3-b394-16cc-6b880fbaa427">
+      <Execution id="203392c0-1290-4e14-a4d3-a9caf831dec7" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="AddedSourceIsReported" />
+    </UnitTest>
+    <UnitTest name="UnsafeCaptureKeysFail(&quot;../escape&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="c8e089cb-bda8-8522-9295-d8b3015dba04">
+      <Execution id="1f2eea44-1aaa-4510-9920-2d15bf943b43" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="UnsafeCaptureKeysFail(&quot;../escape&quot;)" />
+    </UnitTest>
+    <UnitTest name="RemoteLinksAreNotFetched" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="eb8565c2-69e9-f45d-488f-7ee02143f44a">
+      <Execution id="038e583a-fc77-45e2-a524-2c29ce7d3c3f" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDocumentationCases" name="RemoteLinksAreNotFetched" />
+    </UnitTest>
+    <UnitTest name="MissingImageFails" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="7c1f26dc-cb0c-4a9a-bb30-9592ac5d7e06">
+      <Execution id="ee2af278-1b47-463f-815b-96c80b5759f3" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDocumentationCases" name="MissingImageFails" />
+    </UnitTest>
+    <UnitTest name="InvalidTimeoutNeverLaunches" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="a6b8cf25-b3fa-b815-27bf-67ee48bc7c7d">
+      <Execution id="a07e5367-95db-4f51-b9a3-0f056cbdb8ca" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningProcessCases" name="InvalidTimeoutNeverLaunches" />
+    </UnitTest>
+    <UnitTest name="AbnormalSummaryCounterFails(&quot;passedButRunAborted&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="7fbdf2ef-197f-ca63-1c3a-66f00bc508ae">
+      <Execution id="be82d794-1f01-4ed0-9921-f97f82f2ac28" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="AbnormalSummaryCounterFails(&quot;passedButRunAborted&quot;)" />
+    </UnitTest>
+    <UnitTest name="SerializationFailurePreservesPreviousFile" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="ac504b88-3a18-7aa8-68af-32d0b9b469c1">
+      <Execution id="74804ba4-6f19-4dbe-a960-8bda1388e92f" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningDataCases" name="SerializationFailurePreservesPreviousFile" />
+    </UnitTest>
+    <UnitTest name="MissingOrInvalidProvenanceFails(&quot;gggggggggggggggggggggggggggggggggggggggg&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="d1ba34c2-9d1e-7b14-f97e-fba894110485">
+      <Execution id="12f3ad97-07ed-4535-8094-d7bf8a0fe631" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="MissingOrInvalidProvenanceFails(&quot;gggggggggggggggggggggggggggggggggggggggg&quot;)" />
+    </UnitTest>
+    <UnitTest name="AuthoredSnapshotDetectsAddedFilesAndIgnoresGeneratedState" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="d0df37eb-1d12-25c9-3968-f366b557153b">
+      <Execution id="9dbfb4ac-d137-47c8-929d-f7e68ea718dc" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildToolCases" name="AuthoredSnapshotDetectsAddedFilesAndIgnoresGeneratedState" />
+    </UnitTest>
+    <UnitTest name="PortableArchivePathsSupportUnicodeAndSpaces" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="9520934d-06e2-36e5-f577-4b5dcec78f28">
+      <Execution id="06726b8a-89e6-40da-ac6b-44394f4dcfac" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningPackageCases" name="PortableArchivePathsSupportUnicodeAndSpaces" />
+    </UnitTest>
+    <UnitTest name="InvalidWorkerBudgetFails(&quot;-1&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="474be789-b2cb-6fd0-a667-c3392aa5f204">
+      <Execution id="7dfbb277-32fd-4738-81a6-bd307ab0bee3" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.BuildArgumentCases" name="InvalidWorkerBudgetFails(&quot;-1&quot;)" />
+    </UnitTest>
+    <UnitTest name="EvidenceInputsInvalidateCapture(&quot;iterations/runs/active/checkpoints/010/Summary.json&quot;)" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="097d97e2-b5d1-61d3-3677-28a01d0f5544">
+      <Execution id="f6391a4d-f4bf-4626-9ccb-9b620907b46f" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningCaptureCases" name="EvidenceInputsInvalidateCapture(&quot;iterations/runs/active/checkpoints/010/Summary.json&quot;)" />
+    </UnitTest>
+    <UnitTest name="CounterMismatchFails" storage="c:\users\jeffd\documents\codex\2026-10-20\continue-docforge-development-on-this-build\work\docforge\build\hardening-dev\bin\docforge.nunit\release\net10.0\docforge.nunit.dll" id="bc7e9209-0fb0-dceb-3a43-fc19605de7e9">
+      <Execution id="2a6ad15f-96a1-49fd-a9df-8ad3b8f12f38" />
+      <TestMethod codeBase="C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll" adapterTypeName="executor://nunit3testexecutor/" className="DocForge.NUnitTests.HardeningReportCases" name="CounterMismatchFails" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="3159f475-6971-a71a-398b-ba2fb2953d2b" executionId="2e5ff687-8c73-4196-bf94-3a06e2318a52" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2382eb2-5581-8135-770d-8911ebeb8e4b" executionId="1cf344e3-7812-4286-bd63-128356e37d6b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bc7e9209-0fb0-dceb-3a43-fc19605de7e9" executionId="2a6ad15f-96a1-49fd-a9df-8ad3b8f12f38" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="544898f4-b5f2-d8f7-7c97-91c16db9e45d" executionId="921a1fa1-0625-4360-9ae3-667cab01ab1c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c8e089cb-bda8-8522-9295-d8b3015dba04" executionId="1f2eea44-1aaa-4510-9920-2d15bf943b43" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="446b16e5-dfbb-d987-bfdd-b597e2b8aaa1" executionId="83444e0a-e902-4da7-ba2f-fb5e798fab3d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12163f66-3257-8a48-b444-1b039f380af5" executionId="04add4d6-74af-46d3-9fe6-86c3b24167c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2c21c87b-e8eb-f823-d1b7-cde7375ead78" executionId="8500a68c-d44a-4081-9e58-b96aa0e339d2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d73c92f5-0527-90d6-7957-be1952cbebc5" executionId="e93ff99a-ddf2-467e-bc8b-d92f175cfb28" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6638437f-bf4f-3d3d-b882-11ad44f5dd8b" executionId="90866a66-b8fb-4f28-be30-b090f04b0043" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12b22cd9-0d9d-f78a-67b6-3576dc8f0e05" executionId="57507973-4e0c-47e4-9fe8-79eb0559a91a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4f3694a5-4e6a-a281-dd8a-011632f16bcf" executionId="c398c824-ce0a-4bdd-a4d4-1915d15a27ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ab247a4e-d696-6c02-9b0f-b48404697aed" executionId="4f1cd1b6-73d5-4882-8dbc-244349c05f38" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eb8565c2-69e9-f45d-488f-7ee02143f44a" executionId="038e583a-fc77-45e2-a524-2c29ce7d3c3f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="805cdae6-abb6-977e-4697-974bd8e0e542" executionId="62e11d5d-b257-407b-863e-404f0aa80e1b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b9a4997-acfa-415c-f82d-d08276636e8d" executionId="d725f253-e7f2-459f-86e9-f3862de8834c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b0e21856-2b24-11f8-3c81-c37ce817c942" executionId="2fd14dc0-a840-4b90-bdd8-e691c2b62784" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="550243ce-204c-2dbe-5e8d-509a471afe8d" executionId="c7360a36-8967-4c0c-b4fe-2aed2ab5c3a8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a6b8cf25-b3fa-b815-27bf-67ee48bc7c7d" executionId="a07e5367-95db-4f51-b9a3-0f056cbdb8ca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f3d2382f-059b-889d-10d6-cb6c0df6a58c" executionId="5af9d23b-2b03-47bf-93a5-2c698f2f64c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="30cb878a-1f18-0079-e086-a1e2f9754e44" executionId="9211238d-3f5c-448c-af90-bad5553c0472" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b245d91c-23f7-c021-6089-ef472c188038" executionId="d07621b1-7c68-4a3a-b737-24a3ff8f7d17" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="55953e89-e173-e105-6748-5e24d5c15bfe" executionId="9ee6be1f-b20f-4627-aef2-f7c688c64663" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7d7376da-9bac-1855-1750-f5c91ba4680f" executionId="2c9abd81-531b-4162-b755-b2bfca01bba5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="44ffe661-c58e-b45b-9eea-2fae43bbadbf" executionId="21584ef3-aa6e-4638-b5e6-f0f5297573aa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="795b8e0d-f5c7-13ab-52c2-1e05e295fe41" executionId="d4441b47-931d-4774-9dce-e2acd6d0dc3e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ed398ca-b6a3-b394-16cc-6b880fbaa427" executionId="203392c0-1290-4e14-a4d3-a9caf831dec7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7fbdf2ef-197f-ca63-1c3a-66f00bc508ae" executionId="be82d794-1f01-4ed0-9921-f97f82f2ac28" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="07581b3f-0dfb-b074-5875-4011f5e87a89" executionId="d6e4f9d2-a503-428a-a8db-b28c86fb8ec0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="41d621c5-4686-5989-9cda-10f23e9e90a4" executionId="71f30dd5-0aa6-4d52-b0c5-caa8d1a30645" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="214c2ed5-468d-90ca-1b04-c4c2c6263b09" executionId="8d461dbb-960a-46ad-b28e-48343b5327b1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7d66de76-21fc-73ac-8d4e-a9f7449b930a" executionId="cf6abab9-bb8b-414d-aa21-1b37f2771d56" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7943f6c5-5a2b-a5cf-c7dc-5664b405ab6a" executionId="bf11f5ae-c2b3-4e4d-b23a-0ef78c8c5373" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="77086182-2ee9-372d-a05a-bf350c871123" executionId="30261e21-8dc8-44b2-9123-99a5fd0f7916" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="67d2044f-a2ee-8f5d-c8bf-c8671d6127a7" executionId="439a920e-4ea9-4f22-a5cd-9aa4f51a3207" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7fbd794a-d02c-2378-ffef-345afc1ffb48" executionId="571c0428-67b4-46df-b8b6-50b84899b8a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="21d34dc0-70cf-e94c-6646-f009e3a8688b" executionId="f601261e-d820-4537-ab4a-863a07fbe398" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17fc3913-03ea-dbc9-af9c-f4299d862b43" executionId="7b7819eb-2858-485e-a9a2-cefea597480c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6b6cd1a8-8df4-0b87-1659-0e6de2bbe949" executionId="ca01a30e-4853-4add-a2a7-315d74e10f9a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="150e021b-a62a-0e0c-81e6-517fa95b687a" executionId="10f4389d-b16c-4d8f-85dd-23a3ba1ad257" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ab77df47-4071-7b3a-bb0a-edba1c94c292" executionId="c8f666a4-dd12-40e8-8ac3-d41c9015312e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="edd0733f-2858-21c9-e337-eac38577ece5" executionId="6c0e435f-fb1b-424f-acb4-07a6015288df" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a9f4a296-cb5b-7855-0f8d-706fe10e1571" executionId="d2650821-cc13-4ab7-b6a8-b7bb9f93e57f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ed0c719c-19d0-371e-dad6-db6c2c6d9034" executionId="35a91dca-8223-4b5f-b13a-49c4fbdce55b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7765a8cd-8be8-5717-89d8-5145efdbea80" executionId="f7842a5f-908b-4f9f-8808-9c0f597d28f9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="90d7b6fd-78f4-a652-e63d-33d8ccbfe242" executionId="27b7522b-8a44-4d38-ae89-8bdd09dce3e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29951498-2f59-895e-2c40-b83b3b8f9e1d" executionId="3a92526b-2bee-4c81-b524-c6ed18aac5c3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0c89676-2abe-ceac-eb9e-78c2d4faed47" executionId="467530cf-7fc5-4f46-8a16-4c8170c6d3e8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d52803ce-1cfc-639c-1277-2cc41b6906a1" executionId="e11c96d5-222e-4ae8-9989-320e1f1a9782" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aa2dc161-33cc-6cfe-ebd8-fab1f281cfca" executionId="2aa14bfd-e4b9-42cd-b656-3cfc02c44bef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2ad5627c-7a7e-a16d-e281-8abf5ca7b99e" executionId="0edfe637-f6e1-4274-a69d-daf142e520c9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4dcf5ab2-7865-e033-8dd5-7874b97c2992" executionId="ac4dc1cd-b42a-4045-a35f-08812c80aeb0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7aff6785-d694-4b69-823b-afa08aa4da99" executionId="3e4326be-81ea-46f2-8214-8025b3b0194b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cd36a641-ca9f-8994-dffe-b4d67738efd7" executionId="aca795a5-253e-4b93-9813-518913c32a47" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="62202dae-72f1-de14-1845-2bcd79ffc8f4" executionId="297093f7-d81f-4b23-8265-d0323271c619" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2b1433fe-5a43-c198-d15e-cd1f2ae367a5" executionId="94b63d5e-18b1-4baf-92d0-76a37b3cf98c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b5bc8d7-4405-08ff-2cde-c06d3e480d1f" executionId="b6f3f938-aec5-4a81-a109-1f117be0899d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c05f00aa-ec5f-692a-17ce-55b6b88fc786" executionId="14e56133-08e0-4dee-8939-ed002ec21543" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0f3ed583-bdd6-5f34-be89-d2ac923f99ea" executionId="06c9523d-0daf-4661-95fa-9756a52b233f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7e9250d3-24a8-22a6-470f-66047efa5722" executionId="b56e3994-fab1-4b12-a162-0858103094a5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e9a0fc04-65a5-2a70-e4ca-8ece8c965af0" executionId="4d421757-0389-4cfc-a989-4189849d6add" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9205f728-82c8-76a3-2c99-baeb05c3393b" executionId="e34e9939-410d-4c25-9e61-cab8b3833d40" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1114671c-a5ec-4272-2975-4a9e59898741" executionId="f037c032-8f6a-41b8-95b3-a33241db430f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0df37eb-1d12-25c9-3968-f366b557153b" executionId="9dbfb4ac-d137-47c8-929d-f7e68ea718dc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9c4169d6-6686-bc38-d679-2157af0e2005" executionId="8fa65e41-3775-485a-9c7f-528d134c8811" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="41e09940-06d2-cfdd-affc-b84d149daa7d" executionId="21a68af8-3c0f-4338-a4f5-6fa1280249c5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b8e2add8-f90e-fdbb-50df-9483db1c055d" executionId="2aea4206-cfd0-4725-8d68-8bcbd82d1a90" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7c1f26dc-cb0c-4a9a-bb30-9592ac5d7e06" executionId="ee2af278-1b47-463f-815b-96c80b5759f3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b5d2c2ee-abf8-c724-dd0b-7600f593287a" executionId="645b5cd6-fedf-42c2-876d-76ec7e34396f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="56809f0e-2f1b-3401-8a95-eb77f878e233" executionId="6e8116a1-c3a7-4b25-ba0c-4454e2cb54cf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6ffee026-c69b-667f-1c0c-3ccca3fbe6a9" executionId="f9bd2339-1a13-4785-b4c8-8f02b491d4d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e468f5be-d17e-f0e6-3582-ce0952082b47" executionId="75ad196f-abdf-44d6-be42-198b7325e9f8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a3118f5d-c844-189d-c314-1d455aca0b24" executionId="319bf5b7-afc2-4f54-a4fb-1aa6dc96ff3e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1a575819-b483-6506-231e-09e180f90853" executionId="589246f2-285e-4d45-bc5e-aacd5a9111af" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c21042c9-ae95-ef00-40de-170e0f746096" executionId="fb84547d-9d58-4dbc-84f9-79090a3cd76e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="848309ce-e73b-0090-2880-da7f468c89ca" executionId="a342c0a2-13ae-408a-b4a7-0de5eb58bda6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="26dee011-8484-06ab-cc8c-0404b8aeac01" executionId="fd715cb6-cd24-4fbc-aa6a-d1e92c6c8a47" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8d8f0f10-16cd-9334-fa0e-939207f72f87" executionId="8e6f4370-b802-4a92-8068-cd4e1377a98b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8f55d8b1-be52-f5eb-1a1c-71f3a8cff60c" executionId="f9178291-c719-4a4d-968a-cad9230dfcd9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="83e95430-3c97-8785-d56b-345312db91a9" executionId="51bd3226-12aa-492c-a4ab-930c1e813352" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0487dc10-9b6a-a752-cce5-9b4c3c224b30" executionId="3d2ad0fa-ba92-4097-aa9d-123c6add8f46" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="da481712-c1ad-33e2-eb74-9786f2997eb2" executionId="d6731016-7e6d-4a50-9f0f-2c360a0252b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="04d84a73-bc64-ccd2-12b0-fe1444300ffa" executionId="8f89c1e8-bcc0-4f07-902c-337a90c7d421" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e7c2a4d-3371-dd41-0548-1df0a4bfc511" executionId="13ce5290-2e7e-4f6c-9f47-b3748cec1c45" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cfabea72-3c29-bd05-7cf1-27fd78e63826" executionId="e6f8ba4f-bb80-49b4-a7f4-48ac9aa3e606" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="73708b7c-e379-34e1-7d4f-5c6500c73b49" executionId="2e680df0-174e-4969-a424-a30651d4546b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d1ba34c2-9d1e-7b14-f97e-fba894110485" executionId="12f3ad97-07ed-4535-8094-d7bf8a0fe631" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="85d9ba15-848a-39d6-dd8c-f38a2fd196f1" executionId="e0987fc4-be17-4021-937c-b2c82af41057" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4c8f27d0-9379-57c2-d8a2-d608d78e2a58" executionId="9463b980-2542-4813-8874-6b9275d696f5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="38971ccd-6951-565b-a451-febde4f9758f" executionId="97b9007e-ae71-4a43-b0b5-085c880351bb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a827775b-7b57-d673-7d2f-9bb31aec45d2" executionId="4d5556b2-0762-4e32-93c1-a02ef677c948" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eeb05d66-b362-9ac6-c476-d919b6120dc0" executionId="409bd139-c04c-450d-b941-f3b6bcc74028" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="81cb5298-a810-729d-5f27-6faf20f9e9ac" executionId="115385bf-731e-4395-8a33-b4f2c361d796" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7018b39a-ba20-ed78-340a-a64c976fb2c9" executionId="f07cad3a-776b-4c47-8537-170e41860be4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3571af73-aad5-9d2b-df72-866f6f0dadc2" executionId="93859934-2f15-49e6-8ae4-2eb1b650df61" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9520934d-06e2-36e5-f577-4b5dcec78f28" executionId="06726b8a-89e6-40da-ac6b-44394f4dcfac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="517572b9-6761-23f2-8fed-ab8bc754b992" executionId="9860da62-b9b6-49d0-9627-fe3d6dbb3425" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f98bce0-a124-fabe-be16-6e23fb286ec1" executionId="b0c6610d-8da4-4333-9aaa-078f4ca0507e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="474be789-b2cb-6fd0-a667-c3392aa5f204" executionId="7dfbb277-32fd-4738-81a6-bd307ab0bee3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="37ef6804-76c7-9f4a-9992-6ce89c7cd638" executionId="057df2cb-a217-4636-8e3e-e46e3d77956e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="097d97e2-b5d1-61d3-3677-28a01d0f5544" executionId="f6391a4d-f4bf-4626-9ccb-9b620907b46f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="311aa476-de62-1008-0ce8-5a4efeb0d8f9" executionId="bd1fef02-d01c-495d-aba4-9a16b8567778" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d227d6df-5517-c442-9ce8-3efddb7f2249" executionId="881daa30-6f55-4857-93a9-8ce86ac59467" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b5dfe817-cac4-7ccf-6c8c-123fef7133aa" executionId="7bd1c289-da5a-400b-9d70-98e28672d1a6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b0101c83-a2d1-5e60-f202-0d735dd64223" executionId="f6f5284a-9798-49ae-a18a-bd83e977a940" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="044467ea-362f-c40b-e221-6f7e5e35b222" executionId="585d3a09-4a51-4ff0-8662-49cf0a866169" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="feecc2aa-de49-1848-796c-15978ca30b43" executionId="7dcb3ed8-1a84-4bc5-a665-7b010bb95ac9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c61bc6fa-dff9-9e23-0b44-0c0ee357f93e" executionId="db69b077-4921-429f-94dc-276e69ea8620" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fcae4d6f-55e8-f10b-16ff-76b802fe7f3a" executionId="d9229ed1-e981-43cd-891d-79c4b6d98225" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="25d33bcb-a152-54fa-df95-5c62efe720e6" executionId="2ac64ce2-bf9b-4b58-9010-20be184afa11" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="84ba5f50-694d-2d07-62a0-293ede93431a" executionId="c0f16763-fcaf-406f-9c03-c7e373e83824" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8644e0a8-1b35-572b-ef36-e775a2cfca5c" executionId="628e417c-644a-42b4-b84d-146d0b2644d1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="139d00de-dab2-6fdf-1b5f-efb54b6db347" executionId="a78f90e0-df4a-4a8b-abf9-445bd47f0672" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="64c4d373-e8b2-3d7b-396d-d672bb1719dc" executionId="4ab1430f-36e3-4149-b026-9123ce048af3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="20796b60-8e33-0563-2150-6875c3618de5" executionId="fd27610e-e39f-4181-8283-e3c796583ea7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cb7ba6ee-c30f-d8d9-3b37-f9274bd2cd45" executionId="76811cec-1e06-4595-bc8c-95082bc388cb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ea8a8bc-1e38-ec99-52ef-0f9e7b3fbe4b" executionId="1323ca2d-353f-4ad5-a405-5119bfbde912" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b3048351-03fe-628a-d9cb-2563c7242542" executionId="099e3ca4-2294-4f61-b5d8-ed2f42277a59" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="55fe3f31-41da-6ac9-70e6-f32b8791fdfb" executionId="f9fac05a-900d-45b7-88ef-dcef9d3a12af" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c8cf4bb1-1bdb-2ea8-be12-3fe669facff7" executionId="3de4ef97-479c-4473-bdcb-b35d7cedbfa8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2528375e-3b17-f772-c731-bb6e8be195a2" executionId="9353e11f-e7c8-4599-baa0-935a82c5b2a1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a3968eb5-0a35-ac12-bd73-1e1a48b95ebf" executionId="c59d5cea-1be0-4a2e-9ab9-1a6b3c6b9906" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="53311ac4-624e-e24a-02c4-4286bfce088a" executionId="889c7c53-227a-414c-b349-fc3635605ad3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b9abcb27-f790-88b2-7246-d841541c9d65" executionId="4d409b83-17d9-4ffa-b592-01aeb12870c0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ac504b88-3a18-7aa8-68af-32d0b9b469c1" executionId="74804ba4-6f19-4dbe-a960-8bda1388e92f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="01e8cefd-2bea-8691-7b6a-0b954e14ea64" executionId="5cd608aa-d3b5-4b91-a20c-9e03e6d8c600" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="259b465f-3c51-4aa9-cb51-7085c9c45aa2" executionId="c7bb7d3f-d564-4461-b1fd-b05be81dc89f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="756b8236-5ab2-2a46-d777-fea6c337653d" executionId="a0d12f77-70e4-4108-ab03-5a3f85790d3a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cebde197-d0b1-94c5-2df6-4103847ad4aa" executionId="4b9e884b-ee5d-48a8-a558-79d4a13fb34d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29c51366-e797-e0bf-f952-7d021ccbb060" executionId="6c22557d-afa6-446c-b24a-2b8403b2bc43" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4043dac1-0258-8f2d-2e52-e8bdde0bd380" executionId="e72b633c-0689-4e6f-825f-23734d24f693" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4253ae83-4b6e-2521-1c8f-a269498b3812" executionId="983738ab-2be0-4b56-8d4e-377308b48bf0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="56140a8b-d553-a445-eacf-cc35e9017cfe" executionId="0986a152-155f-461a-9cf1-15697077caf3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="95313a48-362f-2b02-b23d-143caa042eb8" executionId="9115adb6-0564-4a65-b57b-ff67d0c30cd7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ecf7c1e-c669-2c57-485d-8cf3a9ed9ea4" executionId="7a62771e-6698-4dae-b258-6706602b97ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ac647e74-43e6-f856-f1d7-ccea51b69a80" executionId="b8bdf848-6095-4dc0-843b-5acfdca95f32" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5cabd460-e979-e7ec-6f97-19bbd2f7ffc2" executionId="00b2d57d-c7dc-454c-95a8-52fb186ffa0f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="137" executed="136" passed="136" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 6.3.1.0: Test execution started&#xD;
+Running selected tests in C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\hardening-dev\bin\DocForge.NUnit\Release\net10.0\DocForge.NUnit.dll&#xD;
+   NUnit3TestExecutor discovered 137 of 137 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+1 local documentation links checked (no network or interpreter).&#xD;
+&#xD;
+0 local documentation links checked (no network or interpreter).&#xD;
+&#xD;
+1 local documentation links checked (no network or interpreter).&#xD;
+&#xD;
+LinkedDirectoryIsRejected: Creating directory links is unavailable: A required privilege is not held by the client. : 'C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\verification\hardening-090-a4b006d7baec4b2caf3aecfc985c4d38\test-work\3c4f47d3a6ac492a8ff1a4a448081c28\docs/linked'.&#xD;
+Test 'LinkedDirectoryIsRejected' was skipped in the test run.&#xD;
+0 local documentation links checked (no network or interpreter).&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"passed","tests":{"Passed":1,"Failed":0,"NotExecuted":1}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":0,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":1}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"passed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"passed","tests":{"Passed":1,"Failed":0,"NotExecuted":1}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+{"outcome":"failed","tests":{"Passed":1,"Failed":0,"NotExecuted":0}}&#xD;
+&#xD;
+125 requirements (30 baseline + 95 refinements), IDs, parents, source anchors and views valid.&#xD;
+&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
