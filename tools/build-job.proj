@@ -5,7 +5,9 @@
   <Collect Condition="'$(Coverage)'=='true'">--collect &quot;XPlat Code Coverage&quot;</Collect>
   <TestFilter Condition="'$(Filter)'!=''">--filter &quot;$(Filter)&quot;</TestFilter>
  </PropertyGroup>
+ <PropertyGroup><KnownCheck>$([System.Text.RegularExpressions.Regex]::IsMatch('$(Check)', '\A(requirements|documentation|evidence-index|audit|tests)\z'))</KnownCheck></PropertyGroup>
  <Target Name="Check">
+  <Error Condition="'$(KnownCheck)'!='True'" Text="Unknown independent check name." />
   <WriteLinesToFile File="$(ArtifactDir)/$(Check)-started.txt" Lines="$([System.DateTime]::UtcNow.ToString('O'))" Overwrite="true" />
   <Message Importance="high" Text="Starting independent check: $(Check)" />
   <Exec Condition="'$(Check)'!='tests' and '$(Check)'!='evidence-index'" Command="dotnet &quot;$(Helper)&quot; $(Check) --root &quot;$(Root)&quot;" />
@@ -16,5 +18,9 @@
   <Exec Condition="'$(Check)'=='tests' and '$(Coverage)'=='true'" Command="dotnet tool run reportgenerator &quot;-reports:@(CoverageFile)&quot; &quot;-targetdir:$(ArtifactDir)/html&quot; &quot;-reporttypes:Html;JsonSummary;TextSummary&quot;" />
   <Message Importance="high" Text="Completed independent check: $(Check)" />
   <WriteLinesToFile File="$(ArtifactDir)/$(Check)-finished.txt" Lines="$([System.DateTime]::UtcNow.ToString('O'))" Overwrite="true" />
+  <OnError ExecuteTargets="RecordCheckFailure" />
+ </Target>
+ <Target Name="RecordCheckFailure" Condition="'$(KnownCheck)'=='True'">
+  <WriteLinesToFile File="$(ArtifactDir)/$(Check)-failed.txt" Lines="$([System.DateTime]::UtcNow.ToString('O'))" Overwrite="true" />
  </Target>
 </Project>

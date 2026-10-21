@@ -1024,6 +1024,66 @@
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {
+          "run": "build-hardening-20261020",
+          "iteration": 41,
+          "summary": "Validate complete timestamp receipts for the five independent checks",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 42,
+          "summary": "Reject check receipts whose end precedes their start",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 43,
+          "summary": "Measure actual overlapping checks with defined tie ordering",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 44,
+          "summary": "Publish validated scheduling evidence without speedup inference",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 45,
+          "summary": "Require complete check receipts for versioned graph reports",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 46,
+          "summary": "Validate MSBuild check names before writing per-job paths",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 47,
+          "summary": "Retain explicit failure timestamps when a check aborts",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 48,
+          "summary": "Regress complete timeline receipt validation and atomic schedule output",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 49,
+          "summary": "Regress missing reversed and malformed check intervals",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 50,
+          "summary": "Regress touching and zero-duration intervals without false overlap",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
           "run": "coverage-20261018",
           "iteration": 140,
           "summary": "Exercise EPUB local images and deterministic media packaging",
@@ -4234,6 +4294,66 @@
           "run": "build-hardening-20261020",
           "iteration": 40,
           "summary": "Regress XML entity rejection and recorded skip evidence",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 41,
+          "summary": "Validate complete timestamp receipts for the five independent checks",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 42,
+          "summary": "Reject check receipts whose end precedes their start",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 43,
+          "summary": "Measure actual overlapping checks with defined tie ordering",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 44,
+          "summary": "Publish validated scheduling evidence without speedup inference",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 45,
+          "summary": "Require complete check receipts for versioned graph reports",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 46,
+          "summary": "Validate MSBuild check names before writing per-job paths",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 47,
+          "summary": "Retain explicit failure timestamps when a check aborts",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 48,
+          "summary": "Regress complete timeline receipt validation and atomic schedule output",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 49,
+          "summary": "Regress missing reversed and malformed check intervals",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 50,
+          "summary": "Regress touching and zero-duration intervals without false overlap",
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {
