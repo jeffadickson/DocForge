@@ -1,0 +1,11 @@
+{
+  "checkpoint": 70,
+  "repairs": [
+    "Keep timeout/cancellation active through output draining",
+    "Validate maximum supported timeout before launching"
+  ],
+  "tests": "106 focused passed, zero failed/skipped",
+  "reviewer": "independent Codex subagent /root/review_070",
+  "limits": "Descendants of an already-exited parent can survive; inherited-pipe regression explicitly cleans its child",
+  "outcome": "no blocking findings after repair"
+}

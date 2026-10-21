@@ -24,21 +24,22 @@ public static class Data
  public static IEnumerable<string> Numbered(string directory) => Directory.Exists(directory) ? Directory.EnumerateFiles(directory,"*.json").Where(p=>Regex.IsMatch(Path.GetFileName(p),@"^[0-9]{3}\.json$")).Order(StringComparer.Ordinal) : [];
  public static string Text(JsonNode? node) => node?.GetValue<string>() ?? "";
 }
-public sealed record CommandResult(int ExitCode,string Output,string Error);
+public sealed record CommandResult(int ExitCode,string Output,string Error,bool OutputTruncated=false,bool ErrorTruncated=false);
 public static class Commands
 {
- public static async Task<CommandResult> Run(string root,string executable,IEnumerable<string> args, CancellationToken token=default,int timeoutSeconds=600, IReadOnlyDictionary<string,string>? environment=null)
+ static async Task<(string Text,bool Truncated)> Drain(TextReader reader,int limit,CancellationToken token){var text=new StringBuilder();var buffer=new char[4096];bool truncated=false;int count;while((count=await reader.ReadAsync(buffer.AsMemory(),token))>0){int take=Math.Min(count,limit-text.Length);text.Append(buffer,0,take);truncated|=count>take;}if(truncated)text.Append("\n[output truncated]");return(text.ToString(),truncated);}
+ public static async Task<CommandResult> Run(string root,string executable,IEnumerable<string> args, CancellationToken token=default,int timeoutSeconds=600, IReadOnlyDictionary<string,string>? environment=null,int captureCharacters=1048576)
  {
-  token.ThrowIfCancellationRequested();
+  token.ThrowIfCancellationRequested();if(timeoutSeconds is <1 or >4294967)throw new ArgumentOutOfRangeException(nameof(timeoutSeconds));if(captureCharacters<1)throw new ArgumentOutOfRangeException(nameof(captureCharacters));
   var start=new ProcessStartInfo(executable){WorkingDirectory=root,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false,CreateNoWindow=true};
   foreach(var arg in args) start.ArgumentList.Add(arg);
   if(environment is not null) foreach(var (key,value) in environment) start.Environment[key]=value;
-  using var process=new Process{StartInfo=start}; process.Start();
-  var output=process.StandardOutput.ReadToEndAsync();var error=process.StandardError.ReadToEndAsync();
   using var timeout=CancellationTokenSource.CreateLinkedTokenSource(token);timeout.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
-  try { await process.WaitForExitAsync(timeout.Token); }
-  catch { if(!process.HasExited) process.Kill(true); await process.WaitForExitAsync(CancellationToken.None);await Task.WhenAll(output,error);throw; }
-  var result=new CommandResult(process.ExitCode,await output,await error);
+  using var process=new Process{StartInfo=start}; process.Start();
+  var output=Drain(process.StandardOutput,captureCharacters,timeout.Token);var error=Drain(process.StandardError,captureCharacters,timeout.Token);
+  try { await process.WaitForExitAsync(timeout.Token);await Task.WhenAll(output,error).WaitAsync(timeout.Token); }
+  catch(Exception failure) { try{if(!process.HasExited) process.Kill(true);}catch(InvalidOperationException)when(process.HasExited){} await process.WaitForExitAsync(CancellationToken.None);process.StandardOutput.Dispose();process.StandardError.Dispose();_ = Task.WhenAll(output,error).ContinueWith(t=>{_ = t.Exception;},TaskContinuationOptions.OnlyOnFaulted);if(failure is OperationCanceledException&&!token.IsCancellationRequested)throw new TimeoutException($"{executable} exceeded {timeoutSeconds} seconds.",failure);throw; }
+  var result=new CommandResult(process.ExitCode,(await output).Text,(await error).Text,(await output).Truncated,(await error).Truncated);
   if(result.ExitCode!=0) throw new InvalidOperationException($"{executable} exited {result.ExitCode}: {result.Output}\n{result.Error}");
   return result;
  }

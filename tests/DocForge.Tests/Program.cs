@@ -16,6 +16,7 @@ public static class Suite
  {
   if(args.FirstOrDefault()=="--process-fixture"){
    if(args[1]=="flood"){Console.WriteLine(new string('x',10000));Console.Error.WriteLine("err");return 0;}
+   if(args[1]=="inherited-pipes"){var start=new ProcessStartInfo(Environment.ProcessPath!){UseShellExecute=false,CreateNoWindow=true};start.ArgumentList.Add(typeof(Suite).Assembly.Location);start.ArgumentList.Add("--process-fixture");start.ArgumentList.Add("sleep");using var child=Process.Start(start)!;File.WriteAllText(args[2],child.Id.ToString(System.Globalization.CultureInfo.InvariantCulture));return 0;}
    if(args[1]=="sleep"){await Task.Delay(TimeSpan.FromMinutes(2));return 0;}
    if(args[1]=="publication-crash"){
     var intent=JsonSerializer.Deserialize<PublicationIntent>(args[2],ConfigurationJson.Options)!;

@@ -1144,6 +1144,66 @@
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {
+          "run": "build-hardening-20261020",
+          "iteration": 61,
+          "summary": "Reject nonpositive subprocess timeouts before launch",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 62,
+          "summary": "Drain subprocess output with bounded retained text",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 63,
+          "summary": "Apply independent output budgets to stdout and stderr",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 64,
+          "summary": "Retain explicit truncation flags in command and package receipts",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 65,
+          "summary": "Distinguish helper timeout from caller cancellation after child cleanup",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 66,
+          "summary": "Tolerate child-exit races during process-tree cleanup",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 67,
+          "summary": "Regress bounded output while fully draining both pipes",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 68,
+          "summary": "Regress timeout and capture-budget argument validation before spawn",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 69,
+          "summary": "Regress subprocess timeout classification and cleanup",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 70,
+          "summary": "Regress caller cancellation separately from elapsed timeouts",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
           "run": "coverage-20261018",
           "iteration": 140,
           "summary": "Exercise EPUB local images and deterministic media packaging",
@@ -4474,6 +4534,66 @@
           "run": "build-hardening-20261020",
           "iteration": 60,
           "summary": "Support the current iteration range and regress independent run identities",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 61,
+          "summary": "Reject nonpositive subprocess timeouts before launch",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 62,
+          "summary": "Drain subprocess output with bounded retained text",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 63,
+          "summary": "Apply independent output budgets to stdout and stderr",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 64,
+          "summary": "Retain explicit truncation flags in command and package receipts",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 65,
+          "summary": "Distinguish helper timeout from caller cancellation after child cleanup",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 66,
+          "summary": "Tolerate child-exit races during process-tree cleanup",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 67,
+          "summary": "Regress bounded output while fully draining both pipes",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 68,
+          "summary": "Regress timeout and capture-budget argument validation before spawn",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 69,
+          "summary": "Regress subprocess timeout classification and cleanup",
+          "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
+        },
+        {
+          "run": "build-hardening-20261020",
+          "iteration": 70,
+          "summary": "Regress caller cancellation separately from elapsed timeouts",
           "journal": "iterations/runs/build-hardening-20261020/journal.jsonl"
         },
         {
