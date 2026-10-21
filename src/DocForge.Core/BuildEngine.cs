@@ -4,6 +4,7 @@ public sealed class BuildEngine
 {
  private readonly ExtensionPipeline extensions;
  public Action<string>? Log { get; init; }
+ internal Action<DocPage>? RenderObserver { get; init; }
  public int MaxDegreeOfParallelism { get; init; } = Environment.ProcessorCount;
  public BuildEngine() : this(new ExtensionPipeline()) { }
  internal BuildEngine(ExtensionPipeline extensions) => this.extensions = extensions;
@@ -65,7 +66,7 @@ public sealed class BuildEngine
    string output = PathRules.Confined(destination, page.Route); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
    string fingerprint = cache.Fingerprint(page, navigation, extra: theme?.Fingerprint ?? "", snapshot: snapshot);
    if (!extensions.RequiresFullRebuild && !plugins.RequiresFullRebuild && cache.Reuse(page, fingerprint, output)) Interlocked.Increment(ref cacheHits);
-   else await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build, NavigationBuilder.ForPage(page, navigation), theme), pageToken);
+   else { RenderObserver?.Invoke(page);await File.WriteAllTextAsync(output, HtmlRenderer.Render(page, build, NavigationBuilder.ForPage(page, navigation), theme), pageToken); }
    rendered[page.Route]=(page,fingerprint,output);
   });
   foreach(var page in pages){var item=rendered[page.Route];cache.Record(item.Page,item.Fingerprint,item.Output);}

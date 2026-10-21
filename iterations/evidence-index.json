@@ -6616,6 +6616,18 @@
           "iteration": 48,
           "summary": "Exercise image-to-document type errors without replacing prior output",
           "journal": "iterations/runs/coverage-20261018/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 61,
+          "summary": "DOC-045: nested source-relative page links retain sibling routes",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 62,
+          "summary": "DOC-045: nested source-relative image is published at its source route",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -6652,6 +6664,18 @@
           "iteration": 14,
           "summary": "Resolve authored page and image paths with asset dependencies",
           "journal": "iterations/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 63,
+          "summary": "DOC-046: nested root-relative image URLs honor the manual prefix",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 64,
+          "summary": "DOC-046: source-root image bytes are copied independently of nesting",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": []
@@ -6704,6 +6728,18 @@
           "iteration": 127,
           "summary": "Resolve XML see references through normal semantic links rather than raw HTML URLs",
           "journal": "iterations/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 65,
+          "summary": "DOC-048: real forward references resolve before native publication",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 66,
+          "summary": "DOC-048: observe resolved semantic links at the real renderer boundary",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": []
@@ -6997,6 +7033,18 @@
           "iteration": 94,
           "summary": "Exercise toctree order caption title override and depth diagnostics",
           "journal": "iterations/runs/coverage-20261018/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 67,
+          "summary": "DOC-054: navigation swaps reorder sidebars on every page",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 68,
+          "summary": "DOC-054: navigation swaps consistently reverse previous and next links",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": [
@@ -7051,6 +7099,18 @@
           "iteration": 112,
           "summary": "Exercise entity-bearing titles search text and EPUB readable text",
           "journal": "iterations/runs/coverage-20261018/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 69,
+          "summary": "DOC-055: escaped navigation labels do not replace page headings",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
+        },
+        {
+          "run": "requirements-closure-20261020",
+          "iteration": 70,
+          "summary": "DOC-055: title overrides preserve semantic label identity and target title",
+          "journal": "iterations/runs/requirements-closure-20261020/journal.jsonl"
         }
       ],
       "cases": []
