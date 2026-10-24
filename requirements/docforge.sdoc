@@ -528,7 +528,7 @@ TITLE: Manual derived requirements
 
 [REQUIREMENT]
 UID: DOC-031
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Configuration discovery
 MILESTONE: M1
@@ -547,7 +547,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-032
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Configuration path resolution
 MILESTONE: M1
@@ -566,7 +566,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-033
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Configuration version validation
 MILESTONE: M1
@@ -585,7 +585,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-034
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Configuration precedence
 MILESTONE: M1
@@ -604,7 +604,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-035
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Native configuration defaults
 MILESTONE: M1
@@ -623,7 +623,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-036
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Nonoverwriting initialization
 MILESTONE: M1
@@ -642,7 +642,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-037
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: CLI help
 MILESTONE: M1
@@ -661,7 +661,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-038
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Native identity defaults
 MILESTONE: M1
@@ -756,7 +756,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-043
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Explicit Markdown heading labels
 MILESTONE: M1
@@ -775,7 +775,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-044
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Semantic link grammar
 MILESTONE: M1
@@ -794,7 +794,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-045
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Source-relative content paths
 MILESTONE: M1
@@ -813,7 +813,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-046
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Docset-root content paths
 MILESTONE: M1
@@ -851,7 +851,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-048
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Build pipeline order
 MILESTONE: M1
@@ -965,7 +965,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-054
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Navigation ordering
 MILESTONE: M1
@@ -984,7 +984,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-055
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Navigation title overrides
 MILESTONE: M1
@@ -1003,7 +1003,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-056
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Unlisted page behavior
 MILESTONE: M1
@@ -1022,7 +1022,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-057
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Missing navigation target
 MILESTONE: M1
@@ -1231,7 +1231,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-068
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Deterministic diagnostic ordering
 MILESTONE: M1
@@ -2086,7 +2086,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-113
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Full symbol identity
 MILESTONE: M1
@@ -2143,7 +2143,7 @@ RELATIONS:
 
 [REQUIREMENT]
 UID: DOC-116
-STATUS: Verified
+STATUS: Proposed
 TAGS: Refinement, M1
 TITLE: Identifier normalization
 MILESTONE: M1

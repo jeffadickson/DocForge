@@ -3,7 +3,7 @@
   "project": "DocForge",
   "revision": 7,
   "canonicalSource": "requirements/docforge.sdoc",
-  "canonicalSha256": "02f8bd3118bc7e7a4630ba1f420e93d7aa5fa6f9ef1bcd6e99a8f5f559c7718e",
+  "canonicalSha256": "cb9c69ad3503032be7df79c8e02ca53f5740f40870ce7b3bf803e048f5f0721a",
   "trackerStatus": "Canonical StrictDoc catalogue",
   "requirements": [
     {
@@ -463,7 +463,7 @@
       "title": "Configuration discovery",
       "requirement": "DocForge shall load --config when supplied and otherwise only ./docforge.json, without searching ancestor directories.",
       "acceptance": "Build in a child directory with an ancestor config and confirm missing-config failure; explicit --config selects that file.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-031"
@@ -478,7 +478,7 @@
       "title": "Configuration path resolution",
       "requirement": "DocForge shall resolve --config relative to the working directory and configured paths relative to the selected configuration file.",
       "acceptance": "Invoke the same configuration from two working directories and compare resolved input and output paths.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-032"
@@ -493,7 +493,7 @@
       "title": "Configuration version validation",
       "requirement": "DocForge shall require schemaVersion 1 and reject unknown configuration keys.",
       "acceptance": "Omitted/unsupported schema versions and a misspelled key fail before parsing sources.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-033"
@@ -508,7 +508,7 @@
       "title": "Configuration precedence",
       "requirement": "DocForge shall apply CLI settings over explicit configuration over defaults, without environment-variable configuration overrides.",
       "acceptance": "Supply conflicting values through each channel and verify the documented precedence.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-034"
@@ -523,7 +523,7 @@
       "title": "Native configuration defaults",
       "requirement": "DocForge shall apply the documented source, output, cache, basePath, entry, strict, mode, Python-enable and navigation defaults in native mode.",
       "acceptance": "A minimal schemaVersion-only config resolves to the exact defaults listed in the manual.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-035"
@@ -538,7 +538,7 @@
       "title": "Nonoverwriting initialization",
       "requirement": "DocForge shall refuse to overwrite existing files during init.",
       "acceptance": "Initialize over an existing config or authored page and verify nonzero outcome and unchanged file bytes.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-036"
@@ -553,7 +553,7 @@
       "title": "CLI help",
       "requirement": "DocForge shall provide help for the proposed init, build and serve command interfaces.",
       "acceptance": "The help output documents config, strict, diagnostics, host and port flags in the manual's examples.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-037"
@@ -568,7 +568,7 @@
       "title": "Native identity defaults",
       "requirement": "DocForge shall use local/current/en as default project/version/locale identity namespaces before versioned publishing is enabled.",
       "acceptance": "Build without identity overrides and inspect the symbol keys for these three default values.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-038"
@@ -641,7 +641,7 @@
       "title": "Explicit Markdown heading labels",
       "requirement": "DocForge shall recognize the proposed {#label} heading extension separately from CommonMark syntax.",
       "acceptance": "Parse the manual's Installation heading and register its explicit label.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-043"
@@ -656,7 +656,7 @@
       "title": "Semantic link grammar",
       "requirement": "DocForge shall parse xref destinations as domain:kind:canonical-name by splitting only the first two colons after xref:.",
       "acceptance": "Parse a std label and a .NET XML documentation ID with additional colons without truncating the canonical name.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-044"
@@ -671,7 +671,7 @@
       "title": "Source-relative content paths",
       "requirement": "DocForge shall resolve relative page and image paths against the containing source file.",
       "acceptance": "A nested page links to a sibling page and nested image at the expected output paths.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-045"
@@ -686,7 +686,7 @@
       "title": "Docset-root content paths",
       "requirement": "DocForge shall resolve leading-slash authored page/image paths against the docset source root and render them under basePath.",
       "acceptance": "A source-root image link from a nested page renders beneath /manual/ rather than the host root.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-046"
@@ -716,7 +716,7 @@
       "title": "Build pipeline order",
       "requirement": "DocForge shall register discovered symbols before reference resolution and render only resolved document nodes.",
       "acceptance": "A forward reference resolves; renderer instrumentation verifies it receives resolved semantic targets rather than raw syntax.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-048"
@@ -804,7 +804,7 @@
       "title": "Navigation ordering",
       "requirement": "DocForge shall use configured navigation order for both the sidebar and previous/next links.",
       "acceptance": "Swap two entries and verify both navigation surfaces change consistently.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-054"
@@ -819,7 +819,7 @@
       "title": "Navigation title overrides",
       "requirement": "DocForge shall use page titles by default and limit configured title overrides to navigation.",
       "acceptance": "An override changes the sidebar label without changing the page heading or semantic label.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-055"
@@ -834,7 +834,7 @@
       "title": "Unlisted page behavior",
       "requirement": "DocForge shall build and index unlisted pages while excluding them from previous/next navigation.",
       "acceptance": "An unlisted fixture is reachable and searchable but absent from the ordered reading chain.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-056"
@@ -849,7 +849,7 @@
       "title": "Missing navigation target",
       "requirement": "DocForge shall fail with the configuration location when navigation names a nonexistent page.",
       "acceptance": "A missing entry yields a diagnostic pointing to its configuration path rather than an unrelated source page.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-057"
@@ -1010,7 +1010,7 @@
       "title": "Deterministic diagnostic ordering",
       "requirement": "DocForge shall sort diagnostics by normalized relative path, line, column, code and message.",
       "acceptance": "Permute discovery order and verify byte-identical ordered diagnostic entries.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-068"
@@ -1677,7 +1677,7 @@
       "title": "Full symbol identity",
       "requirement": "DocForge shall key each symbol by project, version, locale, domain, kind and canonical name.",
       "acceptance": "Create symbols differing in each component and verify identity separation.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-113"
@@ -1720,7 +1720,7 @@
       "title": "Identifier normalization",
       "requirement": "DocForge shall compare case-sensitive identifiers after Unicode NFC normalization.",
       "acceptance": "Composed/decomposed forms compare equal while differently cased labels remain distinct.",
-      "status": "Verified",
+      "status": "Proposed",
       "owner": "Unassigned",
       "evidence": [
         "requirements/closure-evidence.json#/requirements/DOC-116"

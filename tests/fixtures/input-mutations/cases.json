@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "scope": "Deterministic synthetic unit-regression inputs with independent oracles, not execution receipts or coverage-guided fuzzing.",
+  "cases": [
+    {
+      "area": "config",
+      "input": "[]",
+      "id": 1,
+      "expected": "DOC_CONFIG_OBJECT"
+    },
+    {
+      "area": "config",
+      "input": "null",
+      "id": 2,
+      "expected": "DOC_CONFIG_OBJECT"
+    },
+    {
+      "area": "config",
+      "input": "{",
+      "id": 3,
+      "expected": "DOC_CONFIG_JSON"
+    },
+    {
+      "area": "config",
+      "input": "{}",
+      "id": 4,
+      "expected": "DOC_CONFIG_JSON"
+    },
+    {
+      "area": "config",
+      "input": "{\"schemaVersion\":2}",
+      "id": 5,
+      "expected": "DOC_CONFIG_VERSION"
+    },
+    {
+      "area": "config",
+      "input": "{\"schemaVersion\":1,\"schemaVersion\":1}",
+      "id": 6,
+      "expected": "DOC_CONFIG_DUPLICATE"
+    },
+    {
+      "area": "config",
+      "input": "{\"schemaVersion\":1,\"Source\":\"docs\"}",
+      "id": 7,
+      "expected": "DOC_CONFIG_JSON"
+    },
+    {
+      "area": "config",
+      "input": "{\"schemaVersion\":1,\"source\":null}",
+      "id": 8,
+      "expected": "DOC_CONFIG_VALUE"
+    },
+    {
+      "area": "config",
+      "input": "{\"schemaVersion\":1,\"strict\":\"true\"}",
+      "id": 9,
+      "expected": "DOC_CONFIG_JSON"
+    },
+    {
+      "area": "config",
+      "input": "{\"schemaVersion\":1,\"python\":null}",
+      "id": 10,
+      "expected": "DOC_CONFIG_PYTHON"
+    }
+  ]
+}

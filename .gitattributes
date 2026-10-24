@@ -7,3 +7,8 @@ iterations/runs/build-machine-20261020/** -text
 iterations/runs/build-hardening-20261020/** -text
 
 iterations/runs/requirements-closure-20261020/** -text
+iterations/runs/input-mutations-20261021/** -text
+tests/fixtures/input-mutations/** -text
+
+iterations/runs/coverage-200-20261024/** -text
+tools/DocForge.Fuzz/*.sh text eol=lf
