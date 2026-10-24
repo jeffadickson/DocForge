@@ -61,6 +61,66 @@
       "input": "{\"schemaVersion\":1,\"python\":null}",
       "id": 10,
       "expected": "DOC_CONFIG_PYTHON"
+    },
+    {
+      "id": 11,
+      "input": "{\"schemaVersion\":1,\"python\":{\"enabled\":false,\"enabled\":false}}",
+      "expected": "DOC_CONFIG_DUPLICATE",
+      "area": "config"
+    },
+    {
+      "id": 12,
+      "input": "{\"schemaVersion\":1,\"tags\":null}",
+      "expected": "DOC_CONFIG_COLLECTION",
+      "area": "config"
+    },
+    {
+      "id": 13,
+      "input": "{\"schemaVersion\":1,\"includeRoots\":[\"\"]}",
+      "expected": "DOC_CONFIG_COLLECTION",
+      "area": "config"
+    },
+    {
+      "id": 14,
+      "input": "{\"schemaVersion\":1,\"exclude\":[null]}",
+      "expected": "DOC_CONFIG_COLLECTION",
+      "area": "config"
+    },
+    {
+      "id": 15,
+      "input": "{\"schemaVersion\":1,\"navigation\":[null]}",
+      "expected": "DOC_NAV_ENTRY",
+      "area": "config"
+    },
+    {
+      "id": 16,
+      "input": "{\"schemaVersion\":1,\"navigationDepth\":7}",
+      "area": "config",
+      "expected": "DOC_NAV_DEPTH"
+    },
+    {
+      "id": 17,
+      "input": "{\"schemaVersion\":1,\"mode\":\"Native\"}",
+      "area": "config",
+      "expected": "DOC_CONFIG_MODE"
+    },
+    {
+      "id": 18,
+      "input": "{\"schemaVersion\":1,\"python\":{\"enabled\":true}}",
+      "area": "config",
+      "expected": "DOC_CONFIG_MODE"
+    },
+    {
+      "id": 19,
+      "input": "{\"schemaVersion\":1,\"replacements\":{\"x|y\":\"value\"}}",
+      "area": "config",
+      "expected": "DOC_CONFIG_REPLACEMENTS"
+    },
+    {
+      "id": 20,
+      "input": "{\"schemaVersion\":1,\"api\":{\"sources\":[],\"references\":[]}}",
+      "area": "config",
+      "expected": "DOC_API_CONFIG"
     }
   ]
 }
