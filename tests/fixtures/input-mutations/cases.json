@@ -216,6 +216,104 @@
       ],
       "id": 30,
       "expected": "DOC_CLI_PORT"
+    },
+    {
+      "expected": "DOC_CLI_APPLICABILITY",
+      "area": "cli",
+      "args": [
+        "build",
+        "--host",
+        "127.0.0.1"
+      ],
+      "id": 31
+    },
+    {
+      "expected": "DOC_CLI_APPLICABILITY",
+      "area": "cli",
+      "args": [
+        "init",
+        "--config",
+        "x.json"
+      ],
+      "id": 32
+    },
+    {
+      "expected": "DOC_CLI_APPLICABILITY",
+      "area": "cli",
+      "args": [
+        "build",
+        "--apply"
+      ],
+      "id": 33
+    },
+    {
+      "expected": "DOC_CLI_APPLICABILITY",
+      "area": "cli",
+      "args": [
+        "capabilities",
+        "--strict"
+      ],
+      "id": 34
+    },
+    {
+      "expected": "DOC_CLI_APPLICABILITY",
+      "area": "cli",
+      "args": [
+        "assess",
+        "--manifest",
+        "x"
+      ],
+      "id": 35
+    },
+    {
+      "expected": "DOC_CLI_APPLICABILITY",
+      "area": "cli",
+      "args": [
+        "serve",
+        "--wheelhouse",
+        "x"
+      ],
+      "id": 36
+    },
+    {
+      "expected": "DOC_CLI_APPLICABILITY",
+      "area": "cli",
+      "args": [
+        "build",
+        "--corpus",
+        "x"
+      ],
+      "id": 37
+    },
+    {
+      "expected": "DOC_CLI_APPLICABILITY",
+      "area": "cli",
+      "args": [
+        "verify-manual",
+        "--url",
+        "https://example.invalid"
+      ],
+      "id": 38
+    },
+    {
+      "expected": "DOC_CLI_APPLICABILITY",
+      "area": "cli",
+      "args": [
+        "refresh-input",
+        "--config",
+        "x.json"
+      ],
+      "id": 39
+    },
+    {
+      "expected": "DOC_CLI_APPLICABILITY",
+      "area": "cli",
+      "args": [
+        "lock-python",
+        "--source",
+        "docs"
+      ],
+      "id": 40
     }
   ]
 }

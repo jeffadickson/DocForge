@@ -1,6 +1,6 @@
 # DocForge requirements workflow
 
-The canonical tracker is [requirements/docforge.sdoc](../requirements/docforge.sdoc). It contains 30 preserved capability parents and 95 refinements derived from the developer manual. Each refinement has a StrictDoc Parent relation, milestone, source section, normative statement and verification criterion. Twenty narrow refinements are Verified against the bound Windows/Linux acceptance ledger; 105 requirements remain Proposed. Verified EVIDENCE fields point to requirements/closure-evidence.json. Other EVIDENCE links retain scoped implementation assignments and checkpoint associations in iterations/evidence.json; these are not blanket verification.
+The canonical tracker is [requirements/docforge.sdoc](../requirements/docforge.sdoc). It contains 30 preserved capability parents and 95 refinements derived from the developer manual. Each refinement has a StrictDoc Parent relation, milestone, source section, normative statement and verification criterion. Twenty narrow refinements previously passed the bound Windows/Linux acceptance ledger. They are currently reopened while the shared source scope changes; all 125 requirements are Proposed pending fresh acceptance evidence. The retained closure EVIDENCE fields point to requirements/closure-evidence.json. Other EVIDENCE links retain scoped implementation assignments and checkpoint associations in iterations/evidence.json; these are not blanket verification.
 
 ## Edit and regenerate
 
