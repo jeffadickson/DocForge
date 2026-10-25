@@ -3001,11 +3001,11 @@
       "cases": []
     },
     "DOC-018": {
-      "status": "Proposed",
+      "status": "Verified",
       "acceptance": "A licensed pinned manual with conf.py, extension and included/generated content has a versioned expected manifest of pages, targets, references, navigation, assets and diagnostics; native and bridge evidence are separate; missing expected native content fails.",
-      "verification": "full-acceptance-pending",
+      "verification": "canonical-verified-see-bound-evidence",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-018 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-018"
       ],
       "assignments": [
         {

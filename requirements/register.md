@@ -2,7 +2,7 @@
 
 Generated from [docforge.sdoc](docforge.sdoc). Edit the StrictDoc source, then run dotnet run --project tools/DocForge.Build -- requirements --generate.
 
-125 requirements: 30 preserved capability parents and 95 manual-derived refinements. Statuses: Proposed=125.
+125 requirements: 30 preserved capability parents and 95 manual-derived refinements. Statuses: Proposed=124, Verified=1.
 Only requirements with their full bound acceptance evidence may be Verified. Scoped implementation/checkpoint associations are linked through EVIDENCE; these do not establish blanket verification. Metadata checks and StrictDoc export do not verify product behavior.
 
 | UID | Parent | Milestone | Status | Requirement | Verification |
@@ -24,7 +24,7 @@ Only requirements with their full bound acceptance evidence may be Verified. Sco
 | DOC-015 |  | M2 | Proposed | DocForge shall offer an optional Python bridge for migration. | Verify interpreter version and installed distributions against a lock covering Sphinx, Docutils, themes, and extensions before conf.py execution; mismatch fails; no implicit installs; native mode needs no Python. |
 | DOC-016 |  | M2 | Proposed | DocForge shall make bridge execution explicit and diagnosable. | Native mode starts no Python; bridge records version fingerprint, raw exit status and engine outcome separately; strict warnings fail; mode/enabled combinations and required settings are validated before Python; native-only settings fail in bridge mode; launch error, timeout, cancellation, arbitrary logs, process-tree cleanup, and high-volume output are tested. |
 | DOC-017 |  | M2 | Proposed | DocForge shall assess migration before enabling execution. | Without importing project code, report supported/unsupported/unknown findings with inspected file coverage; dynamic config, generated sources, unresolved includes, and extension-dependent content remain unknown. |
-| DOC-018 |  | M2 | Proposed | DocForge shall gate migration on a real Sphinx manual. | A licensed pinned manual with conf.py, extension and included/generated content has a versioned expected manifest of pages, targets, references, navigation, assets and diagnostics; native and bridge evidence are separate; missing expected native content fails. |
+| DOC-018 |  | M2 | Verified | DocForge shall gate migration on a real Sphinx manual. | A licensed pinned manual with conf.py, extension and included/generated content has a versioned expected manifest of pages, targets, references, navigation, assets and diagnostics; native and bridge evidence are separate; missing expected native content fails. |
 | DOC-019 |  | M3 | Proposed | DocForge shall extract .NET API documentation. | XML-documentation-ID references cover overloads, generics/inheritance and missing comments; exact overload resolution/overload-group policy is specified and tested. |
 | DOC-020 |  | M3 | Proposed | DocForge shall provide an extensible domain and plugin API. | M1 provides an internal versioned extension seam; M3 sample public plugin verifies deterministic registration/lifecycle order, version rejection, dependencies, and conservative invalidation. |
 | DOC-021 |  | M4 | Proposed | DocForge shall support documentation versions and locales. | Version and locale routing, fallback, canonical links, and search scope pass fixture tests without cross-version reference leakage. |

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "82dd61626d6aea4009dbbdec557e234f7dca5221",
+  "scope": "Selected actual full-run receipts; complete artifact directories were separately verified. This index is not execution authentication.",
+  "tests": [
+    "Closure018_A_CompletePinnedNativeManual",
+    "Closure018_B_IndependentPinnedSphinxReference"
+  ],
+  "files": {
+    "full-windows/inputs.json": "e301a6c543f4fe9577317e0d65d6aa04bfc3a80a28a2b754a4cf7e62a97bb23d",
+    "full-windows/verification.json": "be50d0fec086a62a8bba38e61f9c6338e7da40b7f2e813cf06eb016b96eda796",
+    "full-windows/results.trx": "af0e20bbe7d784d455fd8f65776329a5e6731b51e10f19493f49a63ae9536714",
+    "full-windows/Summary.json": "86a3b581b1cb78bfbbca6db50682bc1c035b35705d9651ff28d8f1a175c63949",
+    "full-windows/full-manual-native.json": "31c975250df1664c10d6153a9b7436e87b88ac9d20961ff521668d1a02cd6d3f",
+    "full-windows/full-manual-sphinx.json": "9e6ea56eb2fd80fce2d2b248c9347e28d3ed77dbfae65cf569e517a13260c291",
+    "full-windows/full-manual-python.lock.json": "143e20feeb0187f43e372b9f11365a863f7614d32c0aaed88d623e3ecf2927e4",
+    "full-windows/bridge.log": "decd0b05b707a34489913d4a1532ab85c12a2b2cbc8a1182f2fe982b43aa25b7",
+    "full-linux/inputs.json": "2b7695fa31ae77b43a9f4a5b50f2d70b41121bdbcc207b6d891ef2c9d1441d3f",
+    "full-linux/verification.json": "2a27cad8bf8e184188b7d0239d1c0a1d9a9d012bce7bdfd4446db0232284f66c",
+    "full-linux/results.trx": "0612dc9911e7330f6541cf6343ce1344312e6fa3b0ee626f90d583944c76f98f",
+    "full-linux/Summary.json": "f6214dfb0c9c97aa80daa22d8fde5c6606e755d47989ecaf6ccf80fe184766d6",
+    "full-linux/full-manual-native.json": "cec1522eab8e0344b6c9e70f0ab13043bb35f394b36872bdb1a4aeea0cc121ee",
+    "full-linux/full-manual-sphinx.json": "4b742f2a6285209def1f9fd5a28f824a07c905955bb80401769dad63284a52e3",
+    "full-linux/full-manual-python.lock.json": "b186e092399984e3f0a72d527f4bc9d45ef8c34c797e7162724b39555f5b1885",
+    "full-linux/bridge.log": "e53b65b8fd4bcdaeefa4bf441bdaf23f7a47cd2e9b7142e77398f334c5341223"
+  }
+}

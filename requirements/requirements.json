@@ -3,7 +3,7 @@
   "project": "DocForge",
   "revision": 7,
   "canonicalSource": "requirements/docforge.sdoc",
-  "canonicalSha256": "cb9c69ad3503032be7df79c8e02ca53f5740f40870ce7b3bf803e048f5f0721a",
+  "canonicalSha256": "2e231f3d6580a0b2302902289bd69414b2efe3cd536441c8f2d893ed0e4722bb",
   "trackerStatus": "Canonical StrictDoc catalogue",
   "requirements": [
     {
@@ -268,10 +268,10 @@
       "title": "Gate migration on a real Sphinx manual",
       "requirement": "DocForge shall gate migration on a real Sphinx manual.",
       "acceptance": "A licensed pinned manual with conf.py, extension and included/generated content has a versioned expected manifest of pages, targets, references, navigation, assets and diagnostics; native and bridge evidence are separate; missing expected native content fails.",
-      "status": "Proposed",
+      "status": "Verified",
       "owner": "Unassigned",
       "evidence": [
-        "iterations/evidence.json#/requirements/DOC-018 (scoped assignments and checkpoint associations; full verification pending)"
+        "requirements/closure-evidence.json#/requirements/DOC-018"
       ],
       "source": "requirements/archive/baseline-r5.json DOC-018",
       "kind": "Baseline"

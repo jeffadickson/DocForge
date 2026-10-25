@@ -1,15 +1,15 @@
 {
-  "sourceCommit": "b09828abc881af662470d47bdd384ff8ccb5175b",
+  "sourceCommit": "82dd61626d6aea4009dbbdec557e234f7dca5221",
   "runs": [
     {
-      "directory": "iterations/runs/requirements-closure-20261020/acceptance-portable/windows",
-      "reportSha256": "c1f5ae88803c709f6b463b0971b91634d255f12e368c3051d81cfb50454951c1",
-      "platform": "windows"
+      "platform": "windows",
+      "directory": "iterations/runs/full-manual-20261024/full-windows",
+      "reportSha256": "be50d0fec086a62a8bba38e61f9c6338e7da40b7f2e813cf06eb016b96eda796"
     },
     {
-      "directory": "iterations/runs/requirements-closure-20261020/acceptance-renewed/linux",
-      "reportSha256": "084f00650fe322754a9fe88fad8e7e743704262ed9ee3f321ad7f28e57e5c304",
-      "platform": "linux"
+      "platform": "linux",
+      "directory": "iterations/runs/full-manual-20261024/full-linux",
+      "reportSha256": "2a27cad8bf8e184188b7d0239d1c0a1d9a9d012bce7bdfd4446db0232284f66c"
     }
   ],
   "requirements": {

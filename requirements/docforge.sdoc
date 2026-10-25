@@ -315,13 +315,13 @@ Without importing project code, report supported/unsupported/unknown findings wi
 
 [REQUIREMENT]
 UID: DOC-018
-STATUS: Proposed
+STATUS: Verified
 TAGS: Baseline, M2
 TITLE: Gate migration on a real Sphinx manual
 MILESTONE: M2
 SOURCE: requirements/archive/baseline-r5.json DOC-018
 OWNER: Unassigned
-EVIDENCE: iterations/evidence.json#/requirements/DOC-018 (scoped assignments and checkpoint associations; full verification pending)
+EVIDENCE: requirements/closure-evidence.json#/requirements/DOC-018
 STATEMENT: >>>
 DocForge shall gate migration on a real Sphinx manual.
 <<<
