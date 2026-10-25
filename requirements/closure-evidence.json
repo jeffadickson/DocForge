@@ -232,6 +232,16 @@
         "Closure116_B"
       ],
       "reviewScope": "Exact narrow criterion; source assertions reviewed before canonical closure."
+    },
+    "DOC-018": {
+      "requirement": "DocForge shall gate migration on a real Sphinx manual.",
+      "requirementSha256": "1f3884ce35ab3303032ce1644dfdd6dd4cd9a40c7a1ed48ba9f231f556bbdb92",
+      "acceptance": "A licensed pinned manual with conf.py, extension and included/generated content has a versioned expected manifest of pages, targets, references, navigation, assets and diagnostics; native and bridge evidence are separate; missing expected native content fails.",
+      "acceptanceSha256": "7b85ccb8920db1cd26620a810c5463a5be7e77bb12b3ba119a431cdbd90b9fa0",
+      "tests": [
+        "Closure018_A_CompletePinnedNativeManual",
+        "Closure018_B_IndependentPinnedSphinxReference"
+      ]
     }
   },
   "scope": "Reviewed exact clauses with actual full Windows and Ubuntu WSL coverage graphs. Integrity and scoped source correspondence, not execution authentication. Textual LF/CRLF checkout equivalence is explicit; raw platform digests remain distinct.",

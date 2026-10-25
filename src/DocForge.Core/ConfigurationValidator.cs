@@ -39,7 +39,8 @@ public static class ConfigurationValidator
   else
   {
    if (!c.Python.Enabled || string.IsNullOrWhiteSpace(c.Python.Executable) || string.IsNullOrWhiteSpace(c.Python.EnvironmentLock) || c.Python.TimeoutSeconds <= 0) throw new DocForgeException("DOC_CONFIG_BRIDGE", "Sphinx mode requires enabled Python, executable, environmentLock and a positive timeoutSeconds.");
-   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "includeRoots", "inventories", "api", "plugins", "publishing", "book", "components", "replacements"];
+   // Include roots declare captured inputs, not Sphinx rendering options (for example AutoAPI modules).
+   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "inventories", "api", "plugins", "publishing", "book", "components", "replacements"];
    string? supplied = native.FirstOrDefault(document.DeclaredKeys.Contains);
    if (supplied is not null) throw new DocForgeException("DOC_CONFIG_APPLICABILITY", $"{supplied} is owned by Sphinx configuration in bridge mode.");
   }

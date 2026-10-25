@@ -7,4 +7,4 @@
   <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
   <PackageReference Include="coverlet.collector" Version="10.1.0" PrivateAssets="all" />
  </ItemGroup>
-</Project>
+<ItemGroup><ProjectReference Include="../../tools/DocForge.ManualMigration/DocForge.ManualMigration.csproj" /></ItemGroup></Project>

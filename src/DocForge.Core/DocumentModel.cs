@@ -15,6 +15,8 @@ public sealed class DocPage
  public required MarkdownDocument Ast { get; init; }
  public required string Title { get; init; }
  public bool IsOrphan {get;set;}
+ /// <summary>Whether explicit author metadata excludes this page from generated search results.</summary>
+ public bool ExcludeFromSearch {get;set;}
  public IReadOnlyList<ApiMember> ApiMembers {get;set;}=[];
  public DocumentScope? Scope { get; set; }
  public string Route { get; set; } = "";

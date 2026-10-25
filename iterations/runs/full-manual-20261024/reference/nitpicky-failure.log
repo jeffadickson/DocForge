@@ -1,0 +1,85 @@
+Running Sphinx v9.1.0
+loading translations [en]... done
+making output directory... done
+Converting `source_suffix = '.rst'` to `source_suffix = {'.rst': 'restructuredtext'}`.
+[AutoAPI] Reading files... [ 33%] C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\notfound\extension.py
+[AutoAPI] Reading files... [ 67%] C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\notfound\utils.py
+[AutoAPI] Reading files... [100%] C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\notfound\__init__.py
+
+[AutoAPI] Mapping Data... [ 33%] C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\notfound\extension.py
+[AutoAPI] Mapping Data... [ 67%] C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\notfound\utils.py
+[AutoAPI] Mapping Data... [100%] C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\notfound\__init__.py
+
+[AutoAPI] Rendering Data... [ 33%] notfound
+[AutoAPI] Rendering Data... [ 67%] notfound.utils
+[AutoAPI] Rendering Data... [100%] notfound.extension
+
+[autosummary] generating autosummary for: 404.rst, configuration.rst, faq.rst, get-involved.rst, how-it-works.rst, index.rst, installation.rst, who-is-using-it.rst
+building [mo]: targets for 0 po files that are out of date
+writing output... 
+building [html]: targets for 8 source files that are out of date
+updating environment: [new config] 11 added, 0 changed, 0 removed
+reading sources... [  9%] 404
+reading sources... [ 18%] autoapi/notfound/extension/index
+reading sources... [ 27%] autoapi/notfound/index
+reading sources... [ 36%] autoapi/notfound/utils/index
+reading sources... [ 45%] configuration
+reading sources... [ 55%] faq
+reading sources... [ 64%] get-involved
+reading sources... [ 73%] how-it-works
+reading sources... [ 82%] index
+reading sources... [ 91%] installation
+reading sources... [100%] who-is-using-it
+
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+copying assets... 
+copying static files... 
+Writing evaluated template result to C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\reference\_static\basic.css
+Writing evaluated template result to C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\reference\_static\documentation_options.js
+Writing evaluated template result to C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\reference\_static\language_data.js
+Writing evaluated template result to C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\reference\_static\js\versions.js
+copying static files: done
+copying extra files... 
+copying extra files: done
+copying assets: done
+writing output... [  9%] 404
+writing output... [ 18%] autoapi/notfound/extension/index
+writing output... [ 27%] autoapi/notfound/index
+writing output... [ 36%] autoapi/notfound/utils/index
+writing output... [ 45%] configuration
+writing output... [ 55%] faq
+writing output... [ 64%] get-involved
+writing output... [ 73%] how-it-works
+writing output... [ 82%] index
+writing output... [ 91%] installation
+writing output... [100%] who-is-using-it
+
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\docs\autoapi\notfound\extension\index.rst:40: WARNING: py:obj reference target not found: sphinx.errors.ExtensionError [ref.obj]
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\docs\autoapi\notfound\extension\index.rst:36: WARNING: py:class reference target not found: sphinx.application.Sphinx [ref.class]
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\docs\autoapi\notfound\extension\index.rst:36: WARNING: py:class reference target not found: sphinx.application.Sphinx [ref.class]
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\docs\autoapi\notfound\extension\index.rst:36: WARNING: py:class reference target not found: docutils.nodes.document [ref.class]
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\docs\autoapi\notfound\extension\index.rst:36: WARNING: py:class reference target not found: sphinx.application.Sphinx [ref.class]
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\docs\autoapi\notfound\extension\index.rst:36: WARNING: py:class reference target not found: docutils.nodes.document [ref.class]
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\docs\autoapi\notfound\extension\index.rst:110: WARNING: py:obj reference target not found: sphinx.environment.collectors.EnvironmentCollector [ref.obj]
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\docs\autoapi\notfound\utils\index.rst:16: WARNING: py:class reference target not found: sphinx.application.Sphinx [ref.class]
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\docs\autoapi\notfound\utils\index.rst:16: WARNING: py:class reference target not found: docutils.nodes.document [ref.class]
+C:\Users\jeffd\Documents\Codex\2026-10-20\continue-docforge-development-on-this-build\work\DocForge\build\manual-migration-20261024\upstream\docs\autoapi\notfound\utils\index.rst:16: WARNING: py:class reference target not found: docutils.nodes.Node [ref.class]
+generating indices... genindex py-modindex done
+writing additional pages... search done
+copying images... [ 10%] loudly-crying-face.png
+copying images... [ 20%] 404-using-this-extension.png
+copying images... [ 30%] 404-without-this-extension.png
+copying images... [ 40%] _static/who-is-using-it/docs.readthedocs.io.png
+copying images... [ 50%] _static/who-is-using-it/docs.pyvista.org.png
+copying images... [ 60%] _static/who-is-using-it/www.writethedocs.org.png
+copying images... [ 70%] _static/who-is-using-it/docs.carpentries.org.png
+copying images... [ 80%] _static/who-is-using-it/www.attrs.org.png
+copying images... [ 90%] _static/who-is-using-it/docs.jina.ai.png
+copying images... [100%] _static/who-is-using-it/www.nengo.ai.png
+
+dumping search index in English (code: en)... done
+dumping object inventory... done
+build finished with problems, 10 warnings (with warnings treated as errors).

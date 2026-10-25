@@ -6,7 +6,7 @@ public static class ReStructuredTextFrontend
  {
   var converted = Convert(source, diagnostics, config);
   var page = MarkdownFrontend.Parse(source.RelativePath, source.FullPath, converted.Text, diagnostics, converted);
-  page.IsOrphan=converted.IsOrphan;
+  page.IsOrphan=converted.IsOrphan; page.ExcludeFromSearch=converted.ExcludeFromSearch;
   page.LocalSymbols.AddRange(converted.Symbols);
   page.SuggestedNavigation.AddRange(converted.Navigation); page.SuggestedNavigationDepth = converted.NavigationDepth; return page;
  }

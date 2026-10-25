@@ -1,0 +1,11 @@
+{
+  "revision": "97515fa3a23ed287889eb172721e9504063d4309",
+  "files": {
+    "generated-reference/notfound/extension/index.rst": "0aa7aadb423705cfa2ccb21bfb0021e9d6db8e9b1275ab7f89a05933a0c0be92",
+    "generated-reference/notfound/index.rst": "e2f932c0dfc52048213da2a3bfcd98d2713bd5a4cb1f52276791ccf91e56fea6",
+    "generated-reference/notfound/utils/index.rst": "cba43ab4cfb3c5a0d20f322a1e6ce1e0deff77c5266eeb0e7c70e10e77ef90ad"
+  },
+  "autoapi": "3.8.1",
+  "schemaVersion": 1,
+  "sphinx": "9.1.0"
+}

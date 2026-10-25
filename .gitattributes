@@ -11,3 +11,4 @@ iterations/runs/input-mutations-20261021/** -text
 tests/fixtures/input-mutations/** -text
 
 iterations/runs/coverage-200-20261024/** -text
+iterations/runs/full-manual-20261024/** -text

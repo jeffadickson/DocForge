@@ -4,7 +4,7 @@ public static class RstPreparation
 {
  public static SourceText Prepare(SourceText source, DiagnosticBag diagnostics)
  {
-  bool orphan=source.IsOrphan;bool initialMetadata=true;
+  bool orphan=source.IsOrphan;bool nosearch=source.ExcludeFromSearch;bool initialMetadata=true;
   var substitutions = new Dictionary<string,string>(source.Substitutions, StringComparer.Ordinal);
   var namedLinks=new Dictionary<string,string>(source.NamedLinks,StringComparer.Ordinal);
   var definitions = new HashSet<int>(); int? literalScope = null; int fence = 0;
@@ -17,6 +17,7 @@ public static class RstPreparation
    literalScope = null;
    if (Regex.IsMatch(trimmed, @"^\.\.\s+(code|code-block|sourcecode|parsed-literal)::") || (!trimmed.StartsWith(".. ", StringComparison.Ordinal) && trimmed.EndsWith("::", StringComparison.Ordinal))) { literalScope = indent; continue; }
    if(initialMetadata&&trimmed==":orphan:"){orphan=true;definitions.Add(i);continue;}
+   if(initialMetadata&&trimmed==":nosearch:"){nosearch=true;definitions.Add(i);continue;}
    if(trimmed.Length>0)initialMetadata=false;
    var named=Regex.Match(trimmed,@"^\.\.\s+_([^:]+):\s+(.+)$");
    if(named.Success){string name=NamedReferences.Normalize(named.Groups[1].Value);if(!namedLinks.TryAdd(name,NamedReferences.Destination(named.Groups[2].Value.Trim(),source.Lines[i],source)))diagnostics.Add(new("DOC_RST_LINK_DUPLICATE",$"Duplicate named reference: {name}",Source:source.Position(i,0)));definitions.Add(i);continue;}
@@ -43,7 +44,7 @@ public static class RstPreparation
    footnoteIndent = null;
    output.Add(line with { Text = Regex.Replace(line.Text, @"\[([0-9]+|#[\w-]+)\]_", m => "[^" + m.Groups[1].Value.TrimStart('#') + "]") });
   }
-  return source with { Lines = output, IsOrphan=orphan, Substitutions = substitutions, NamedLinks=NamedReferences.Resolve(namedLinks,diagnostics,source.Position(0,0)) };
+  return source with { Lines = output, IsOrphan=orphan, ExcludeFromSearch=nosearch, Substitutions = substitutions, NamedLinks=NamedReferences.Resolve(namedLinks,diagnostics,source.Position(0,0)) };
  }
  public static string Substitute(string text, IReadOnlyDictionary<string,string> replacements) => Regex.Replace(text, @"\|([^|]+)\|", m => replacements.TryGetValue(m.Groups[1].Value, out var value) ? value : m.Value);
 }

@@ -1,0 +1,21 @@
+{
+  "404.html": [],
+  "autoapi/notfound/extension/index.html": [],
+  "autoapi/notfound/index.html": [],
+  "autoapi/notfound/utils/index.html": [],
+  "configuration.html": [
+    "{\n    \u0027title\u0027: \u0027Page not found\u0027,\n    \u0027body\u0027: \u0022\u003Ch1\u003EPage not found\u003C/h1\u003E\\n\\nUnfortunately we couldn\u0027t find the content you were looking for.\u0022,\n}\n"
+  ],
+  "faq.html": [
+    "sphinx:\n    extra_extensions:\n        - notfound.extension\n"
+  ],
+  "get-involved.html": [],
+  "how-it-works.html": [],
+  "index.html": [],
+  "installation.html": [
+    "$ pip install sphinx-notfound-page\n",
+    "$ pip install \u0022sphinx-notfound-page @ git\u002Bhttps://github.com/readthedocs/sphinx-notfound-page\u0022\n",
+    "# conf.py\nextensions = [\n     # ... other extensions here\n     \u0027notfound.extension\u0027,\n]\n"
+  ],
+  "who-is-using-it.html": []
+}
