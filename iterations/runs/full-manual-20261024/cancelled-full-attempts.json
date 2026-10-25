@@ -1,0 +1,7 @@
+{
+  "linux": "build/verification/full-linux-da30bba-02",
+  "status": "cancelled-after-observed-linux-provenance-failure",
+  "windows": "build/verification/manual-full-windows-11f5ada150154188b9da96c4712ee823",
+  "sourceCommit": "da30bba5bce6f90818ddfbdbaa534c4c4e4d40fd",
+  "reason": "Standard venv lib64 alias duplicates installed module paths; restarting both full graphs after repair."
+}

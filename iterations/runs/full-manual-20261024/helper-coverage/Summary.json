@@ -1,0 +1,31 @@
+{
+  "summary": {
+    "generatedon": "2026-10-25T03:17:58Z",
+    "parser": "MultiReport (2x Cobertura)",
+    "assemblies": 1,
+    "classes": 5,
+    "files": 5,
+    "coveredlines": 160,
+    "uncoveredlines": 0,
+    "coverablelines": 160,
+    "totallines": 259,
+    "linecoverage": 100,
+    "coveredbranches": 175,
+    "totalbranches": 210,
+    "branchcoverage": 83.3,
+    "coveredmethods": 10,
+    "fullcoveredmethods": 10,
+    "totalmethods": 10,
+    "methodcoverage": 100,
+    "fullmethodcoverage": 100
+ },
+  "coverage": {
+    "assemblies": [
+      { "name": "DocForge.ManualMigration", "classes": 5, "coverage": 100, "coveredlines": 160, "coverablelines": 160, "totallines": 259, "branchcoverage": 83.3, "coveredbranches": 175, "totalbranches": 210, "methodcoverage": 100, "fullmethodcoverage": 100, "coveredmethods": 10, "fullcoveredmethods": 10, "totalmethods": 10, "classesinassembly": [
+        { "name": "DocForge.ManualMigration.ApiAdaptation", "coverage": 100, "coveredlines": 13, "coverablelines": 13, "totallines": 27, "branchcoverage": 100, "coveredbranches": 2, "totalbranches": 2, "methodcoverage": 100, "fullmethodcoverage": 100, "coveredmethods": 1, "fullcoveredmethods": 1, "totalmethods": 1 },
+        { "name": "DocForge.ManualMigration.BridgeAcceptance", "coverage": 100, "coveredlines": 43, "coverablelines": 43, "totallines": 61, "branchcoverage": 79.2, "coveredbranches": 65, "totalbranches": 82, "methodcoverage": 100, "fullmethodcoverage": 100, "coveredmethods": 1, "fullcoveredmethods": 1, "totalmethods": 1 },
+        { "name": "DocForge.ManualMigration.ManualAcceptance", "coverage": 100, "coveredlines": 50, "coverablelines": 50, "totallines": 76, "branchcoverage": 89.5, "coveredbranches": 77, "totalbranches": 86, "methodcoverage": 100, "fullmethodcoverage": 100, "coveredmethods": 3, "fullcoveredmethods": 3, "totalmethods": 3 },
+        { "name": "DocForge.ManualMigration.PinnedManual", "coverage": 100, "coveredlines": 34, "coverablelines": 34, "totallines": 56, "branchcoverage": 78.1, "coveredbranches": 25, "totalbranches": 32, "methodcoverage": 100, "fullmethodcoverage": 100, "coveredmethods": 3, "fullcoveredmethods": 3, "totalmethods": 3 },
+        { "name": "DocForge.ManualMigration.ReferenceBridge", "coverage": 100, "coveredlines": 20, "coverablelines": 20, "totallines": 39, "branchcoverage": 75, "coveredbranches": 6, "totalbranches": 8, "methodcoverage": 100, "fullmethodcoverage": 100, "coveredmethods": 2, "fullcoveredmethods": 2, "totalmethods": 2 } ] } ]
+  }
+}

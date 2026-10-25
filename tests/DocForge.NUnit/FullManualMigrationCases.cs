@@ -77,6 +77,19 @@ public sealed class FullManualMigrationCases
   var overlap=build with{Document=build.Document with{Config=build.Config with{IncludeRoots=["_site"]}}};
   Expect.Error("DOC_INCLUDE_OVERLAP",()=>InputSnapshot.Capture(overlap));
  }
+ [Test]public void InstalledExtensionAliasesMustAllMatchPinnedBytes()
+ {
+  var p=Create();string environment=Path.Combine(p.Root,"environment");
+  foreach(string library in new[]{"lib","lib64"})foreach(string module in new[]{"__init__.py","extension.py","utils.py"})
+  {
+   string path=Path.Combine(environment,library,"python","site-packages","notfound",module);
+   Directory.CreateDirectory(Path.GetDirectoryName(path)!);File.Copy(Path.Combine(p.Root,"notfound",module),path);
+  }
+  string python=Path.Combine(environment,"bin","python");
+  Assert.DoesNotThrow(()=>ReferenceBridge.VerifyInstalledExtension(p.Root,python));
+  File.AppendAllText(Path.Combine(environment,"lib64/python/site-packages/notfound/utils.py"),"# changed alias");
+  Assert.Throws<InvalidDataException>(()=>ReferenceBridge.VerifyInstalledExtension(p.Root,python));
+ }
 
  [TestCase("page")][TestCase("asset")][TestCase("target")][TestCase("navigation")][TestCase("prose")][TestCase("signature")][TestCase("search")][TestCase("code")][TestCase("asset-bytes")][TestCase("parameter")][TestCase("indentation")]
  public async Task GateRejectsDamagedPublication(string defect)

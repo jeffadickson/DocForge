@@ -1,0 +1,26 @@
+[
+  {
+    "replacement": {
+      "before": "Where(p => !p.ExcludeFromSearch)",
+      "after": "Where(p => true)"
+    },
+    "name": "include-nosearch-pages",
+    "file": "src/DocForge.Core/SearchIndex.cs",
+    "test": "SearchMetadataDoesNotExcludeOrdinaryOrphanPages",
+    "exitCode": 1,
+    "trxSha256": "562f980a6d87fb360b3f3066ad96f6268a7069dbc6563eae30cc3d4516edb512",
+    "sourceCommit": "da30bba5bce6f90818ddfbdbaa534c4c4e4d40fd"
+  },
+  {
+    "replacement": {
+      "before": "TryGetValue(\"target\",out string? target)",
+      "after": "TryGetValue(\"absent-target\",out string? target)"
+    },
+    "name": "drop-image-targets",
+    "file": "src/DocForge.Core/RstImageSubstitutions.cs",
+    "test": "RandomizedLocalBadgeTargetsRemainLinks",
+    "exitCode": 1,
+    "trxSha256": "1bfe4a264b36f74c913b77c6386b78040ea4c0f398246758dd482396570cb805",
+    "sourceCommit": "da30bba5bce6f90818ddfbdbaa534c4c4e4d40fd"
+  }
+]
