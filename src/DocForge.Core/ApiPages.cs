@@ -1,6 +1,8 @@
 namespace DocForge;
 public static class ApiPages
 {
+ /// <summary>Generates the semantic Markdown API reference page from Roslyn-extracted .NET symbols.</summary>
+ /// <satisfies id="DOC-099@v1" />
  public static DocPage? Create(ResolvedBuild build,InputSnapshot snapshot,DiagnosticBag diagnostics,CancellationToken token)
  {
   if (build.Config.Api is not { } options) return null;
@@ -12,6 +14,7 @@ public static class ApiPages
    string anchor="api-"+RenderCache.HashText(m.Id)[..24];
    text.AppendLine("## "+Escape(m.Name)+" {#"+anchor+"}").AppendLine().AppendLine("~~~csharp").AppendLine(m.Signature).AppendLine("~~~").AppendLine().AppendLine(ApiDocumentation.Render(m,diagnostics)).AppendLine();
    if(m.Deprecation is { } deprecated)text.AppendLine("> **Deprecated:** "+Escape(deprecated.Message)+(deprecated.IsError?" (compile-time error)":"")).AppendLine();
+   foreach(var trace in ApiDocumentation.RequirementTraces(m.Xml)){if(options.ReferenceLinks.TryGetValue(trace.Id,out var reqTarget) || options.ReferenceLinks.TryGetValue("req:item:"+trace.Id,out reqTarget))text.AppendLine($"[Requirement {Escape(trace.Id)}]({reqTarget})").AppendLine();}
    foreach(var link in ApiDocumentation.ExternalReferences(m.Xml,diagnostics,m.Source))text.AppendLine("["+Escape(link.Title)+"]("+link.Url+")").AppendLine();
    var explicitReferences=ApiDocumentation.References(m.Xml).ToHashSet(StringComparer.Ordinal);
    foreach(string reference in ApiDocumentation.References(m.Xml,true)){if(!explicitReferences.Contains(reference) && !members.Any(member=>member.Id==reference) && !options.ReferenceLinks.ContainsKey(reference))continue;string target=options.ReferenceLinks.TryGetValue(reference,out var remote) && !members.Any(member=>member.Id==reference)?remote:"xref:dotnet:member:"+Uri.EscapeDataString(reference);text.AppendLine("[Related symbol]("+target+")").AppendLine();}

@@ -1,0 +1,28 @@
+schema_version = 1
+
+[project]
+name = "DocForge"
+version = "0.1.0"
+repo_url = "https://github.com/jeffadickson/DocForge/blob/main"
+
+[specs]
+paths = ["requirements/docforge.sdoc"]
+lock_file = ".reqforge/spec.lock"
+
+[sources]
+paths = ["src/**/*.cs", "tests/DocForge.NUnit/**/*.cs", "tests/DocForge.Tests/**/*.cs"]
+exclude = ["build/**", "tests/fixtures/**", "examples/**"]
+
+[evidence]
+trx = ["build/reqforge-evidence/**/*.trx"]
+cobertura = ["build/reqforge-evidence/**/coverage.cobertura.xml"]
+
+[policy]
+default_min_tier = "T0"
+require_spec_lock = false
+require_non_empty_assertions = true
+min_impl_line_coverage = 0.01
+
+[cache]
+path = ".reqforge/cache.db"
+history_file = ".reqforge/history.jsonl"

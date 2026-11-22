@@ -1,8 +1,12 @@
 using System.Xml;
 using System.Xml.Linq;
 namespace DocForge;
+public sealed record RequirementTrace(string Kind,string Id,string? Version,string? Note);
 public static class ApiDocumentation
 {
+ /// <summary>Renders C# XML documentation comments and ReqForge requirement closure tags into safe HTML.</summary>
+ /// <satisfies id="DOC-098@v1" />
+ /// <satisfies id="DOC-101@v1" />
  public static string Render(ApiMember member,DiagnosticBag diagnostics)
  {
   if (string.IsNullOrWhiteSpace(member.Xml)) { diagnostics.Add(new("DOC_API_COMMENT_MISSING",$"Missing XML comment: {member.Id}",Severity.Warning,member.Source)); return ""; }
@@ -14,11 +18,42 @@ public static class ApiDocumentation
     else if(node.Name.LocalName=="exception")result.AppendLine("<section><strong>exception <code>"+HtmlRenderer.Escape((string?)node.Attribute("cref")??"(unspecified type)")+"</code></strong><div>"+Inline(node)+"</div></section>");
     else if (node.Name.LocalName is "remarks" or "returns" or "value" or "example" or "param" or "typeparam") result.AppendLine("<section><strong>"+HtmlRenderer.Escape(node.Name.LocalName+" "+(string?)node.Attribute("name"))+"</strong><div>"+Inline(node)+"</div></section>");
     else if(node.Name.LocalName=="seealso")result.AppendLine("<p>See also: "+Inline(new XElement("span",new XElement(node)))+"</p>");
+    else if (TryParseRequirement(node) is { } req) result.AppendLine(RenderRequirement(req));
     else if(node.Name.LocalName=="include")diagnostics.Add(new("DOC_API_INCLUDE_UNSUPPORTED","Expand XML include files before extraction; external files are never opened implicitly.",Severity.Warning,member.Source));
     else if (node.Name.LocalName=="inheritdoc") diagnostics.Add(new("DOC_API_INHERITDOC_UNSUPPORTED",$"Explicit inherited comments require expansion before extraction: {member.Id}",Severity.Warning,member.Source));
    }
    return result.ToString();
   } catch(XmlException e) { diagnostics.Add(new("DOC_API_XML",e.Message,Source:member.Source)); return ""; }
+ }
+ public static IReadOnlyList<RequirementTrace> RequirementTraces(string xml)
+ {
+  if(string.IsNullOrWhiteSpace(xml))return [];
+  try { using var reader=XmlReader.Create(new StringReader(xml),new XmlReaderSettings {DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=1024*1024});
+   return XElement.Load(reader).Elements().Select(TryParseRequirement).Where(r=>r is not null).Cast<RequirementTrace>().ToArray();
+  } catch(XmlException) { return []; }
+ }
+ private static RequirementTrace? TryParseRequirement(XElement node)
+ {
+  string? kind=node.Name.LocalName switch {
+   "satisfies"=>"impl", "verifies"=>"verify", "proves"=>"formal", "refines"=>"refines",
+   "req"=>((string?)node.Attribute("kind")??"impl").Trim().ToLowerInvariant(),
+   _=>null
+  };
+  if(kind is null)return null;
+  string rawId=((string?)node.Attribute("id")??"").Trim();
+  if(string.IsNullOrWhiteSpace(rawId))return null;
+  string id=rawId; string? version=((string?)node.Attribute("version"))?.Trim();
+  int at=rawId.IndexOf('@');
+  if(at>0){ id=rawId[..at].Trim(); if(string.IsNullOrWhiteSpace(version))version=rawId[(at+1)..].Trim(); }
+  if(string.IsNullOrWhiteSpace(id))return null;
+  string? note=string.IsNullOrWhiteSpace(node.Value)?null:node.Value.Trim();
+  return new(kind,id,string.IsNullOrWhiteSpace(version)?null:version,note);
+ }
+ private static string RenderRequirement(RequirementTrace req)
+ {
+  string label=req.Version is { Length: > 0 }?$"{req.Id}@{req.Version}":req.Id;
+  string note=req.Note is { Length: > 0 }?" — "+HtmlRenderer.Escape(req.Note):"";
+  return $"<div class=\"api-requirement\" data-req-kind=\"{HtmlRenderer.Escape(req.Kind)}\" data-req-id=\"{HtmlRenderer.Escape(req.Id)}\"><span class=\"req-badge req-{HtmlRenderer.Escape(req.Kind)}\">{HtmlRenderer.Escape(req.Kind)}</span> <code>{HtmlRenderer.Escape(label)}</code>{note}</div>";
  }
  public static IReadOnlyList<string> References(string xml,bool includeExceptions=false)
  {
