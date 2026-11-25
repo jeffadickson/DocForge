@@ -36,7 +36,12 @@ public sealed class BuildEngine
   });
   pages.AddRange(parsed);
   pages.AddRange(ComponentSources.Parse(build,snapshot,diagnostics));
-  if (ApiPages.Create(build,snapshot,diagnostics,token) is { } apiPage) pages.Add(apiPage);
+  IReadOnlyList<ApiMember>? apiMembers = build.Config.Api is not null ? ApiExtractor.Extract(build, snapshot, diagnostics, token) : null;
+  (IReadOnlyList<DoxygenSymbol> Symbols, string[] XmlFiles)? doxyExtracted = build.Config.Doxygen is not null ? DoxygenApiPages.Extract(build, snapshot, diagnostics) : null;
+  var reqAudit = RequirementEngine.Build(build, snapshot, diagnostics, apiMembers, doxyExtracted?.Symbols);
+  if (reqAudit is not null) pages.Add(reqAudit.Page);
+  if (ApiPages.Create(build, snapshot, diagnostics, token, reqAudit?.ById, apiMembers) is { } apiPage) pages.Add(apiPage);
+  if (DoxygenApiPages.Create(build, snapshot, diagnostics, reqAudit?.ById, doxyExtracted) is { } doxyResult) pages.Add(doxyResult.Page);
   foreach (var page in pages) { extensions.Apply(page, build.Config); plugins.Apply(page,build,snapshot); foreach(var plugin in build.Config.Plugins) foreach(string input in plugin.Inputs.Prepend(plugin.Assembly)) page.Dependencies.Add(PathRules.Canonical(Path.GetFullPath(input,build.Directory))); }
   var routes = new RouteRegistry(diagnostics);
   foreach (var page in pages) routes.Add(page.Route, page.RelativePath);
@@ -57,7 +62,11 @@ public sealed class BuildEngine
   var navigation = NavigationBuilder.Create(build, targets, diagnostics);
   var chapters = BookBuilder.Chapters(build,pages,diagnostics);
   var cache = RenderCache.Open(build); int cacheHits = 0;
-  if (diagnostics.Failed(build.Config.Strict)) return new(false, diagnostics.Items, pages.Count);
+  if (diagnostics.Failed(build.Config.Strict)) {
+   var failed = new BuildResult(false, diagnostics.Items, pages.Count);
+   LastAuditReport = AgentOutputs.CreateAuditReport(build, pages, reqAudit, failed);
+   return failed;
+  }
   using var publication = new OutputTransaction(build.OutputRoot);
   string destination = publication.StageRoot;
   var rendered=new System.Collections.Concurrent.ConcurrentDictionary<string,(DocPage Page,string Fingerprint,string Output)>(StringComparer.Ordinal);
@@ -81,6 +90,8 @@ public sealed class BuildEngine
   await SiteMap.WriteAsync(build,pages,destination,token);
   await PublicationMetadata.WriteAsync(build,destination,token);
   await ApiMetadata.WriteAsync(pages,destination,token);
+  await RequirementEngine.WriteAuditAsync(reqAudit, destination, token);
+  await AgentOutputs.WriteAsync(build, pages, reqAudit, destination, token);
   await NativeInventory.WriteAsync(symbols, build, destination, token);
   await GeneralIndex.WriteAsync(pages, build, destination, token);
   await BuildSemantics.WriteAsync(destination, pages, assets, navigation, diagnostics.Items, snapshot, token);
@@ -90,6 +101,9 @@ public sealed class BuildEngine
   await cache.SaveAsync(token);
   snapshot.Verify(build,token);
   publication.Publish(token);
-  return new(true, diagnostics.Items, pages.Count, cacheHits);
+  var ok = new BuildResult(true, diagnostics.Items, pages.Count, cacheHits);
+  LastAuditReport = AgentOutputs.CreateAuditReport(build, pages, reqAudit, ok);
+  return ok;
  }
+ public DocForgeAuditReport? LastAuditReport { get; private set; }
 }

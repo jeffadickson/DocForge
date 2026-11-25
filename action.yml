@@ -1,0 +1,65 @@
+name: "DocForge Build & Audit"
+description: "Deterministic technical documentation, polyglot API reference, requirements audit, and AI-agent corpus (llms.txt) builder."
+author: "DocForge contributors"
+branding:
+  icon: "book-open"
+  color: "blue"
+
+inputs:
+  config:
+    description: "Path to docforge.json configuration file"
+    required: false
+    default: "docforge.json"
+  strict:
+    description: "Fail on warnings, broken references, and audit policy violations"
+    required: false
+    default: "true"
+  audit-output:
+    description: "Optional file path to write the JSON audit report"
+    required: false
+    default: "docforge-audit.json"
+  dotnet-version:
+    description: ".NET SDK version used to build/run DocForge"
+    required: false
+    default: "10.0.x"
+
+outputs:
+  passed:
+    description: "Whether the DocForge build and audit policy gate passed (true/false)"
+    value: ${{ steps.run.outputs.passed }}
+  audit-file:
+    description: "Path to the generated DocForge audit JSON report"
+    value: ${{ inputs.audit-output }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: ${{ inputs.dotnet-version }}
+
+    - name: Build DocForge CLI
+      shell: bash
+      run: |
+        dotnet build "${{ github.action_path }}/src/DocForge.Cli/DocForge.Cli.csproj" -c Release --nologo
+
+    - name: Run DocForge Audit & Site Build
+      id: run
+      shell: bash
+      run: |
+        CLI="${{ github.action_path }}/build/bin/DocForge.Cli/Release/net10.0/DocForge.Cli.dll"
+        STRICT_FLAG=""
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          STRICT_FLAG="--strict"
+        fi
+        set +e
+        dotnet "$CLI" audit --config "${{ inputs.config }}" $STRICT_FLAG --diagnostics json --output "${{ inputs.audit-output }}"
+        EXIT_CODE=$?
+        set -e
+        if [ "$EXIT_CODE" -eq 0 ]; then
+          echo "passed=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "passed=false" >> "$GITHUB_OUTPUT"
+        fi
+        exit "$EXIT_CODE"

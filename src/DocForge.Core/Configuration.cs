@@ -10,15 +10,44 @@ public sealed record PythonOptions
  public int TimeoutSeconds { get; init; }
 }
 public sealed record InventoryInput(string Name, string Path, string Sha256, string BaseUrl, string Project, string Version, string Locale);
-public sealed record ApiOptions(IReadOnlyList<string> Sources, IReadOnlyList<string> References, string Output = "api/reference.md")
+public sealed record ApiOptions(IReadOnlyList<string>? Sources = null, IReadOnlyList<string>? References = null, string Output = "api/reference.md")
 {
+ public IReadOnlyList<string> Sources {get;init;}=Sources ?? [];
+ public IReadOnlyList<string> References {get;init;}=References ?? [];
+ public IReadOnlyList<string> Projects {get;init;}=[];
  public IReadOnlyDictionary<string,string> ReferenceLinks {get;init;}=new Dictionary<string,string>();
  public IReadOnlyList<string> ExcludeAttributes {get;init;}=[];
  public int MaxSourceBytes {get;init;}=4*1024*1024;
  public string LanguageVersion {get;init;}="default";
  public bool ExpandInheritdoc {get;init;}
+ public bool ExpandInheritdocPaths {get;init;}
+ public IReadOnlyList<string> XmlIncludes {get;init;}=[];
+ public string? SourceBaseUrl {get;init;}
  public IReadOnlyList<string> DefineConstants {get;init;}=[];
  public IReadOnlyList<string> Namespaces {get;init;}=[];
+}
+public sealed record RequirementsOptions
+{
+ public IReadOnlyList<string> Sources { get; init; } = [];
+ public string? ReqForgeBundle { get; init; }
+ public string Output { get; init; } = "requirements/index.md";
+ public string Title { get; init; } = "Requirements Specification & Audit Register";
+ public string? MinTier { get; init; }
+ public bool FailOnStale { get; init; }
+ public bool FailOnOrphanTraces { get; init; }
+ public bool GeneratePolyglotSymbols { get; init; } = true;
+}
+public sealed record DoxygenOptions(string XmlDirectory, string Output = "api/native.md")
+{
+ public string Title { get; init; } = "Native API Reference";
+ public string Domain { get; init; } = "cpp";
+}
+public sealed record AgentDocsOptions
+{
+ public bool Enabled { get; init; } = true;
+ public bool RootLlmsTxt { get; init; }
+ public string? Summary { get; init; }
+ public int MaxFullTextBytes { get; init; } = 2 * 1024 * 1024;
 }
 public sealed record PublicationVariant(string Version,string Locale,string Url,string Title);
 public sealed record PublishingOptions(string SiteUrl,IReadOnlyList<PublicationVariant> Variants);
@@ -47,6 +76,9 @@ public sealed record BuildConfig
  public BookOptions? Book { get; init; }
  public IReadOnlyList<ComponentInput> Components { get; init; } = [];
  public ApiOptions? Api { get; init; }
+ public RequirementsOptions? Requirements { get; init; }
+ public DoxygenOptions? Doxygen { get; init; }
+ public AgentDocsOptions? AgentDocs { get; init; }
  public ThemeOptions? Theme { get; init; }
  public IReadOnlyDictionary<string,string> Replacements {get;init;}=new Dictionary<string,string>();
  public IReadOnlyList<string> Tags { get; init; } = [];

@@ -54,11 +54,41 @@ public sealed class InputSnapshot
    if(!File.Exists(path))throw new DocForgeException("DOC_PLUGIN_INPUT",$"Missing plugin input: {input}");
    files[path]=CaptureFile(path);
   }
-  if (build.Config.Api is { } api) foreach (string input in api.Sources.Concat(api.References)) {
-   string path = PathRules.Canonical(Path.GetFullPath(input,build.Directory));
-   if (PathRules.Contains(build.OutputRoot,path) || PathRules.Contains(build.CacheRoot,path)) throw new DocForgeException("DOC_API_OVERLAP","API inputs cannot be in output or cache.");
-   if (!File.Exists(path)) throw new DocForgeException("DOC_API_INPUT",$"Missing API input: {input}");
-   files[path] = CaptureFile(path);
+  if (build.Config.Api is { } api) {
+   foreach (string input in api.Sources.Concat(api.References).Concat(api.XmlIncludes)) {
+    string path = PathRules.Canonical(Path.GetFullPath(input,build.Directory));
+    if (PathRules.Contains(build.OutputRoot,path) || PathRules.Contains(build.CacheRoot,path)) throw new DocForgeException("DOC_API_OVERLAP","API inputs cannot be in output or cache.");
+    if (!File.Exists(path)) throw new DocForgeException("DOC_API_INPUT",$"Missing API input: {input}");
+    files[path] = CaptureFile(path);
+   }
+   foreach (string project in api.Projects) {
+    string projPath = PathRules.Canonical(Path.GetFullPath(project, build.Directory));
+    var discovered = ApiProjectResolver.Discover(project, build.Directory, build.OutputRoot, build.CacheRoot);
+    files[projPath] = CaptureFile(projPath);
+    foreach (string src in discovered.Sources) files[src] = CaptureFile(src);
+   }
+  }
+  if (build.Config.Requirements is { } reqs) {
+   foreach (string source in reqs.Sources) {
+    string path = PathRules.Canonical(Path.GetFullPath(source, build.Directory));
+    if (PathRules.Contains(build.OutputRoot, path) || PathRules.Contains(build.CacheRoot, path)) throw new DocForgeException("DOC_REQ_OVERLAP", "Requirement inputs cannot be in output or cache.");
+    if (!File.Exists(path)) throw new DocForgeException("DOC_REQ_INPUT", $"Missing requirement source: {source}");
+    files[path] = CaptureFile(path);
+   }
+   if (reqs.ReqForgeBundle is { Length: > 0 } bundle) {
+    string path = PathRules.Canonical(Path.GetFullPath(bundle, build.Directory));
+    if (PathRules.Contains(build.OutputRoot, path) || PathRules.Contains(build.CacheRoot, path)) throw new DocForgeException("DOC_REQ_OVERLAP", "ReqForge bundle cannot be in output or cache.");
+    if (!File.Exists(path)) throw new DocForgeException("DOC_REQ_INPUT", $"Missing ReqForge bundle: {bundle}");
+    files[path] = CaptureFile(path);
+   }
+  }
+  if (build.Config.Doxygen is { } doxy) {
+   string root = PathRules.Canonical(Path.GetFullPath(doxy.XmlDirectory, build.Directory));
+   if (PathRules.Contains(root, build.OutputRoot) || PathRules.Contains(build.OutputRoot, root) || PathRules.Contains(root, build.CacheRoot) || PathRules.Contains(build.CacheRoot, root))
+    throw new DocForgeException("DOC_DOXYGEN_OVERLAP", "Doxygen XML directory must not overlap output or cache.");
+   if (!Directory.Exists(root)) throw new DocForgeException("DOC_DOXYGEN_INPUT", $"Missing Doxygen XML directory: {doxy.XmlDirectory}");
+   foreach (string file in PathRules.SourceFiles(root).Where(f => f.EndsWith(".xml", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.Ordinal))
+    files[file] = CaptureFile(file);
   }
   foreach (var inventory in build.Config.Inventories) {
    string path = PathRules.Canonical(Path.GetFullPath(inventory.Path,build.Directory));

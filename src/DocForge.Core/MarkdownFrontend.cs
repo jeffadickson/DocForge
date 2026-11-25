@@ -8,9 +8,13 @@ namespace DocForge;
 public static class MarkdownFrontend
 {
  public static MarkdownPipeline Pipeline { get; } = new MarkdownPipelineBuilder().UsePipeTables().UseFootnotes().UseGenericAttributes().Build();
+ private static readonly Regex DisplayMathBraces = new(@"(?m)^(\s*\$\$)([^\n]+?)(\$\$\s*)$", RegexOptions.Compiled);
  public static DocPage Parse(string relativePath, string fullPath, string text, DiagnosticBag diagnostics, SourceText? provenance = null)
  {
-  var ast = Markdown.Parse(text, Pipeline);
+  string parseText = text.Contains("$$", StringComparison.Ordinal)
+   ? DisplayMathBraces.Replace(text, m => m.Groups[1].Value + m.Groups[2].Value.Replace("{", "&#123;").Replace("}", "&#125;") + m.Groups[3].Value)
+   : text;
+  var ast = Markdown.Parse(parseText, Pipeline);
   SourcePosition Position(int line, int column) => provenance?.Position(line, column) ?? SourceCoordinates.At(relativePath, text, line, column);
   var headings = Blocks(ast).OfType<HeadingBlock>().ToArray();
   string title = headings.Length > 0 ? Plain(headings[0].Inline) : Path.GetFileNameWithoutExtension(relativePath);

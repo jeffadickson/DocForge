@@ -59,6 +59,18 @@ public static class App
     }
     catch (OperationCanceledException) { events.Shutdown("cancelled"); return ExitCodes.Cancelled; }
    }
+   if (command.Command == "audit") {
+    var engine = new BuildEngine { Log = text => Console.Error.Write(text) };
+    var auditBuild = engine.BuildAsync(build, cancellation.Token).GetAwaiter().GetResult();
+    var report = engine.LastAuditReport;
+    if (report is not null && command.Get("output") is { } auditPath)
+     File.WriteAllText(Path.GetFullPath(auditPath), System.Text.Json.JsonSerializer.Serialize(report, ConfigurationJson.Options));
+    string summary = report is null
+     ? (auditBuild.Success ? $"Audited {auditBuild.Pages} pages." : "Audit failed.")
+     : $"Audit {(report.Passed ? "PASS" : "FAIL")}: pages={report.Pages}, apiCoverage={report.ApiDocCoveragePercent:0.#}%, symbols={report.Symbols}, agentTokens={report.EstimatedAgentTokens}" + (report.Requirements is { } rs ? $", reqs={rs.Total} (T4={rs.T4Proven} T3={rs.T3Witnessed} T2={rs.T2Executed} T1={rs.T1Claimed} T0={rs.T0Untraced} stale={rs.Stale})" : "");
+    bool ok = auditBuild.Success && (report is null || report.Passed);
+    return Finish(ok ? "success" : "content-failure", ok ? ExitCodes.Success : ExitCodes.Content, auditBuild.Diagnostics, auditBuild.Pages, auditBuild.CacheHits, summary, details: report);
+   }
    var result = new BuildEngine { Log = text => Console.Error.Write(text) }.BuildAsync(build, cancellation.Token).GetAwaiter().GetResult();
    return Finish(result.Outcome ?? (result.Success ? "success" : "content-failure"), result.Success ? ExitCodes.Success : result.Outcome == "operational-failure" ? ExitCodes.Operational : ExitCodes.Content, result.Diagnostics, result.Pages, result.CacheHits, result.Success ? $"Built {result.Pages} pages." : null, rawExitCode: result.RawExitCode);
   }

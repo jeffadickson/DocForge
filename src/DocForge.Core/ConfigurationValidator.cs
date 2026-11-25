@@ -17,13 +17,24 @@ public static class ConfigurationValidator
    if(publishing.Variants.Select(v=>(v.Version.Normalize(),v.Locale.Normalize())).Distinct().Count()!=publishing.Variants.Count)throw new DocForgeException("DOC_PUBLISHING_VARIANTS","Version/locale variants must be unique.");
   }
   if (c.Plugins is null || c.Plugins.Any(p=>p is null || string.IsNullOrWhiteSpace(p.Assembly) || string.IsNullOrWhiteSpace(p.Type) || p.Inputs is null || p.Inputs.Any(string.IsNullOrWhiteSpace))) throw new DocForgeException("DOC_PLUGIN_CONFIG","Plugins require an assembly, type and explicit input list.");
-  if (c.Api is { } api && (api.Sources is null || api.References is null || api.Sources.Count == 0 || api.Sources.Concat(api.References).Any(string.IsNullOrWhiteSpace) || string.IsNullOrWhiteSpace(api.Output))) throw new DocForgeException("DOC_API_CONFIG","API extraction requires explicit sources, references and a generated output path.");
+  if (c.Api is { } api && (api.Sources is null || api.References is null || api.Projects is null || api.XmlIncludes is null || (api.Sources.Count == 0 && api.Projects.Count == 0) || api.Sources.Concat(api.References).Concat(api.Projects).Concat(api.XmlIncludes).Any(string.IsNullOrWhiteSpace) || string.IsNullOrWhiteSpace(api.Output))) throw new DocForgeException("DOC_API_CONFIG","API extraction requires explicit sources or projects, references and a generated output path.");
+  if (c.Api is { SourceBaseUrl: { } srcUrl } && (!Uri.TryCreate(srcUrl, UriKind.Absolute, out var srcUri) || srcUri.Scheme is not ("http" or "https") || !string.IsNullOrEmpty(srcUri.UserInfo))) throw new DocForgeException("DOC_API_CONFIG", "API sourceBaseUrl must be an HTTP(S) URL without credentials.");
   if(c.Api is { } apiLinks && (apiLinks.ReferenceLinks is null || apiLinks.ReferenceLinks.Any(p=>string.IsNullOrWhiteSpace(p.Key) || !Uri.TryCreate(p.Value,UriKind.Absolute,out var uri) || uri.Scheme is not ("http" or "https") || !string.IsNullOrEmpty(uri.UserInfo))))throw new DocForgeException("DOC_API_CONFIG","API referenceLinks require XML member IDs and HTTP(S) URLs without credentials.");
   if(c.Api is { } apiLanguage && !Microsoft.CodeAnalysis.CSharp.LanguageVersionFacts.TryParse(apiLanguage.LanguageVersion,out _))throw new DocForgeException("DOC_API_CONFIG","API languageVersion must name a supported CSharp language version.");
   if(c.Api is { } apiAttributes && (apiAttributes.ExcludeAttributes is null || apiAttributes.ExcludeAttributes.Any(string.IsNullOrWhiteSpace)))throw new DocForgeException("DOC_API_CONFIG","API excludeAttributes requires nonempty metadata names.");
   if(c.Api is { } apiBudget && apiBudget.MaxSourceBytes is < 1 or > 64*1024*1024)throw new DocForgeException("DOC_API_CONFIG","API maxSourceBytes must be 1 byte through 64 MiB.");
   if(c.Api is { } apiDefines && (apiDefines.DefineConstants is null || apiDefines.DefineConstants.Any(v=>string.IsNullOrWhiteSpace(v) || !Microsoft.CodeAnalysis.CSharp.SyntaxFacts.IsValidIdentifier(v))))throw new DocForgeException("DOC_API_CONFIG","API defineConstants must contain valid CSharp identifiers.");
   if(c.Api is { } apiScope && (apiScope.Namespaces is null || apiScope.Namespaces.Any(string.IsNullOrWhiteSpace)))throw new DocForgeException("DOC_API_CONFIG","API namespace roots must be nonempty names.");
+  if (c.Requirements is { } reqs) {
+   if (reqs.Sources is null || (reqs.Sources.Count == 0 && string.IsNullOrWhiteSpace(reqs.ReqForgeBundle)) || reqs.Sources.Any(string.IsNullOrWhiteSpace) || string.IsNullOrWhiteSpace(reqs.Output) || string.IsNullOrWhiteSpace(reqs.Title))
+    throw new DocForgeException("DOC_REQ_CONFIG", "Requirements require at least one spec source or reqForgeBundle, plus output and title.");
+   if (reqs.MinTier is { Length: > 0 } tier && tier.ToUpperInvariant() is not ("T0" or "T1" or "T2" or "T3" or "T4" or "T0_UNTRACED" or "T1_CLAIMED" or "T2_EXECUTED" or "T3_WITNESSED" or "T4_PROVEN"))
+    throw new DocForgeException("DOC_REQ_CONFIG", $"Unsupported requirements minTier: {tier}");
+  }
+  if (c.Doxygen is { } doxy && (string.IsNullOrWhiteSpace(doxy.XmlDirectory) || string.IsNullOrWhiteSpace(doxy.Output) || string.IsNullOrWhiteSpace(doxy.Title) || string.IsNullOrWhiteSpace(doxy.Domain)))
+   throw new DocForgeException("DOC_DOXYGEN_CONFIG", "Doxygen configuration requires xmlDirectory, output, title, and domain.");
+  if (c.AgentDocs is { } agent && agent.MaxFullTextBytes is < 1024 or > 64 * 1024 * 1024)
+   throw new DocForgeException("DOC_AGENT_CONFIG", "agentDocs.maxFullTextBytes must be between 1 KiB and 64 MiB.");
   if (c.Inventories is null || c.Inventories.Any(i=>i is null || new[] { i.Name,i.Path,i.Sha256,i.BaseUrl,i.Project,i.Version,i.Locale }.Any(string.IsNullOrWhiteSpace))) throw new DocForgeException("DOC_INVENTORY_CONFIG","Inventories require name, path, sha256, baseUrl, project, version and locale.");
   foreach (var i in c.Inventories) {
    if (i.Sha256.Length != 64 || !i.Sha256.All(Uri.IsHexDigit) || !Uri.TryCreate(i.BaseUrl,UriKind.Absolute,out var uri) || uri.Scheme is not ("https" or "http") || !string.IsNullOrEmpty(uri.UserInfo) || uri.Query.Length>0 || uri.Fragment.Length>0 || !i.BaseUrl.EndsWith('/')) throw new DocForgeException("DOC_INVENTORY_CONFIG","Inventory hashes must be SHA256 and base URLs must be HTTP(S) without credentials.");
@@ -40,7 +51,7 @@ public static class ConfigurationValidator
   {
    if (!c.Python.Enabled || string.IsNullOrWhiteSpace(c.Python.Executable) || string.IsNullOrWhiteSpace(c.Python.EnvironmentLock) || c.Python.TimeoutSeconds <= 0) throw new DocForgeException("DOC_CONFIG_BRIDGE", "Sphinx mode requires enabled Python, executable, environmentLock and a positive timeoutSeconds.");
    // Include roots declare captured inputs, not Sphinx rendering options (for example AutoAPI modules).
-   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "inventories", "api", "plugins", "publishing", "book", "components", "replacements"];
+   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "inventories", "api", "requirements", "doxygen", "agentDocs", "plugins", "publishing", "book", "components", "replacements"];
    string? supplied = native.FirstOrDefault(document.DeclaredKeys.Contains);
    if (supplied is not null) throw new DocForgeException("DOC_CONFIG_APPLICABILITY", $"{supplied} is owned by Sphinx configuration in bridge mode.");
   }

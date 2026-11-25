@@ -1,6 +1,14 @@
 # DocForge
 
-DocForge builds technical manuals and C# API references into a searchable static site. Native Markdown and a documented reST subset share references, navigation, incremental builds, print HTML and EPUB. Native builds need .NET 10; the optional Sphinx bridge uses an explicitly locked Python environment.
+DocForge is a deterministic, polyglot documentation, API reference, requirements audit, and AI-agent corpus publishing engine — built to replace **DocFX/XDoc**, **Sphinx (+ MyST + Breathe + Sphinx-Needs)**, and **Doxygen HTML** in the agentic and human era. Native Markdown, reST, StrictDoc `.sdoc`, Roslyn C# `.csproj`, Doxygen XML, and ReqForge closure bundles share semantic cross-references (`xref:`), incremental builds, 3-column HTML sites, Print HTML, EPUB, and `llms.txt` / `agent-index.json`.
+
+## Flagship capabilities
+
+- **Requirement Specification & Closure Auditing (`requirements`)**: Natively parses StrictDoc `.sdoc`, ReqForge Markdown, and reST `.. req::` specs; merges **ReqForge** closure bundles and signed DSSE attestations (`reqForgeBundle`); enforces `minTier`, staleness (`failOnStale`), and orphan-trace (`failOnOrphanTraces`) gates; renders live `T0`–`T4` closure matrices and emits `_docforge/requirements-audit.json` plus `req:item:` Intersphinx symbols.
+- **Polyglot API Reference (`api` + `doxygen`)**: Deterministic SDK-style `.csproj` source discovery (`api.projects`), Roslyn XML doc extraction with opt-in XPath `<inheritdoc path>` and captured `<include>` expansion, `sourceBaseUrl` links, live ReqForge `<satisfies>`/`<verifies>`/`<proves>` closure badges, plus native **Doxygen XML** ingestion (`doxygen.xmlDirectory`) for C, C++, and SystemVerilog.
+- **Documentation for the Agentic Age (`agentDocs` + `docforge audit`)**: Emits deterministic `_docforge/llms.txt` (and optional root `/llms.txt`), `_docforge/llms-full.txt`, and `_docforge/agent-index.json` on every build; `docforge audit --strict --diagnostics json` verifies links, API XML doc coverage, requirements closure, and token budgets in one command. See [AGENTS.md](AGENTS.md) for the AI coding agent guide.
+- **Modern Reading Experience**: Built-in 3-column responsive layout (collapsible sidebar, center prose, sticky "On this page" TOC, dark/light toggle, `Cmd/Ctrl+K` instant search), zero-JS build-time syntax highlighting (C#, Rust, C/C++, Python, SystemVerilog, Bash, PowerShell, JSON, TOML, XML), semantic Mermaid diagrams, and native HTML5 MathML (`<math>`).
+- **CI/CD Ready**: Drop-in 1-line GitHub Action via [action.yml](action.yml).
 
 ## Try a manual
 
@@ -12,16 +20,18 @@ $docforgeCli = (Resolve-Path build/bin/DocForge.Cli/Release/net10.0/DocForge.Cli
 New-Item -ItemType Directory -Path build/first-manual
 Push-Location build/first-manual
 dotnet $docforgeCli init
-dotnet $docforgeCli build --config docforge.json --diagnostics json
+dotnet $docforgeCli audit --config docforge.json --diagnostics json
 dotnet $docforgeCli serve --config docforge.json --port 8800
 ~~~
 
-Open `http://127.0.0.1:8800/`. Edit `docs/guide.md` to see preview rebuilds. Stop with Ctrl+C, then run `Pop-Location`. A successful build writes `_site/index.html`, `_site/guide.html`, and local search assets. Strict diagnostics catch broken references; failed builds retain the last published site. Choose a fresh directory if `build/first-manual` already exists.
+Open `http://127.0.0.1:8800/`. Edit `docs/guide.md` to see preview rebuilds. Stop with Ctrl+C, then run `Pop-Location`. A successful build writes `_site/index.html`, `_site/guide.html`, `_site/_docforge/llms.txt`, `_site/_docforge/agent-index.json`, and local search assets. Strict diagnostics catch broken references and requirement policy gaps; failed builds retain the last published site. Choose a fresh directory if `build/first-manual` already exists.
 
 For an installed CLI, replace `dotnet $docforgeCli` with `docforge`; [building and packaging](docs/building.md) explains local tool installation. [Native API and plugins](docs/native-api-and-plugins.md) covers explicit C# sources and [native books](docs/native-books.md) describes publishing limits. Native reST is a compatibility subset; Python extensions and Sphinx themes require the separate [bridge workflow](docs/python-bridge.md).
 
 ## Project references
 
+- [AI Coding Agent Operating Guide (AGENTS.md)](AGENTS.md)
+- [Reusable GitHub Action (action.yml)](action.yml)
 - [Build and package the native CLI](docs/building.md)
 - [Canonical StrictDoc requirements](requirements/docforge.sdoc)
 - [Generated requirements register](requirements/register.md)
