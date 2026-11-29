@@ -6,7 +6,7 @@ version = "0.1.0"
 repo_url = "https://github.com/jeffadickson/DocForge/blob/main"
 
 [specs]
-paths = ["requirements/docforge.sdoc"]
+paths = ["requirements/docforge.sdoc", "requirements/flagship.md"]
 lock_file = ".reqforge/spec.lock"
 
 [sources]
@@ -22,6 +22,10 @@ default_min_tier = "T0"
 require_spec_lock = false
 require_non_empty_assertions = true
 min_impl_line_coverage = 0.01
+
+[[policy.rules]]
+when_tag = "flagship"
+min_tier = "T3"
 
 [cache]
 path = ".reqforge/cache.db"

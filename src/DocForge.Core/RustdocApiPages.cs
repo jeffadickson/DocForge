@@ -111,6 +111,8 @@ public static class RustdocApiPages
   return (symbols.OrderBy(s => s.QualifiedName, StringComparer.Ordinal).ThenBy(s => s.Kind, StringComparer.Ordinal).ToArray(), files);
  }
 
+ /// <summary>Builds a native DocForge API reference page from captured rustdoc JSON with generics, source links, and ReqForge requirement traces.</summary>
+ /// <satisfies id="DF-API-003@v1" />
  public static (DocPage Page, IReadOnlyList<RustdocSymbol> Symbols)? Create(
   ResolvedBuild build,
   InputSnapshot snapshot,

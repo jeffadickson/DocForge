@@ -21,6 +21,8 @@ public sealed record AgentQueryResponse(
 
 public static class AgentQuery
 {
+ /// <summary>Executes zero-server, token-budgeted context retrieval and knowledge-graph neighbor lookup against published DocForge shards.</summary>
+ /// <satisfies id="DF-AGT-002@v1" />
  public static AgentQueryResponse Execute(
   ResolvedBuild build,
   string? term,
@@ -161,11 +163,12 @@ public static class AgentQuery
     : [];
 
    var seeds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+   bool entityFocused = !string.IsNullOrEmpty(reqId) || !string.IsNullOrEmpty(symbol);
    if (!string.IsNullOrEmpty(reqId)) seeds.Add("req:" + reqId);
    foreach (var m in selected)
    {
-    seeds.Add("page:" + m.Chunk.Route);
-    foreach (string r in m.Chunk.RequirementIds) seeds.Add("req:" + r);
+    if (!entityFocused) seeds.Add("page:" + m.Chunk.Route);
+    foreach (string r in m.Chunk.RequirementIds) if (string.IsNullOrEmpty(reqId) || r.Equals(reqId, StringComparison.OrdinalIgnoreCase)) seeds.Add("req:" + r);
     foreach (string s in m.Chunk.Symbols) seeds.Add("sym:" + s);
    }
    if (!string.IsNullOrEmpty(symbol))

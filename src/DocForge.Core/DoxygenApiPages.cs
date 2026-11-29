@@ -108,6 +108,8 @@ public static class DoxygenApiPages
   return (symbols.OrderBy(s => s.QualifiedName, StringComparer.Ordinal).ThenBy(s => s.Id, StringComparer.Ordinal).ToArray(), xmlFiles);
  }
 
+ /// <summary>Builds a native DocForge API reference page from captured Doxygen XML with parameter tables and ReqForge requirement traces.</summary>
+ /// <satisfies id="DF-API-002@v1" />
  public static (DocPage Page, IReadOnlyList<DoxygenSymbol> Symbols)? Create(
   ResolvedBuild build,
   InputSnapshot snapshot,

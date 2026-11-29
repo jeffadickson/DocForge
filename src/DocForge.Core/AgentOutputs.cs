@@ -76,6 +76,8 @@ public static class AgentOutputs
   return "_docforge/md/" + withoutHtml + ".md";
  }
 
+ /// <summary>Emits deterministic agent-ready documentation artifacts: llms.txt, llms-full.txt, per-page Markdown mirrors, RAG chunks, and knowledge graph.</summary>
+ /// <satisfies id="DF-AGT-001@v1" />
  public static async Task WriteAsync(
   ResolvedBuild build,
   IReadOnlyList<DocPage> pages,
@@ -174,6 +176,8 @@ public static class AgentOutputs
   }
  }
 
+ /// <summary>Computes a deterministic build, API documentation coverage, requirements closure, and agent corpus audit report.</summary>
+ /// <satisfies id="DF-AGT-003@v1" />
  public static DocForgeAuditReport CreateAuditReport(
   ResolvedBuild build,
   IReadOnlyList<DocPage> pages,

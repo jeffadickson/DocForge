@@ -8,6 +8,7 @@ namespace DocForge.NUnitTests;
 
 public sealed class FlagshipSuiteTests
 {
+ // @req[verify DF-REQ-001@v1]
  [Test]
  public async Task RequirementsSpecAndReqForgeDsseAuditAndCrossLinks()
  {
@@ -156,6 +157,7 @@ public sealed class FlagshipSuiteTests
   Assert.That(audit["summary"]!["sealSignatures"]!.GetValue<int>(), Is.EqualTo(1));
  }
 
+ // @req[verify DF-REQ-002@v1]
  [Test]
  public async Task RequirementsPolicyGatesCatchTierViolationStalenessAndOrphanTraces()
  {
@@ -198,6 +200,7 @@ public sealed class FlagshipSuiteTests
   Assert.That(codes, Does.Contain("DOC_REQ_ORPHAN_TRACE"));
  }
 
+ // @req[verify DF-API-001@v1]
  [Test]
  public async Task CsprojAutoDiscoveryXmlIncludesAndInheritdocXPathWorkDeterministically()
  {
@@ -263,6 +266,7 @@ public sealed class FlagshipSuiteTests
   Assert.That(apiHtml, Does.Not.Contain("ObjShouldNotAppear"));
  }
 
+ // @req[verify DF-API-002@v1]
  [Test]
  public async Task DoxygenXmlGeneratesPolyglotApiAndLinksRequirements()
  {
@@ -314,6 +318,8 @@ public sealed class FlagshipSuiteTests
   Assert.That(p.ReadOutput("index.html"), Does.Contain("/api/native.html#doxy-"));
  }
 
+ // @req[verify DF-UI-001@v1]
+ // @req[verify DF-AGT-003@v1]
  [Test]
  public async Task AgentDocsSyntaxHighlightingMathMlMermaidAndCliAuditWork()
  {
@@ -387,6 +393,7 @@ public sealed class FlagshipSuiteTests
   Assert.That(report["pages"]!.GetValue<int>(), Is.GreaterThanOrEqualTo(2));
  }
 
+ // @req[verify DF-API-003@v1]
  [Test]
  public async Task RustdocJsonPolyglotApiCrossLinksAndRequirementAudit()
  {
@@ -528,6 +535,8 @@ public sealed class FlagshipSuiteTests
   Assert.That(indexHtml, Does.Contain("/requirements/index.html#req-poly-001"));
  }
 
+ // @req[verify DF-AGT-001@v1]
+ // @req[verify DF-AGT-002@v1]
  [Test]
  public async Task AgentMarkdownMirrorsChunksKnowledgeGraphAndQueryCli()
  {
@@ -590,7 +599,12 @@ public sealed class FlagshipSuiteTests
   var edges = graph["edges"]!.AsArray();
   Assert.That(edges.Any(e => e!["from"]!.GetValue<string>() == "sym:rust:execute_query" && e["relation"]!.GetValue<string>() == "implements" && e["to"]!.GetValue<string>() == "req:AGT-001"), Is.True);
 
-  // 4. Zero-server `docforge query` CLI by requirement, symbol, and term with token budget
+  // 4. Direct in-process AgentQuery verification + CLI verification
+  var direct = AgentQuery.Execute(p.Load(), "deterministic shards", "AGT-001", null, 500);
+  Assert.That(direct.TotalMatches, Is.GreaterThanOrEqualTo(1));
+  Assert.That(direct.UsedTokens, Is.LessThanOrEqualTo(500));
+  Assert.That(direct.RelatedNodes.Any(n => n.Id == "sym:rust:execute_query"), Is.True);
+
   string qOut = Path.Combine(p.Root, "query-req.json");
   var cliReq = await ProcessRunner.Dotnet(p.Root, ProcessRunner.Cli, "query", "--config", p.ConfigPath, "--req", "AGT-001", "--max-tokens", "500", "--diagnostics", "json", "--output", qOut);
   Assert.That(cliReq.ExitCode, Is.Zero, cliReq.Output + cliReq.Error);

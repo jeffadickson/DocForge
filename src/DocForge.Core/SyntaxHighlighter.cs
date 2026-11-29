@@ -34,6 +34,8 @@ public static class SyntaxHighlighter
   ["land"] = "∧", ["lor"] = "∨", ["neg"] = "¬", ["partial"] = "∂", ["nabla"] = "∇"
  };
 
+ /// <summary>Applies zero-JS build-time syntax highlighting, Mermaid diagram containers, and native HTML5 MathML rendering to HTML content.</summary>
+ /// <satisfies id="DF-UI-001@v1" />
  public static string EnhanceHtml(string html)
  {
   string withCode = CodeBlockRegex.Replace(html, m =>

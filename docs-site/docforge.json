@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "project": "DocForge",
+  "version": "0.1.0",
+  "locale": "en",
+  "source": "docs",
+  "output": "../build/docs-site",
+  "cache": "../build/docs-site-cache",
+  "entry": "index.md",
+  "strict": true,
+  "navigation": [
+    { "page": "index.md", "title": "Overview & Self-Dogfooding" },
+    { "page": "requirements-standard.md", "title": "Writing Requirements (EARS + ISO 29148)" },
+    { "page": "requirements/index.md", "title": "Live Requirements Audit Register" }
+  ],
+  "requirements": {
+    "sources": [
+      "../requirements/flagship.md",
+      "../requirements/docforge.sdoc"
+    ],
+    "reqForgeBundle": "../build/reqforge-evidence/closure-bundle.json",
+    "output": "requirements/index.md",
+    "title": "DocForge Normative Requirements & Live ReqForge Closure Audit",
+    "failOnStale": true,
+    "failOnOrphanTraces": true,
+    "generatePolyglotSymbols": true
+  },
+  "agentDocs": {
+    "enabled": true,
+    "rootLlmsTxt": true,
+    "markdownMirrors": true,
+    "summary": "DocForge: deterministic polyglot documentation (C#, C++, Rust), requirements audit, and AI-agent corpus publishing engine."
+  },
+  "book": {
+    "title": "DocForge Engineering Manual & Requirements Audit",
+    "chapters": [
+      "index.md",
+      "requirements-standard.md",
+      "requirements/index.md"
+    ],
+    "printHtml": true,
+    "epub": true
+  }
+}

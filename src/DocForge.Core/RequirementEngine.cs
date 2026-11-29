@@ -54,9 +54,13 @@ public sealed record RequirementAuditResult(
 
 public static class RequirementEngine
 {
- private static readonly Regex MdHeader = new(@"^#{2,6}\s+\[(?<id>[A-Za-z][A-Za-z0-9_.-]*)(?:@(?<ver>v?\d+))?\]\s+(?<title>.+?)\s*$", RegexOptions.Compiled);
+ private static readonly Regex MdHeader = new(@"^#{2,6}\s+r?\[(?<id>[A-Za-z][A-Za-z0-9_.-]*)(?:@(?<ver>v?\d+))?\]\s+(?<title>.+?)\s*$", RegexOptions.Compiled);
+ private static readonly Regex MdCommentMeta = new(@"^<!--\s*(?<key>[a-zA-Z_]+)\s*:\s*(?<val>.*?)\s*-->$", RegexOptions.Compiled);
  private static readonly Regex RstReq = new(@"^\.\.\s+(?:req|requirement)::\s+(?<title>.+?)\s*$", RegexOptions.Compiled);
 
+ /// <summary>Parses normative requirement specifications, merges ReqForge closure/DSSE evidence, enforces policy gates, and emits the audit register page.</summary>
+ /// <satisfies id="DF-REQ-001@v1" />
+ /// <satisfies id="DF-REQ-002@v1" />
  public static RequirementAuditResult? Build(
   ResolvedBuild build,
   InputSnapshot snapshot,
@@ -512,6 +516,17 @@ public static class RequirementEngine
    if (current is null) continue;
    if (line.StartsWith('#')) { Flush(); continue; }
    string trimmed = line.Trim();
+   if (MdCommentMeta.Match(trimmed) is { Success: true } cm)
+   {
+    string k = cm.Groups["key"].Value.ToLowerInvariant();
+    string v = cm.Groups["val"].Value.Trim();
+    if (k == "parent") current.Parent = v;
+    else if (k == "status") current.Status = v;
+    else if (k == "tags") current.Tags.AddRange(v.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+    else if (k is "acceptance" or "verification") current.Verification = v;
+    else if (k == "min_tier") current.RequiredTier = v;
+    continue;
+   }
    if (trimmed.StartsWith("- **Parent:**", StringComparison.OrdinalIgnoreCase))
     current.Parent = trimmed["- **Parent:**".Length..].Trim().Trim('`');
    else if (trimmed.StartsWith("- **Status:**", StringComparison.OrdinalIgnoreCase))
@@ -638,7 +653,7 @@ public static class RequirementEngine
 
      if (ReadStr(el, "tier") is { Length: > 0 } tier) req.Tier = tier;
      if (ReadStr(el, "required_tier") is { Length: > 0 } reqTier) req.RequiredTier = reqTier;
-     if (ReadStr(el, "normative_sha256") is { Length: > 0 } hash) req.NormativeSha256 = hash;
+     if ((ReadStr(el, "normative_sha256") ?? ReadStr(el, "statement_sha256")) is { Length: > 0 } hash) req.NormativeSha256 = hash;
      if (ReadStr(el, "acceptance") is { Length: > 0 } acc && string.IsNullOrWhiteSpace(req.Verification)) req.Verification = acc;
      if (el.TryGetProperty("staleness", out var staleEl) && staleEl.ValueKind == JsonValueKind.Array)
      {
@@ -651,20 +666,39 @@ public static class RequirementEngine
       else if (covEl.TryGetProperty("covered_lines", out var cl) && covEl.TryGetProperty("total_lines", out var tl) && cl.TryGetDouble(out double c) && tl.TryGetDouble(out double t) && t > 0)
        req.CoveragePercent = Math.Round(100.0 * c / t, 1);
      }
-     if (el.TryGetProperty("anchors", out var anchorsEl) && anchorsEl.ValueKind == JsonValueKind.Array)
+
+     double totalCovHit = 0, totalCovExec = 0;
+     void AddAnchorsFrom(JsonElement arr, string? defaultKind)
      {
-      foreach (var a in anchorsEl.EnumerateArray())
+      foreach (var a in arr.EnumerateArray())
       {
-       string kind = ReadStr(a, "kind") ?? "impl";
+       string kind = defaultKind ?? ReadStr(a, "kind") ?? "impl";
        string file = ReadStr(a, "file") ?? "";
-       int line = a.TryGetProperty("line", out var al) && al.TryGetInt32(out int n) ? n : 1;
+       int line = 1;
+       if (a.TryGetProperty("line", out var al) && al.TryGetInt32(out int n)) line = n;
+       else if (a.TryGetProperty("span", out var sp) && sp.ValueKind == JsonValueKind.Array && sp.GetArrayLength() > 0 && sp[0].TryGetInt32(out int sn)) line = sn;
        string symbol = ReadStr(a, "symbol") ?? "";
-       string lang = ReadStr(a, "language") ?? "unknown";
+       string lang = ReadStr(a, "language") ?? InferLanguageFromPath(file);
        string? docSummary = ReadStr(a, "doc_summary");
+       if (a.TryGetProperty("coverage", out var aCov) && aCov.ValueKind == JsonValueKind.Object)
+       {
+        if (aCov.TryGetProperty("lines_hit", out var lh) && aCov.TryGetProperty("lines_executable", out var le) && lh.TryGetDouble(out double h) && le.TryGetDouble(out double e) && e > 0)
+        {
+         totalCovHit += h;
+         totalCovExec += e;
+        }
+       }
        if (!string.IsNullOrWhiteSpace(symbol) && !req.Anchors.Any(x => x.Kind == kind && x.Symbol == symbol && x.File == file))
-        req.Anchors.Add(new(kind, file, line, symbol, lang, docSummary));
+        req.Anchors.Add(new(kind, file, Math.Max(1, line), symbol, lang, docSummary));
       }
      }
+
+     if (el.TryGetProperty("anchors", out var anchorsEl) && anchorsEl.ValueKind == JsonValueKind.Array) AddAnchorsFrom(anchorsEl, null);
+     if (el.TryGetProperty("impl_anchors", out var implEl) && implEl.ValueKind == JsonValueKind.Array) AddAnchorsFrom(implEl, "impl");
+     if (el.TryGetProperty("verify_anchors", out var verEl) && verEl.ValueKind == JsonValueKind.Array) AddAnchorsFrom(verEl, "verify");
+     if (el.TryGetProperty("formal_anchors", out var frmEl) && frmEl.ValueKind == JsonValueKind.Array) AddAnchorsFrom(frmEl, "formal");
+     if (req.CoveragePercent is null && totalCovExec > 0)
+      req.CoveragePercent = Math.Round(100.0 * totalCovHit / totalCovExec, 1);
     }
    }
    finally { innerDoc?.Dispose(); }
@@ -674,6 +708,17 @@ public static class RequirementEngine
    diagnostics.Add(new("DOC_REQ_BUNDLE_INVALID", $"Invalid ReqForge bundle '{relPath}': {e.Message}", Source: new(relPath, 1, 1)));
   }
  }
+
+ private static string InferLanguageFromPath(string path) => Path.GetExtension(path).ToLowerInvariant() switch
+ {
+  ".rs" => "rust",
+  ".cs" => "csharp",
+  ".cpp" or ".cc" or ".cxx" or ".hpp" or ".hh" => "cpp",
+  ".c" or ".h" => "c",
+  ".sv" or ".svh" or ".v" => "systemverilog",
+  ".py" => "python",
+  _ => "unknown"
+ };
 
  private static string? ReadStr(JsonElement el, string name) =>
   el.TryGetProperty(name, out var prop) && prop.ValueKind == JsonValueKind.String ? prop.GetString() : null;

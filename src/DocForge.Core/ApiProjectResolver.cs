@@ -9,6 +9,8 @@ public sealed record ResolvedProjectSources(
 
 public static class ApiProjectResolver
 {
+ /// <summary>Deterministically discovers C# compile sources and preprocessor constants from SDK-style project files without executing MSBuild.</summary>
+ /// <satisfies id="DF-API-001@v1" />
  public static ResolvedProjectSources Discover(string projectFile, string buildDirectory, string outputRoot, string cacheRoot)
  {
   string canonicalProject = PathRules.Canonical(Path.GetFullPath(projectFile, buildDirectory));
