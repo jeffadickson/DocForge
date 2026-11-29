@@ -33,6 +33,12 @@ public static class ConfigurationValidator
   }
   if (c.Doxygen is { } doxy && (string.IsNullOrWhiteSpace(doxy.XmlDirectory) || string.IsNullOrWhiteSpace(doxy.Output) || string.IsNullOrWhiteSpace(doxy.Title) || string.IsNullOrWhiteSpace(doxy.Domain)))
    throw new DocForgeException("DOC_DOXYGEN_CONFIG", "Doxygen configuration requires xmlDirectory, output, title, and domain.");
+  if (c.Rustdoc is { } rustdoc) {
+   if (rustdoc.Files is null || rustdoc.Files.Count == 0 || rustdoc.Files.Any(string.IsNullOrWhiteSpace) || string.IsNullOrWhiteSpace(rustdoc.Output) || string.IsNullOrWhiteSpace(rustdoc.Title) || string.IsNullOrWhiteSpace(rustdoc.Domain))
+    throw new DocForgeException("DOC_RUSTDOC_CONFIG", "Rustdoc configuration requires non-empty files, output, title, and domain.");
+   if (rustdoc.SourceBaseUrl is { } rUrl && (!Uri.TryCreate(rUrl, UriKind.Absolute, out var rUri) || rUri.Scheme is not ("http" or "https") || !string.IsNullOrEmpty(rUri.UserInfo)))
+    throw new DocForgeException("DOC_RUSTDOC_CONFIG", "Rustdoc sourceBaseUrl must be an HTTP(S) URL without credentials.");
+  }
   if (c.AgentDocs is { } agent && agent.MaxFullTextBytes is < 1024 or > 64 * 1024 * 1024)
    throw new DocForgeException("DOC_AGENT_CONFIG", "agentDocs.maxFullTextBytes must be between 1 KiB and 64 MiB.");
   if (c.Inventories is null || c.Inventories.Any(i=>i is null || new[] { i.Name,i.Path,i.Sha256,i.BaseUrl,i.Project,i.Version,i.Locale }.Any(string.IsNullOrWhiteSpace))) throw new DocForgeException("DOC_INVENTORY_CONFIG","Inventories require name, path, sha256, baseUrl, project, version and locale.");
@@ -51,7 +57,7 @@ public static class ConfigurationValidator
   {
    if (!c.Python.Enabled || string.IsNullOrWhiteSpace(c.Python.Executable) || string.IsNullOrWhiteSpace(c.Python.EnvironmentLock) || c.Python.TimeoutSeconds <= 0) throw new DocForgeException("DOC_CONFIG_BRIDGE", "Sphinx mode requires enabled Python, executable, environmentLock and a positive timeoutSeconds.");
    // Include roots declare captured inputs, not Sphinx rendering options (for example AutoAPI modules).
-   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "inventories", "api", "requirements", "doxygen", "agentDocs", "plugins", "publishing", "book", "components", "replacements"];
+   string[] native = ["entry", "navigation", "basePath", "theme", "project", "version", "locale", "navigationDepth", "tags", "exclude", "inventories", "api", "requirements", "doxygen", "rustdoc", "agentDocs", "plugins", "publishing", "book", "components", "replacements"];
    string? supplied = native.FirstOrDefault(document.DeclaredKeys.Contains);
    if (supplied is not null) throw new DocForgeException("DOC_CONFIG_APPLICABILITY", $"{supplied} is owned by Sphinx configuration in bridge mode.");
   }

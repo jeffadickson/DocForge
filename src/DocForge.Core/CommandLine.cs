@@ -3,14 +3,14 @@ namespace DocForge;
 public sealed record CommandLine(string Command, IReadOnlyDictionary<string, string> Options)
 {
  private static readonly HashSet<string> Flags = ["strict", "help", "version", "apply"];
- private static readonly HashSet<string> Values = ["config", "diagnostics", "host", "port", "source", "output", "manifest", "wheelhouse", "corpus", "url", "timeout", "max-bytes"];
+ private static readonly HashSet<string> Values = ["config", "diagnostics", "host", "port", "source", "output", "manifest", "wheelhouse", "corpus", "url", "timeout", "max-bytes", "term", "req", "symbol", "max-tokens"];
  public string? Get(string key) => Options.GetValueOrDefault(key);
  public static CommandLine Parse(string[] args)
  {
   string command = args.FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal)) ?? "help";
   int offset = args.Length > 0 && !args[0].StartsWith("--", StringComparison.Ordinal) ? 1 : 0;
   if (offset == 0) command = "help";
-  if (command is not ("help" or "init" or "build" or "audit" or "serve" or "assess" or "capabilities" or "verify-manual" or "lock-python" or "refresh-input" or "clean-staging")) throw new DocForgeException("DOC_CLI_COMMAND", $"Unknown command: {command}");
+  if (command is not ("help" or "init" or "build" or "audit" or "query" or "serve" or "assess" or "capabilities" or "verify-manual" or "lock-python" or "refresh-input" or "clean-staging")) throw new DocForgeException("DOC_CLI_COMMAND", $"Unknown command: {command}");
   var options = new Dictionary<string, string>(StringComparer.Ordinal);
   for (int i = offset; i < args.Length; i++)
   {
@@ -28,11 +28,12 @@ public sealed record CommandLine(string Command, IReadOnlyDictionary<string, str
    bool applicable=key switch {
     "help" or "version" or "diagnostics"=>true,
     "apply"=>command=="clean-staging",
-    "config"=>command is "build" or "audit" or "serve" or "verify-manual" or "lock-python" or "clean-staging",
+    "config"=>command is "build" or "audit" or "query" or "serve" or "verify-manual" or "lock-python" or "clean-staging",
     "strict"=>command is "build" or "audit" or "serve" or "verify-manual" or "lock-python",
     "host" or "port"=>command=="serve",
     "source"=>command=="assess",
-    "output"=>command is "audit" or "assess" or "capabilities" or "refresh-input",
+    "output"=>command is "audit" or "query" or "assess" or "capabilities" or "refresh-input",
+    "term" or "req" or "symbol" or "max-tokens"=>command=="query",
     "manifest" or "corpus"=>command=="verify-manual",
     "wheelhouse"=>command=="lock-python",
     "url" or "timeout" or "max-bytes"=>command=="refresh-input",

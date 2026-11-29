@@ -62,7 +62,8 @@ public static class RequirementEngine
   InputSnapshot snapshot,
   DiagnosticBag diagnostics,
   IReadOnlyList<ApiMember>? apiMembers = null,
-  IReadOnlyList<DoxygenSymbol>? doxygenSymbols = null)
+  IReadOnlyList<DoxygenSymbol>? doxygenSymbols = null,
+  IReadOnlyList<RustdocSymbol>? rustdocSymbols = null)
  {
   if (build.Config.Requirements is not { } options) return null;
   string relative = PathRules.Portable(options.Output);
@@ -101,7 +102,7 @@ public static class RequirementEngine
    MergeReqForgeBundle(relBundle, snapshot.ReadText(fullBundle), specs, diagnostics, out sealFormat, out sealSignatures);
   }
 
-  // Merge C# XDoc and Doxygen traces as code anchors and detect orphan traces.
+  // Merge C# XDoc, Doxygen, and Rustdoc traces as code anchors and detect orphan traces.
   var orphanTraces = new List<string>();
   if (apiMembers is not null)
   {
@@ -137,6 +138,25 @@ public static class RequirementEngine
      {
       orphanTraces.Add($"{trace.Id} <- {sym.QualifiedName} ({sym.File}:{sym.Line})");
       diagnostics.Add(new("DOC_REQ_ORPHAN_TRACE", $"Doxygen symbol '{sym.QualifiedName}' references unknown requirement '{trace.Id}'.", options.FailOnOrphanTraces ? Severity.Error : Severity.Warning, new(sym.File, Math.Max(1, sym.Line), 1)));
+     }
+    }
+   }
+  }
+  if (rustdocSymbols is not null)
+  {
+   foreach (var sym in rustdocSymbols)
+   {
+    foreach (var trace in sym.RequirementTraces)
+    {
+     if (specs.TryGetValue(trace.Id, out var req))
+     {
+      if (!req.Anchors.Any(a => a.Kind == trace.Kind && a.Symbol == sym.QualifiedName && a.File == sym.File))
+       req.Anchors.Add(new(trace.Kind, sym.File, sym.Line, sym.QualifiedName, "rust", sym.Docs.Split('\n').FirstOrDefault()));
+     }
+     else
+     {
+      orphanTraces.Add($"{trace.Id} <- {sym.QualifiedName} ({sym.File}:{sym.Line})");
+      diagnostics.Add(new("DOC_REQ_ORPHAN_TRACE", $"Rustdoc symbol '{sym.QualifiedName}' references unknown requirement '{trace.Id}'.", options.FailOnOrphanTraces ? Severity.Error : Severity.Warning, new(sym.File, Math.Max(1, sym.Line), 1)));
      }
     }
    }

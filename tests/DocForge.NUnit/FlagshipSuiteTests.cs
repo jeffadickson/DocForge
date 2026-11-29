@@ -386,4 +386,221 @@ public sealed class FlagshipSuiteTests
   Assert.That(report["passed"]!.GetValue<bool>(), Is.True);
   Assert.That(report["pages"]!.GetValue<int>(), Is.GreaterThanOrEqualTo(2));
  }
+
+ [Test]
+ public async Task RustdocJsonPolyglotApiCrossLinksAndRequirementAudit()
+ {
+  var p = new TestProject();
+  p.Write("specs/polyglot.md", """
+   # Polyglot Spec
+
+   ### [POLY-001@v1] CRC-8 Checksum
+   Computes polynomial 0x07 CRC across Rust, C++, and C#.
+
+   ### [POLY-002@v1] Packet Classifier
+   - **Parent:** `POLY-001`
+
+   Classifies packets deterministically.
+   """);
+  p.Write("evidence/bundle.json", JsonSerializer.Serialize(new
+  {
+   requirements = new object[]
+   {
+    new { id = "POLY-001", version = "v1", tier = "T3_WITNESSED", coverage = new { percent = 100.0 } },
+    new { id = "POLY-002", version = "v1", tier = "T4_PROVEN", coverage = new { percent = 100.0 } }
+   }
+  }));
+  p.Write("rustdoc/gateway.json", """
+   {
+     "root": 0,
+     "crate_version": "0.1.0",
+     "index": {
+       "0": { "id": 0, "name": "gateway", "visibility": "public", "inner": { "module": { "is_crate": true, "items": [1, 2] } } },
+       "1": {
+         "id": 1,
+         "name": "crc8",
+         "visibility": "public",
+         "docs": "Computes CRC-8 over a byte slice.\n\n@req[impl POLY-001@v1]",
+         "span": { "filename": "src/crc.rs", "begin": [14, 0], "end": [22, 1] },
+         "inner": {
+           "function": {
+             "header": { "is_const": true, "is_async": false, "is_unsafe": false },
+             "generics": { "params": [] },
+             "sig": {
+               "inputs": [["data", { "borrowed_ref": { "lifetime": null, "is_mutable": false, "type": { "slice": { "primitive": "u8" } } } }]],
+               "output": { "primitive": "u8" }
+             }
+           }
+         }
+       },
+       "2": {
+         "id": 2,
+         "name": "Classifier",
+         "visibility": "public",
+         "docs": "Deterministic classifier trait. @satisfies POLY-002@v1",
+         "deprecation": { "since": "0.2.0", "note": "Use FastClassifier" },
+         "span": { "filename": "src/classify.rs", "begin": [8, 0], "end": [12, 1] },
+         "inner": {
+           "trait": {
+             "is_unsafe": false,
+             "generics": { "params": [{ "name": "T" }] }
+           }
+         }
+       }
+     },
+     "paths": {
+       "0": { "crate_id": 0, "path": ["gateway"], "kind": "module" },
+       "1": { "crate_id": 0, "path": ["gateway", "crc8"], "kind": "function" },
+       "2": { "crate_id": 0, "path": ["gateway", "Classifier"], "kind": "trait" }
+     }
+   }
+   """);
+  p.Write("src/Bridge.cs", """
+   namespace Poly;
+   /// <summary>C# gateway bridge.</summary>
+   /// <satisfies id="POLY-001@v1" />
+   public sealed class GatewayBridge { }
+   """);
+  p.Write("doxygen/xml/class_crc.xml", """
+   <?xml version="1.0" encoding="UTF-8"?>
+   <doxygen version="1.10.0">
+     <compounddef id="class_crc" kind="class" language="C++">
+       <compoundname>hw::CrcUnit</compoundname>
+       <briefdescription><para>Hardware CRC unit. @satisfies POLY-001@v1</para></briefdescription>
+       <location file="rtl/crc.hpp" line="5"/>
+     </compounddef>
+   </doxygen>
+   """);
+  p.Write("docs/index.md", """
+   # Polyglot Manual {#home}
+
+   Cross-links across all three languages:
+   - Rust: [gateway::crc8](xref:rust:fn:gateway::crc8) and [Classifier](xref:rust:trait:gateway::Classifier)
+   - C++: [hw::CrcUnit](xref:cpp:class:hw::CrcUnit)
+   - C#: [GatewayBridge](xref:dotnet:member:T:Poly.GatewayBridge)
+   - Requirement: [POLY-001](xref:req:item:POLY-001)
+   """);
+
+  p.Configure(c =>
+  {
+   c["strict"] = true;
+   c["requirements"] = new JsonObject
+   {
+    ["sources"] = new JsonArray("specs/polyglot.md"),
+    ["reqForgeBundle"] = "evidence/bundle.json",
+    ["minTier"] = "T3",
+    ["failOnOrphanTraces"] = true
+   };
+   c["api"] = new JsonObject
+   {
+    ["sources"] = new JsonArray("src/Bridge.cs"),
+    ["references"] = new JsonArray(typeof(object).Assembly.Location)
+   };
+   c["doxygen"] = new JsonObject { ["xmlDirectory"] = "doxygen/xml" };
+   c["rustdoc"] = new JsonObject
+   {
+    ["files"] = new JsonArray("rustdoc/gateway.json"),
+    ["sourceBaseUrl"] = "https://github.com/example/gateway/blob/main"
+   };
+  });
+
+  var result = await p.Build();
+  Assert.That(result.Success, Is.True, string.Join("\n", result.Diagnostics));
+
+  string rustHtml = p.ReadOutput("api/rust.html");
+  Assert.That(rustHtml, Does.Contain("pub</span> <span class=\"tok-kw\">const</span> <span class=\"tok-kw\">fn</span> <span class=\"tok-fn\">crc8</span>(data: &amp;[u8]) -&gt; u8"));
+  Assert.That(rustHtml, Does.Contain("pub</span> <span class=\"tok-kw\">trait</span> <span class=\"tok-ty\">Classifier</span>&lt;T&gt;"));
+  Assert.That(rustHtml, Does.Contain("Deprecated:"));
+  Assert.That(rustHtml, Does.Contain("req-tier-t3"));
+  Assert.That(rustHtml, Does.Contain("req-tier-t4"));
+  Assert.That(rustHtml, Does.Contain("https://github.com/example/gateway/blob/main/src/crc.rs#L14"));
+
+  // Requirement audit register must include Rust, C#, and C++ anchors together!
+  string reqHtml = p.ReadOutput("requirements/index.html");
+  Assert.That(reqHtml, Does.Contain("gateway::crc8"));
+  Assert.That(reqHtml, Does.Contain("GatewayBridge"));
+  Assert.That(reqHtml, Does.Contain("hw::CrcUnit"));
+
+  string indexHtml = p.ReadOutput("index.html");
+  Assert.That(indexHtml, Does.Contain("/api/rust.html#rust-"));
+  Assert.That(indexHtml, Does.Contain("/api/native.html#doxy-"));
+  Assert.That(indexHtml, Does.Contain("/api/reference.html#api-"));
+  Assert.That(indexHtml, Does.Contain("/requirements/index.html#req-poly-001"));
+ }
+
+ [Test]
+ public async Task AgentMarkdownMirrorsChunksKnowledgeGraphAndQueryCli()
+ {
+  var p = new TestProject();
+  p.Write("specs/spec.md", """
+   ### [AGT-001@v1] Token Budgeted Retrieval
+   The query engine shall return ranked context shards strictly within maxTokens.
+   """);
+  p.Write("evidence/bundle.json", JsonSerializer.Serialize(new
+  {
+   requirements = new[]
+   {
+    new {
+     id = "AGT-001", version = "v1", tier = "T3_WITNESSED",
+     anchors = new[] { new { kind = "impl", file = "src/query.rs", line = 10, symbol = "execute_query", language = "rust" } }
+    }
+   }
+  }));
+  p.Write("docs/index.md", """
+   # Agentic Knowledge Base {#home}
+
+   ## Retrieval Architecture {#retrieval}
+
+   Token-budgeted retrieval packs deterministic shards for AGT-001 without HTML noise.
+   """);
+  p.Configure(c =>
+  {
+   c["project"] = "AgentSuite";
+   c["requirements"] = new JsonObject
+   {
+    ["sources"] = new JsonArray("specs/spec.md"),
+    ["reqForgeBundle"] = "evidence/bundle.json"
+   };
+   c["agentDocs"] = new JsonObject
+   {
+    ["enabled"] = true,
+    ["markdownMirrors"] = true,
+    ["rootLlmsTxt"] = true
+   };
+  });
+
+  var buildRes = await p.Build();
+  Assert.That(buildRes.Success, Is.True, string.Join("\n", buildRes.Diagnostics));
+
+  // 1. Per-page Markdown mirror + HTML alternate link
+  string indexHtml = p.ReadOutput("index.html");
+  Assert.That(indexHtml, Does.Contain("<link rel=\"alternate\" type=\"text/markdown\" href=\"/_docforge/md/index.md\">"));
+  string mirror = p.ReadOutput("_docforge/md/index.md");
+  Assert.That(mirror, Does.Contain("title: Agentic Knowledge Base"));
+  Assert.That(mirror, Does.Contain("Token-budgeted retrieval packs deterministic shards"));
+
+  // 2. Content-addressed heading-aware RAG chunks NDJSON
+  string[] chunkLines = p.ReadOutput("_docforge/agent-chunks.jsonl").Split('\n', StringSplitOptions.RemoveEmptyEntries);
+  Assert.That(chunkLines.Length, Is.GreaterThanOrEqualTo(3));
+  var firstChunk = JsonNode.Parse(chunkLines[0])!;
+  Assert.That(firstChunk["sha256"]!.GetValue<string>().Length, Is.EqualTo(64));
+
+  // 3. Cross-language Knowledge Graph JSON
+  var graph = JsonNode.Parse(p.ReadOutput("_docforge/knowledge-graph.json"))!;
+  var edges = graph["edges"]!.AsArray();
+  Assert.That(edges.Any(e => e!["from"]!.GetValue<string>() == "sym:rust:execute_query" && e["relation"]!.GetValue<string>() == "implements" && e["to"]!.GetValue<string>() == "req:AGT-001"), Is.True);
+
+  // 4. Zero-server `docforge query` CLI by requirement, symbol, and term with token budget
+  string qOut = Path.Combine(p.Root, "query-req.json");
+  var cliReq = await ProcessRunner.Dotnet(p.Root, ProcessRunner.Cli, "query", "--config", p.ConfigPath, "--req", "AGT-001", "--max-tokens", "500", "--diagnostics", "json", "--output", qOut);
+  Assert.That(cliReq.ExitCode, Is.Zero, cliReq.Output + cliReq.Error);
+  var qNode = JsonNode.Parse(File.ReadAllText(qOut))!;
+  Assert.That(qNode["totalMatches"]!.GetValue<int>(), Is.GreaterThanOrEqualTo(1));
+  Assert.That(qNode["usedTokens"]!.GetValue<int>(), Is.LessThanOrEqualTo(500));
+  Assert.That(qNode["relatedNodes"]!.AsArray().Any(n => n!["id"]!.GetValue<string>() == "sym:rust:execute_query"), Is.True);
+
+  var cliTerm = await ProcessRunner.Dotnet(p.Root, ProcessRunner.Cli, "query", "--config", p.ConfigPath, "--term", "deterministic shards", "--max-tokens", "128", "--diagnostics", "json");
+  Assert.That(cliTerm.ExitCode, Is.Zero, cliTerm.Output + cliTerm.Error);
+  Assert.That(cliTerm.Output, Does.Contain("Retrieval Architecture"));
+ }
 }

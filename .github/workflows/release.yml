@@ -1,0 +1,130 @@
+name: Release Single-File Binaries & Tool Package
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-binaries:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            rid: linux-x64
+            artifact: docforge-linux-x86_64
+            ext: ""
+            archive: tar.gz
+          - os: ubuntu-24.04-arm
+            rid: linux-arm64
+            artifact: docforge-linux-aarch64
+            ext: ""
+            archive: tar.gz
+          - os: macos-15-intel
+            rid: osx-x64
+            artifact: docforge-macos-x86_64
+            ext: ""
+            archive: tar.gz
+          - os: macos-latest
+            rid: osx-arm64
+            artifact: docforge-macos-aarch64
+            ext: ""
+            archive: tar.gz
+          - os: windows-latest
+            rid: win-x64
+            artifact: docforge-windows-x86_64
+            ext: ".exe"
+            archive: zip
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.402"
+
+      - name: Publish self-contained single-file binary (${{ matrix.rid }})
+        shell: bash
+        run: |
+          dotnet publish src/DocForge.Cli/DocForge.Cli.csproj \
+            -c Release \
+            -r "${{ matrix.rid }}" \
+            --self-contained true \
+            -p:PublishSingleFile=true \
+            -p:IncludeNativeLibrariesForSelfExtract=true \
+            -p:DebugType=None \
+            -p:DebugSymbols=false \
+            -o "dist/${{ matrix.rid }}"
+          mv "dist/${{ matrix.rid }}/DocForge.Cli${{ matrix.ext }}" "dist/${{ matrix.rid }}/docforge${{ matrix.ext }}"
+
+      - name: Smoke test standalone binary
+        shell: bash
+        run: |
+          BIN="$(pwd)/dist/${{ matrix.rid }}/docforge${{ matrix.ext }}"
+          "$BIN" --version
+          mkdir -p smoke-test
+          cd smoke-test
+          "$BIN" init
+          "$BIN" audit --config docforge.json --strict --diagnostics json
+          "$BIN" query --config docforge.json --term "Example" --max-tokens 1000 --diagnostics json
+
+      - name: Package release archive
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          if [ "${{ matrix.archive }}" = "tar.gz" ]; then
+            tar -C "dist/${{ matrix.rid }}" -czf "release-assets/${{ matrix.artifact }}.tar.gz" "docforge${{ matrix.ext }}"
+          else
+            pwsh -NoProfile -Command "Compress-Archive -Path 'dist/${{ matrix.rid }}/docforge${{ matrix.ext }}' -DestinationPath 'release-assets/${{ matrix.artifact }}.zip'"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: release-assets/*
+
+  pack-dotnet-tool:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.402"
+
+      - name: Pack DocForge.Cli dotnet global tool
+        run: |
+          dotnet pack src/DocForge.Cli/DocForge.Cli.csproj -c Release -o release-assets
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docforge-dotnet-tool
+          path: release-assets/*.nupkg
+
+  publish-release:
+    needs: [build-binaries, pack-dotnet-tool]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        working-directory: artifacts
+        run: |
+          sha256sum docforge-* DocForge.Cli.*.nupkg > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
+          generate_release_notes: true

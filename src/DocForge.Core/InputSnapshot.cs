@@ -90,6 +90,15 @@ public sealed class InputSnapshot
    foreach (string file in PathRules.SourceFiles(root).Where(f => f.EndsWith(".xml", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.Ordinal))
     files[file] = CaptureFile(file);
   }
+  if (build.Config.Rustdoc is { } rustdoc) {
+   foreach (string file in rustdoc.Files) {
+    string path = PathRules.Canonical(Path.GetFullPath(file, build.Directory));
+    if (PathRules.Contains(build.OutputRoot, path) || PathRules.Contains(build.CacheRoot, path))
+     throw new DocForgeException("DOC_RUSTDOC_OVERLAP", "Rustdoc JSON inputs cannot be in output or cache.");
+    if (!File.Exists(path)) throw new DocForgeException("DOC_RUSTDOC_INPUT", $"Missing rustdoc JSON file: {file}");
+    files[path] = CaptureFile(path);
+   }
+  }
   foreach (var inventory in build.Config.Inventories) {
    string path = PathRules.Canonical(Path.GetFullPath(inventory.Path,build.Directory));
    if (PathRules.Contains(build.OutputRoot,path) || PathRules.Contains(build.CacheRoot,path)) throw new DocForgeException("DOC_INVENTORY_OVERLAP","Inventory inputs cannot be in output or cache.");

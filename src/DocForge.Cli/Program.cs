@@ -59,6 +59,16 @@ public static class App
     }
     catch (OperationCanceledException) { events.Shutdown("cancelled"); return ExitCodes.Cancelled; }
    }
+   if (command.Command == "query") {
+    int maxTokens = 4000;
+    if (command.Get("max-tokens") is { } mt && !int.TryParse(mt, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out maxTokens))
+     throw new DocForgeException("DOC_QUERY_BUDGET", "--max-tokens must be a positive integer.");
+    var qResult = AgentQuery.Execute(build, command.Get("term"), command.Get("req"), command.Get("symbol"), maxTokens);
+    if (command.Get("output") is { } qOut)
+     File.WriteAllText(Path.GetFullPath(qOut), System.Text.Json.JsonSerializer.Serialize(qResult, ConfigurationJson.Options));
+    string summary = $"Query matched {qResult.TotalMatches} chunks (returned {qResult.Matches.Count}, ~{qResult.UsedTokens}/{qResult.MaxTokens} tokens, graph: {qResult.RelatedNodes.Count} nodes / {qResult.RelatedEdges.Count} edges).";
+    return Finish("success", ExitCodes.Success, message: summary, details: qResult);
+   }
    if (command.Command == "audit") {
     var engine = new BuildEngine { Log = text => Console.Error.Write(text) };
     var auditBuild = engine.BuildAsync(build, cancellation.Token).GetAwaiter().GetResult();
@@ -67,7 +77,7 @@ public static class App
      File.WriteAllText(Path.GetFullPath(auditPath), System.Text.Json.JsonSerializer.Serialize(report, ConfigurationJson.Options));
     string summary = report is null
      ? (auditBuild.Success ? $"Audited {auditBuild.Pages} pages." : "Audit failed.")
-     : $"Audit {(report.Passed ? "PASS" : "FAIL")}: pages={report.Pages}, apiCoverage={report.ApiDocCoveragePercent:0.#}%, symbols={report.Symbols}, agentTokens={report.EstimatedAgentTokens}" + (report.Requirements is { } rs ? $", reqs={rs.Total} (T4={rs.T4Proven} T3={rs.T3Witnessed} T2={rs.T2Executed} T1={rs.T1Claimed} T0={rs.T0Untraced} stale={rs.Stale})" : "");
+     : $"Audit {(report.Passed ? "PASS" : "FAIL")}: pages={report.Pages}, apiCoverage={report.ApiDocCoveragePercent:0.#}%, symbols={report.Symbols}, chunks={report.Chunks}, graph={report.GraphNodes}n/{report.GraphEdges}e, agentTokens={report.EstimatedAgentTokens}" + (report.Requirements is { } rs ? $", reqs={rs.Total} (T4={rs.T4Proven} T3={rs.T3Witnessed} T2={rs.T2Executed} T1={rs.T1Claimed} T0={rs.T0Untraced} stale={rs.Stale})" : "");
     bool ok = auditBuild.Success && (report is null || report.Passed);
     return Finish(ok ? "success" : "content-failure", ok ? ExitCodes.Success : ExitCodes.Content, auditBuild.Diagnostics, auditBuild.Pages, auditBuild.CacheHits, summary, details: report);
    }

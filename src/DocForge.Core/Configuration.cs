@@ -42,10 +42,17 @@ public sealed record DoxygenOptions(string XmlDirectory, string Output = "api/na
  public string Title { get; init; } = "Native API Reference";
  public string Domain { get; init; } = "cpp";
 }
+public sealed record RustdocOptions(IReadOnlyList<string> Files, string Output = "api/rust.md")
+{
+ public string Title { get; init; } = "Rust API Reference";
+ public string Domain { get; init; } = "rust";
+ public string? SourceBaseUrl { get; init; }
+}
 public sealed record AgentDocsOptions
 {
  public bool Enabled { get; init; } = true;
  public bool RootLlmsTxt { get; init; }
+ public bool MarkdownMirrors { get; init; } = true;
  public string? Summary { get; init; }
  public int MaxFullTextBytes { get; init; } = 2 * 1024 * 1024;
 }
@@ -78,6 +85,7 @@ public sealed record BuildConfig
  public ApiOptions? Api { get; init; }
  public RequirementsOptions? Requirements { get; init; }
  public DoxygenOptions? Doxygen { get; init; }
+ public RustdocOptions? Rustdoc { get; init; }
  public AgentDocsOptions? AgentDocs { get; init; }
  public ThemeOptions? Theme { get; init; }
  public IReadOnlyDictionary<string,string> Replacements {get;init;}=new Dictionary<string,string>();

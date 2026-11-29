@@ -38,10 +38,12 @@ public sealed class BuildEngine
   pages.AddRange(ComponentSources.Parse(build,snapshot,diagnostics));
   IReadOnlyList<ApiMember>? apiMembers = build.Config.Api is not null ? ApiExtractor.Extract(build, snapshot, diagnostics, token) : null;
   (IReadOnlyList<DoxygenSymbol> Symbols, string[] XmlFiles)? doxyExtracted = build.Config.Doxygen is not null ? DoxygenApiPages.Extract(build, snapshot, diagnostics) : null;
-  var reqAudit = RequirementEngine.Build(build, snapshot, diagnostics, apiMembers, doxyExtracted?.Symbols);
+  (IReadOnlyList<RustdocSymbol> Symbols, string[] Files)? rustExtracted = build.Config.Rustdoc is not null ? RustdocApiPages.Extract(build, snapshot, diagnostics) : null;
+  var reqAudit = RequirementEngine.Build(build, snapshot, diagnostics, apiMembers, doxyExtracted?.Symbols, rustExtracted?.Symbols);
   if (reqAudit is not null) pages.Add(reqAudit.Page);
   if (ApiPages.Create(build, snapshot, diagnostics, token, reqAudit?.ById, apiMembers) is { } apiPage) pages.Add(apiPage);
   if (DoxygenApiPages.Create(build, snapshot, diagnostics, reqAudit?.ById, doxyExtracted) is { } doxyResult) pages.Add(doxyResult.Page);
+  if (RustdocApiPages.Create(build, snapshot, diagnostics, reqAudit?.ById, rustExtracted) is { } rustResult) pages.Add(rustResult.Page);
   foreach (var page in pages) { extensions.Apply(page, build.Config); plugins.Apply(page,build,snapshot); foreach(var plugin in build.Config.Plugins) foreach(string input in plugin.Inputs.Prepend(plugin.Assembly)) page.Dependencies.Add(PathRules.Canonical(Path.GetFullPath(input,build.Directory))); }
   var routes = new RouteRegistry(diagnostics);
   foreach (var page in pages) routes.Add(page.Route, page.RelativePath);
