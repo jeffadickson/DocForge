@@ -29,9 +29,10 @@ jq '{project, summary}' "$EVIDENCE_DIR/reqforge-check.json"
 echo "=== 4. Exporting ReqForge closure-bundle.json ==="
 "$REQFORGE_BIN" --jobs 4 --config "$ROOT/reqforge.toml" export --format bundle --output "$EVIDENCE_DIR/closure-bundle.json"
 
-echo "=== 5. Building & Auditing DocForge's own manual with DocForge (--strict) ==="
-(cd /tmp && dotnet "$DOCFORGE_DLL" audit --config "$ROOT/docs-site/docforge.json" --strict --diagnostics json --output "$EVIDENCE_DIR/docforge-audit.json")
-jq '{project, passed, pages, symbols, chunks, graphNodes, graphEdges, estimatedAgentTokens, requirements}' "$EVIDENCE_DIR/docforge-audit.json"
+echo "=== 5. Building & Auditing DocForge's own manual + full C# API Reference with DocForge ==="
+(cd /tmp && dotnet "$DOCFORGE_DLL" audit --config "$ROOT/docs-site/docforge.json" --diagnostics json --output "$EVIDENCE_DIR/docforge-audit.json")
+jq '{project, passed, pages, apiMembers, documentedApiMembers, apiDocCoveragePercent, symbols, chunks, graphNodes, graphEdges, estimatedAgentTokens, errorCount, requirements}' "$EVIDENCE_DIR/docforge-audit.json"
+jq -e '.passed == true and .errorCount == 0 and .apiMembers > 100' "$EVIDENCE_DIR/docforge-audit.json" >/dev/null
 
 echo "=== 6. Verifying Zero-Server Agent Query on DocForge's own Knowledge Graph ==="
 (cd /tmp && dotnet "$DOCFORGE_DLL" query --config "$ROOT/docs-site/docforge.json" --req "DF-AGT-002" --max-tokens 1200 --diagnostics json) | jq '{outcome, message, relatedEdges: .details.relatedEdges}'

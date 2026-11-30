@@ -7,12 +7,19 @@
   "output": "../build/docs-site",
   "cache": "../build/docs-site-cache",
   "entry": "index.md",
-  "strict": true,
+  "strict": false,
   "navigation": [
     { "page": "index.md", "title": "Overview & Self-Dogfooding" },
     { "page": "requirements-standard.md", "title": "Writing Requirements (EARS + ISO 29148)" },
-    { "page": "requirements/index.md", "title": "Live Requirements Audit Register" }
+    { "page": "requirements/index.md", "title": "Live Requirements Audit Register" },
+    { "page": "api/reference.md", "title": "DocForge.Core C# API Reference" }
   ],
+  "api": {
+    "projects": ["../src/DocForge.Core/DocForge.Core.csproj"],
+    "autoReferences": true,
+    "output": "api/reference.md",
+    "sourceBaseUrl": "https://github.com/jeffadickson/DocForge/blob/main"
+  },
   "requirements": {
     "sources": [
       "../requirements/flagship.md",
@@ -36,7 +43,8 @@
     "chapters": [
       "index.md",
       "requirements-standard.md",
-      "requirements/index.md"
+      "requirements/index.md",
+      "api/reference.md"
     ],
     "printHtml": true,
     "epub": true

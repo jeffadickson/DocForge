@@ -55,7 +55,7 @@ public sealed class InputSnapshot
    files[path]=CaptureFile(path);
   }
   if (build.Config.Api is { } api) {
-   foreach (string input in api.Sources.Concat(api.References).Concat(api.XmlIncludes)) {
+   foreach (string input in api.Sources.Concat(api.References).Concat(api.XmlIncludes).Concat(api.AssetsFiles)) {
     string path = PathRules.Canonical(Path.GetFullPath(input,build.Directory));
     if (PathRules.Contains(build.OutputRoot,path) || PathRules.Contains(build.CacheRoot,path)) throw new DocForgeException("DOC_API_OVERLAP","API inputs cannot be in output or cache.");
     if (!File.Exists(path)) throw new DocForgeException("DOC_API_INPUT",$"Missing API input: {input}");
@@ -66,6 +66,8 @@ public sealed class InputSnapshot
     var discovered = ApiProjectResolver.Discover(project, build.Directory, build.OutputRoot, build.CacheRoot);
     files[projPath] = CaptureFile(projPath);
     foreach (string src in discovered.Sources) files[src] = CaptureFile(src);
+    if (api.AutoReferences && discovered.AssetsFile is { Length: > 0 } assetsPath && File.Exists(assetsPath))
+     files[assetsPath] = CaptureFile(assetsPath);
    }
   }
   if (build.Config.Requirements is { } reqs) {

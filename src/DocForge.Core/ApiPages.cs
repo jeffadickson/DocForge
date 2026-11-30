@@ -27,10 +27,12 @@ public static class ApiPages
    foreach(string reference in ApiDocumentation.References(m.Xml,true)){if(!explicitReferences.Contains(reference) && !members.Any(member=>member.Id==reference) && !options.ReferenceLinks.ContainsKey(reference))continue;string target=options.ReferenceLinks.TryGetValue(reference,out var remote) && !members.Any(member=>member.Id==reference)?remote:"xref:dotnet:member:"+Uri.EscapeDataString(reference);text.AppendLine("[Related symbol]("+target+")").AppendLine();}
   }
   var page=MarkdownFrontend.Parse(relative,Path.Combine(build.SourceRoot,relative),text.ToString(),diagnostics); page.Route=UrlPaths.RouteFor(relative);page.ApiMembers=members; page.Dependencies.Clear();
-  foreach(string input in options.Sources.Concat(options.References).Concat(options.XmlIncludes)) page.Dependencies.Add(PathRules.Canonical(Path.GetFullPath(input,build.Directory)));
+  foreach(string input in options.Sources.Concat(options.References).Concat(options.XmlIncludes).Concat(options.AssetsFiles)) page.Dependencies.Add(PathRules.Canonical(Path.GetFullPath(input,build.Directory)));
   foreach(string project in options.Projects){
    page.Dependencies.Add(PathRules.Canonical(Path.GetFullPath(project,build.Directory)));
-   foreach(string src in ApiProjectResolver.Discover(project,build.Directory,build.OutputRoot,build.CacheRoot).Sources) page.Dependencies.Add(src);
+   var discovered = ApiProjectResolver.Discover(project,build.Directory,build.OutputRoot,build.CacheRoot);
+   foreach(string src in discovered.Sources) page.Dependencies.Add(src);
+   if(options.AutoReferences && discovered.AssetsFile is { Length: > 0 } ap) page.Dependencies.Add(ap);
   }
   foreach(var m in members) {
    string anchor="api-"+RenderCache.HashText(m.Id)[..24]; page.LocalSymbols.Add(new("dotnet","member",m.Id,anchor,m.Name,m.Source));

@@ -21,6 +21,8 @@ public sealed record ApiOptions(IReadOnlyList<string>? Sources = null, IReadOnly
  public string LanguageVersion {get;init;}="default";
  public bool ExpandInheritdoc {get;init;}
  public bool ExpandInheritdocPaths {get;init;}
+ public bool AutoReferences {get;init;}
+ public IReadOnlyList<string> AssetsFiles {get;init;}=[];
  public IReadOnlyList<string> XmlIncludes {get;init;}=[];
  public string? SourceBaseUrl {get;init;}
  public IReadOnlyList<string> DefineConstants {get;init;}=[];
